@@ -1,0 +1,55 @@
+{
+  "M00": {
+    "tests": 13,
+    "failed": [],
+    "scratch_head": "7e093fd638b9580cb58a76fbf0ab9dbeceab5425"
+  },
+  "G10": {
+    "tests": 13,
+    "failed": [
+      "test_va1_a_direct_write_with_approval_false_is_refused",
+      "test_va2_a_direct_write_with_approval_unset_is_refused",
+      "test_va3_a_write_two_steps_later_is_refused",
+      "test_va4_a_write_attached_to_a_later_agent_is_refused_and_named",
+      "test_va5_a_write_behind_a_specialist_of_a_later_agent_is_refused_and_named",
+      "test_va6_a_write_in_a_later_for_each_body_is_refused_and_named",
+      "test_va12_a_write_on_a_later_steps_error_route_is_refused",
+      "test_va13_an_imported_draft_with_a_cycle_after_the_repeat_terminates",
+      "test_va11_submission_is_refused_with_the_same_message_and_creates_no_run"
+    ],
+    "scratch_head": "ef2ab1de2119b3ed4b325cabf1bab270bcd1c7ed"
+  },
+  "G11": {
+    "tests": 13,
+    "failed": [
+      "test_va4_a_write_attached_to_a_later_agent_is_refused_and_named",
+      "test_va5_a_write_behind_a_specialist_of_a_later_agent_is_refused_and_named",
+      "test_va6_a_write_in_a_later_for_each_body_is_refused_and_named"
+    ],
+    "scratch_head": "1c5fe1093335a0c36502dfc186f730f116f2f411"
+  },
+  "G12": {
+    "tests": 13,
+    "failed": [
+      "test_va2_a_direct_write_with_approval_unset_is_refused"
+    ],
+    "scratch_head": "abfc4052529537eb290a07409adf73193e426ca8"
+  },
+  "G13": {
+    "tests": 13,
+    "failed": [
+      "test_va10_a_write_only_on_the_repeats_own_error_route_needs_no_approval"
+    ],
+    "scratch_head": "acdef50da3bb6cc20b75dcdd235b1ccfe89a311c"
+  },
+  "G14": {
+    "tests": 13,
+    "failed": [
+      "test_va12_a_write_on_a_later_steps_error_route_is_refused"
+    ],
+    "scratch_head": "ea2d825b6cd4769385036bc216dc1569172fa17a"
+  },
+  "G15": {
+    "result": "Exact unchanged V-A13 function passes at head; fails its validation did not finish assertion after 10 s on G15. Explicit child exit prevents the infinite daemon thread from remaining alive. Earlier plain pytest timeouts retained; not counted as normal pytest kills."
+  }
+}

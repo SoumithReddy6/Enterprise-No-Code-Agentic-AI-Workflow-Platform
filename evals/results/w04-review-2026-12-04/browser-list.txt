@@ -1,0 +1,70 @@
+Listing tests:
+  condition-inspector.spec.ts:41:1 › the condition inspector shows each operator's settings and sends only those
+  condition-inspector.spec.ts:76:1 › an invalid Options edit is never validated or run as the previous list
+  edge-delete.spec.ts:59:3 › D01 Delete after clicking an edge removes only that edge, not the selected node
+  edge-delete.spec.ts:59:3 › D01 Backspace after clicking an edge removes only that edge, not the selected node
+  edge-delete.spec.ts:76:1 › D02 the editor starts with a node selected: clicking an edge and Delete still keep it
+  edge-delete.spec.ts:87:1 › D03 control: Delete with a selected node and no edge click removes that node
+  edge-delete.spec.ts:98:1 › D04 clicking a node after an edge selects the node again, and Delete removes the node
+  edge-delete.spec.ts:134:1 › D05 a node the editor selects itself deselects the edge: Delete removes the node only
+  incomplete-run.spec.ts:15:5 › four causes: causes and answer remain scrollable at 1280px
+  incomplete-run.spec.ts:15:5 › long reasons: causes and answer remain scrollable at 1280px
+  incomplete-run.spec.ts:15:5 › legacy: causes and answer remain scrollable at 1280px
+  incomplete-run.spec.ts:15:5 › four causes: causes and answer remain scrollable at 768px
+  incomplete-run.spec.ts:15:5 › long reasons: causes and answer remain scrollable at 768px
+  incomplete-run.spec.ts:15:5 › legacy: causes and answer remain scrollable at 768px
+  parallel-branches.spec.ts:178:1 › B01 a fork with a Join is built from the palette after the Request reader
+  parallel-branches.spec.ts:213:1 › B02 the Join card counts the branches that arrive at it
+  parallel-branches.spec.ts:227:1 › B03 fork issues from the validator are listed and marked on their nodes
+  parallel-branches.spec.ts:247:1 › B04 branches show as running together, then failed and cancelled
+  parallel-branches.spec.ts:266:1 › B05 the quick guide explains forks and no longer lists parallel execution as future work
+  repeat.spec.ts:242:1 › B01 a writer-and-judge Repeat is built from the palette after the Request reader
+  repeat.spec.ts:272:1 › B02 imported loop connections are drawn at their ports and exported unchanged
+  repeat.spec.ts:304:1 › B03 the inspector edits the stop rule; deleting the checker clears it in one undoable change
+  repeat.spec.ts:362:1 › B04 the Repeat shows running until it ends, and the log names every iteration
+  repeat.spec.ts:381:1 › B05 Repeat issues from the validator are listed and marked on their nodes
+  repeat.spec.ts:401:1 › B06 the quick guide explains Repeat
+  repeat.spec.ts:411:1 › B07 unfinished JSON in the stop rule stays visible and blocks Validate and Run locally
+  repeat.spec.ts:435:1 › B08 Switch cases named body, check, flow, agents and output connect and draw at their own routes
+  request-control.spec.ts:5:1 › declared control handles and optional inputs render; load/edit/validate preserves contract 2
+  request-router.spec.ts:8:1 › the request router selects an enabled model and its bound credential
+  request-routing.spec.ts:67:1 › new business setup saves the displayed purpose and strict rules; invalid drafts save but cannot validate or run
+  request-routing.spec.ts:178:3 › human decision sends explicit true and the digest of the complete displayed payload
+  request-routing.spec.ts:178:3 › human decision sends explicit false and the digest of the complete displayed payload
+  request-routing.spec.ts:214:3 › interpretation review confirm sends only the exact review digest
+  request-routing.spec.ts:214:3 › interpretation review reject sends only the exact review digest
+  request-routing.spec.ts:251:1 › expired reviews cannot be confirmed and payload conflicts require reloading rather than silently retrying
+  request-routing.spec.ts:268:1 › server digest refusal is visible beside the pending review
+  request-routing.spec.ts:287:3 › delayed review success cannot replace another opened run
+  request-routing.spec.ts:287:3 › delayed review failure cannot replace another opened run
+  request-routing.spec.ts:333:1 › a second workflow cannot retain an earlier reader JSON draft on screen
+  request-routing.spec.ts:356:1 › overflowing JSON numbers stay raw in the draft and cannot become a hidden null policy
+  request-routing.spec.ts:387:1 › a review expiring while open disables continuation without sending an approval
+  request-routing.spec.ts:401:1 › rejecting a business decision does not invent a false branch, and write review stays a distinct action
+  request-routing.spec.ts:414:1 › write approvals still show the full outgoing request and do not use interpretation controls
+  request-routing.spec.ts:430:3 › reader reply after a "request" reading names the missing facts from code
+  request-routing.spec.ts:430:3 › reader reply after a "unrelated" reading names the missing facts from code
+  request-routing.spec.ts:467:1 › a prepared reply is shown as configuration with no model call
+  request-routing.spec.ts:492:1 › the reader suggests fields that later nodes read and adds them only when accepted
+  request-routing.spec.ts:521:3 › long checks, reviews and answer stay scrollable at 1280px
+  request-routing.spec.ts:521:3 › long checks, reviews and answer stay scrollable at 768px
+  switch.spec.ts:79:1 › a Switch from the palette gets cases with generated ids and draws one handle per case plus Default
+  switch.spec.ts:108:1 › renaming and reordering cases keep ids and connections; removing a connected case removes only its connection
+  switch.spec.ts:140:1 › a case with the same rule as an earlier one is warned about but still saves
+  switch.spec.ts:154:1 › an older workflow without a Switch opens and saves unchanged
+  switch.spec.ts:172:1 › a malformed Switch draft opens, shows the bad entry and can be repaired without losing data
+  switch.spec.ts:229:1 › drawn connections stay on their own handles after reorder, add, remove and undo
+  switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes
+  switch.spec.ts:302:1 › invalid JSON in a case rule stops Validate and Run locally and names the case
+  switch.spec.ts:337:3 › repairing a malformed connected case with "Replace with an empty case" leaves no orphaned connection, and one undo restores it
+  switch.spec.ts:337:3 › repairing a malformed connected case with "Remove case and its connection" leaves no orphaned connection, and one undo restores it
+  switch.spec.ts:365:1 › starting a new case list removes connections from routes that no longer exist, keeping Default
+  switch.spec.ts:390:3 › a malformed case with the reserved id "default" never takes the Default connection ("Replace with an empty case")
+  switch.spec.ts:390:3 › a malformed case with the reserved id "default" never takes the Default connection ("Remove")
+  switch.spec.ts:412:3 › a well-shaped case with the reserved id "default" gets repair controls and never takes Default ("Give this case a new route id")
+  switch.spec.ts:412:3 › a well-shaped case with the reserved id "default" gets repair controls and never takes Default ("Remove")
+  switch.spec.ts:437:1 › two cases with one id both get repair controls; repairing one keeps the line with the other
+  trust.spec.ts:25:1 › the inspector shows where each value came from, and which decision would need a person
+  validation-issues.spec.ts:43:1 › a validation error names its node, highlights it and opens it
+  validation-issues.spec.ts:63:1 › the binding dropdown shows the real binding and offers only what validation accepts
+Total: 68 tests in 11 files

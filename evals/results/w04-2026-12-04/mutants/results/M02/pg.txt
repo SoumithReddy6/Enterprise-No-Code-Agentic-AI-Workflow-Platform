@@ -1,4 +1,4 @@
-{"name": "postgres-repeat-sigkill", "passed": false, "error": "AssertionError: {'0': {'index': 0, 'status': 'success', 'value': 'draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}}", "seconds": 33.092}
-{"timestamp":"2026-12-04T17:13:00.231083+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
-{"timestamp":"2026-12-04T17:13:00.288313+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0007_action_result_digest"}
-{"timestamp":"2026-12-04T17:13:00.290844+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.06}
+{"name": "postgres-repeat-sigkill", "passed": false, "error": "AssertionError: {'0': {'index': 0, 'status': 'success', 'value': 'draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}}", "seconds": 33.037}
+{"timestamp":"2026-12-04T22:51:11.278168+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-04T22:51:11.337949+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0007_action_result_digest"}
+{"timestamp":"2026-12-04T22:51:11.341231+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.063}

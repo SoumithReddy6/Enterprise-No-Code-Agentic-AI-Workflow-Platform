@@ -1,8 +1,8 @@
 {
-  "head_at_start": "43555ea011be629b5d634f420595875787ba0103",
-  "head": "43555ea011be629b5d634f420595875787ba0103",
-  "started_at": "2026-12-04T17:12:59.161236+00:00",
-  "completed_at": "2026-12-04T17:13:32.296376+00:00",
+  "head_at_start": "aa6e93d23bebc8500fa1f61ffbf54bee857bcc3a",
+  "head": "aa6e93d23bebc8500fa1f61ffbf54bee857bcc3a",
+  "started_at": "2026-12-04T22:51:10.214527+00:00",
+  "completed_at": "2026-12-04T22:51:43.304315+00:00",
   "source_sha256": {
     "backend/app/__init__.py": "59489687fe4e7c80a64c9ec50e182e03a117e49ccbf8c555f0b7078a17b86463",
     "backend/app/accounting_state.py": "c0caf2e2a9906710d71960c4902462aa2a8c788ecba5309b14e39af6c8773119",
@@ -120,7 +120,7 @@
       "name": "postgres-repeat-sigkill",
       "passed": false,
       "error": "AssertionError: {'0': {'index': 0, 'status': 'success', 'value': 'draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}}",
-      "seconds": 33.092
+      "seconds": 33.037
     }
   ],
   "passed": false

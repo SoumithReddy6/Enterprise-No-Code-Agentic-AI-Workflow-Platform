@@ -1,0 +1,11 @@
+{
+  "rows": 40,
+  "passed": true,
+  "seconds": 270.02208280563354,
+  "source_files_changed": [],
+  "hash_mismatches": [],
+  "scratch_head": "f2e017129ed23cff9b47c92dae6fe682a34318a8",
+  "reviewed_source_head": "24e659c23193746342d3a267186f095fa62927c3",
+  "backend": "2154 passed, 3 PostgreSQL cases skipped; seed 0",
+  "archive_tracked_code_and_tests_unchanged": true
+}

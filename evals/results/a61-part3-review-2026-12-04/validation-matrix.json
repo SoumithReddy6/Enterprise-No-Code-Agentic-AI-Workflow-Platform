@@ -1,0 +1,246 @@
+[
+  {
+    "shape": "direct",
+    "approval": "False",
+    "approval_error": true,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "direct",
+    "approval": "None",
+    "approval_error": true,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "direct",
+    "approval": "unset",
+    "approval_error": true,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "direct",
+    "approval": "True",
+    "approval_error": false,
+    "errors": []
+  },
+  {
+    "shape": "direct",
+    "approval": "1",
+    "approval_error": true,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "direct",
+    "approval": "'true'",
+    "approval_error": true,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "attached",
+    "approval": "False",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "attached",
+    "approval": "None",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "attached",
+    "approval": "unset",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "attached",
+    "approval": "True",
+    "approval_error": false,
+    "errors": []
+  },
+  {
+    "shape": "attached",
+    "approval": "1",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "attached",
+    "approval": "'true'",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "specialist",
+    "approval": "False",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "specialist",
+    "approval": "None",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "specialist",
+    "approval": "unset",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "specialist",
+    "approval": "True",
+    "approval_error": false,
+    "errors": []
+  },
+  {
+    "shape": "specialist",
+    "approval": "1",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "specialist",
+    "approval": "'true'",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "batch",
+    "approval": "False",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "batch",
+    "approval": "None",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "batch",
+    "approval": "unset",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "batch",
+    "approval": "True",
+    "approval_error": false,
+    "errors": []
+  },
+  {
+    "shape": "batch",
+    "approval": "1",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "shape": "batch",
+    "approval": "'true'",
+    "approval_error": true,
+    "errors": [
+      "post: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "adapter": "tool_http",
+    "approval": false,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "adapter": "tool_http",
+    "approval": true,
+    "errors": []
+  },
+  {
+    "adapter": "tool_email",
+    "approval": false,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "adapter": "tool_email",
+    "approval": true,
+    "errors": []
+  },
+  {
+    "adapter": "tool_jira",
+    "approval": false,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "adapter": "tool_jira",
+    "approval": true,
+    "errors": []
+  },
+  {
+    "adapter": "tool_confluence",
+    "approval": false,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "adapter": "tool_confluence",
+    "approval": true,
+    "errors": []
+  },
+  {
+    "adapter": "tool_github",
+    "approval": false,
+    "errors": [
+      "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+    ]
+  },
+  {
+    "adapter": "tool_github",
+    "approval": true,
+    "errors": []
+  }
+]

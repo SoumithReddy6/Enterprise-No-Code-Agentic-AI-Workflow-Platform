@@ -1,0 +1,22 @@
+[
+  {
+    "check": "readme-claims",
+    "exit_code": 0,
+    "seconds": 2.241
+  },
+  {
+    "check": "readme-tests",
+    "exit_code": 0,
+    "seconds": 2.344
+  },
+  {
+    "check": "frontend-unit",
+    "exit_code": 0,
+    "seconds": 2.073
+  },
+  {
+    "check": "browser-list",
+    "exit_code": 0,
+    "seconds": 0.38
+  }
+]

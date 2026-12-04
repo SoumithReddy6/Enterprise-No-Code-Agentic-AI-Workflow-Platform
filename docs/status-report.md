@@ -50,7 +50,7 @@ saved workflows but are hidden (W03, 2026-11-27).
 | `join` | Waits for every branch of one fork (2–8 branches) | DONE |
 | `calculate` | Exact arithmetic and checks on JSON fields in code, not in a model | DONE |
 | `for_each` | Runs an attached body once for each list element, with per-item rows | DONE (backend and display; hidden from the palette by design) |
-| `repeat` | Runs a body and an optional checker Agent until a typed stop rule is met, at most 10 times | DONE (A6.1 Parts 1–3): backend; editor, review closed (`docs/reviews/a61-part2-review-fix-recheck-2026-11-16.md`, fix `8705b7f`); deployed scenarios S25–S29, gate 40 of 40 at `24e659c` (`docs/gap-audit.md` §2.3). No Part 3 review file yet: Codex reviews `24e659c` (W04, pending) |
+| `repeat` | Runs a body and an optional checker Agent until a typed stop rule is met, at most 10 times | DONE (A6.1 Parts 1–3): backend; editor, review closed (`docs/reviews/a61-part2-review-fix-recheck-2026-11-16.md`, fix `8705b7f`); deployed scenarios S25–S29, gate 40 of 40 at `24e659c` (`docs/gap-audit.md` §2.3). Part 3 review: `docs/reviews/a61-part3-review-2026-12-04.md` (approve; one P3, already fixed by W03) |
 | `request_reader` | Prepared replies, one model read of the request, every value checked in code | FROZEN, experimental (W03): passes its safety gate, fails its usability gate (admits 9 of 20 valid requests, needs 18). Out of the palette; the templates still start with it |
 | `response` | Ends a path, validates `[S#]` citations, checks sources again | DONE |
 | `tool_http` | Configured HTTP GET or POST with DNS-pinned egress | DONE (one live read-only GET to `api.github.com/zen` in the 2026-10-06 campaign) |
@@ -426,7 +426,7 @@ Effort: S < 1 day, M 1–5 days, L > 5 days (auditor estimates). GitHub issues: 
 | Item | Status | Effort | Depends on | Risk if left unfinished |
 |---|---|---|---|---|
 | A6.1 Part 2: Repeat editor, implementation review | DONE (2026-11-16) | — | — | Review closed: `docs/reviews/a61-part2-review-fix-recheck-2026-11-16.md` |
-| A6.1 Part 3: Repeat deployed scenarios | DONE (2026-11-16) | — | — | S25–S29 pass in the deployed gate; the implementation review is pending (Codex reviews `24e659c`, W04) |
+| A6.1 Part 3: Repeat deployed scenarios | DONE (2026-11-16) | — | — | S25–S29 pass in the deployed gate; implementation review `docs/reviews/a61-part3-review-2026-12-04.md`: approve, one P3 (README count at `24e659c`), already fixed by W03 (`531fac3`) |
 | A6.2: subgraphs | PLANNED | L | published workflow versions | Large workflows cannot be reused |
 | A5.3b: writes and approvals inside branches | PLANNED | L | a new branch runtime | Parallel work cannot act |
 | Strict token cap (reserve, then settle) | PLANNED | M | provider `max_tokens` on every call | A run can end above its limit |

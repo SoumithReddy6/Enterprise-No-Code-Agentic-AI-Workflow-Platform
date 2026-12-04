@@ -1,0 +1,7 @@
+[
+  {
+    "method": "POST",
+    "path": "/deliver/s28",
+    "body": "{\"input\":\"Draft 2\"}"
+  }
+]

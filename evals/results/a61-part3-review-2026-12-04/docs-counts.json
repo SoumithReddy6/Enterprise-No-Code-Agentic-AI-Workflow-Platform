@@ -1,0 +1,11 @@
+{
+  "head": "24e659c",
+  "deployed_scenarios": 34,
+  "default_gate_rows": 35,
+  "all_gate_rows_expected": 40,
+  "readme_header_line": 13,
+  "readme_header_claim": 34,
+  "readme_table_line": 425,
+  "readme_table_claim": 27,
+  "all_report_in_implementation_evidence": false
+}

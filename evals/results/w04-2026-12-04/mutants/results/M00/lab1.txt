@@ -21,6 +21,6 @@ S22 passed
 S23a passed
 S23b passed
 S24 passed
-{"timestamp":"2026-12-04T17:10:02.065875+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
-{"timestamp":"2026-12-04T17:10:02.125285+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0007_action_result_digest"}
-{"timestamp":"2026-12-04T17:10:02.126318+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.06}
+{"timestamp":"2026-12-04T22:48:12.809759+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-04T22:48:12.864777+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0007_action_result_digest"}
+{"timestamp":"2026-12-04T22:48:12.865719+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.056}

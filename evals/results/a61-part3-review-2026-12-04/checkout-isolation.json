@@ -1,0 +1,11 @@
+{
+  "reviewer_paths": [
+    "?? docs/reviews/a61-part3-review-2026-12-04.md"
+  ],
+  "unrelated_status_changes_observed": [
+    " M evals/results/w04-2026-12-04/mutants/mutants.py",
+    "?? evals/results/w04-2026-12-04/mutants/guards/"
+  ],
+  "removed_status_entries": [],
+  "note": "Only the requested review and its own evidence were written by the reviewer. Other W04 status changes are observed, preserved, and not attributed to this reviewer. All probes ran in archive copies."
+}

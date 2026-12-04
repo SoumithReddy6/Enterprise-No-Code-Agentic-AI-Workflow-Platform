@@ -1,0 +1,11 @@
+.......                                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_passing_control_exits_zero
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_surviving_mutant_exits_nonzero_after_the_evidence
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_failed_control_exits_nonzero_after_the_evidence
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_passing_row_with_changed_source_is_refused
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_unexplained_child_failure_is_refused[lab1]
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_unexplained_child_failure_is_refused[pg]
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_planned_row_failure_with_exit_one_is_a_kill
+7 passed in 1.40s

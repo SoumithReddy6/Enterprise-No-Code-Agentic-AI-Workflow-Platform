@@ -11,7 +11,7 @@ Parent commit: `4c16448`.
 | `.github/workflows/ci.yml` | `postgres-repeat-sigkill` added to the `check_milestone_storage --checks` list of `postgres-conformance` |
 | `README.md` | Verification row and §5 rows: the gate runs in CI on each push and pull request; the PostgreSQL row names the Repeat SIGKILL. "five CI jobs" stays true for `ci.yml` (`check_readme_claims` counts `ci.yml` only) |
 | `docs/gap-audit.md` | §2.1 rows, §11 row, changelog |
-| `docs/status-report.md` | 9 named PostgreSQL checks; the gate trigger; the Part 3 review is pending |
+| `docs/status-report.md` | 9 named PostgreSQL checks; the gate trigger; the Part 3 review (`docs/reviews/a61-part3-review-2026-12-04.md`) |
 
 No source or test code changed.
 
@@ -44,16 +44,53 @@ container on 55433. An oracle that does not run its planned row stops the run.
 |---|---|---|---|
 | M00 | none | — | Control passes: 23 of 23 lab rows, `postgres-repeat-sigkill` passed (33.1 s) |
 | M01 | `self.store.mark_write(id,owner,marker)` → `pass` | S16 | **Killed.** S16 fails: after the kill the run never leaves `running` (no intent marker, so the uncertain write is not detected). S03 and S04 fail too. The other 20 rows pass |
-| M02 | `rows = checked_rows(...)` → `rows = []` (A6.1 Part 3 mutant G7) | `postgres-repeat-sigkill` | **Killed** (33.1 s): row 0 is overwritten with `draft 2`, so "row 0 was reused" fails |
+| M02 | `rows = checked_rows(...)` → `rows = []` (A6.1 Part 3 mutant G7) | `postgres-repeat-sigkill` | **Killed** (33.0 s): row 0 is overwritten with `draft 2`, so "row 0 was reused" fails |
 
 Files: `mutants/summary.json`, `mutants/console.txt`, `mutants/results/<id>/` (row results,
 the lab and check logs; synthetic data only).
+
+### Review fix (R1, R2), 2026-12-04
+
+Review: `docs/reviews/w04-review-2026-12-04.md`. Both findings were in the runner, not in product
+code or CI.
+
+- R1: the runner exited 0 when M00 failed or a planned mutant survived. Now it writes the
+  evidence, then exits 1 (`failed: [ids]`).
+- R2: the oracles read only the rows. Now `lab1` refuses a child exit other than 0 (`first_lab.py`
+  exits 0 whenever it wrote rows.json) and a `LAB` infrastructure row. `pg` refuses a missing
+  report, a non-empty `source_files_changed`, and a report `passed` or child exit that disagrees
+  with the rows (the checker exits 0 only when every row passed and no source changed). A planned
+  row failure with `passed: false` and exit 1 (M02) is still a kill.
+
+Guard tests, written first: `mutants/guards/test_runner_guards.py` (7, no database). They run a
+copy of the runner's real `__main__`; only the two oracle child processes are fakes that write a
+chosen rows.json or report.json and exit status.
+
+| Test | On `d78866e` (`guards/red-d78866e.txt`) | Fixed (`guards/green.txt`) |
+|---|---|---|
+| passing control exits 0 | passed | passed |
+| surviving mutant exits nonzero after the evidence | **failed**: exit 0 | passed |
+| failed control exits nonzero after the evidence | **failed**: exit 0 | passed |
+| passing row with a changed source is refused | **failed**: exit 0 | passed |
+| unexplained child failure is refused (`lab1`, exit 17) | **failed**: exit 0 | passed |
+| unexplained child failure is refused (`pg`, exit 17) | **failed**: exit 0 | passed |
+| planned row failure with exit 1 is a kill (M02) | passed | passed |
+
+The refusal tests also assert the refusal message, so a crash cannot pass as a refusal.
+
+Re-run with the fixed runner at `d78866e` (product code equal to `4c16448`), one mutant at a
+time, a new throwaway PostgreSQL 17 on 55433 (stopped afterwards): M00 control passes (23 of 23
+lab rows; `postgres-repeat-sigkill` passed in 33.1 s, report `passed: true`, no changed source);
+M01 killed (S16, also S03 and S04; 20 rows pass); M02 killed (`postgres-repeat-sigkill`, 33.0 s,
+report `passed: false`, no changed source, exit 1). Runner exit 0. `mutants/results/` and
+`mutants/console.txt` are from this run; the first run's files are in git at `d78866e`.
 
 ## Gates
 
 | Gate | Result |
 |---|---|
 | `python -m scripts.check_readme_claims` | passed (README claims match) |
+| Runner guard tests | 7 passed (5 failed on `d78866e` for the stated reason) |
 | Workflow YAML | both files parse; triggers `push`, `pull_request`, `workflow_dispatch` |
 | Backend suite, deployed `--all` gate, frontend | not run: no source, test or frontend file changed |
 | GitHub CI on the branch (six jobs) | **not run yet** (needs the push) |
@@ -65,6 +102,9 @@ the lab and check logs; synthetic data only).
   when" is open until they are recorded in the pull request text.
 - CI wall time for each job, before and after: needs the GitHub API (network). Not yet in
   `docs/status-report.md`.
-- The A6.1 Part 3 review: pending Codex (`24e659c`).
+- The A6.1 Part 3 review is done (`docs/reviews/a61-part3-review-2026-12-04.md`, approve; one P3 already
+  fixed by W03). This evidence does not re-verify that review's runs.
+- The W04 review findings R1 and R2 are fixed in the local runner only; the hosted CI is not
+  verified by that fix.
 - `sqlite-repeat-sigkill` and the other SQLite crash twins are still not in CI (out of the card).
 - `docs/resume-evidence.md`: unchanged; no new verified number.
