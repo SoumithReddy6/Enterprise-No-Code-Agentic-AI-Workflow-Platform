@@ -1,0 +1,99 @@
+[
+  {
+    "probe": "M01_mutation_matches_0",
+    "refused": true,
+    "message": "M01: the mutation point occurs 0 times"
+  },
+  {
+    "probe": "M01_mutation_matches_2",
+    "refused": true,
+    "message": "M01: the mutation point occurs 2 times"
+  },
+  {
+    "probe": "M02_mutation_matches_0",
+    "refused": true,
+    "message": "M02: the mutation point occurs 0 times"
+  },
+  {
+    "probe": "M02_mutation_matches_2",
+    "refused": true,
+    "message": "M02: the mutation point occurs 2 times"
+  },
+  {
+    "probe": "lab_no_rows",
+    "refused": true,
+    "message": "lab-empty: the lab1 oracle ran []"
+  },
+  {
+    "probe": "lab_missing_S16",
+    "refused": true,
+    "message": "lab-missing: the lab1 oracle ran ['S01', 'S02', 'S03', 'S04', 'S05', 'S15', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14', 'S17', 'S18', 'S19', 'S22', 'S23a', 'S23b', 'S24']"
+  },
+  {
+    "probe": "pg_no_rows",
+    "refused": true,
+    "message": "pg-empty: the pg oracle ran []"
+  },
+  {
+    "probe": "pg_wrong_row",
+    "refused": true,
+    "message": "pg-wrong: the pg oracle ran ['sqlite-repeat-sigkill']"
+  },
+  {
+    "probe": "lab_child_nonzero_with_passed_rows",
+    "child_exit": 17,
+    "accepted_as_passed": true,
+    "errors": {}
+  },
+  {
+    "probe": "pg_integrity_failure",
+    "child_exit": 1,
+    "report_passed": false,
+    "source_files_changed": [
+      "backend/app/repeat.py"
+    ],
+    "accepted_as_passed": true,
+    "errors": {}
+  },
+  {
+    "probe": "surviving-mutant",
+    "exit_code": 0,
+    "stdout": "M01 SURVIVED []\n",
+    "stderr": "",
+    "summary": {
+      "M01": {
+        "killed": false,
+        "planned": [
+          "S16"
+        ],
+        "failed": [],
+        "errors": {}
+      }
+    }
+  },
+  {
+    "probe": "failed-control",
+    "exit_code": 0,
+    "stdout": "M00 SURVIVED ['S16']\n",
+    "stderr": "",
+    "summary": {
+      "M00": {
+        "control_passes": false,
+        "planned": [],
+        "failed": [
+          "S16"
+        ],
+        "errors": {
+          "S16": "injected control failure"
+        }
+      }
+    }
+  },
+  {
+    "probe": "missing-planned-row",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "M01: the planned row S16 did not run\n",
+    "summary": null
+  }
+]

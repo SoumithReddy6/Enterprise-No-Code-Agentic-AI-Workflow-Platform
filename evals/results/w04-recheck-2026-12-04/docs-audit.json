@@ -1,0 +1,12 @@
+{
+  "review_record_row": "| Part 3 review recorded | Done (W04, 2026-12-04): `docs/reviews/a61-part3-review-2026-12-04.md`, Codex, range `b1c2bb5..24e659c`, verdict approve. One P3 finding (README \"27 scenarios\" at `24e659c`), already fixed by W03 (`531fac3`). Codex's `--all` gate at `24e659c`: 40 of 40, no changed source. The design review and recheck stay in `docs/superpowers/specs/2026-11-16-bounded-loops-scenarios-design.md` | `docs/reviews/a61-part3-review-2026-12-04.md` |",
+  "stale_conclusion": [
+    "Conclusion: A6.1 is functionally complete. Three evidence gaps remain (review record, two CI",
+    "omissions). W04 closes them."
+  ],
+  "part3_gate_rows": 40,
+  "part3_gate_passed": true,
+  "part3_source_files_changed": [],
+  "W03_count_fix_verified_at": "531fac3:README.md:219",
+  "raw_review_verdict": "approve after changes; coordinator resolution says historical P3 already fixed"
+}

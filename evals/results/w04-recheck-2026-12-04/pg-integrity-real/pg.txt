@@ -1,0 +1,4 @@
+{"name": "postgres-repeat-sigkill", "passed": true, "details": {"database": "postgres", "sigkill": "iteration 1, writer request outstanding", "prior_rows": ["0"], "prior_tokens_spent": 30, "model_calls": {"repeat-writer": 3, "repeat-judge": 2}, "final_rows": ["0", "1"], "final_tokens_spent": 60}, "seconds": 32.938}
+{"timestamp":"2026-12-04T23:10:28.957447+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-04T23:10:29.004791+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0007_action_result_digest"}
+{"timestamp":"2026-12-04T23:10:29.007473+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.05}

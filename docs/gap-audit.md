@@ -51,8 +51,9 @@ system, and to cut the rest of the old roadmap.
 | Repeat crash checks in CI | W04: `postgres-repeat-sigkill` added to the `postgres-conformance` job. `sqlite-repeat-sigkill` still runs only locally | `scripts/check_milestone_storage.py:588`; `.github/workflows/ci.yml:126-130` |
 | Deployed gate in CI | W04: the gate workflow runs on each push and pull request (and by manual dispatch), so CI has six jobs | `.github/workflows/production-scenarios.yml:2-6` |
 
-Conclusion: A6.1 is functionally complete. Three evidence gaps remain (review record, two CI
-omissions). W04 closes them.
+Conclusion: A6.1 is functionally complete. The Part 3 review record is closed
+(`docs/reviews/a61-part3-review-2026-12-04.md`). The two CI omissions are wired in W04, but they
+wait for the hosted proof: six green jobs, the two CI mutant runs and the CI wall times.
 
 ### 2.2 README and docs claims that code or tests do not support
 

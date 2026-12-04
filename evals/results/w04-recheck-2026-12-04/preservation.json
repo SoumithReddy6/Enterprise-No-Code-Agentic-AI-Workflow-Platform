@@ -1,0 +1,11 @@
+{
+  "status_added": [
+    "?? docs/reviews/w04-recheck-2026-12-04.md",
+    "?? evals/results/w04-recheck-2026-12-04/"
+  ],
+  "status_removed": [],
+  "source_head_unchanged": true,
+  "scratch_code_and_tests_unchanged_after_integrity_probe": true,
+  "marker_removed": true,
+  "only_allowed_review_paths_added": true
+}
