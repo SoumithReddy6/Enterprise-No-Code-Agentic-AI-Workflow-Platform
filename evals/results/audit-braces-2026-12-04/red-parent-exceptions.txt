@@ -1,0 +1,9 @@
+✖ the live policy no longer excepts the withdrawn braces advisory
+✖ if the braces advisory is published again, the live gate fails closed
+ℹ tests 34
+ℹ pass 32
+ℹ fail 2
+✖ failing tests:
+✖ the live policy no longer excepts the withdrawn braces advisory
+✖ if the braces advisory is published again, the live gate fails closed
+exit=1

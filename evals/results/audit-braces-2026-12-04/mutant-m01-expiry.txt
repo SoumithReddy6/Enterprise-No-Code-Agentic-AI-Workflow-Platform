@@ -1,0 +1,10 @@
+M01: the expiry check removed in audit-gate-core.mjs
+✖ an expired exception fails through the real CLI and is not extended
+✖ the exception expires on its date and is never extended automatically
+ℹ tests 34
+ℹ pass 32
+ℹ fail 2
+✖ failing tests:
+✖ an expired exception fails through the real CLI and is not extended
+✖ the exception expires on its date and is never extended automatically
+exit=1

@@ -1,0 +1,5 @@
+braces 3.0.3
+micromatch 4.0.8
+fast-glob 3.3.3
+vite-plugin-dynamic-import 1.6.0
+vite-plugin-commonjs 0.10.4

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { evaluate, summary, satisfies, dependencyPaths, commandProblems, treeProblems } from '../scripts/audit-gate-core.mjs';
 
-const { exceptions } = JSON.parse(readFileSync(new URL('../audit-exceptions.json', import.meta.url), 'utf8'));
+// The evaluator is tested on the braces exception as it was reviewed on 2026-10-05. The live
+// file removed it on 2026-12-04 (the advisory was withdrawn); the fixture keeps a real chain.
+const { exceptions } = JSON.parse(readFileSync(new URL('./fixtures/audit-exceptions-braces.json', import.meta.url), 'utf8'));
 const ADVISORY = { source: 1, name: 'braces', url: 'https://github.com/advisories/GHSA-vfj7-8cjw-p6xm', severity: 'high', range: '<=3.0.3' };
 const CHAIN = [['vinext', '1.0.0-beta.9'], ['vite-plugin-commonjs', '0.10.4'], ['vite-plugin-dynamic-import', '1.6.0'], ['fast-glob', '3.3.3'], ['micromatch', '4.0.8'], ['braces', '3.0.3']];
 
