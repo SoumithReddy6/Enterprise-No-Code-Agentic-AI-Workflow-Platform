@@ -334,7 +334,7 @@ async def repeat_node(inputs, config, ctx):
     emit = ctx.emit or silent
     source = inputs['input']
 
-    rows = checked_rows(node_id, completed_indices(ctx.run, node_id), config)
+    rows = []  # W04 mutant M02
     restored = [owner(node_id, row['index']) for row in rows]
     reuse(ctx, node_id, rows)
     verified = False
