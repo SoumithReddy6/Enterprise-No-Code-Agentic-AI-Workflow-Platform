@@ -223,7 +223,7 @@ CI: 5 jobs (`backend`, `native-macos`, `frontend`, `browser-layout`, `postgres-c
 | Python lint (ruff or flake8) | **not configured** |
 | Python type check (mypy or pyright) | **not configured** |
 | Coverage (Python or TypeScript) | **not configured; unmeasured** |
-| Dependency audit | `pip-audit` in CI; npm gate `frontend/scripts/audit-gate.mjs` with 1 accepted residual (`braces`, expires 2026-12-04) |
+| Dependency audit | `pip-audit` in CI; npm gate `frontend/scripts/audit-gate.mjs`, no exception in force since 2026-12-04 (the `braces` advisory was withdrawn); 5 moderate findings reported, not gated |
 
 ---
 
@@ -337,7 +337,7 @@ CI: 5 jobs (`backend`, `native-macos`, `frontend`, `browser-layout`, `postgres-c
 - One person for each tenant; no roles (`README.md:272`).
 - Loopback-only deployment. No TLS, managed secrets or backups (`README.md:273`). The Fernet key is a local file next to the database (`main.py:54`, `local_key`).
 - No penetration test. The controls are regression checks (`README.md:198`).
-- One accepted npm residual (`braces` through `vinext`, expires 2026-12-04).
+- Five moderate npm findings (`fast-uri`, `terser`, and `satori` and `@vercel/og` through `vinext`). The gate blocks only high and critical; these are reported, not fixed.
 
 ---
 

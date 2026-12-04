@@ -1,0 +1,12 @@
+{
+  "version": "1.4.7",
+  "dependencies": {
+    "ipaddr.js": "^2.1.0",
+    "@vercel/og": "1.0.3",
+    "web-vitals": "^4.2.4",
+    "@unpic/react": "^1.0.2",
+    "magic-string": "^0.30.21",
+    "@vinext/types": "^1.0.2",
+    "vite-plugin-commonjs": "^0.10.4"
+  }
+}
