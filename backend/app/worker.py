@@ -213,7 +213,7 @@ class Worker:
                             # only the send itself can leave an outcome unknown.
                             if node_type=='tool_python':prepare_write()
                             else:sent_digest=request_digest()
-                            self.store.mark_write(id,owner,marker)
+                            pass  # W04 mutant M01: no write intent
                         did_work()
                         try:
                             result=await self.tools.execute(node_type,settings,input_text,tenant)
