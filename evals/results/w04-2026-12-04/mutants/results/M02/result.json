@@ -1,0 +1,17 @@
+{
+ "id": "M02",
+ "file": "backend/app/repeat.py",
+ "planned": [
+  "postgres-repeat-sigkill"
+ ],
+ "results": {
+  "postgres-repeat-sigkill": "failed"
+ },
+ "errors": {
+  "postgres-repeat-sigkill": "AssertionError: {'0': {'index': 0, 'status': 'success', 'value': 'draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}}"
+ },
+ "failed": [
+  "postgres-repeat-sigkill"
+ ],
+ "killed": true
+}

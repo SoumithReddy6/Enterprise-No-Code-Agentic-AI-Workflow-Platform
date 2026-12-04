@@ -1,0 +1,26 @@
+S01 passed
+S02 passed
+S03 failed
+S04 failed
+S05 passed
+S15 passed
+S16 failed
+S06 passed
+S07 passed
+S08 passed
+S09 passed
+S10 passed
+S11 passed
+S12 passed
+S13 passed
+S14 passed
+S17 passed
+S18 passed
+S19 passed
+S22 passed
+S23a passed
+S23b passed
+S24 passed
+{"timestamp":"2026-12-04T17:12:24.440693+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-04T17:12:24.496344+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0007_action_result_digest"}
+{"timestamp":"2026-12-04T17:12:24.497335+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.057}

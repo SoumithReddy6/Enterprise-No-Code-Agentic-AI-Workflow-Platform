@@ -11,7 +11,7 @@ You draw a workflow on a canvas: a chat input, retrieval over your documents, ag
 | **Status** | Working local platform, single workspace per account. Intended for loopback use until the deployment and identity work in §6 lands. Open defects: §7. |
 | **Stack, run live** | React + React Flow · FastAPI · LangGraph · SQLAlchemy on SQLite or PostgreSQL · Alembic · Ollama · FAISS · Docker sandbox |
 | **Stack, adapter, tested with fixtures** | OpenAI, Claude (recorded response shapes) · Elasticsearch, Pinecone (fake clients) · Jira, GitHub, Confluence, SMTP (local fixture receivers). None of these has run against the live service. |
-| **Verification** | 2,204 backend tests run under five hash seeds · 132 frontend unit tests + 68 Chromium tests · 34 deployed-process production scenarios · PostgreSQL conformance · five GitHub Actions jobs · a 53-question grounding gate on a calibration set (§4) |
+| **Verification** | 2,204 backend tests run under five hash seeds · 132 frontend unit tests + 68 Chromium tests · 34 deployed-process production scenarios · PostgreSQL conformance · five CI jobs, plus the deployed scenario gate on each push and pull request · a 53-question grounding gate on a calibration set (§4) |
 
 **Four measured numbers**
 
@@ -216,8 +216,8 @@ These are substring and abstention heuristics, not proof of semantic correctness
 | Layer | What runs | Where |
 | --- | --- | --- |
 | Unit and integration | 2,204 backend tests (3 need PostgreSQL; 7 are strict `xfail` tests of open defects); 132 frontend tests | CI (a random hash seed, then seed 1) + local (`PYTHONHASHSEED` 0–4 for each change, to catch hidden ordering assumptions) |
-| Deployed processes | 34 scenarios against a real API process, real worker processes and an HTTP receiver: kill -9 mid-write, mid-fork and mid-Repeat, restarts between approvals, stale leases, SSRF, tenant isolation, parallel branches | `scripts/check_production_scenarios.py`; run by hand or by manual dispatch, not on every push |
-| PostgreSQL | migrations up/down/up with populated history, four concurrent workers, a stale lease, `SIGKILL` inside a loop and at the accounting commit | CI `postgres-conformance` |
+| Deployed processes | 34 scenarios against a real API process, real worker processes and an HTTP receiver: kill -9 mid-write, mid-fork and mid-Repeat, restarts between approvals, stale leases, SSRF, tenant isolation, parallel branches | `scripts/check_production_scenarios.py`; CI on each push and pull request (`.github/workflows/production-scenarios.yml`), and by hand |
+| PostgreSQL | migrations up/down/up with populated history, four concurrent workers, a stale lease, `SIGKILL` inside a loop, inside a Repeat and at the accounting commit | CI `postgres-conformance` |
 | Browser | 68 Chromium tests: layout, the condition and Switch editors, request routing, building a fork with real drags, building a Repeat, Delete acting only on the last selection, invalid-JSON edits that must never run, and validation errors that name and open their node, against intercepted API fixtures (the fork, Repeat and Switch-port fixtures are held to the real validator) | CI `browser-layout` |
 | Supply chain | `pip-audit` on a fresh environment; the fail-closed npm exception gate | CI |
 | README claims | the test, scenario and CI-job counts in this README, and the stack rows | CI `backend` (`scripts/check_readme_claims.py`) |

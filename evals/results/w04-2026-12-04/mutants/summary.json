@@ -1,0 +1,36 @@
+{
+ "M00": {
+  "control_passes": true,
+  "planned": [],
+  "failed": [],
+  "errors": {}
+ },
+ "M01": {
+  "killed": true,
+  "planned": [
+   "S16"
+  ],
+  "failed": [
+   "S03",
+   "S04",
+   "S16"
+  ],
+  "errors": {
+   "S03": "AssertionError: ",
+   "S04": "AssertionError: ",
+   "S16": "AssertionError: Run 0234e2d994f9466687319731a7b4d624 did not reach ('success', 'failed', 'cancelled', 'awaiting_approval'): running"
+  }
+ },
+ "M02": {
+  "killed": true,
+  "planned": [
+   "postgres-repeat-sigkill"
+  ],
+  "failed": [
+   "postgres-repeat-sigkill"
+  ],
+  "errors": {
+   "postgres-repeat-sigkill": "AssertionError: {'0': {'index': 0, 'status': 'success', 'value': 'draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}}"
+  }
+ }
+}
