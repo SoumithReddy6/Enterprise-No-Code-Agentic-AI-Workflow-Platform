@@ -1,0 +1,5 @@
+IMPORT
+START va13
+PLANNED_ASSERTION_FAILED validation did not finish seconds 10.0119650419947
+
+EXIT 1

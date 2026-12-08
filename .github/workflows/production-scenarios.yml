@@ -1,5 +1,8 @@
 name: Production workflow scenarios
 on:
+  # W04: the deployed gate runs on each push and pull request, not only by hand.
+  push:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

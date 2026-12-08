@@ -37,7 +37,7 @@ Each line is 230 characters or fewer, including its label.
 | Retrieval | FAISS (faiss-cpu 1.12.0), ONNX Runtime 1.30.0 cross-encoder reranking, `embeddinggemma` embeddings; Elasticsearch and Pinecone adapters (tested with fakes, never run live) |
 | Models | Ollama (`llama3.1`), run live; OpenAI and Claude adapters (recorded response shapes, never run live) |
 | Security | Fernet (cryptography 50.0.1), PBKDF2-SHA256, DNS-pinned egress, Docker sandbox |
-| CI | GitHub Actions, 5 jobs: backend, frontend, browser-layout, postgres-conformance, native-macos |
+| CI | GitHub Actions, 6 jobs: backend, frontend, browser-layout, postgres-conformance, native-macos in `ci.yml`, and the deployed gate (`isolated-deployment`, `production-scenarios.yml`) on each push and pull request; 6 of 6 at `834bba3` |
 
 ## 2. Feature status
 

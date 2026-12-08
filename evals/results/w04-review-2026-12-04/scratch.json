@@ -1,0 +1,10 @@
+{
+  "scratch": "/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w04-review-2q5504em",
+  "head": "d78866e9214b6fa4fd7fe0ee08577ac955e0b988",
+  "parent": "4c1644877239fa5c75128782389a698720304f1a",
+  "python": "existing repository .venv; Python 3.14.6",
+  "runner_copies_sha256": {
+    "mutants.py": "37c44e59543d1abf5eb9166ddbc3a8e031327361cfe03474de2047b87f565573",
+    "first_lab.py": "9fd8e77dce5c4354dbdc81d683127e17f1137f0df462d820ce6f59e014648024"
+  }
+}

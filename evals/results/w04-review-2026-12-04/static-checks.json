@@ -1,0 +1,120 @@
+{
+  "head": "d78866e9214b6fa4fd7fe0ee08577ac955e0b988",
+  "commits": [
+    "d78866e9214b6fa4fd7fe0ee08577ac955e0b988"
+  ],
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/production-scenarios.yml",
+    "README.md",
+    "docs/gap-audit.md",
+    "docs/status-report.md",
+    "evals/results/w04-2026-12-04/README.md",
+    "evals/results/w04-2026-12-04/mutants/console.txt",
+    "evals/results/w04-2026-12-04/mutants/first_lab.py",
+    "evals/results/w04-2026-12-04/mutants/mutants.py",
+    "evals/results/w04-2026-12-04/mutants/results/M00/lab1.txt",
+    "evals/results/w04-2026-12-04/mutants/results/M00/lab1/rows.json",
+    "evals/results/w04-2026-12-04/mutants/results/M00/pg.txt",
+    "evals/results/w04-2026-12-04/mutants/results/M00/pg/report.json",
+    "evals/results/w04-2026-12-04/mutants/results/M00/result.json",
+    "evals/results/w04-2026-12-04/mutants/results/M01/lab1.txt",
+    "evals/results/w04-2026-12-04/mutants/results/M01/lab1/rows.json",
+    "evals/results/w04-2026-12-04/mutants/results/M01/result.json",
+    "evals/results/w04-2026-12-04/mutants/results/M02/pg.txt",
+    "evals/results/w04-2026-12-04/mutants/results/M02/pg/report.json",
+    "evals/results/w04-2026-12-04/mutants/results/M02/result.json",
+    "evals/results/w04-2026-12-04/mutants/summary.json"
+  ],
+  "unexpected_paths": [],
+  "runtime_or_test_diff": [],
+  "workflows": {
+    "ci.yml": {
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "jobs": [
+        "backend",
+        "native-macos",
+        "frontend",
+        "browser-layout",
+        "postgres-conformance"
+      ],
+      "timeouts": {
+        "backend": "20",
+        "native-macos": "15",
+        "frontend": "15",
+        "browser-layout": "15",
+        "postgres-conformance": "15"
+      }
+    },
+    "production-scenarios.yml": {
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        "isolated-deployment"
+      ],
+      "timeouts": {
+        "isolated-deployment": "20"
+      }
+    }
+  },
+  "postgres_checks": [
+    "postgres-migrations",
+    "postgres-four-workers",
+    "postgres-stale-lease",
+    "postgres-sigkill-loop",
+    "postgres-accounting-before-commit",
+    "postgres-accounting-after-commit",
+    "postgres-parallel-sigkill",
+    "populated-downgrade",
+    "postgres-repeat-sigkill"
+  ],
+  "total_jobs": 6,
+  "committed_evidence": {
+    "M00": {
+      "killed_or_control_passes": true,
+      "planned": [],
+      "failed": [],
+      "row_count": 24,
+      "pg_passed": true,
+      "pg_seconds": 33.13,
+      "pg_source_changed_during_run": [],
+      "hash_mismatches_from_reviewed_parent": []
+    },
+    "M01": {
+      "killed_or_control_passes": true,
+      "planned": [
+        "S16"
+      ],
+      "failed": [
+        "S03",
+        "S04",
+        "S16"
+      ],
+      "row_count": 23
+    },
+    "M02": {
+      "killed_or_control_passes": true,
+      "planned": [
+        "postgres-repeat-sigkill"
+      ],
+      "failed": [
+        "postgres-repeat-sigkill"
+      ],
+      "row_count": 1,
+      "pg_passed": false,
+      "pg_seconds": 33.092,
+      "pg_source_changed_during_run": [],
+      "hash_mismatches_from_reviewed_parent": [
+        "backend/app/repeat.py"
+      ]
+    }
+  }
+}

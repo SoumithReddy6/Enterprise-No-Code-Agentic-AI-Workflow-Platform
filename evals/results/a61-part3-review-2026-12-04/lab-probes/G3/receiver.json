@@ -1,0 +1,12 @@
+[
+  {
+    "method": "POST",
+    "path": "/deliver/s25",
+    "body": "{\"input\":\"Draft 1: your refund is on its way.\"}"
+  },
+  {
+    "method": "POST",
+    "path": "/deliver/s26a",
+    "body": "{\"input\":\"Draft 1\"}"
+  }
+]

@@ -1,0 +1,88 @@
+.FFFFF.                                                                  [100%]
+=================================== FAILURES ===================================
+____________ test_surviving_mutant_exits_nonzero_after_the_evidence ____________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-12/test_surviving_mutant_exits_no0')
+
+    def test_surviving_mutant_exits_nonzero_after_the_evidence(tmp_path):  # R1
+        r, summary = run_runner(tmp_path, {'M01': {'lab1': LAB_PASS}}, ['M01'])
+        assert summary is not None and summary['M01']['killed'] is False, r.stdout + r.stderr
+>       assert r.returncode != 0, r.stdout + r.stderr
+E       AssertionError: M01 SURVIVED []
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...of-soumith/pytest-12/test_surviving_mutant_exits_no0/out', 'M01'], returncode=0, stdout='M01 SURVIVED []\n', stderr='').returncode
+
+evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py:84: AssertionError
+_____________ test_failed_control_exits_nonzero_after_the_evidence _____________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-12/test_failed_control_exits_nonz0')
+
+    def test_failed_control_exits_nonzero_after_the_evidence(tmp_path):  # R1
+        r, summary = run_runner(tmp_path, {'M00': {'lab1': {**LAB_PASS, 'fail': ['S16']}, 'pg': PG_PASS}}, ['M00'])
+        assert summary is not None and summary['M00']['control_passes'] is False, r.stdout + r.stderr
+>       assert r.returncode != 0, r.stdout + r.stderr
+E       AssertionError: M00 SURVIVED ['S16']
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...umith/pytest-12/test_failed_control_exits_nonz0/out', 'M00'], returncode=0, stdout="M00 SURVIVED ['S16']\n", stderr='').returncode
+
+evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py:91: AssertionError
+_______________ test_passing_row_with_changed_source_is_refused ________________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-12/test_passing_row_with_changed_0')
+
+    def test_passing_row_with_changed_source_is_refused(tmp_path):  # R2
+        pg = {'row_passed': True, 'changed': ['scripts/marker.py'], 'report_passed': False, 'exit': 1}
+        r, summary = run_runner(tmp_path, {'M00': {'lab1': LAB_PASS, 'pg': pg}}, ['M00'])
+>       assert r.returncode != 0, r.stdout + r.stderr
+E       AssertionError: M00 control passes []
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...mith/pytest-12/test_passing_row_with_changed_0/out', 'M00'], returncode=0, stdout='M00 control passes []\n', stderr='').returncode
+
+evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py:98: AssertionError
+_______________ test_unexplained_child_failure_is_refused[lab1] ________________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-12/test_unexplained_child_failure0')
+oracle = 'lab1'
+
+    @pytest.mark.parametrize('oracle', ['lab1', 'pg'])
+    def test_unexplained_child_failure_is_refused(tmp_path, oracle):  # R2
+        plan = {'M00': {'lab1': LAB_PASS, 'pg': PG_PASS}}
+        plan['M00'][oracle] = {**plan['M00'][oracle], 'exit': 17}
+        r, summary = run_runner(tmp_path, plan, ['M00'])
+>       assert r.returncode != 0, r.stdout + r.stderr
+E       AssertionError: M00 control passes []
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...mith/pytest-12/test_unexplained_child_failure0/out', 'M00'], returncode=0, stdout='M00 control passes []\n', stderr='').returncode
+
+evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py:108: AssertionError
+________________ test_unexplained_child_failure_is_refused[pg] _________________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-12/test_unexplained_child_failure1')
+oracle = 'pg'
+
+    @pytest.mark.parametrize('oracle', ['lab1', 'pg'])
+    def test_unexplained_child_failure_is_refused(tmp_path, oracle):  # R2
+        plan = {'M00': {'lab1': LAB_PASS, 'pg': PG_PASS}}
+        plan['M00'][oracle] = {**plan['M00'][oracle], 'exit': 17}
+        r, summary = run_runner(tmp_path, plan, ['M00'])
+>       assert r.returncode != 0, r.stdout + r.stderr
+E       AssertionError: M00 control passes []
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...mith/pytest-12/test_unexplained_child_failure1/out', 'M00'], returncode=0, stdout='M00 control passes []\n', stderr='').returncode
+
+evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py:108: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_passing_control_exits_zero
+PASSED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_planned_row_failure_with_exit_one_is_a_kill
+FAILED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_surviving_mutant_exits_nonzero_after_the_evidence
+FAILED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_failed_control_exits_nonzero_after_the_evidence
+FAILED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_passing_row_with_changed_source_is_refused
+FAILED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_unexplained_child_failure_is_refused[lab1]
+FAILED evals/results/w04-2026-12-04/mutants/guards/test_runner_guards.py::test_unexplained_child_failure_is_refused[pg]
+5 failed, 2 passed in 1.22s

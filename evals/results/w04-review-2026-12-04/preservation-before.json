@@ -1,0 +1,26 @@
+{
+  "head": "d78866e9214b6fa4fd7fe0ee08577ac955e0b988",
+  "index_sha256": "931ba17e0d1a1f31625fed349b70c0f1342c14f9fb2e804ffff8bef6f5937ea5",
+  "tracked_file_count": 1700,
+  "tracked_tree_sha256": "969866a8b88a285e4907c1bcf0b867860760ed458dec7929b41030a36d978db5",
+  "original_status_sha256": "070ca646dc11545d6124ad33f4492ec8d7ffcc82637181f3dc6f6f7d3f088d5d",
+  "original_status_entries": 131,
+  "implementer_evidence_sha256": {
+    "evals/results/w04-2026-12-04/README.md": "e75bbd778d5c8c9620a95aa39f89ab30606a956c2a7c0ab0c6196334c7495ec8",
+    "evals/results/w04-2026-12-04/mutants/console.txt": "0b0e7b214068cec3b8c2e212a5aaf82b7ec52c4ee3e3067ef7411f1b88a84f1b",
+    "evals/results/w04-2026-12-04/mutants/first_lab.py": "9fd8e77dce5c4354dbdc81d683127e17f1137f0df462d820ce6f59e014648024",
+    "evals/results/w04-2026-12-04/mutants/mutants.py": "37c44e59543d1abf5eb9166ddbc3a8e031327361cfe03474de2047b87f565573",
+    "evals/results/w04-2026-12-04/mutants/results/M00/lab1.txt": "1e8e74d976308d2e820c621491fb5ae2dc9e15a6436680e6554e568823d16585",
+    "evals/results/w04-2026-12-04/mutants/results/M00/lab1/rows.json": "69b4b71af2d7cc7cdc78344de17299f5d96eb81dc0dd404fd6508bdeb75769b9",
+    "evals/results/w04-2026-12-04/mutants/results/M00/pg.txt": "0686ec61def90e4da697e4930c023d83c4c2ac53af9fcbba07a0424a7aea55da",
+    "evals/results/w04-2026-12-04/mutants/results/M00/pg/report.json": "5256bc3e4507ae9d8c05e0b70b1170578699689423709aa58cb141c83a7bc2bc",
+    "evals/results/w04-2026-12-04/mutants/results/M00/result.json": "0fcde2bcb3d1f25b172a70acd6a913bf9ae8c7b61819fd2eb66379c364b39c06",
+    "evals/results/w04-2026-12-04/mutants/results/M01/lab1.txt": "77d094241a2af919ac99bfe9f1a1562644cd613886e0d01e20aef7ed371e5eb5",
+    "evals/results/w04-2026-12-04/mutants/results/M01/lab1/rows.json": "02e9c8d913977605b10ec27681723bc5cdd29678e85a5b4f8a293d3838f6eb3f",
+    "evals/results/w04-2026-12-04/mutants/results/M01/result.json": "5280a949401220350b2fafa755c76ef409203648e9173348fc160e0068cf247b",
+    "evals/results/w04-2026-12-04/mutants/results/M02/pg.txt": "b0340ef7b19bf243747d6bcb341aea96a001a746f7ed402ea418b7b63c6be192",
+    "evals/results/w04-2026-12-04/mutants/results/M02/pg/report.json": "e0f33567f161bce035fce44a70b083325b984de0cd080ce48ff52def24eb609a",
+    "evals/results/w04-2026-12-04/mutants/results/M02/result.json": "a6c4aa058264fde301b426281f7294b295f0169a67337027e0f85b4a4c534bd5",
+    "evals/results/w04-2026-12-04/mutants/summary.json": "851771338d4d5cd23de79e8fc2b31c60f2091654f65598ec484965c54005697e"
+  }
+}

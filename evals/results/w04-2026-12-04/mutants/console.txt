@@ -1,0 +1,4 @@
+M00 control passes []
+M01 killed ['S03', 'S04', 'S16']
+M02 killed ['postgres-repeat-sigkill']
+exit 0

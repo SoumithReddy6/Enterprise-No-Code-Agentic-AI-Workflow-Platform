@@ -1,0 +1,14 @@
+{
+ "M02": {
+  "killed": true,
+  "planned": [
+   "postgres-repeat-sigkill"
+  ],
+  "failed": [
+   "postgres-repeat-sigkill"
+  ],
+  "errors": {
+   "postgres-repeat-sigkill": "AssertionError: {'0': {'index': 0, 'status': 'success', 'value': 'draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}}"
+  }
+ }
+}

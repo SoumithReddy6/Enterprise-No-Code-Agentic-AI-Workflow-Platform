@@ -1,0 +1,30 @@
+{
+  "S25": {
+    "lines": "150-175",
+    "assertions": "Validate; exact feedback envelope; both saved rows; exact summary; Repeat success before send running; one accepted POST; 60 tokens; one send action"
+  },
+  "S26a": {
+    "lines": "177-185",
+    "assertions": "Exact failure; two writer/two judge calls; no send event or POST"
+  },
+  "S26b": {
+    "lines": "187-228",
+    "assertions": "Refusal at validation and submission, no new run/model/delivery; exact limit/budget checkpoint summaries; exact pending bodies; absent run truncated while waiting and after rejection; no sends; rejection error and resume 409"
+  },
+  "S26c": {
+    "lines": "230-235",
+    "assertions": "Exact in-loop-write refusal; submit 422; no new run/model/delivery"
+  },
+  "S27": {
+    "lines": "237-250",
+    "assertions": "Exact budget failure; exact interrupted row; writer2/judge1; no sends; tokens120; limit100 over20"
+  },
+  "S28": {
+    "lines": "252-293",
+    "assertions": "Held writer2; SIGKILL; exact saved row0, no checkpoint/send, tokens30, owned running lease; real replacement; exact final rows, iterations2, writer3/judge2,tokens60; one accepted POST; exactly two claims, different workers; replacement claim >= captured lease_until"
+  },
+  "S29": {
+    "lines": "295-316",
+    "assertions": "Pending accepted draft, no send; approval; one exact POST; writer2/judge2; resumed Repeat success cached true only"
+  }
+}

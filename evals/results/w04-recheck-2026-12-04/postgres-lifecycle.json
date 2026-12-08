@@ -1,0 +1,8 @@
+{
+  "container_name": "relay-w04-recheck-4e123356",
+  "port": 55433,
+  "pull": "never",
+  "probe_exit": 0,
+  "seconds": 33.537,
+  "container_stopped": true
+}

@@ -1,0 +1,14 @@
+{
+  "barrier_reached": true,
+  "child_exit": 1,
+  "report_passed": false,
+  "source_files_changed": [
+    "scripts/w04_review_integrity_marker.py"
+  ],
+  "row_results_returned_by_oracle": {
+    "postgres-repeat-sigkill": "passed"
+  },
+  "errors_returned_by_oracle": {},
+  "oracle_accepts_as_passed": true,
+  "seconds": 33.414
+}

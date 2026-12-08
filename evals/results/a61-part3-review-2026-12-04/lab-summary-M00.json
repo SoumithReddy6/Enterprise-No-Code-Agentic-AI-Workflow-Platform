@@ -1,0 +1,382 @@
+{
+  "M00": [
+    {
+      "id": "S25",
+      "status": "passed",
+      "details": {
+        "run_id": "92e99e8b7fa940fda137263fa4c40a37",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "second_writer_input": {
+          "input": "Customer case",
+          "previous": "Draft 1: your refund is on its way.",
+          "feedback": "{\"pass\": false, \"feedback\": \"add the refund number\"}"
+        },
+        "iterations": 2,
+        "deliveries": [
+          {
+            "input": "Draft 2: refund R-42 is on its way."
+          }
+        ],
+        "tokens_spent": 60,
+        "actions_charged": [
+          "send#0"
+        ]
+      },
+      "seconds": 0.6408985000016401
+    },
+    {
+      "id": "S26a",
+      "status": "passed",
+      "details": {
+        "run_id": "d9b9c6e8ae7d48038960747a8eedf774",
+        "error": "r: the stop rule was not met after 2 iterations.",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "send_events": 0,
+        "deliveries": 0
+      },
+      "seconds": 0.12005720900197048
+    },
+    {
+      "id": "S26b",
+      "status": "passed",
+      "details": {
+        "refused": [
+          "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+        ],
+        "limit": {
+          "run_id": "b30afc8bc6f64302b9dd34022a3adb5a",
+          "calls": {
+            "writer": 2,
+            "judge": 2
+          },
+          "stopped_by": "limit",
+          "offered": "Draft 2",
+          "deliveries": 0,
+          "run_truncated_key": false
+        },
+        "budget": {
+          "run_id": "ea943322bfde4e9cabe9911f6671818f",
+          "calls": {
+            "writer": 2,
+            "judge": 1
+          },
+          "stopped_by": "budget",
+          "offered": "Draft 1",
+          "deliveries": 0,
+          "run_truncated_key": false
+        }
+      },
+      "seconds": 0.43846504199609626
+    },
+    {
+      "id": "S26c",
+      "status": "passed",
+      "details": {
+        "validation_errors": [
+          "writer: external writes belong after the Repeat."
+        ],
+        "submission": 422,
+        "runs_created": 0,
+        "requests": 0,
+        "model_calls": 0
+      },
+      "seconds": 0.019735458001377992
+    },
+    {
+      "id": "S27",
+      "status": "passed",
+      "details": {
+        "run_id": "597b6bfd965f4faaa2fc3d987630fd36",
+        "error": "r: the run budget stopped iteration 2 before it was checked. Run token budget exhausted; raise RELAY_RUN_TOKEN_LIMIT.",
+        "calls": {
+          "writer": 2,
+          "judge": 1
+        },
+        "deliveries": 0,
+        "token_limit": {
+          "policy": "admission",
+          "limit": 100,
+          "spent": 120,
+          "over": 20
+        }
+      },
+      "seconds": 0.185686374999932
+    },
+    {
+      "id": "S28",
+      "status": "passed",
+      "details": {
+        "run_id": "992a2a1cc95d4c23a911a540eef82b02",
+        "rows_at_kill": 1,
+        "deliveries_at_kill": 0,
+        "tokens_at_kill": 30,
+        "resumed_after_seconds": 30.3,
+        "calls": {
+          "writer": 3,
+          "judge": 2
+        },
+        "deliveries": [
+          {
+            "input": "Draft 2"
+          }
+        ],
+        "tokens_spent": 60,
+        "lease_expiry": "real",
+        "claimed_after_lease_end_seconds": 0.081
+      },
+      "seconds": 30.38266454200493
+    },
+    {
+      "id": "S29",
+      "status": "passed",
+      "details": {
+        "run_id": "34209b4d7b5f496fbd2979676078d392",
+        "reviewed": {
+          "input": "Draft 2: refund R-42."
+        },
+        "deliveries": [
+          {
+            "input": "Draft 2: refund R-42."
+          }
+        ],
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "r_after_approval": [
+          {
+            "status": "success",
+            "cached": true
+          }
+        ]
+      },
+      "seconds": 0.4222410420043161
+    }
+  ],
+  "G1": [
+    {
+      "id": "S25",
+      "status": "failed",
+      "error": "AssertionError('Customer case')",
+      "seconds": 0.5941172079910757
+    }
+  ],
+  "G2": [
+    {
+      "id": "S25",
+      "status": "failed",
+      "error": "AssertionError('r: iteration 1: Condition field pass: the value is not JSON, so it has no fields.')",
+      "seconds": 0.5401956249988871
+    }
+  ],
+  "G3": [
+    {
+      "id": "S25",
+      "status": "failed",
+      "error": "AssertionError({'writer': 1, 'judge': 1})",
+      "seconds": 0.59564150001097
+    },
+    {
+      "id": "S26a",
+      "status": "failed",
+      "error": "AssertionError(('success', ''))",
+      "seconds": 0.1224075000063749
+    }
+  ],
+  "G4": [
+    {
+      "id": "S26a",
+      "status": "failed",
+      "error": "AssertionError(('success', ''))",
+      "seconds": 0.5956499999883818
+    }
+  ],
+  "G5": [
+    {
+      "id": "S26c",
+      "status": "failed",
+      "error": "AssertionError({'valid': True, 'errors': [], 'warnings': [], 'issues': [], 'warning_issues': [], 'workflow': {'version': 1, 'contract': 1, 'name': 'Repeat s26c', 'description': '', 'nodes': [{'id': 'input', 'type': 'chat_input', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'r', 'type': 'repeat', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'input': 'input.message'}, 'config': {'body': 'writer', 'check': 'judge', 'max_iterations': 3, 'on_limit': 'fail', 'until': {'operator': 'eq', 'field': 'pass', 'compare_to': 'true'}}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'writer', 'type': 'tool_http', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {'connection_id': '179702e21d8e45229003da33545dea33', 'method': 'POST', 'path': '/deliver/s26c', 'body': '{input}', 'enable_writes': True, 'approval': False}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'judge', 'type': 'agent', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {'provider': 'ollama', 'model': 's26c-judge', 'system': 'Judge the reply.', 'role': 'critic', 'output_schema': {'type': 'object', 'required': ['pass', 'feedback'], 'properties': {'pass': {'type': 'boolean'}, 'feedback': {'type': 'string'}}}}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'send', 'type': 'tool_http', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'input': 'r.text'}, 'config': {'connection_id': '179702e21d8e45229003da33545dea33', 'method': 'POST', 'path': '/deliver/s26c', 'body': '{input}', 'enable_writes': True, 'approval': False}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'out', 'type': 'response', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'text': 'r.text'}, 'config': {}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}], 'edges': [{'id': 'e0', 'source': 'input', 'target': 'r', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e1', 'source': 'r', 'target': 'send', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e2', 'source': 'send', 'target': 'out', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e3', 'source': 'r', 'target': 'writer', 'sourceHandle': 'body', 'targetHandle': 'input', 'kind': 'loop'}, {'id': 'e4', 'source': 'r', 'target': 'judge', 'sourceHandle': 'check', 'targetHandle': 'input', 'kind': 'loop'}]}})",
+      "seconds": 0.02957433399569709
+    }
+  ],
+  "G6": [
+    {
+      "id": "S27",
+      "status": "failed",
+      "error": "AssertionError(('success', ''))",
+      "seconds": 0.6772366250079358
+    }
+  ],
+  "G7": [
+    {
+      "id": "S28",
+      "status": "failed",
+      "error": "AssertionError({'0': {'index': 0, 'status': 'success', 'value': 'Draft 2', 'verdict': '{\"pass\": true, \"feedback\": \"good\"}', 'met': True}})",
+      "seconds": 30.971551916009048
+    }
+  ],
+  "G8": [
+    {
+      "id": "S28",
+      "status": "failed",
+      "error": "AssertionError({'claimed_before_lease_end_seconds': 24.904})",
+      "seconds": 5.9650796669884585
+    }
+  ],
+  "G9": [
+    {
+      "id": "S29",
+      "status": "failed",
+      "error": "AssertionError([{'node_id': 'r', 'status': 'running', 'inputs': {'input': 'Customer case'}, 'seq': 21, 'timestamp': '2026-12-04T22:32:19.405416+00:00'}, {'node_id': 'r', 'status': 'success', 'outputs': {'text': 'Draft 2: refund R-42.', 'feedback': '{\"pass\": true, \"feedback\": \"good\"}', 'summary': '{\"iterations\": 2, \"max_iterations\": 3, \"met\": true, \"stopped_by\": \"rule\", \"truncated\": false, \"truncation_reason\": \"\"}', '_provenance': {'v': 2, 'ports': {'text': 'guessed', 'feedback': 'guessed', 'summary': 'guessed'}}}, 'duration_ms': 2, 'seq': 22, 'timestamp': '2026-12-04T22:32:19.407615+00:00'}])",
+      "seconds": 1.1415217500034487
+    }
+  ],
+  "G10": [
+    {
+      "id": "S26b",
+      "status": "failed",
+      "error": "AssertionError({'valid': True, 'errors': [], 'warnings': [], 'issues': [], 'warning_issues': [], 'workflow': {'version': 1, 'contract': 1, 'name': 'Repeat s26b-refused', 'description': '', 'nodes': [{'id': 'input', 'type': 'chat_input', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'r', 'type': 'repeat', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'input': 'input.message'}, 'config': {'body': 'writer', 'check': 'judge', 'max_iterations': 2, 'on_limit': 'last', 'until': {'operator': 'eq', 'field': 'pass', 'compare_to': 'true'}}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'writer', 'type': 'agent', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {'provider': 'ollama', 'model': 's26b-refused-writer', 'system': 'Write a customer reply.'}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'judge', 'type': 'agent', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {'provider': 'ollama', 'model': 's26b-refused-judge', 'system': 'Judge the reply.', 'role': 'critic', 'output_schema': {'type': 'object', 'required': ['pass', 'feedback'], 'properties': {'pass': {'type': 'boolean'}, 'feedback': {'type': 'string'}}}}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'send', 'type': 'tool_http', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'input': 'r.text'}, 'config': {'connection_id': '14e020aa45c24437b2f248c56f827a44', 'method': 'POST', 'path': '/deliver/s26b-refused', 'body': '{input}', 'enable_writes': True, 'approval': False}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'out', 'type': 'response', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'text': 'r.text'}, 'config': {}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}], 'edges': [{'id': 'e0', 'source': 'input', 'target': 'r', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e1', 'source': 'r', 'target': 'send', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e2', 'source': 'send', 'target': 'out', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e3', 'source': 'r', 'target': 'writer', 'sourceHandle': 'body', 'targetHandle': 'input', 'kind': 'loop'}, {'id': 'e4', 'source': 'r', 'target': 'judge', 'sourceHandle': 'check', 'targetHandle': 'input', 'kind': 'loop'}]}})",
+      "seconds": 0.03530679100367706
+    }
+  ],
+  "PARENT": [
+    {
+      "id": "S25",
+      "status": "passed",
+      "details": {
+        "run_id": "51a43aee36274086af2a6d6e9b4e1b13",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "second_writer_input": {
+          "input": "Customer case",
+          "previous": "Draft 1: your refund is on its way.",
+          "feedback": "{\"pass\": false, \"feedback\": \"add the refund number\"}"
+        },
+        "iterations": 2,
+        "deliveries": [
+          {
+            "input": "Draft 2: refund R-42 is on its way."
+          }
+        ],
+        "tokens_spent": 60,
+        "actions_charged": [
+          "send#0"
+        ]
+      },
+      "seconds": 0.9543982090108329
+    },
+    {
+      "id": "S26a",
+      "status": "passed",
+      "details": {
+        "run_id": "6c375b250a1543e6addeddcf9f747b7a",
+        "error": "r: the stop rule was not met after 2 iterations.",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "send_events": 0,
+        "deliveries": 0
+      },
+      "seconds": 0.11561337500461377
+    },
+    {
+      "id": "S26b",
+      "status": "failed",
+      "error": "AssertionError({'valid': True, 'errors': [], 'warnings': [], 'issues': [], 'warning_issues': [], 'workflow': {'version': 1, 'contract': 1, 'name': 'Repeat s26b-refused', 'description': '', 'nodes': [{'id': 'input', 'type': 'chat_input', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'r', 'type': 'repeat', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'input': 'input.message'}, 'config': {'body': 'writer', 'check': 'judge', 'max_iterations': 2, 'on_limit': 'last', 'until': {'operator': 'eq', 'field': 'pass', 'compare_to': 'true'}}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'writer', 'type': 'agent', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {'provider': 'ollama', 'model': 's26b-refused-writer', 'system': 'Write a customer reply.'}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'judge', 'type': 'agent', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {}, 'config': {'provider': 'ollama', 'model': 's26b-refused-judge', 'system': 'Judge the reply.', 'role': 'critic', 'output_schema': {'type': 'object', 'required': ['pass', 'feedback'], 'properties': {'pass': {'type': 'boolean'}, 'feedback': {'type': 'string'}}}}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'send', 'type': 'tool_http', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'input': 'r.text'}, 'config': {'connection_id': 'd4107ad38cc34c099985fddc9ccae7ba', 'method': 'POST', 'path': '/deliver/s26b-refused', 'body': '{input}', 'enable_writes': True, 'approval': False}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}, {'id': 'out', 'type': 'response', 'version': 1, 'label': '', 'position': {'x': 0.0, 'y': 0.0}, 'inputs': {'text': 'r.text'}, 'config': {}, 'on_error': 'fail', 'retry': {'attempts': 0, 'base_delay': 0.5}}], 'edges': [{'id': 'e0', 'source': 'input', 'target': 'r', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e1', 'source': 'r', 'target': 'send', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e2', 'source': 'send', 'target': 'out', 'sourceHandle': None, 'targetHandle': None, 'kind': 'flow'}, {'id': 'e3', 'source': 'r', 'target': 'writer', 'sourceHandle': 'body', 'targetHandle': 'input', 'kind': 'loop'}, {'id': 'e4', 'source': 'r', 'target': 'judge', 'sourceHandle': 'check', 'targetHandle': 'input', 'kind': 'loop'}]}})",
+      "seconds": 0.002990708002471365
+    },
+    {
+      "id": "S26c",
+      "status": "passed",
+      "details": {
+        "validation_errors": [
+          "writer: external writes belong after the Repeat."
+        ],
+        "submission": 422,
+        "runs_created": 0,
+        "requests": 0,
+        "model_calls": 0
+      },
+      "seconds": 0.00834450000547804
+    },
+    {
+      "id": "S27",
+      "status": "passed",
+      "details": {
+        "run_id": "bd26da5589b54fdca3b4578dbdb1c833",
+        "error": "r: the run budget stopped iteration 2 before it was checked. Run token budget exhausted; raise RELAY_RUN_TOKEN_LIMIT.",
+        "calls": {
+          "writer": 2,
+          "judge": 1
+        },
+        "deliveries": 0,
+        "token_limit": {
+          "policy": "admission",
+          "limit": 100,
+          "spent": 120,
+          "over": 20
+        }
+      },
+      "seconds": 0.11923895801010076
+    },
+    {
+      "id": "S28",
+      "status": "passed",
+      "details": {
+        "run_id": "20de30a6424a427185ddfb138138a5d7",
+        "rows_at_kill": 1,
+        "deliveries_at_kill": 0,
+        "tokens_at_kill": 30,
+        "resumed_after_seconds": 30.2,
+        "calls": {
+          "writer": 3,
+          "judge": 2
+        },
+        "deliveries": [
+          {
+            "input": "Draft 2"
+          }
+        ],
+        "tokens_spent": 60,
+        "lease_expiry": "real",
+        "claimed_after_lease_end_seconds": 0.043
+      },
+      "seconds": 30.28757729200879
+    },
+    {
+      "id": "S29",
+      "status": "passed",
+      "details": {
+        "run_id": "6ec08ba3b0c74643a74d7e9aa90c8392",
+        "reviewed": {
+          "input": "Draft 2: refund R-42."
+        },
+        "deliveries": [
+          {
+            "input": "Draft 2: refund R-42."
+          }
+        ],
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "r_after_approval": [
+          {
+            "status": "success",
+            "cached": true
+          }
+        ]
+      },
+      "seconds": 0.2440469159919303
+    }
+  ]
+}

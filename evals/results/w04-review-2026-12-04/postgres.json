@@ -1,0 +1,8 @@
+{
+  "container": "relay-w04-review-20261204",
+  "port": 55433,
+  "image": "postgres:17-alpine",
+  "image_pull": false,
+  "ready": true,
+  "stopped_and_removed": true
+}

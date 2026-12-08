@@ -1,0 +1,36 @@
+{
+  "M00": {
+    "killed_or_control_passes": true,
+    "planned": [],
+    "failed": [],
+    "pg_report_passed": true,
+    "source_files_changed": [],
+    "hash_mismatches": []
+  },
+  "M01": {
+    "killed_or_control_passes": true,
+    "planned": [
+      "S16"
+    ],
+    "failed": [
+      "S03",
+      "S04",
+      "S16"
+    ]
+  },
+  "M02": {
+    "killed_or_control_passes": true,
+    "planned": [
+      "postgres-repeat-sigkill"
+    ],
+    "failed": [
+      "postgres-repeat-sigkill"
+    ],
+    "pg_report_passed": false,
+    "source_files_changed": [],
+    "hash_mismatches": [
+      "backend/app/repeat.py"
+    ],
+    "only_planned_source_mutation_verified": true
+  }
+}

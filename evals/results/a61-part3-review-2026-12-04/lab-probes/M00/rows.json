@@ -1,0 +1,160 @@
+[
+  {
+    "id": "S25",
+    "status": "passed",
+    "details": {
+      "run_id": "92e99e8b7fa940fda137263fa4c40a37",
+      "calls": {
+        "writer": 2,
+        "judge": 2
+      },
+      "second_writer_input": {
+        "input": "Customer case",
+        "previous": "Draft 1: your refund is on its way.",
+        "feedback": "{\"pass\": false, \"feedback\": \"add the refund number\"}"
+      },
+      "iterations": 2,
+      "deliveries": [
+        {
+          "input": "Draft 2: refund R-42 is on its way."
+        }
+      ],
+      "tokens_spent": 60,
+      "actions_charged": [
+        "send#0"
+      ]
+    },
+    "seconds": 0.6408985000016401
+  },
+  {
+    "id": "S26a",
+    "status": "passed",
+    "details": {
+      "run_id": "d9b9c6e8ae7d48038960747a8eedf774",
+      "error": "r: the stop rule was not met after 2 iterations.",
+      "calls": {
+        "writer": 2,
+        "judge": 2
+      },
+      "send_events": 0,
+      "deliveries": 0
+    },
+    "seconds": 0.12005720900197048
+  },
+  {
+    "id": "S26b",
+    "status": "passed",
+    "details": {
+      "refused": [
+        "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+      ],
+      "limit": {
+        "run_id": "b30afc8bc6f64302b9dd34022a3adb5a",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "stopped_by": "limit",
+        "offered": "Draft 2",
+        "deliveries": 0,
+        "run_truncated_key": false
+      },
+      "budget": {
+        "run_id": "ea943322bfde4e9cabe9911f6671818f",
+        "calls": {
+          "writer": 2,
+          "judge": 1
+        },
+        "stopped_by": "budget",
+        "offered": "Draft 1",
+        "deliveries": 0,
+        "run_truncated_key": false
+      }
+    },
+    "seconds": 0.43846504199609626
+  },
+  {
+    "id": "S26c",
+    "status": "passed",
+    "details": {
+      "validation_errors": [
+        "writer: external writes belong after the Repeat."
+      ],
+      "submission": 422,
+      "runs_created": 0,
+      "requests": 0,
+      "model_calls": 0
+    },
+    "seconds": 0.019735458001377992
+  },
+  {
+    "id": "S27",
+    "status": "passed",
+    "details": {
+      "run_id": "597b6bfd965f4faaa2fc3d987630fd36",
+      "error": "r: the run budget stopped iteration 2 before it was checked. Run token budget exhausted; raise RELAY_RUN_TOKEN_LIMIT.",
+      "calls": {
+        "writer": 2,
+        "judge": 1
+      },
+      "deliveries": 0,
+      "token_limit": {
+        "policy": "admission",
+        "limit": 100,
+        "spent": 120,
+        "over": 20
+      }
+    },
+    "seconds": 0.185686374999932
+  },
+  {
+    "id": "S28",
+    "status": "passed",
+    "details": {
+      "run_id": "992a2a1cc95d4c23a911a540eef82b02",
+      "rows_at_kill": 1,
+      "deliveries_at_kill": 0,
+      "tokens_at_kill": 30,
+      "resumed_after_seconds": 30.3,
+      "calls": {
+        "writer": 3,
+        "judge": 2
+      },
+      "deliveries": [
+        {
+          "input": "Draft 2"
+        }
+      ],
+      "tokens_spent": 60,
+      "lease_expiry": "real",
+      "claimed_after_lease_end_seconds": 0.081
+    },
+    "seconds": 30.38266454200493
+  },
+  {
+    "id": "S29",
+    "status": "passed",
+    "details": {
+      "run_id": "34209b4d7b5f496fbd2979676078d392",
+      "reviewed": {
+        "input": "Draft 2: refund R-42."
+      },
+      "deliveries": [
+        {
+          "input": "Draft 2: refund R-42."
+        }
+      ],
+      "calls": {
+        "writer": 2,
+        "judge": 2
+      },
+      "r_after_approval": [
+        {
+          "status": "success",
+          "cached": true
+        }
+      ]
+    },
+    "seconds": 0.4222410420043161
+  }
+]

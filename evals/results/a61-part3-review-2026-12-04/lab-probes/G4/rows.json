@@ -1,0 +1,8 @@
+[
+  {
+    "id": "S26a",
+    "status": "failed",
+    "error": "AssertionError(('success', ''))",
+    "seconds": 0.5956499999883818
+  }
+]

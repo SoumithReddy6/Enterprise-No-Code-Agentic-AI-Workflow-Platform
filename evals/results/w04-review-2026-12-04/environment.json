@@ -1,0 +1,10 @@
+{
+  "python": "3.14.6",
+  "platform": "Darwin",
+  "node": "v24.14.0",
+  "external_network_used": false,
+  "downloads": false,
+  "api_keys_used": false,
+  "full_backend_suite_run": false,
+  "hosted_ci_run_or_verified": false
+}
