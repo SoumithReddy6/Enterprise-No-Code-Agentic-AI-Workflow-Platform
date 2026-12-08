@@ -629,8 +629,8 @@ def request_contract_errors(workflow, flow, deps):
 
         def visit(id):
             for dep in deps.get(id, []):
-                if dep not in attached:
-                    attached.add(dep)
+                if dep not in attached:  # noqa: B023 - runs only within this loop iteration
+                    attached.add(dep)  # noqa: B023 - runs only within this loop iteration
                     visit(dep)
 
         visit(node.id)

@@ -648,18 +648,18 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
                     # An agent-authored task is not a new source, even if it repeats a
                     # number from elsewhere in the run. Specialists see only this task.
                     return await invoke_attached(
-                        target_node,
-                        task,
-                        attached_ctx,
-                        identity,
+                        target_node,  # noqa: B023 - runs only within this loop iteration
+                        task,  # noqa: B023 - runs only within this loop iteration
+                        attached_ctx,  # noqa: B023 - runs only within this loop iteration
+                        identity,  # noqa: B023 - runs only within this loop iteration
                         emit,
-                        depth + 1 if target in specialists else depth,
+                        depth + 1 if target in specialists else depth,  # noqa: B023 - runs only within this loop iteration
                         budget,
                     )
                 except (*CONTROL_FLOW, WriteNotSent):
                     raise
                 except Exception:
-                    if write_attempt:
+                    if write_attempt:  # noqa: B023 - runs only within this loop iteration
                         raise UncertainWriteError(
                             "External write outcome is uncertain; reconciliation is required before trying again. Check the remote system."
                         ) from None
@@ -673,7 +673,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
                 emit,
                 generic_error="Attached node execution failed.",
                 action_budget=budget,
-                eligibility=lambda: guard(attached_ctx, target_node, {"input": task}, identity),
+                eligibility=lambda: guard(attached_ctx, target_node, {"input": task}, identity),  # noqa: B023 - runs only within this loop iteration
                 charge_first_attempt=not replay,
             )
             if outcome.status == "failed":

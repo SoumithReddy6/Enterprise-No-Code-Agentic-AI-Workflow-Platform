@@ -87,9 +87,9 @@ def section_chunks(pages, size, overlap):
         paragraph = []
 
         def emit():
-            if paragraph:
-                append(" ".join(paragraph), page)
-                paragraph.clear()
+            if paragraph:  # noqa: B023 - runs only within this loop iteration
+                append(" ".join(paragraph), page)  # noqa: B023 - runs only within this loop iteration
+                paragraph.clear()  # noqa: B023 - runs only within this loop iteration
 
         value = re.sub(r"(?<=\w)-\s*\n\s*(?=[a-z])", "", value)
         for raw in value.splitlines():

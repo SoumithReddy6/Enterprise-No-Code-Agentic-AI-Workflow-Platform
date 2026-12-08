@@ -214,7 +214,7 @@ def jira_items(text, operation, endpoint):
         fields = row.get("fields") if isinstance(row.get("fields"), dict) else {}
 
         def field(name, nested=None):
-            value = fields.get(name)
+            value = fields.get(name)  # noqa: B023 - runs only within this loop iteration
             if nested:
                 value = value.get(nested) if isinstance(value, dict) else None
             return value if usable_string(value) else None
