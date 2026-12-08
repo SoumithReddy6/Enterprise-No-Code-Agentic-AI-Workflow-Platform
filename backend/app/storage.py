@@ -377,7 +377,7 @@ class Store:
             connect_args={"check_same_thread": False, "timeout": 30} if database_url.startswith("sqlite") else {},
         )
         self.cipher = Fernet(encryption_key)
-        from . import agent_memory, approvals, operator_metrics, readiness, schema, tool_service  # noqa: F401 - registers their tables  # noqa: F401 - register feature tables before schema creation
+        from . import agent_memory, approvals, operator_metrics, readiness, schema, tool_service  # noqa: F401 - imported to register their tables before schema creation
         from .observability import journal
 
         started = time.perf_counter()
