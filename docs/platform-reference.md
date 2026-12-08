@@ -438,7 +438,7 @@ git clone https://github.com/SoumithReddy6/Enterprise-No-Code-Agentic-AI-Workflo
 cd Enterprise-No-Code-Agentic-AI-Workflow-Platform
 
 python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
+.venv/bin/pip install -r backend/requirements-dev.txt
 
 cd frontend
 npm ci
