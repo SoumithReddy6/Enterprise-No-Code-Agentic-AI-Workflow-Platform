@@ -1,0 +1,4 @@
+# python -m scripts.check_format_is_behavior_free be35d7f 93ea379 (the format commit)
+Python files compared: 365
+differences: 0
+exit=0

@@ -1,0 +1,11 @@
+# pytest backend/tests --cov=backend/app --cov-branch, PYTHONHASHSEED=0, tree 71da61cd (after commit 12)
+# 2202 passed, 3 skipped, 7 xfailed. In-process only: worker and API subprocesses are not measured.
+Name                                   Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------
+backend/app/accounting_state.py           91      4     24      3  93.9%
+backend/app/approvals.py                 319     36    120     32  84.1%
+backend/app/execution_policy.py          163      3     44      4  96.6%
+backend/app/storage.py                   824     47    278     30  92.6%
+backend/app/worker.py                    333     37    108      9  89.1%
+------------------------------------------------------------------------
+TOTAL                                  10264   1078   3936    477  87.7%

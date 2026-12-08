@@ -176,6 +176,21 @@ in a thread). Draft bullet, only with DEF-10 named as open if asked:
 
 - **Validation cost:** Replaced validator walks that made 2^(n+1) calls on chained graphs with memoized reachability; 100-node workflows validate in 2 ms, with the same answers on 69 workflows and 600 random graphs.
 
+## 9. Python tooling baseline (W01, 2026-12-07)
+
+Source: `evals/results/w01-2026-12-07/`. Commits `be35d7f` … `f5b243c`.
+
+| Measure | Value |
+|---|---|
+| ruff format | 60 of 61 files in `backend/app` changed; syntax trees identical in 365 Python files (`scripts/check_format_is_behavior_free.py`) |
+| ruff lint (`backend/app`) | 137 findings after the format → 0 |
+| mypy strict, five core files | 430 errors after the format → 0 (`storage.py`, `worker.py`, `approvals.py`, `accounting_state.py`, `execution_policy.py`) |
+| ORM change to `Mapped[...]` | schema dump identical: 22 tables, 115 columns; 3 of 3 control mutants detected |
+| Coverage, `backend/app` (in-process) | lines 89.5% (9,186 of 10,264), branches 82.9% (3,263 of 3,936) |
+| Coverage, core files (lines / branches) | `storage.py` 94.3% / 87.8%; `worker.py` 88.9% / 89.8%; `approvals.py` 88.7% / 71.7%; `accounting_state.py` 95.6% / 87.5%; `execution_policy.py` 98.2% / 90.9% |
+
+Not claimed: coverage of code that runs in child processes or in the deployed gate; type safety outside the five core files (other modules have `ignore_errors`); ruff on `scripts/`.
+
 ## Changelog
 
 - 2026-11-16: File created at `7c4aa62`. Six draft claims checked; numbers for claims 2, 3, 5 and 6 reproduced or re-checked. Claim 5 moved to an alternate bullet; claims 3, 4 and 6 reworded. Re-ran the deployed gate (33 of 33), 539 targeted backend tests and the storage probe on `bc62b0b`, `11f8773` and HEAD. The PostgreSQL checks and the live grounding run were not re-run (CI and saved evidence used).
@@ -183,3 +198,4 @@ in a thread). Draft bullet, only with DEF-10 named as open if asked:
 - 2026-11-16: Added §7, the load baseline. Recorded in `docs/defects.md` that bullet 3 ("external-write safety") has an open Critical defect, DEF-01: an Agent's settled write can be sent again on resume. Do not use bullet 3 for Agent tools until DEF-01 is fixed.
 - 2026-11-27: Added §8, validation cost (DEF-03). Numbers from `evals/results/def03-2026-11-27/`; DEF-10 recorded as not claimed.
 - 2026-11-27: W03. A6.1 rows changed to DONE (Parts 2 and 3 closed 2026-11-16); the Repeat line is no longer "In progress"; the request reader is FROZEN; the plan rows follow `docs/gap-audit.md` §8; Alembic revisions 0001–0007; OpenAI, Claude, Elasticsearch and Pinecone marked "never run live". Verified in this item: deployed gate 40 of 40 (S25–S29 pass), backend 2,204 collected. No new metric added.
+- 2026-12-07: Added §9, the W01 tooling baseline. Numbers from `evals/results/w01-2026-12-07/`. Line citations in this file are from before the format commit `93ea379` and were not updated.

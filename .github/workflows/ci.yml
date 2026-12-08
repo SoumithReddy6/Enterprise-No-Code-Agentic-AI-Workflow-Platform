@@ -23,7 +23,13 @@ jobs:
       - run: python -m pip install --upgrade pip==26.2.1
       - run: python -m pip install -r backend/requirements-dev.txt pip-audit==2.10.1
       - run: python -m pip_audit
-      - run: python -m pytest backend/tests -q
+      # W01: format, lint and strict types on the execution core (settings in pyproject.toml).
+      - run: python -m ruff format --check backend/app
+      - run: python -m ruff check backend/app
+      - run: python -m mypy
+      # Line and branch coverage of backend/app, reported only (no threshold). In-process
+      # code only: the API and worker subprocesses that some tests start are not measured.
+      - run: python -m pytest backend/tests -q --cov=backend/app --cov-branch --cov-report=term
       # Hash randomisation catches assertions that depend on set iteration order.
       - run: PYTHONHASHSEED=1 python -m pytest backend/tests -q
       - run: python -m pytest backend/tests/test_schema_migrations.py -q

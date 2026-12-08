@@ -1,0 +1,28 @@
+....F...                                                                 [100%]
+=================================== FAILURES ===================================
+_______________ test_a_file_that_does_not_parse_is_a_difference ________________
+
+repo = PosixPath('<tmp>/pytest-10/test_a_file_that_does_not_pars0')
+
+    def test_a_file_that_does_not_parse_is_a_difference(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE}, 'dense')
+        child = commit(repo, {'pkg/a.py': 'def broken(:\n'}, 'broken')
+        result = check.compare(parent, child, cwd=repo)
+>       assert result.differences == ['pkg/a.py: does not parse in the second commit']
+E       AssertionError: assert ['pkg/a.py: s...tree differs'] == ['pkg/a.py: d...econd commit']
+E         
+E         At index 0 diff: 'pkg/a.py: syntax tree differs' != 'pkg/a.py: does not parse in the second commit'
+E         Use -v to get more diff
+
+backend/tests/test_check_format_is_behavior_free.py:85: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_reformat_and_a_comment_change_are_no_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_constant_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_added_and_deleted_python_files_are_differences
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_file_that_is_not_python_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_prints_zero_differences_and_exits_0_on_a_reformat
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_exits_1_and_names_the_file_on_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_refuses_a_range_with_no_python_file
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_a_file_that_does_not_parse_is_a_difference
+1 failed, 7 passed in 1.11s

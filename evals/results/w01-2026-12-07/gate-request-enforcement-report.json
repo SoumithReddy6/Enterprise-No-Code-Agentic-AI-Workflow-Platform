@@ -1,0 +1,219 @@
+{
+  "started_at": 1796704476.4730098,
+  "completed_at": 1796704504.830799,
+  "source_sha256": {
+    "backend/app/__init__.py": "cea280b799e24d1d0534c6e32a5710de5dc041d9d3fbdce584c24281c913ba4b",
+    "backend/app/accounting_state.py": "c59d777344c31692434ad2997e6f806f60bdac4372073b120c7427224d02d80f",
+    "backend/app/agent_memory.py": "f50714c61f91df62a34e77d646d100e55760220b89dc4efd884a15566ef5a4b2",
+    "backend/app/agent_runtime.py": "c5f7e062858c7d77eefc641c33a93abc7505450d98747c621b12968197e9cd13",
+    "backend/app/answerability_guard.py": "3ab5a1415ec50f79ddc8b055236128618dce2906e128dc7d6bcb97290da6a041",
+    "backend/app/approvals.py": "673f987e421581e76f5cc1f0bc8aaf7a2342cdc75a978bb5f3c37714e8596ecb",
+    "backend/app/auth.py": "457628f5ff528c906d90b5b6e4850cb227174cabbcbb8018ccf0d12cdfff5278",
+    "backend/app/auth_security.py": "7438b93b5cfacb0f9b232b576ead4b8a1c2bf86d12c54853798c35b63a1e8bb9",
+    "backend/app/calculate.py": "195334d095e12075316c71fb8c6c55359b14816724121c635547c37711a1c7e3",
+    "backend/app/common_replies.py": "20e801139560ed39452841687ff838cb362ffe1b97dfafb043d9e047f299635f",
+    "backend/app/compiler.py": "a905fc54bdbfb266ebf1b844d2aa217bd9c777562aafc1864056f180ea6b6816",
+    "backend/app/conditions.py": "9d98af9f0538c294aee1ff6f08999f08a2006a33acde8903d2d90ac6f1aeb7d8",
+    "backend/app/evidence_registry.py": "fcdff5399d64a45d77c5724f490b6e60de0f46571d1edbb6abf1322005c3065b",
+    "backend/app/exact_json.py": "bee439aaf520f6e2e1d6b5f46b7bee19c9b2bc26149ad06fc4f7a964fb9c98ac",
+    "backend/app/execution_policy.py": "597255ae8b7f0d4d5f709a97597b10c45db8409f40044140b70d2dea63c02cd2",
+    "backend/app/extraction_checks.py": "f12c01377a03a952231e81c7ac807e326f3d989a33a94d08e5e7f48c297814d2",
+    "backend/app/iteration.py": "af64eceb313377f680ae0ba711ae79a127ef479c5f65d77dd84fe0eb1fc2f44b",
+    "backend/app/kb/__init__.py": "b466075df148b1ec103d94036e1d215ae9bd891aa096c0aff9364ee155f9bad8",
+    "backend/app/kb/answerability.py": "0494d26f5483cef61bae9cf6dbc7d7bcafddcea080869704fef2186f7ae5067c",
+    "backend/app/kb/embedding.py": "5e8e257e8c406c2682394070a09a2b5d3715101a027340b15b5e8d9053481e56",
+    "backend/app/kb/ingestion.py": "7977e7a07386f2e35a80792eab44f4c86f57fc5e819bee4e5d36014c8e4723a8",
+    "backend/app/kb/management.py": "e60f5673bd3c1b3fc1ca4583d9459eb01b2477001a077c8744d02e29c77a1302",
+    "backend/app/kb/management_app.py": "3397d7fffb968fd656de1225905834f153f745184d9b8bc2ee28be1ac4c5aa68",
+    "backend/app/kb/management_models.py": "410223e8b609ef6f0da3ac072df769a870a6353c1eb5f00f66a8f1bbc62e1155",
+    "backend/app/kb/options.py": "3aa67ebb69428e498bf4414350caa6033209ac0d304559e3935363ac3da8d70c",
+    "backend/app/kb/reranking.py": "eb74b3ac1e86175df4dd22e4ee7d3fdbf6de4f45dd0ede1e982c48eeafbadddc",
+    "backend/app/kb/rpc.py": "e7dce6ca71f274969c88369915b2b0ec4543c2dd098d820f7639e1f7129af208",
+    "backend/app/kb/search.py": "ca52e27bb06772090e1e74227d8bc73d9e95da85d7d0e487d0e44c394a00bffe",
+    "backend/app/kb/search_app.py": "43d835d2b91c7b752de8ee462454c76f3a38223c6e8ac5c4329cefa8171d5324",
+    "backend/app/kb/search_models.py": "ee91ac756ca63da2bf6ba251372558c01c2dd7609478e943bb5a04f97e3e7057",
+    "backend/app/kb/section_chunking.py": "1634fe9d9c80b336d785a1c4b13624cc833d3a87de4a48edcacfc941219c01e2",
+    "backend/app/kb_gateway.py": "c6e1db60e4351f3f4c5b64925ff7aded1c6ec153a7621eb08daf039518a9f13e",
+    "backend/app/main.py": "841de0636b81fcd91db684260a20b6e2a74abdd7ab461943e6789683a03ec82d",
+    "backend/app/models.py": "1cebf95ecd280d070a35fe03b02c7ba2c133228110258b8d3fe51c05b2a51f2f",
+    "backend/app/observability.py": "07c6f1737175671dbe157aae38210f7ccd7133f77902cd1dbf8c1d9c5a59fd1f",
+    "backend/app/operator_metrics.py": "2fad0d1729733abc883c00f80f41e307d27ea9c831f29424e3d2d1b89de6b419",
+    "backend/app/pdf_extract.py": "eda2f681fb939d15f0ecea7b8dcaae0387e7b47b229f98dffd9749d7b5df2daa",
+    "backend/app/platform_graph.py": "7f96c405f96204d0ce4697f8befb154e8f061e95e8f971a1192fb52bdac34f97",
+    "backend/app/platform_nodes.py": "db55bfcf242359b6114c3bf5e2e359e9c9bdf686452da805f600fb417ac60bc8",
+    "backend/app/platform_validation.py": "c5696b3e1731c7cd848e65bbf90173b1df401044d341dae3c6db8b9c25433b94",
+    "backend/app/port_types.py": "326bee9ced9519b2648b340b5304e01e00454076372ca6a8557c138704e95e49",
+    "backend/app/provenance.py": "cda23695ee95370fe452bd7d917c3c2f99087a4129dfafd363de2678d888cf0a",
+    "backend/app/providers.py": "5c21b3dfa6dd7c96bf9fbe5fc1f5a3a103f039d4b33d151b4c3c26a5804cd16a",
+    "backend/app/readiness.py": "4b1cac852fa26e550dafb29a3d5b996070e01594e3c82c0426946c1765c7f4d2",
+    "backend/app/registry.py": "81ac7913796264e335eaec235952254e0b117f1ec1f2e21e80c57294b2d7bae5",
+    "backend/app/repeat.py": "8390b1671af6e5404f5b4902fe6f55dcc18a6db2dc011937495cba43ec1ad83c",
+    "backend/app/request_contracts.py": "1a0ce41b09d563ea05250e6794497c08418d4e5884938d5979aa1654cf6f97c2",
+    "backend/app/request_reader.py": "7051548290a30dd3278db93e11b863f8c55be91d370923c8a757b81dda70ca88",
+    "backend/app/request_router.py": "9b0d5acffb5ed9939e1be37ac25b337c569202a4fc1fda8df1ea7f39cf898bd1",
+    "backend/app/request_safety.py": "c0a8a02fc609c17f471572249f04ed42d9f738907e3638d9eb3c811058cbbaf7",
+    "backend/app/sandbox.py": "879ce240891f95f9779bfdfb6668544eeda2b1a572751cdb1f257deab48635bf",
+    "backend/app/schema.py": "268544fd4e9ac47edbccd08da08ef0fefcb22921a436966e93c9479693c1bdf0",
+    "backend/app/storage.py": "a4a5e9ca381a2a2d037fcaed4fd907d266d7bbe76e3d610bedb0cd676b374c82",
+    "backend/app/switch.py": "6c92425fc5a1a9699603e995d90d5539b78e0f984a189ecb09354d9026ca30d9",
+    "backend/app/token_budget.py": "0735419240300d4f7707059d78ab7da0316e6e108494f38e969215f192d62111",
+    "backend/app/tool_api.py": "887022829af9f8d64960e30464892c15836efbff7ef2a02c5c2d08a2483da85e",
+    "backend/app/tool_service.py": "d6ecaf7f505344b1a07c8bf5695151bab7d9e857bbae5ce0ecb7d3bd2008ce64",
+    "backend/app/vector_adapters.py": "1cf62bc1b502ba8ece9bd0e47b16d74aba919a963b0ad75fb5e92d04b83c2f53",
+    "backend/app/vector_extract.py": "c53a8ff35eaf2526d297e399ca7595f62c07c1cfc1fccdb0030948e2b247ab08",
+    "backend/app/verification_receipts.py": "42afe6248fab316180ae697c7a1a376f6dc2856c1108e6aa6b08664d7052e3c4",
+    "backend/app/worker.py": "437a5d634c46a5abbfcd279675834d540f4ad224643b031853bffb6d9b6b6eac",
+    "backend/migrations/baseline_schema.py": "b979c8c018cafbab87279c71c44d59ae2018e5ed9fb96da20dd825bfac414113",
+    "backend/migrations/env.py": "5f63ed98545095cdaaf1673ec3e87fb92f9137c748e73cc8052cbb173b84119c",
+    "backend/migrations/versions/0001_baseline_baseline.py": "1afc1c8ff05bb51be80fcdfd1318e06ff4bcb17c9509ce8a4098214d217f9eb1",
+    "backend/migrations/versions/0002_truncation_source.py": "f1f58ecf9d40b5564757bbb9df2796a84f20a6f57630efbd0170743de985bcae",
+    "backend/migrations/versions/0003_loop_storage.py": "ec11e846204c340c9bfb0fe4b583fbd7c3e11a57cb5ecc63d88a84b0e3834d95",
+    "backend/migrations/versions/0004_approval_kind.py": "c96051110c80eb630987dab06780493dcd106ae81c247d79629e478cd7702107",
+    "backend/migrations/versions/0005_admission_metrics.py": "e0390fda76bf5686220d0e31bc3610c840b4e4752f9ca20cf8b5081e867ca09b",
+    "backend/migrations/versions/0006_usage_status.py": "85eeb36fede0277966a03b8f846b0996ccfdffc053f891a9fa6dcc91a14cdaa9",
+    "backend/migrations/versions/0007_action_result_digest.py": "151145af2e7cc653efb27c18b9de298faceacc7f497d0e2f9344109bc28a2253",
+    "scripts/scenarios/request_enforcement.py": "21d95b7a620aac3974d60213972060b79bae95b20380ff1084e47d8cfdaf560f",
+    "scripts/scenarios/request_review_worker.py": "233056a2ef5561e1e56d34859ee322930ae9eb0fe3c758f5a2d42d2deca492f5"
+  },
+  "source_files_changed": [],
+  "rows": [
+    {
+      "name": "PostgreSQL migrations round trip and model parity",
+      "status": "passed",
+      "details": {
+        "upgrade_downgrade_upgrade": true,
+        "metadata_diff": []
+      }
+    },
+    {
+      "name": "sqlite pause",
+      "status": "passed",
+      "details": {
+        "database": "sqlite",
+        "window": "pause",
+        "worker_sigkill": true,
+        "status": "success",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "sqlite confirmation",
+      "status": "passed",
+      "details": {
+        "database": "sqlite",
+        "window": "confirmation",
+        "worker_sigkill": true,
+        "status": "success",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "sqlite settlement",
+      "status": "passed",
+      "details": {
+        "database": "sqlite",
+        "window": "settlement",
+        "worker_sigkill": true,
+        "status": "success",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "sqlite uncertain",
+      "status": "passed",
+      "details": {
+        "database": "sqlite",
+        "window": "uncertain",
+        "worker_sigkill": true,
+        "status": "failed",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "postgres pause",
+      "status": "passed",
+      "details": {
+        "database": "postgres",
+        "window": "pause",
+        "worker_sigkill": true,
+        "status": "success",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "postgres confirmation",
+      "status": "passed",
+      "details": {
+        "database": "postgres",
+        "window": "confirmation",
+        "worker_sigkill": true,
+        "status": "success",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "postgres settlement",
+      "status": "passed",
+      "details": {
+        "database": "postgres",
+        "window": "settlement",
+        "worker_sigkill": true,
+        "status": "success",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    },
+    {
+      "name": "postgres uncertain",
+      "status": "passed",
+      "details": {
+        "database": "postgres",
+        "window": "uncertain",
+        "worker_sigkill": true,
+        "status": "failed",
+        "deliveries": 1,
+        "model_calls": 2,
+        "review_kind": "verification",
+        "lease_released": true,
+        "digest_mismatch_refused": true,
+        "duplicate_confirmation_idempotent": true
+      }
+    }
+  ],
+  "passed": true,
+  "scope": "Separate API and worker processes, local HTTP/model fixtures, SQLite and disposable PostgreSQL schemas; no live semantic accuracy claim"
+}

@@ -1,0 +1,4 @@
+# check_format_is_behavior_free 2a70032 f5b243c (commit 12b: one comment only)
+Python files compared: 365
+differences: 0
+exit=0
