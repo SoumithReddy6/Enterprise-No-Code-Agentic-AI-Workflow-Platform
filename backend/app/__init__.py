@@ -20,6 +20,7 @@ configuration intends this telemetry. With it set, the 1DS worker thread does no
 tests identify that thread by native symbol and require it to be absent. This covers the
 pinned onnxruntime version, not every future wheel or platform.
 """
+
 import os
 
-os.environ['ORT_DISABLE_TELEMETRY'] = '1'
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"

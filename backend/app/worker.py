@@ -1,4 +1,5 @@
 """Separate worker with renewable leases and durable per-node results."""
+
 import asyncio
 import json
 import logging
@@ -7,19 +8,26 @@ import time
 from pathlib import Path
 from .storage import Store, local_key, new_id
 from .models import Workflow
-from .compiler import compile_workflow,PersistedNodeCancellation
-from .tool_service import ToolService,CONFIGS,is_write,UncertainWriteError,WriteNotSent,WriteReplayMismatch
+from .compiler import compile_workflow, PersistedNodeCancellation
+from .tool_service import ToolService, CONFIGS, is_write, UncertainWriteError, WriteNotSent, WriteReplayMismatch
 from .agent_memory import MemoryService
-from .platform_validation import platform_errors,kb_errors
+from .platform_validation import platform_errors, kb_errors
 from .kb_gateway import KnowledgeServices
 from . import approvals
 from .execution_policy import ExecutionIdentity
-from .accounting_state import AccountingDurability,AccountingPublications,AccountingUnavailable,LEGACY_APPROVED_WRITE,accounting_trusted
+from .accounting_state import (
+    AccountingDurability,
+    AccountingPublications,
+    AccountingUnavailable,
+    LEGACY_APPROVED_WRITE,
+    accounting_trusted,
+)
 
-RUN_TIMEOUT_SECONDS=120
-from .observability import journal,request_id,run_id,tenant_id
+RUN_TIMEOUT_SECONDS = 120
+from .observability import journal, request_id, run_id, tenant_id
 
-def run_truncation(workflow,values):
+
+def run_truncation(workflow, values):
     """Fold every node's incompleteness into the run's verdict, with one cause per node.
 
     Agents report it in grounding, loops in summary; both are outputs, so values restored
@@ -31,299 +39,521 @@ def run_truncation(workflow,values):
     completeness elsewhere.
     """
     from .execution_policy import TRUNCATION_KEY
-    causes=[]
-    loops={n.id for n in workflow.nodes if n.type=='for_each'}
-    repeats={n.id for n in workflow.nodes if n.type=='repeat'}
-    for node_id,outputs in values.items():
-        found=[]
+
+    causes = []
+    loops = {n.id for n in workflow.nodes if n.type == "for_each"}
+    repeats = {n.id for n in workflow.nodes if n.type == "repeat"}
+    for node_id, outputs in values.items():
+        found = []
         # A Repeat that returned gives one cause, from its summary; its _truncation is kept for
         # the restore check only. A Repeat recovered from a budget failure holds only
         # _truncation and is read as any recovered node: one budget cause.
-        summarized=node_id in loops or (node_id in repeats and 'summary' in outputs)
-        if summarized:found.append(('loop',json.loads(outputs.get('summary') or '{}'),'A loop did not run every item.'))
-        elif node_id not in repeats:found.append(('agent',json.loads(outputs.get('grounding') or '{}'),'Agent work was incomplete.'))
+        summarized = node_id in loops or (node_id in repeats and "summary" in outputs)
+        if summarized:
+            found.append(("loop", json.loads(outputs.get("summary") or "{}"), "A loop did not run every item."))
+        elif node_id not in repeats:
+            found.append(("agent", json.loads(outputs.get("grounding") or "{}"), "Agent work was incomplete."))
         if outputs.get(TRUNCATION_KEY) and not (node_id in repeats and summarized):
-            found.append(('budget' if set(outputs)=={TRUNCATION_KEY} else 'tool',outputs[TRUNCATION_KEY],'A tool returned incomplete results.'))
-        for kind,metadata,default in found:
-            if metadata.get('truncated'):
-                causes.append({'node_id':node_id,'kind':kind,'source':metadata.get('truncation_source') or 'confirmed',
-                               'reason':str(metadata.get('truncation_reason') or default)[:1000]})
-    reasons=[cause['reason'] for cause in causes];sources={cause['source'] for cause in causes}
-    return {'truncated':bool(causes),'truncation_reason':'; '.join(dict.fromkeys(reasons)),
-            'truncation_source':'confirmed' if 'confirmed' in sources else next(iter(sources),''),
-            'truncation_causes':causes}
+            found.append(
+                (
+                    "budget" if set(outputs) == {TRUNCATION_KEY} else "tool",
+                    outputs[TRUNCATION_KEY],
+                    "A tool returned incomplete results.",
+                )
+            )
+        for kind, metadata, default in found:
+            if metadata.get("truncated"):
+                causes.append(
+                    {
+                        "node_id": node_id,
+                        "kind": kind,
+                        "source": metadata.get("truncation_source") or "confirmed",
+                        "reason": str(metadata.get("truncation_reason") or default)[:1000],
+                    }
+                )
+    reasons = [cause["reason"] for cause in causes]
+    sources = {cause["source"] for cause in causes}
+    return {
+        "truncated": bool(causes),
+        "truncation_reason": "; ".join(dict.fromkeys(reasons)),
+        "truncation_source": "confirmed" if "confirmed" in sources else next(iter(sources), ""),
+        "truncation_causes": causes,
+    }
 
 
 class Worker:
-    def __init__(self,store,concurrency=4):
-        self.store=store;self.owner=new_id();self.concurrency=concurrency;self.tools=ToolService(store);self.memory=MemoryService(store);self.kbs=KnowledgeServices()
+    def __init__(self, store, concurrency=4):
+        self.store = store
+        self.owner = new_id()
+        self.concurrency = concurrency
+        self.tools = ToolService(store)
+        self.memory = MemoryService(store)
+        self.kbs = KnowledgeServices()
 
-    async def execute(self,run):
-        tokens=[(request_id,request_id.set(run.get('request_id'))),(run_id,run_id.set(run['id'])),(tenant_id,tenant_id.set(run.get('tenant_id')))]
-        try:return await self._execute(run)
+    async def execute(self, run):
+        tokens = [
+            (request_id, request_id.set(run.get("request_id"))),
+            (run_id, run_id.set(run["id"])),
+            (tenant_id, tenant_id.set(run.get("tenant_id"))),
+        ]
+        try:
+            return await self._execute(run)
         finally:
-            for var,token in reversed(tokens):var.reset(token)
+            for var, token in reversed(tokens):
+                var.reset(token)
 
-    async def _execute(self,run):
-        id=run['id'];owner=run.get('_claim_owner',self.owner);started=time.perf_counter()
-        journal(event='run.start',run_id=id,tenant=run.get('tenant_id'),workflow=run['workflow'].get('name'),nodes=len(run['workflow'].get('nodes',[])),resumed=bool(run.get('checkpoints')))
+    async def _execute(self, run):
+        id = run["id"]
+        owner = run.get("_claim_owner", self.owner)
+        started = time.perf_counter()
+        journal(
+            event="run.start",
+            run_id=id,
+            tenant=run.get("tenant_id"),
+            workflow=run["workflow"].get("name"),
+            nodes=len(run["workflow"].get("nodes", [])),
+            resumed=bool(run.get("checkpoints")),
+        )
         # Trust is decided at claim, inside graph_run, so a malformed snapshot fails the run.
-        durability=AccountingDurability(False)
-        accounting=AccountingPublications(durability)
+        durability = AccountingDurability(False)
+        accounting = AccountingPublications(durability)
+
         async def commit(write):
             # One commit at a time, each saving the newest publication. Spend that arrives
             # while it runs stays pending until a snapshot containing it is confirmed.
             async with accounting.lock:
-                generation,snapshot=accounting.newest()
-                saved=await asyncio.to_thread(write,snapshot)
-                if saved is True and generation is not None:durability.acknowledge(generation)
+                generation, snapshot = accounting.newest()
+                saved = await asyncio.to_thread(write, snapshot)
+                if saved is True and generation is not None:
+                    durability.acknowledge(generation)
                 return saved
+
         async def committed(write):
             # The commit owns the lock until its thread finishes, so a cancelled caller still
             # waits for it: the next commit can never overtake it. Returns (result, cancelled).
-            task=asyncio.create_task(commit(write));cancelled=False
+            task = asyncio.create_task(commit(write))
+            cancelled = False
             while True:
-                try:return await asyncio.shield(task),cancelled
+                try:
+                    return await asyncio.shield(task), cancelled
                 except asyncio.CancelledError:
-                    if task.cancelled():raise
-                    cancelled=True
+                    if task.cancelled():
+                        raise
+                    cancelled = True
+
         async def persist_accounting(snapshot):
             accounting.update(snapshot)
-            saved,cancelled=await committed(lambda newest:self.store.reserve_accounting(id,owner,newest))
-            if cancelled:raise asyncio.CancelledError()
+            saved, cancelled = await committed(lambda newest: self.store.reserve_accounting(id, owner, newest))
+            if cancelled:
+                raise asyncio.CancelledError()
             return saved
+
         # Platform work this attempt performed: a request sent now, or the stored result of
         # a write this run already sent. Neither is charged here. The policy reads it to tell
         # a token refusal after work (an approved write sent against its earlier
         # reservation) from one before any work.
-        work={'count':0}
-        def did_work():work['count']+=1
+        work = {"count": 0}
+
+        def did_work():
+            work["count"] += 1
+
         async def action_settled(invocation):
-            return await asyncio.to_thread(self.store.completed_action,id,invocation) is not None
+            return await asyncio.to_thread(self.store.completed_action, id, invocation) is not None
+
         async def persist_spend(snapshot):
             accounting.update(snapshot)
-            saved,cancelled=await committed(lambda newest:self.store.record_accounting(id,owner,newest))
-            if cancelled:raise asyncio.CancelledError()
+            saved, cancelled = await committed(lambda newest: self.store.record_accounting(id, owner, newest))
+            if cancelled:
+                raise asyncio.CancelledError()
             return saved
+
         async def emit(event):
             # The event keeps its own body; it commits with the newest published spend, and
             # only that publication's generation is acknowledged.
-            persisted,cancelled=await committed(lambda newest:self.store.worker_event(id,owner,event,accounting=newest))
-            if not persisted:raise asyncio.CancelledError()
-            if event.get('node_id') and event['status']!='running':
-                journal(event='node.'+event['status'],run_id=id,node_id=event['node_id'],transient=event.get('transient',False),cached=event.get('cached',False),duration_ms=event.get('duration_ms'),usage=event.get('usage'),error=event.get('error'))
+            persisted, cancelled = await committed(
+                lambda newest: self.store.worker_event(id, owner, event, accounting=newest)
+            )
+            if not persisted:
+                raise asyncio.CancelledError()
+            if event.get("node_id") and event["status"] != "running":
+                journal(
+                    event="node." + event["status"],
+                    run_id=id,
+                    node_id=event["node_id"],
+                    transient=event.get("transient", False),
+                    cached=event.get("cached", False),
+                    duration_ms=event.get("duration_ms"),
+                    usage=event.get("usage"),
+                    error=event.get("error"),
+                )
             if cancelled:
-                if event.get('node_id') and event['status'] in ('success','failed','cancelled','paused'):
+                if event.get("node_id") and event["status"] in ("success", "failed", "cancelled", "paused"):
                     # A confirmed commit of this invocation's outcome: its catcher must not
                     # report it again, while its parents still report their own usage. A
                     # root node's invocation is its node id.
-                    raise PersistedNodeCancellation(event.get('invocation_id') or event['node_id'])
+                    raise PersistedNodeCancellation(event.get("invocation_id") or event["node_id"])
                 raise asyncio.CancelledError()
+
         async def graph_run():
-            workflow=Workflow.model_validate(run['workflow'])
-            tenant_id=self.store.run_tenant(id,owner)
+            workflow = Workflow.model_validate(run["workflow"])
+            tenant_id = self.store.run_tenant(id, owner)
             self.store.check_resume_writes(run)
-            durability.trusted=accounting_trusted(run)
+            durability.trusted = accounting_trusted(run)
             # Before any node runs: an older run cannot send an approved write it has not
             # started, since its past spend cannot be verified. The approval record decides,
             # not the run status, which approval already changed to queued.
-            if not durability.trusted and approvals.has_unstarted_approved_write(self.store,id,tenant_id):
+            if not durability.trusted and approvals.has_unstarted_approved_write(self.store, id, tenant_id):
                 raise AccountingUnavailable(LEGACY_APPROVED_WRITE)
             from . import sandbox
+
             # Checked again here: Docker may have stopped after the run was submitted.
-            errors=self.store.model_errors(workflow,tenant_id)+platform_errors(self.store,workflow,tenant_id)+await kb_errors(self.kbs,workflow,tenant_id,run.get('checkpoints'),run.get('vector_dependencies'),run.get('loop_progress'))+await sandbox.preflight_errors(workflow,fresh=True)
-            if errors:raise ValueError('; '.join(errors))
-            resolver=lambda credential_id:self.store.resolve_run_credential(id,owner,credential_id)
-            async def platform_resolver(action,*args):
-                tenant=self.store.run_tenant(id,owner)
+            errors = (
+                self.store.model_errors(workflow, tenant_id)
+                + platform_errors(self.store, workflow, tenant_id)
+                + await kb_errors(
+                    self.kbs,
+                    workflow,
+                    tenant_id,
+                    run.get("checkpoints"),
+                    run.get("vector_dependencies"),
+                    run.get("loop_progress"),
+                )
+                + await sandbox.preflight_errors(workflow, fresh=True)
+            )
+            if errors:
+                raise ValueError("; ".join(errors))
+            resolver = lambda credential_id: self.store.resolve_run_credential(id, owner, credential_id)
+
+            async def platform_resolver(action, *args):
+                tenant = self.store.run_tenant(id, owner)
                 try:
-                    if action in ('review','checked_review'):
+                    if action in ("review", "checked_review"):
                         from .request_safety import UnsafeExecutionError
+
                         try:
-                            if action=='checked_review':return approvals.checked_review(self.store,id,owner,*args)
-                            kind,payload,identity=args
-                            confirmed=approvals.consume_review(self.store,id,owner,identity.invocation_id+':review:'+kind,kind,payload)
-                            if confirmed is None:raise approvals.ReviewPause(identity,kind,payload)
+                            if action == "checked_review":
+                                return approvals.checked_review(self.store, id, owner, *args)
+                            kind, payload, identity = args
+                            confirmed = approvals.consume_review(
+                                self.store, id, owner, identity.invocation_id + ":review:" + kind, kind, payload
+                            )
+                            if confirmed is None:
+                                raise approvals.ReviewPause(identity, kind, payload)
                             return confirmed
-                        except ValueError as exc:raise UnsafeExecutionError(str(exc)) from None
-                    if action=='common_reply':
-                        from .common_replies import common_reply_scope,lookup_common_reply
-                        message,config=args
-                        scope=common_reply_scope(tenant,run['workflow'],config)
-                        return lookup_common_reply(message,config),scope
-                    if action=='tool':
-                        node_type,settings,input_text,identity=args
+                        except ValueError as exc:
+                            raise UnsafeExecutionError(str(exc)) from None
+                    if action == "common_reply":
+                        from .common_replies import common_reply_scope, lookup_common_reply
+
+                        message, config = args
+                        scope = common_reply_scope(tenant, run["workflow"], config)
+                        return lookup_common_reply(message, config), scope
+                    if action == "tool":
+                        node_type, settings, input_text, identity = args
                         from .agent_runtime import open_frames
-                        frames=open_frames()
-                        if not isinstance(identity,ExecutionIdentity):
-                            raise ValueError('Tool execution requires a typed execution identity.')
-                        checkpoint_owner=identity.checkpoint_owner
-                        config=CONFIGS[node_type].model_validate(settings)
-                        self.tools.check(config,tenant)
-                        write=is_write(node_type,config)
+
+                        frames = open_frames()
+                        if not isinstance(identity, ExecutionIdentity):
+                            raise ValueError("Tool execution requires a typed execution identity.")
+                        checkpoint_owner = identity.checkpoint_owner
+                        config = CONFIGS[node_type].model_validate(settings)
+                        self.tools.check(config, tenant)
+                        write = is_write(node_type, config)
+
                         def prepare_write():
                             # Building and checking the request sends nothing, so a failure here
                             # is an ordinary error, not an outcome to reconcile.
-                            try:return self.tools.prepare(node_type,settings,input_text,tenant)
-                            except ValueError as exc:raise WriteNotSent(str(exc)) from None
-                        if node_type=='tool_jira' and not write:
+                            try:
+                                return self.tools.prepare(node_type, settings, input_text, tenant)
+                            except ValueError as exc:
+                                raise WriteNotSent(str(exc)) from None
+
+                        if node_type == "tool_jira" and not write:
                             from .tool_service import jira_items
-                            prepared=self.tools.prepare(node_type,settings,input_text,tenant)
+
+                            prepared = self.tools.prepare(node_type, settings, input_text, tenant)
                             did_work()
-                            text=await self.tools.execute_prepared(prepared,tenant)
-                            return {'text':text,**jira_items(text,config.operation,prepared['connection']['endpoint'])}
-                        invocation=identity.invocation_id
-                        node_id=identity.node_id
-                        required=write and (config.approval if config.approval is not None else run.get('approval_required',True))
+                            text = await self.tools.execute_prepared(prepared, tenant)
+                            return {
+                                "text": text,
+                                **jira_items(text, config.operation, prepared["connection"]["endpoint"]),
+                            }
+                        invocation = identity.invocation_id
+                        node_id = identity.node_id
+                        required = write and (
+                            config.approval if config.approval is not None else run.get("approval_required", True)
+                        )
                         if required:
-                            saved=approvals.resolve(self.store,id,owner,invocation)
+                            saved = approvals.resolve(self.store, id, owner, invocation)
                             if saved is None:
-                                raise approvals.ApprovalPause(node_id,checkpoint_owner,invocation,prepare_write())
-                            if saved['kind']!='write':raise ValueError('This approval is not an external write.')
-                            candidate=prepare_write()
-                            if candidate['payload']!=saved['prepared']['payload'] or candidate['connection_id']!=saved['prepared']['connection_id']:
-                                raise ValueError('The resumed action differs from the reviewed request. Start a new run.')
-                            if saved['status']=='completed':did_work();return saved['result']
-                            self.tools.validate_prepared(saved['prepared'],tenant)
-                            approvals.begin(self.store,id,owner,saved['id'])
+                                raise approvals.ApprovalPause(node_id, checkpoint_owner, invocation, prepare_write())
+                            if saved["kind"] != "write":
+                                raise ValueError("This approval is not an external write.")
+                            candidate = prepare_write()
+                            if (
+                                candidate["payload"] != saved["prepared"]["payload"]
+                                or candidate["connection_id"] != saved["prepared"]["connection_id"]
+                            ):
+                                raise ValueError(
+                                    "The resumed action differs from the reviewed request. Start a new run."
+                                )
+                            if saved["status"] == "completed":
+                                did_work()
+                                return saved["result"]
+                            self.tools.validate_prepared(saved["prepared"], tenant)
+                            approvals.begin(self.store, id, owner, saved["id"])
                             did_work()
                             try:
-                                result=await self.tools.execute_prepared(saved['prepared'],tenant)
-                                approvals.complete(self.store,id,owner,saved['id'],result,frames=frames)
+                                result = await self.tools.execute_prepared(saved["prepared"], tenant)
+                                approvals.complete(self.store, id, owner, saved["id"], result, frames=frames)
                                 return result
                             except Exception:
-                                raise UncertainWriteError('Approved write outcome is uncertain; reconciliation is required before another attempt.') from None
+                                raise UncertainWriteError(
+                                    "Approved write outcome is uncertain; reconciliation is required before another attempt."
+                                ) from None
                         # Intent is recorded per action, not per node, so one completed
                         # write does not leave a sibling action looking unresolved.
-                        marker=invocation if write else checkpoint_owner
-                        sent_digest=None
+                        marker = invocation if write else checkpoint_owner
+                        sent_digest = None
                         if write:
+
                             def request_digest():
                                 # Python has no prepared request, so nothing to compare.
-                                if node_type=='tool_python':return None
-                                prepared=prepare_write()
-                                return approvals.digest({'payload':prepared['payload'],'connection_id':prepared['connection_id']})
-                            done=self.store.completed_write(id,marker)
+                                if node_type == "tool_python":
+                                    return None
+                                prepared = prepare_write()
+                                return approvals.digest(
+                                    {"payload": prepared["payload"], "connection_id": prepared["connection_id"]}
+                                )
+
+                            done = self.store.completed_write(id, marker)
                             if done is not None:
-                                stored,stored_digest=done
-                                if stored_digest is not None and request_digest()!=stored_digest:
-                                    raise WriteReplayMismatch('The resumed action differs from the request that was already sent. Start a new run.')
-                                did_work();return stored  # Already sent; never send again.
+                                stored, stored_digest = done
+                                if stored_digest is not None and request_digest() != stored_digest:
+                                    raise WriteReplayMismatch(
+                                        "The resumed action differs from the request that was already sent. Start a new run."
+                                    )
+                                did_work()
+                                return stored  # Already sent; never send again.
                             # Check the request before marking: a refusal here sends nothing, and
                             # only the send itself can leave an outcome unknown.
-                            if node_type=='tool_python':prepare_write()
-                            else:sent_digest=request_digest()
-                            self.store.mark_write(id,owner,marker)
+                            if node_type == "tool_python":
+                                prepare_write()
+                            else:
+                                sent_digest = request_digest()
+                            self.store.mark_write(id, owner, marker)
                         did_work()
                         try:
-                            result=await self.tools.execute(node_type,settings,input_text,tenant)
+                            result = await self.tools.execute(node_type, settings, input_text, tenant)
                         except Exception:
                             if write:
-                                raise UncertainWriteError('External write outcome is uncertain; reconciliation is required before trying again. Check the remote system.') from None
+                                raise UncertainWriteError(
+                                    "External write outcome is uncertain; reconciliation is required before trying again. Check the remote system."
+                                ) from None
                             raise
-                        if write:self.store.settle_write(id,owner,marker,result,**({'frames':frames} if frames else {}),**({'payload_sha256':sent_digest} if sent_digest else {}))
+                        if write:
+                            self.store.settle_write(
+                                id,
+                                owner,
+                                marker,
+                                result,
+                                **({"frames": frames} if frames else {}),
+                                **({"payload_sha256": sent_digest} if sent_digest else {}),
+                            )
                         return result
-                    if action=='kb_retrieve':did_work();return await self.kbs.retrieve(*args,tenant)
-                    if action=='verify_vector_sources':return await self.kbs.verify(args[0],tenant)
-                    if action=='record_vector_sources':
-                        checkpoint_owner,sources=args
-                        return self.store.record_vector_dependencies(id,owner,checkpoint_owner,await self.kbs.verify(sources,tenant))
-                    if action=='memory_read':return self.memory.read(*args,tenant)
-                    if action=='memory_write':return self.memory.write(*args,tenant)
-                except KeyError:raise ValueError('Platform resource is unavailable in this workspace.') from None
-                raise ValueError('Unsupported platform operation.')
-            async def validate_cached(node,outputs):
-                results=outputs.get('results')
-                if isinstance(results,dict) and results.get('unavailable'):raise ValueError(results['unavailable'])
+                    if action == "kb_retrieve":
+                        did_work()
+                        return await self.kbs.retrieve(*args, tenant)
+                    if action == "verify_vector_sources":
+                        return await self.kbs.verify(args[0], tenant)
+                    if action == "record_vector_sources":
+                        checkpoint_owner, sources = args
+                        return self.store.record_vector_dependencies(
+                            id, owner, checkpoint_owner, await self.kbs.verify(sources, tenant)
+                        )
+                    if action == "memory_read":
+                        return self.memory.read(*args, tenant)
+                    if action == "memory_write":
+                        return self.memory.write(*args, tenant)
+                except KeyError:
+                    raise ValueError("Platform resource is unavailable in this workspace.") from None
+                raise ValueError("Unsupported platform operation.")
+
+            async def validate_cached(node, outputs):
+                results = outputs.get("results")
+                if isinstance(results, dict) and results.get("unavailable"):
+                    raise ValueError(results["unavailable"])
                 # With progress, a restored Response also checks the reused loop items behind its
                 # text: when it was saved after a loop resume, it lists none of their sources.
-                issues=await kb_errors(self.kbs,workflow,self.store.run_tenant(id,owner),{node.id:outputs},run.get('vector_dependencies'),run.get('loop_progress'))
-                if issues:raise ValueError('; '.join(issues))
-            graph=compile_workflow(workflow,resolver,emit,run['message'],completed=run.get('checkpoints',{}),authorize_model=lambda config:self.store.authorize_run_model(id,owner,config),validate_cached=validate_cached,platform_resolver=platform_resolver,citation_counter=run.get('citation_counter',0),agent_frames=run.get('agent_frames',{}),loop_progress=run.get('loop_progress',{}),accounting=run.get('accounting',{}),accounting_sink=accounting,persist_accounting=persist_accounting,persist_spend=persist_spend,action_settled=action_settled,platform_work=work,saved_dependencies=run.get('vector_dependencies'),run_id=id,tenant_id=tenant_id,durability=durability).graph
-            result=await graph.ainvoke({'values':{}},{'recursion_limit':150})
-            answers=[n.id for n in workflow.nodes if n.type=='response' and n.id in result['values']]
+                issues = await kb_errors(
+                    self.kbs,
+                    workflow,
+                    self.store.run_tenant(id, owner),
+                    {node.id: outputs},
+                    run.get("vector_dependencies"),
+                    run.get("loop_progress"),
+                )
+                if issues:
+                    raise ValueError("; ".join(issues))
+
+            graph = compile_workflow(
+                workflow,
+                resolver,
+                emit,
+                run["message"],
+                completed=run.get("checkpoints", {}),
+                authorize_model=lambda config: self.store.authorize_run_model(id, owner, config),
+                validate_cached=validate_cached,
+                platform_resolver=platform_resolver,
+                citation_counter=run.get("citation_counter", 0),
+                agent_frames=run.get("agent_frames", {}),
+                loop_progress=run.get("loop_progress", {}),
+                accounting=run.get("accounting", {}),
+                accounting_sink=accounting,
+                persist_accounting=persist_accounting,
+                persist_spend=persist_spend,
+                action_settled=action_settled,
+                platform_work=work,
+                saved_dependencies=run.get("vector_dependencies"),
+                run_id=id,
+                tenant_id=tenant_id,
+                durability=durability,
+            ).graph
+            result = await graph.ainvoke({"values": {}}, {"recursion_limit": 150})
+            answers = [n.id for n in workflow.nodes if n.type == "response" and n.id in result["values"]]
             for response_id in answers:
                 # A Response recovered under on_error continue holds no text; that is not an answer.
-                if 'text' not in result['values'][response_id]:raise ValueError(f'{response_id}: the Response produced no answer.')
-            return {'output':'\n\n'.join(result['values'][n]['text'] for n in answers),
-                    **run_truncation(workflow,result['values'])}
+                if "text" not in result["values"][response_id]:
+                    raise ValueError(f"{response_id}: the Response produced no answer.")
+            return {
+                "output": "\n\n".join(result["values"][n]["text"] for n in answers),
+                **run_truncation(workflow, result["values"]),
+            }
+
         async def bounded_run():
             # The deadline covers knowledge-service preflight as well as graph execution.
             async with asyncio.timeout(RUN_TIMEOUT_SECONDS):
-                try:return await graph_run()
-                except PersistedNodeCancellation:raise asyncio.CancelledError() from None
-        task=asyncio.create_task(bounded_run())
+                try:
+                    return await graph_run()
+                except PersistedNodeCancellation:
+                    raise asyncio.CancelledError() from None
+
+        task = asyncio.create_task(bounded_run())
         try:
             while not task.done():
-                if await asyncio.to_thread(self.store.cancel_requested,id,owner) or not await asyncio.to_thread(self.store.heartbeat,id,owner):
-                    task.cancel();break
-                await asyncio.wait({task},timeout=.2)
-            output=await task
-            self.store.finish_run(id,owner,'success',**output)
-            journal(event='run.finish',run_id=id,status='success',seconds=round(time.perf_counter()-started,3))
+                if await asyncio.to_thread(self.store.cancel_requested, id, owner) or not await asyncio.to_thread(
+                    self.store.heartbeat, id, owner
+                ):
+                    task.cancel()
+                    break
+                await asyncio.wait({task}, timeout=0.2)
+            output = await task
+            self.store.finish_run(id, owner, "success", **output)
+            journal(event="run.finish", run_id=id, status="success", seconds=round(time.perf_counter() - started, 3))
         except approvals.ApprovalPause as exc:
             try:
                 # The frame commits with the newest published spend, not the older database copy.
                 async with accounting.lock:
-                    generation,frozen=accounting.newest()
-                    approvals.pause(self.store,id,owner,exc,accounting=frozen)
+                    generation, frozen = accounting.newest()
+                    approvals.pause(self.store, id, owner, exc, accounting=frozen)
                 durability.acknowledge(generation)
-                journal(event='run.awaiting_approval',run_id=id)
+                journal(event="run.awaiting_approval", run_id=id)
             except Exception as pause_error:
-                cancelled=self.store.cancel_requested(id,owner)
-                error='' if cancelled else str(pause_error) if isinstance(pause_error,AccountingUnavailable) else 'Unable to persist approval request.'
-                self.store.finish_run(id,owner,'cancelled' if cancelled else 'failed',error=error)
-                journal(event='approval.pause_failure',run_id=id,error_type=type(pause_error).__name__)
+                cancelled = self.store.cancel_requested(id, owner)
+                error = (
+                    ""
+                    if cancelled
+                    else str(pause_error)
+                    if isinstance(pause_error, AccountingUnavailable)
+                    else "Unable to persist approval request."
+                )
+                self.store.finish_run(id, owner, "cancelled" if cancelled else "failed", error=error)
+                journal(event="approval.pause_failure", run_id=id, error_type=type(pause_error).__name__)
         except asyncio.CancelledError:
-            task.cancel();await asyncio.gather(task,return_exceptions=True)
-            cancelled=self.store.cancel_requested(id,owner)
-            if cancelled:self.store.finish_run(id,owner,'cancelled')
-            else:self.store.release(id,owner)
-            journal(event='run.finish',run_id=id,status='cancelled' if cancelled else 'released',seconds=round(time.perf_counter()-started,3))
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            cancelled = self.store.cancel_requested(id, owner)
+            if cancelled:
+                self.store.finish_run(id, owner, "cancelled")
+            else:
+                self.store.release(id, owner)
+            journal(
+                event="run.finish",
+                run_id=id,
+                status="cancelled" if cancelled else "released",
+                seconds=round(time.perf_counter() - started, 3),
+            )
         except Exception as exc:
-            error=f'Run timed out after {RUN_TIMEOUT_SECONDS} seconds.' if isinstance(exc,TimeoutError) else str(exc) if isinstance(exc,ValueError) else 'Run failed unexpectedly.'
-            journal(event='run.failure',error_type=type(exc).__name__)
-            self.store.finish_run(id,owner,'failed',error=error)
-            journal(event='run.finish',run_id=id,status='failed',error=error,seconds=round(time.perf_counter()-started,3))
+            error = (
+                f"Run timed out after {RUN_TIMEOUT_SECONDS} seconds."
+                if isinstance(exc, TimeoutError)
+                else str(exc)
+                if isinstance(exc, ValueError)
+                else "Run failed unexpectedly."
+            )
+            journal(event="run.failure", error_type=type(exc).__name__)
+            self.store.finish_run(id, owner, "failed", error=error)
+            journal(
+                event="run.finish",
+                run_id=id,
+                status="failed",
+                error=error,
+                seconds=round(time.perf_counter() - started, 3),
+            )
 
     async def serve(self):
-        active=set();last_seen=0
+        active = set()
+        last_seen = 0
         try:
             while True:
                 for task in list(active):
                     if task.done():
                         active.remove(task)
-                        try:task.result()
-                        except asyncio.CancelledError:pass
-                        except Exception as exc:journal(event='worker.execution_failure',error_type=type(exc).__name__)
+                        try:
+                            task.result()
+                        except asyncio.CancelledError:
+                            pass
+                        except Exception as exc:
+                            journal(event="worker.execution_failure", error_type=type(exc).__name__)
                 try:
-                    if time.monotonic()-last_seen>=5:
-                        await asyncio.to_thread(self.store.worker_seen,self.owner)
-                        await asyncio.to_thread(approvals.expire_pending,self.store)
-                        last_seen=time.monotonic()
-                    while len(active)<self.concurrency:
-                        claim_owner=new_id()
-                        job=await asyncio.to_thread(self.store.claim_next,claim_owner)
-                        if not job:break
-                        job['_claim_owner']=claim_owner
+                    if time.monotonic() - last_seen >= 5:
+                        await asyncio.to_thread(self.store.worker_seen, self.owner)
+                        await asyncio.to_thread(approvals.expire_pending, self.store)
+                        last_seen = time.monotonic()
+                    while len(active) < self.concurrency:
+                        claim_owner = new_id()
+                        job = await asyncio.to_thread(self.store.claim_next, claim_owner)
+                        if not job:
+                            break
+                        job["_claim_owner"] = claim_owner
                         active.add(asyncio.create_task(self.execute(job)))
                 except Exception as exc:
-                    journal(event='worker.poll_failure',worker_id=self.owner,error_type=type(exc).__name__)
+                    journal(event="worker.poll_failure", worker_id=self.owner, error_type=type(exc).__name__)
                     await asyncio.sleep(1)
-                await asyncio.sleep(.1)
+                await asyncio.sleep(0.1)
         finally:
-            for task in active:task.cancel()
-            await asyncio.gather(*active,return_exceptions=True)
+            for task in active:
+                task.cancel()
+            await asyncio.gather(*active, return_exceptions=True)
+
 
 async def main():
     from dotenv import load_dotenv
-    load_dotenv();logging.basicConfig(level=logging.INFO,format='%(message)s')  # JSON lines from relay.run; plain text elsewhere.
-    path=Path(os.environ.get('DATA_DIR','.data'));path.mkdir(parents=True,exist_ok=True,mode=0o700)
-    store=Store(os.environ.get('DATABASE_URL',f'sqlite:///{path}/workflows.db'),local_key(path))
-    print('Relay durable worker started (4 slots).',flush=True)
-    try:await Worker(store).serve()
-    finally:store.engine.dispose()
 
-if __name__=='__main__':
-    try:asyncio.run(main())
-    except KeyboardInterrupt:pass
+    load_dotenv()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")  # JSON lines from relay.run; plain text elsewhere.
+    path = Path(os.environ.get("DATA_DIR", ".data"))
+    path.mkdir(parents=True, exist_ok=True, mode=0o700)
+    store = Store(os.environ.get("DATABASE_URL", f"sqlite:///{path}/workflows.db"), local_key(path))
+    print("Relay durable worker started (4 slots).", flush=True)
+    try:
+        await Worker(store).serve()
+    finally:
+        store.engine.dispose()
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass

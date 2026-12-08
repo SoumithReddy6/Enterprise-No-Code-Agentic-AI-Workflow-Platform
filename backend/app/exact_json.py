@@ -9,6 +9,7 @@ Numbers are accepted only within a stated range, so every later comparison, inte
 and multiple test stays exact and cheap. NaN and Infinity are not JSON, and a number
 outside the range is refused with a named error rather than an arithmetic exception.
 """
+
 import json
 import math
 import re
@@ -29,16 +30,18 @@ class NonFiniteNumber(UnsupportedNumber):
 
 
 def _refuse(constant):
-    raise NonFiniteNumber(f'{constant} is not a JSON number')
+    raise NonFiniteNumber(f"{constant} is not a JSON number")
 
 
 def _out_of_range(text):
-    shown = text if len(text) <= 40 else text[:40] + '...'
-    return UnsupportedNumber(f'{shown} is outside the supported number range (magnitudes 1e-{MAX_EXPONENT} to 1e{MAX_EXPONENT})')
+    shown = text if len(text) <= 40 else text[:40] + "..."
+    return UnsupportedNumber(
+        f"{shown} is outside the supported number range (magnitudes 1e-{MAX_EXPONENT} to 1e{MAX_EXPONENT})"
+    )
 
 
-LARGEST = Decimal(f'1e{MAX_EXPONENT}')
-SMALLEST = Decimal(f'1e-{MAX_EXPONENT}')
+LARGEST = Decimal(f"1e{MAX_EXPONENT}")
+SMALLEST = Decimal(f"1e-{MAX_EXPONENT}")
 
 
 def _decimal(text):
@@ -54,7 +57,7 @@ def _decimal(text):
 
 def _integer(text):
     # The length check comes first so an enormous token is never converted at all.
-    if len(text.lstrip('-')) > MAX_EXPONENT + 1 or abs(number := int(text)) > 10 ** MAX_EXPONENT:
+    if len(text.lstrip("-")) > MAX_EXPONENT + 1 or abs(number := int(text)) > 10**MAX_EXPONENT:
         raise _out_of_range(text)
     return number
 
@@ -62,14 +65,20 @@ def _integer(text):
 def _unique_object(pairs):
     result = {}
     for key, value in pairs:
-        if key in result:raise ValueError('Duplicate JSON object keys are not supported.')
+        if key in result:
+            raise ValueError("Duplicate JSON object keys are not supported.")
         result[key] = value
     return result
 
 
 def loads(text, *, reject_duplicates=False):
-    return json.loads(text, parse_float=_decimal, parse_int=_integer, parse_constant=_refuse,
-        **({'object_pairs_hook': _unique_object} if reject_duplicates else {}))
+    return json.loads(
+        text,
+        parse_float=_decimal,
+        parse_int=_integer,
+        parse_constant=_refuse,
+        **({"object_pairs_hook": _unique_object} if reject_duplicates else {}),
+    )
 
 
 # Integers beyond this many digits are refused rather than expanded when sending.
@@ -89,7 +98,7 @@ def plain(value):
         number = float(value)
         if math.isfinite(number) and Decimal(repr(number)) == value:
             return number
-        raise ValueError(f'{value} cannot be sent as a JSON number without rounding; send it as a string')
+        raise ValueError(f"{value} cannot be sent as a JSON number without rounding; send it as a string")
     if isinstance(value, dict):
         return {k: plain(v) for k, v in value.items()}
     if isinstance(value, list):
@@ -102,10 +111,16 @@ def dumps(value, *, compact=False):
     if isinstance(value, Decimal):
         return str(value)
     if isinstance(value, dict):
-        comma,colon=(',',':') if compact else (', ',': ')
-        return '{' + comma.join(f'{json.dumps(k, ensure_ascii=False)}{colon}{dumps(v,compact=compact)}' for k, v in value.items()) + '}'
+        comma, colon = (",", ":") if compact else (", ", ": ")
+        return (
+            "{"
+            + comma.join(
+                f"{json.dumps(k, ensure_ascii=False)}{colon}{dumps(v, compact=compact)}" for k, v in value.items()
+            )
+            + "}"
+        )
     if isinstance(value, list):
-        return '[' + (',' if compact else ', ').join(dumps(v,compact=compact) for v in value) + ']'
+        return "[" + ("," if compact else ", ").join(dumps(v, compact=compact) for v in value) + "]"
     return json.dumps(value, ensure_ascii=False)
 
 
@@ -126,11 +141,11 @@ def _readable(match):
     numerator, denominator = int(match[1]), int(match[2])
     places = 0
     # Fractions from decimals have denominators of the form 2^a * 5^b, which divide a power of ten.
-    while (10 ** places) % denominator and places <= 2 * MAX_EXPONENT:
+    while (10**places) % denominator and places <= 2 * MAX_EXPONENT:
         places += 1
-    if (10 ** places) % denominator:
-        return f'{numerator}/{denominator}'
-    return str(Decimal(f'{numerator * (10 ** places // denominator)}E-{places}'))
+    if (10**places) % denominator:
+        return f"{numerator}/{denominator}"
+    return str(Decimal(f"{numerator * (10**places // denominator)}E-{places}"))
 
 
 def validate(value, schema, *, registry=None):
@@ -143,12 +158,14 @@ def validate(value, schema, *, registry=None):
     must be just as exact."""
     import jsonschema
     from jsonschema import validators
+
     exact_schema = _exact_numbers(loads(json.dumps(schema)))
-    validator = validators.validator_for(exact_schema)(exact_schema,
-        **({'registry': registry} if registry is not None else {}))
+    validator = validators.validator_for(exact_schema)(
+        exact_schema, **({"registry": registry} if registry is not None else {})
+    )
     error = jsonschema.exceptions.best_match(validator.iter_errors(_exact_numbers(value)))
     if error is not None:
         # Messages reach the model's repair prompt and the run error: show numbers as written.
-        message = re.sub(r'Fraction\((-?\d+), (\d+)\)', _readable, error.message)
+        message = re.sub(r"Fraction\((-?\d+), (\d+)\)", _readable, error.message)
         error.message = re.sub(r'(?<![\w.\'"/])(-?\d+)/(\d+)(?![\w./])', _readable, message)
         raise error
