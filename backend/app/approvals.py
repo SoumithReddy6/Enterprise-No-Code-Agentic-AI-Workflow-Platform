@@ -5,9 +5,10 @@ import hmac
 import json
 import os
 import time
+from typing import Any
 
-from sqlalchemy import JSON, CheckConstraint, Column, Float, Integer, String, Text, UniqueConstraint, select, update
-from sqlalchemy.orm import Session
+from sqlalchemy import JSON, CheckConstraint, Float, Integer, String, Text, UniqueConstraint, select, update
+from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
 from .observability import journal
@@ -46,28 +47,28 @@ class ApprovalRecord(Base):
         UniqueConstraint("run_id", "invocation", name="uq_run_approval_invocation"),
         CheckConstraint("kind IN ('write','decision','verification')", name="ck_run_approval_kind"),
     )
-    id = Column(String(64), primary_key=True)
-    run_id = Column(String(64), nullable=False, index=True)
-    tenant_id = Column(String(64), nullable=False, index=True)
-    node_id = Column(String(128), nullable=False)
-    checkpoint_owner = Column(String(128), nullable=False)
-    invocation = Column(String(512), nullable=False)
-    kind = Column(String(20), nullable=False, default="write", server_default="write")
-    payload = Column(JSON, nullable=False)
-    digest = Column(String(64), nullable=False)
-    execution = Column(Text, nullable=False)
-    status = Column(String(24), nullable=False, index=True)
-    created_at = Column(Float, nullable=False)
-    expires_at = Column(Float, nullable=False, index=True)
-    result = Column(Text, nullable=True)
-    owns_marker = Column(Integer, nullable=False, default=0)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    run_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    node_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    checkpoint_owner: Mapped[str] = mapped_column(String(128), nullable=False)
+    invocation: Mapped[str] = mapped_column(String(512), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False, default="write", server_default="write")
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    execution: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False, index=True)
+    created_at: Mapped[float] = mapped_column(Float, nullable=False)
+    expires_at: Mapped[float] = mapped_column(Float, nullable=False, index=True)
+    result: Mapped[str | None] = mapped_column(Text, nullable=True)
+    owns_marker: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
 
 
 class ApprovalRate(Base):
     __tablename__ = "approval_rate_limits"
-    tenant_id = Column(String(64), primary_key=True)
-    window = Column(Integer, nullable=False)
-    attempts = Column(Integer, nullable=False)
+    tenant_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    window: Mapped[int] = mapped_column(Integer, nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 TENANT_MODELS = [ApprovalRecord, ApprovalRate]

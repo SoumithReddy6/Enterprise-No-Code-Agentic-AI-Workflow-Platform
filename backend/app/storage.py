@@ -5,18 +5,22 @@ import json
 import os
 import time
 import uuid
+from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import TYPE_CHECKING, Any, cast
 
 from cryptography.fernet import Fernet, InvalidToken
 from sqlalchemy import (
     JSON,
     Boolean,
-    Column,
+    Connection,
+    CursorResult,
     Float,
     Index,
     Integer,
     String,
+    Table,
     Text,
     UniqueConstraint,
     and_,
@@ -28,7 +32,7 @@ from sqlalchemy import (
     update,
 )
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import DeclarativeBase, Session
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from .accounting_state import (
     CONTRACT,
@@ -40,6 +44,10 @@ from .accounting_state import (
     zero_snapshot,
 )
 
+if TYPE_CHECKING:
+    from .models import StrictModel, Workflow
+    from .registry import LLMConfig
+
 
 class Base(DeclarativeBase):
     pass
@@ -47,42 +55,42 @@ class Base(DeclarativeBase):
 
 class WorkflowRecord(Base):
     __tablename__ = "workflows"
-    id = Column(String(64), primary_key=True)
-    tenant_id = Column(String(64), nullable=False, default="local", index=True)
-    document = Column(JSON, nullable=False)
-    updated_at = Column(String(64), nullable=False)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, default="local", index=True)
+    document: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    updated_at: Mapped[str] = mapped_column(String(64), nullable=False)
 
 
 class RunRecord(Base):
     __tablename__ = "runs"
     __table_args__ = (Index("ix_runs_tenant_created_id", "tenant_id", "created_at", "id"),)
-    id = Column(String(64), primary_key=True)
-    tenant_id = Column(String(64), nullable=False, default="local", index=True)
-    data = Column(JSON, nullable=False)
-    created_at = Column(String(64), nullable=False, default=lambda: now(), index=True)
-    status = Column(String(24), nullable=False, default="queued", index=True)
-    name = Column(String(240), nullable=False, default="")
-    citation_counter = Column(Integer, nullable=False, default=0)
-    duration_seconds = Column(Float, nullable=True)
-    grounded = Column(Boolean, nullable=False, default=False)
-    abstained = Column(Boolean, nullable=False, default=False)
-    truncated = Column(Boolean, nullable=False, default=False)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, default="local", index=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[str] = mapped_column(String(64), nullable=False, default=lambda: now(), index=True)
+    status: Mapped[str] = mapped_column(String(24), nullable=False, default="queued", index=True)
+    name: Mapped[str] = mapped_column(String(240), nullable=False, default="")
+    citation_counter: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    duration_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    grounded: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    abstained: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    truncated: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     # 'confirmed', 'legacy_checkpoint_unverified' or '' when not truncated.
-    truncation_source = Column(String(40), nullable=False, default="", server_default="")
+    truncation_source: Mapped[str] = mapped_column(String(40), nullable=False, default="", server_default="")
     # Run-wide spend, reserved before every action. Kept out of data so a reservation
     # updates this small value instead of rewriting the whole document and every
     # checkpoint in it. None for runs whose accounting still lives in data.
-    accounting = Column(JSON, nullable=True)
+    accounting: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
 
 
 class RunEventRecord(Base):
     __tablename__ = "run_events"
-    run_id = Column(String(64), primary_key=True)
-    seq = Column(Integer, primary_key=True)
-    tenant_id = Column(String(64), nullable=False, index=True)
-    timestamp = Column(String(64), nullable=False)
-    type = Column(String(64), nullable=False)
-    payload = Column(JSON, nullable=False)
+    run_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    timestamp: Mapped[str] = mapped_column(String(64), nullable=False)
+    type: Mapped[str] = mapped_column(String(64), nullable=False)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
 
 
 class RunLoopItemRecord(Base):
@@ -96,24 +104,24 @@ class RunLoopItemRecord(Base):
     """
 
     __tablename__ = "run_loop_items"
-    run_id = Column(String(64), primary_key=True)
-    node_id = Column(String(64), primary_key=True)
-    item_index = Column(Integer, primary_key=True)
-    entry = Column(JSON, nullable=False)
+    run_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    node_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    item_index: Mapped[int] = mapped_column(Integer, primary_key=True)
+    entry: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
 
 
 class SchemaMigrationRecord(Base):
     __tablename__ = "schema_migrations"
-    version = Column(String(80), primary_key=True)
+    version: Mapped[str] = mapped_column(String(80), primary_key=True)
 
 
 class CredentialRecord(Base):
     __tablename__ = "credentials"
-    id = Column(String(64), primary_key=True)
-    tenant_id = Column(String(64), nullable=False, default="local", index=True)
-    name = Column(String(120), nullable=False)
-    provider = Column(String(24), nullable=False, default="openai")
-    encrypted = Column(Text, nullable=False)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, default="local", index=True)
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    provider: Mapped[str] = mapped_column(String(24), nullable=False, default="openai")
+    encrypted: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class ModelRecord(Base):
@@ -121,12 +129,12 @@ class ModelRecord(Base):
     __table_args__ = (
         UniqueConstraint("tenant_id", "provider", "model", "credential_id", name="uq_workspace_model_credential"),
     )
-    id = Column(String(64), primary_key=True)
-    tenant_id = Column(String(64), nullable=False, default="local", index=True)
-    provider = Column(String(24), nullable=False)
-    model = Column(String(100), nullable=False)
-    credential_id = Column(String(128), nullable=False, default="")
-    enabled = Column(Boolean, nullable=False, default=True)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, default="local", index=True)
+    provider: Mapped[str] = mapped_column(String(24), nullable=False)
+    model: Mapped[str] = mapped_column(String(100), nullable=False)
+    credential_id: Mapped[str] = mapped_column(String(128), nullable=False, default="")
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
 
 
 class LeaseLost(RuntimeError):
@@ -146,40 +154,40 @@ class ActionResultRecord(Base):
     """
 
     __tablename__ = "run_action_results"
-    run_id = Column(String(64), primary_key=True)
-    invocation = Column(String(300), primary_key=True)
-    result = Column(Text, nullable=False)
-    created_at = Column(String(64), nullable=False)
+    run_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    invocation: Mapped[str] = mapped_column(String(300), primary_key=True)
+    result: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[str] = mapped_column(String(64), nullable=False)
     # The digest of the request that was sent (approvals.digest of payload and connection).
     # NULL for rows from before revision 0007 and for writes with no prepared request.
-    payload_sha256 = Column(String(64), nullable=True)
+    payload_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 class JobRecord(Base):
     __tablename__ = "execution_jobs"
-    run_id = Column(String(64), primary_key=True)
-    status = Column(String(24), nullable=False, default="queued", index=True)
-    owner = Column(String(64), nullable=False, default="")
-    lease_until = Column(Float, nullable=False, default=0)
-    cancel_requested = Column(Boolean, nullable=False, default=False)
-    created = Column(Float, nullable=False, default=time.time)
+    run_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    status: Mapped[str] = mapped_column(String(24), nullable=False, default="queued", index=True)
+    owner: Mapped[str] = mapped_column(String(64), nullable=False, default="")
+    lease_until: Mapped[float] = mapped_column(Float, nullable=False, default=0)
+    cancel_requested: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created: Mapped[float] = mapped_column(Float, nullable=False, default=time.time)
 
 
-def now():
+def now() -> str:
     return datetime.now(UTC).isoformat()
 
 
-def new_id():
+def new_id() -> str:
     return uuid.uuid4().hex
 
 
 class WorkflowConflict(Exception):
-    def __init__(self, current):
+    def __init__(self, current: dict[str, Any]) -> None:
         super().__init__("This workflow changed elsewhere. Reload the server version before saving.")
         self.current = current
 
 
-def local_key(data_dir: Path):
+def local_key(data_dir: Path) -> bytes:
     env_key = os.environ.get("CREDENTIAL_ENCRYPTION_KEY")
     if env_key:
         return env_key.encode()
@@ -224,7 +232,7 @@ MAX_EVENT_BYTES = 32_768
 EVENT_FIELD_OMITTED = "[omitted: event size ceiling]"
 
 
-def publishes(event):
+def publishes(event: dict[str, Any]) -> bool:
     """Whether saving this event makes work reusable or counts usage, so needs accounting."""
     checkpoint = (
         bool(event.get("node_id"))
@@ -235,7 +243,7 @@ def publishes(event):
     return checkpoint or event.get("kind") == "loop_item" or bool(event.get("usage"))
 
 
-def observed(event):
+def observed(event: dict[str, Any]) -> dict[str, Any]:
     """The copy of an event kept for observability, with loop work bounded.
 
     Inside a loop an item's work is repeated for every item: the body, and every agent
@@ -257,15 +265,15 @@ def observed(event):
 
     if not (event.get("loop_node_id") or event.get("kind") == "loop_item"):
         return event
-    cut = []
+    cut: list[str] = []
 
-    def text_of(value):
+    def text_of(value: Any) -> str:
         return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
 
-    def size(value):
+    def size(value: Any) -> int:
         return len(json.dumps(value, ensure_ascii=False, default=str).encode("utf-8"))
 
-    def bound(value, path):
+    def bound(value: Any, path: str) -> Any:
         if isinstance(value, dict):
             shortened = {key: bound(item, f"{path}.{key}") for key, item in value.items()}
             if len(text_of(shortened)) <= 4 * PREVIEW_CHARS:
@@ -278,7 +286,7 @@ def observed(event):
         cut.append(path)
         return text[:PREVIEW_CHARS]
 
-    def bound_contents(value, path, depth=0):
+    def bound_contents(value: Any, path: str, depth: int = 0) -> Any:
         # Shorten what is inside without changing what kind of value it is.
         if isinstance(value, dict):
             items = list(value.items())
@@ -296,7 +304,7 @@ def observed(event):
             return value[:PREVIEW_CHARS]
         return value
 
-    stored = {}
+    stored: dict[str, Any] = {}
     for key, value in event.items():
         if key in IDENTITY_EVENT_FIELDS:
             stored[key] = value
@@ -310,9 +318,9 @@ def observed(event):
         if len(cut) > MAX_PREVIEW_PATHS:
             stored["preview_omitted"] = len(cut) - MAX_PREVIEW_PATHS
     if size(stored) > MAX_EVENT_BYTES:
-        omitted = []
+        omitted: list[str] = []
 
-        def fits():
+        def fits() -> bool:
             return size({**stored, "omitted_fields": omitted}) <= MAX_EVENT_BYTES
 
         ordinary = sorted(
@@ -353,7 +361,7 @@ def observed(event):
 LOOP_RESULTS_STORE = "run_loop_items"
 
 
-def results_digest(results):
+def results_digest(results: Any) -> str:
     """A canonical hash of loop results, so a compact checkpoint can prove its rows."""
     import hashlib
 
@@ -363,7 +371,7 @@ def results_digest(results):
 
 
 class Store:
-    def __init__(self, database_url, encryption_key, auto_upgrade=True):
+    def __init__(self, database_url: str, encryption_key: bytes | str, auto_upgrade: bool = True) -> None:
         self.engine = create_engine(
             database_url,
             connect_args={"check_same_thread": False, "timeout": 30} if database_url.startswith("sqlite") else {},
@@ -424,7 +432,7 @@ class Store:
         )
 
     @staticmethod
-    def _legacy_columns(conn):
+    def _legacy_columns(conn: Connection) -> None:
         """Bring a pre-Alembic database up to the baseline shape so it can be adopted.
 
         This was the old startup migration. It runs once, only when no alembic_version
@@ -472,7 +480,7 @@ class Store:
                     index.create(conn)
 
     @staticmethod
-    def _migrate_run_events(conn):
+    def _migrate_run_events(conn: Connection) -> None:
         version = "20260919_run_event_rows"
         if conn.scalar(select(SchemaMigrationRecord.version).where(SchemaMigrationRecord.version == version)):
             return
@@ -513,7 +521,7 @@ class Store:
                 if existing and dict(existing) != values:
                     raise ValueError("Run event migration conflicts with existing event " + row["id"])
                 if not existing:
-                    conn.execute(RunEventRecord.__table__.insert().values(**values))
+                    conn.execute(cast(Table, RunEventRecord.__table__).insert().values(**values))
             conn.execute(
                 update(RunRecord)
                 .where(RunRecord.id == row["id"])
@@ -525,14 +533,20 @@ class Store:
                     citation_counter=citation_counter,
                 )
             )
-        conn.execute(SchemaMigrationRecord.__table__.insert().values(version=version))
+        conn.execute(cast(Table, SchemaMigrationRecord.__table__).insert().values(version=version))
 
-    def worker_seen(self, identifier):
+    def worker_seen(self, identifier: str) -> None:
         from .readiness import worker_seen
 
         worker_seen(self, identifier)
 
-    def save_workflow(self, document, id=None, tenant_id="local", expected_updated_at=None):
+    def save_workflow(
+        self,
+        document: dict[str, Any],
+        id: str | None = None,
+        tenant_id: str = "local",
+        expected_updated_at: str | None = None,
+    ) -> dict[str, Any]:
         with Session(self.engine) as s:
             if id:
                 stamp = now()
@@ -541,14 +555,17 @@ class Store:
                         stamp = (datetime.fromisoformat(expected_updated_at) + timedelta(microseconds=1)).isoformat()
                     except (ValueError, OverflowError):
                         pass  # An invalid token cannot match a stored timestamp.
-                result = s.execute(
-                    update(WorkflowRecord)
-                    .where(
-                        WorkflowRecord.id == id,
-                        WorkflowRecord.tenant_id == tenant_id,
-                        WorkflowRecord.updated_at == expected_updated_at,
-                    )
-                    .values(document=document, updated_at=stamp)
+                result = cast(
+                    CursorResult[Any],
+                    s.execute(
+                        update(WorkflowRecord)
+                        .where(
+                            WorkflowRecord.id == id,
+                            WorkflowRecord.tenant_id == tenant_id,
+                            WorkflowRecord.updated_at == expected_updated_at,
+                        )
+                        .values(document=document, updated_at=stamp)
+                    ),
                 )
                 if result.rowcount != 1:
                     s.rollback()
@@ -562,7 +579,7 @@ class Store:
             s.commit()
             return {"id": row.id, "workflow": row.document, "updated_at": row.updated_at}
 
-    def workflows(self, tenant_id="local"):
+    def workflows(self, tenant_id: str = "local") -> list[dict[str, Any]]:
         with Session(self.engine) as s:
             return [
                 {"id": r.id, "name": r.document["name"], "updated_at": r.updated_at}
@@ -573,14 +590,14 @@ class Store:
                 )
             ]
 
-    def workflow(self, id, tenant_id="local"):
+    def workflow(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
             row = s.get(WorkflowRecord, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
             return {"id": row.id, "workflow": row.document, "updated_at": row.updated_at}
 
-    def credential(self, name, secret, tenant_id="local", provider="openai"):
+    def credential(self, name: str, secret: str, tenant_id: str = "local", provider: str = "openai") -> dict[str, Any]:
         with Session(self.engine) as s:
             row = CredentialRecord(
                 id=new_id(),
@@ -593,7 +610,7 @@ class Store:
             s.commit()
             return {"id": row.id, "name": row.name, "provider": row.provider}
 
-    def credentials(self, tenant_id="local"):
+    def credentials(self, tenant_id: str = "local") -> list[dict[str, Any]]:
         with Session(self.engine) as s:
             return [
                 {"id": r.id, "name": r.name, "provider": r.provider}
@@ -601,10 +618,10 @@ class Store:
             ]
 
     @staticmethod
-    def model_public(row):
+    def model_public(row: ModelRecord) -> dict[str, Any]:
         return {key: getattr(row, key) for key in ("id", "provider", "model", "credential_id", "enabled")}
 
-    def models(self, tenant_id="local"):
+    def models(self, tenant_id: str = "local") -> list[dict[str, Any]]:
         with Session(self.engine) as s:
             return [
                 self.model_public(row)
@@ -612,7 +629,7 @@ class Store:
             ]
 
     @staticmethod
-    def check_model_credential(s, provider, credential_id, tenant_id):
+    def check_model_credential(s: Session, provider: str, credential_id: str, tenant_id: str) -> None:
         if provider == "ollama":
             if credential_id:
                 raise ValueError("Ollama does not use an API credential.")
@@ -621,7 +638,9 @@ class Store:
         if not row or row.tenant_id != tenant_id or row.provider != provider:
             raise ValueError("Choose a credential belonging to this workspace and provider.")
 
-    def allow_model(self, provider, model, credential_id="", tenant_id="local"):
+    def allow_model(
+        self, provider: str, model: str, credential_id: str = "", tenant_id: str = "local"
+    ) -> dict[str, Any]:
         with Session(self.engine) as s:
             self.check_model_credential(s, provider, credential_id, tenant_id)
             row = s.scalar(
@@ -657,7 +676,7 @@ class Store:
                 s.commit()
             return self.model_public(row)
 
-    def set_model_enabled(self, id, enabled, tenant_id="local"):
+    def set_model_enabled(self, id: str, enabled: bool, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
             row = s.get(ModelRecord, id)
             if not row or row.tenant_id != tenant_id:
@@ -668,7 +687,7 @@ class Store:
             s.commit()
             return self.model_public(row)
 
-    def authorize_model(self, config, tenant_id="local"):
+    def authorize_model(self, config: "LLMConfig", tenant_id: str = "local") -> None:
         if config.provider == "demo":
             return
         with Session(self.engine) as s:
@@ -687,8 +706,7 @@ class Store:
                 )
             self.check_model_credential(s, config.provider, config.credential_id, tenant_id)
 
-    def model_errors(self, workflow, tenant_id="local"):
-
+    def model_errors(self, workflow: "Workflow", tenant_id: str = "local") -> list[str]:
         errors = []
         for node in workflow.nodes:
             if node.type not in ("llm", "grounded_answer", "agent", "query", "request_router", "request_reader"):
@@ -696,7 +714,9 @@ class Store:
             try:
                 from .registry import REGISTRY
 
-                config = REGISTRY[node.type].config_model.model_validate(node.config)
+                # NodeDefinition's field named `type` hides the builtin in its annotations.
+                config_model: type[StrictModel] = REGISTRY[node.type].config_model
+                config = cast("LLMConfig", config_model.model_validate(node.config))
             except ValueError:
                 continue  # Graph validation reports malformed configuration.
             try:
@@ -705,16 +725,18 @@ class Store:
                 errors.append(f"{node.id}: {exc}")
         return errors
 
-    def run_tenant(self, id, owner):
+    def run_tenant(self, id: str, owner: str) -> str:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 raise ValueError("Execution lease is no longer owned by this worker.")
-            return s.get(RunRecord, id).tenant_id
+            row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
+            return row.tenant_id
 
-    def authorize_run_model(self, id, owner, config):
+    def authorize_run_model(self, id: str, owner: str, config: "LLMConfig") -> None:
         self.authorize_model(config, self.run_tenant(id, owner))
 
-    def resolve_credential(self, id, tenant_id="local"):
+    def resolve_credential(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:
             row = s.get(CredentialRecord, id)
             if not row or row.tenant_id != tenant_id:
@@ -724,7 +746,7 @@ class Store:
             except InvalidToken:
                 raise ValueError("Credential cannot be decrypted. Restore the original encryption key.") from None
 
-    def resolve_run_credential(self, id, owner, credential_id):
+    def resolve_run_credential(self, id: str, owner: str, credential_id: str) -> str:
         with Session(self.engine) as session:
             if not self._fence(session, id, owner):
                 raise ValueError("Execution lease is no longer owned by this worker.")
@@ -742,7 +764,14 @@ class Store:
             except InvalidToken:
                 raise ValueError("Credential cannot be decrypted. Restore the original encryption key.") from None
 
-    def create_run(self, workflow, message, tenant_id="local", request_id=None, approval_required=False):
+    def create_run(
+        self,
+        workflow: dict[str, Any],
+        message: str,
+        tenant_id: str = "local",
+        request_id: str | None = None,
+        approval_required: bool = False,
+    ) -> dict[str, Any]:
         # The accounting contract and its explicit zero baseline are created together: the
         # only place a trusted zero is ever introduced. Older runs have neither.
         data = {
@@ -775,7 +804,7 @@ class Store:
         return {**data, "events": []}
 
     @staticmethod
-    def _events(s, id, tenant_id, after=-1, limit=None):
+    def _events(s: Session, id: str, tenant_id: str, after: int = -1, limit: int | None = None) -> list[dict[str, Any]]:
         query = (
             select(RunEventRecord)
             .where(RunEventRecord.run_id == id, RunEventRecord.tenant_id == tenant_id, RunEventRecord.seq > after)
@@ -785,7 +814,7 @@ class Store:
             query = query.limit(limit)
         return [{**r.payload, "seq": r.seq, "timestamp": r.timestamp} for r in s.scalars(query)]
 
-    def run(self, id, tenant_id="local"):
+    def run(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
             row = s.get(RunRecord, id)
             if not row or row.tenant_id != tenant_id:
@@ -799,24 +828,25 @@ class Store:
                 **({"approvals": approvals} if approvals else {}),
             }
 
-    def run_status(self, id, tenant_id="local"):
+    def run_status(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:
             status = s.scalar(select(RunRecord.status).where(RunRecord.id == id, RunRecord.tenant_id == tenant_id))
             if status is None:
                 raise KeyError(id)
             return status
 
-    def run_events(self, id, tenant_id="local", after=-1, limit=200):
+    def run_events(self, id: str, tenant_id: str = "local", after: int = -1, limit: int = 200) -> list[dict[str, Any]]:
         if type(after) is not int or after < -1 or type(limit) is not int or not 1 <= limit <= 1000:
             raise ValueError("Invalid event cursor or limit")
         self.run_status(id, tenant_id)
         with Session(self.engine) as s:
             return self._events(s, id, tenant_id, after, limit)
 
-    def runs(self, tenant_id="local"):
-        return self.runs_page(tenant_id)["items"]
+    def runs(self, tenant_id: str = "local") -> list[dict[str, Any]]:
+        items: list[dict[str, Any]] = self.runs_page(tenant_id)["items"]
+        return items
 
-    def runs_page(self, tenant_id="local", cursor=None, limit=100):
+    def runs_page(self, tenant_id: str = "local", cursor: str | None = None, limit: int = 100) -> dict[str, Any]:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("History page size must be 1–100")
         query = select(
@@ -871,7 +901,7 @@ class Store:
         return {"items": items, "next_cursor": next_cursor}
 
     @staticmethod
-    def _event(s, row, event):
+    def _event(s: Session, row: RunRecord, event: dict[str, Any]) -> None:
         from .operator_metrics import GuardDecisionRecord
 
         decision = (
@@ -917,7 +947,7 @@ class Store:
             s.add(RunAdmissionRecord(run_id=row.id, seq=0 if last is None else last + 1, **admission))
 
     @staticmethod
-    def _compact_loop(s, row, node_id, outputs):
+    def _compact_loop(s: Session, row: RunRecord, node_id: str, outputs: dict[str, Any]) -> dict[str, Any]:
         """A loop checkpoint that references its item rows instead of embedding results.
 
         Compacted only when the rows provably hold the results: indexed 0..n-1 and equal
@@ -950,7 +980,7 @@ class Store:
         }
 
     @staticmethod
-    def _hydrate_loop(node_id, outputs, rows):
+    def _hydrate_loop(node_id: str, outputs: dict[str, Any], rows: dict[tuple[str, int], Any]) -> dict[str, Any]:
         """The public checkpoint shape of a compact loop checkpoint, or a visible failure.
 
         Missing or altered rows never become an empty successful loop: the results are
@@ -964,7 +994,7 @@ class Store:
         if not (isinstance(marker, dict) and marker.get("stored_in") == LOOP_RESULTS_STORE):
             return outputs
 
-        def unavailable(reason):
+        def unavailable(reason: str) -> dict[str, Any]:
             return {
                 **outputs,
                 "results": {**marker, "unavailable": f"Loop {node_id} cannot be restored: {reason}. Start a new run."},
@@ -990,7 +1020,7 @@ class Store:
         return {**outputs, "results": entries}
 
     @staticmethod
-    def _settle_token_limit(row):
+    def _settle_token_limit(row: RunRecord) -> None:
         """Replace the run's token_limit record with one for its durable spend now.
 
         Called by every terminal writer (finish_run, request_cancel, approvals._close) inside
@@ -1013,7 +1043,7 @@ class Store:
         row.data = {**data, **({"token_limit": record} if record else {})}
 
     @staticmethod
-    def _accounting(row):
+    def _accounting(row: RunRecord) -> Any:
         """Run-wide spend: the column, or the document copy for runs from before it.
 
         A run under the accounting contract has only the column: a missing column stays
@@ -1024,7 +1054,7 @@ class Store:
         return row.accounting if row.accounting is not None else row.data.get("accounting")
 
     @staticmethod
-    def _set_accounting(row, snapshot):
+    def _set_accounting(row: RunRecord, snapshot: object) -> None:
         """The one checked accounting assignment, under the caller's fence. Never commits.
 
         No writer may lower tokens_spent: a delayed or stale snapshot is refused, not
@@ -1046,7 +1076,7 @@ class Store:
             row.accounting = incoming
 
     @staticmethod
-    def _document(s, row):
+    def _document(s: Session, row: RunRecord) -> dict[str, Any]:
         """The run document with state kept outside it merged back in.
 
         Loop progress: legacy progress lives in the document, new progress in
@@ -1058,7 +1088,7 @@ class Store:
         """
         document = dict(row.data)
         progress = {node: dict(entries) for node, entries in row.data.get("loop_progress", {}).items()}
-        rows = {}
+        rows: dict[tuple[str, int], Any] = {}
         for item in s.scalars(select(RunLoopItemRecord).where(RunLoopItemRecord.run_id == row.id)):
             progress.setdefault(item.node_id, {})[str(item.item_index)] = item.entry
             rows[(item.node_id, item.item_index)] = item.entry
@@ -1078,7 +1108,7 @@ class Store:
             document["accounting"] = accounting
         return document
 
-    def claim_next(self, owner, lease_seconds=30):
+    def claim_next(self, owner: str, lease_seconds: float = 30) -> dict[str, Any] | None:
         timestamp = time.time()
         eligible = or_(
             JobRecord.status == "queued", and_(JobRecord.status == "running", JobRecord.lease_until < timestamp)
@@ -1087,15 +1117,20 @@ class Store:
             candidates = s.scalars(select(JobRecord.run_id).where(eligible).order_by(JobRecord.created).limit(20)).all()
             for id in candidates:
                 previous = s.get(JobRecord, id)
+                assert previous is not None  # selected in this transaction
                 expired = previous.status == "running"
-                changed = s.execute(
-                    update(JobRecord)
-                    .where(JobRecord.run_id == id, eligible)
-                    .values(status="running", owner=owner, lease_until=timestamp + lease_seconds)
+                changed = cast(
+                    CursorResult[Any],
+                    s.execute(
+                        update(JobRecord)
+                        .where(JobRecord.run_id == id, eligible)
+                        .values(status="running", owner=owner, lease_until=timestamp + lease_seconds)
+                    ),
                 )
                 if not changed.rowcount:
                     continue
                 row = s.get(RunRecord, id)
+                assert row is not None  # every job has its run
                 row.data = {**row.data, "status": "running"}
                 row.status = "running"
                 self._event(s, row, {"kind": "run", "status": "running", "worker": owner})
@@ -1119,35 +1154,41 @@ class Store:
                 return {**self._document(s, row), "tenant_id": row.tenant_id, "citation_counter": row.citation_counter}
         return None
 
-    def _fence(self, s, id, owner):
+    def _fence(self, s: Session, id: str, owner: str) -> bool:
         # This UPDATE locks the job row and checks lease ownership in the same transaction.
-        result = s.execute(
-            update(JobRecord)
-            .where(
-                JobRecord.run_id == id,
-                JobRecord.owner == owner,
-                JobRecord.status == "running",
-                JobRecord.lease_until > time.time(),
-            )
-            .values(owner=owner)
+        result = cast(
+            CursorResult[Any],
+            s.execute(
+                update(JobRecord)
+                .where(
+                    JobRecord.run_id == id,
+                    JobRecord.owner == owner,
+                    JobRecord.status == "running",
+                    JobRecord.lease_until > time.time(),
+                )
+                .values(owner=owner)
+            ),
         )
         return bool(result.rowcount)
 
-    def heartbeat(self, id, owner, lease_seconds=30):
+    def heartbeat(self, id: str, owner: str, lease_seconds: float = 30) -> bool:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 return False
             job = s.get(JobRecord, id)
+            assert job is not None  # the fence found it
             job.lease_until = time.time() + lease_seconds
             s.commit()
             return True
 
-    def cancel_requested(self, id, owner):
+    def cancel_requested(self, id: str, owner: str) -> bool:
         with Session(self.engine) as s:
             job = s.get(JobRecord, id)
             return not job or job.owner != owner or job.status != "running" or job.cancel_requested
 
-    def worker_event(self, id, owner, event, *, accounting=None):
+    def worker_event(
+        self, id: str, owner: str, event: dict[str, Any], *, accounting: Mapping[str, Any] | None = None
+    ) -> bool:
         """Save one event and the state it publishes, with its accounting, in one transaction.
 
         A checkpoint, loop item or reported usage is reusable or counted work, so on a run
@@ -1158,6 +1199,7 @@ class Store:
             if not self._fence(s, id, owner):
                 return False
             row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
             data = row.data
             if accounting is not None:
                 self._set_accounting(row, accounting)
@@ -1220,11 +1262,12 @@ class Store:
             s.commit()
             return True
 
-    def record_vector_dependencies(self, id, owner, node_id, sources):
+    def record_vector_dependencies(self, id: str, owner: str, node_id: str, sources: list[dict[str, Any]]) -> None:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 raise ValueError("Execution lease is no longer owned.")
             row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
             dependencies = dict(row.data.get("vector_dependencies", {}))
             merged = {source["id"]: source for source in dependencies.get(node_id, [])}
             merged.update({source["id"]: source for source in sources})
@@ -1234,15 +1277,17 @@ class Store:
             row.data = {**row.data, "vector_dependencies": dependencies}
             s.commit()
 
-    def finish_run(self, id, owner, status, **updates):
+    def finish_run(self, id: str, owner: str, status: str, **updates: Any) -> bool:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 return False
             job = s.get(JobRecord, id)
+            assert job is not None  # the fence found it
             if job.cancel_requested:
                 status = "cancelled"
                 updates.pop("output", None)
             row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
             row.data = {**row.data, **updates, "status": status, "finished_at": now()}
             row.status = status
             Store._settle_token_limit(row)
@@ -1256,12 +1301,13 @@ class Store:
             s.commit()
             return True
 
-    def release(self, id, owner):
+    def release(self, id: str, owner: str) -> None:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 return
             job = s.get(JobRecord, id)
             row = s.get(RunRecord, id)
+            assert job is not None and row is not None  # the fence found the job, and it has its run
             job.status = "queued"
             job.lease_until = 0
             job.owner = ""
@@ -1269,7 +1315,7 @@ class Store:
             row.status = "queued"
             s.commit()
 
-    def request_cancel(self, id, tenant_id="local"):
+    def request_cancel(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:
             # Lock job first, same lock order as workers.
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
@@ -1278,15 +1324,19 @@ class Store:
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
             if not job or job.status not in ("queued", "running", "awaiting_approval"):
-                return row.data["status"]
+                status: str = row.data["status"]
+                return status
             job.cancel_requested = True
             if job.status in ("queued", "awaiting_approval"):
                 from .approvals import ApprovalRecord
 
-                changed = s.execute(
-                    update(ApprovalRecord)
-                    .where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(("pending", "approved")))
-                    .values(status="cancelled")
+                changed = cast(
+                    CursorResult[Any],
+                    s.execute(
+                        update(ApprovalRecord)
+                        .where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(("pending", "approved")))
+                        .values(status="cancelled")
+                    ),
                 )
                 if changed.rowcount:
                     row.data = {**row.data, "approval_terminal": True}
@@ -1300,9 +1350,10 @@ class Store:
                     setattr(row, key, value)
                 self._event(s, row, {"kind": "run", "status": "cancelled"})
             s.commit()
-            return row.data["status"]
+            final: str = row.data["status"]
+            return final
 
-    def reserve_accounting(self, id, owner, snapshot):
+    def reserve_accounting(self, id: str, owner: str, snapshot: Mapping[str, Any] | None) -> bool:
         """Durably reserve spend before an external call. Raises if it cannot.
 
         Unlike record_accounting this never degrades silently: a reservation that quietly
@@ -1311,11 +1362,13 @@ class Store:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 raise LeaseLost("Execution lease is no longer owned; the action was not started.")
-            self._set_accounting(s.get(RunRecord, id), snapshot)
+            row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
+            self._set_accounting(row, snapshot)
             s.commit()
             return True
 
-    def record_accounting(self, id, owner, snapshot):
+    def record_accounting(self, id: str, owner: str, snapshot: Mapping[str, Any] | None) -> bool:
         """Persist run-wide spend so a resumed run continues from it.
 
         Budgets and token totals are run-wide, so an interrupted run that came back with
@@ -1326,30 +1379,41 @@ class Store:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 return False
-            self._set_accounting(s.get(RunRecord, id), snapshot)
+            row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
+            self._set_accounting(row, snapshot)
             s.commit()
             return True
 
-    def mark_write(self, id, owner, node_id):
+    def mark_write(self, id: str, owner: str, node_id: str) -> None:
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 raise ValueError("Execution lease is no longer owned.")
             row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
             row.data = {**row.data, "write_nodes": list(set(row.data.get("write_nodes", [])) | {node_id})}
             s.commit()
 
-    def completed_action(self, id, identifier):
+    def completed_action(self, id: str, identifier: str) -> str | None:
         """The stored result of an external write that already ran, or None."""
         found = self.completed_write(id, identifier)
         return found[0] if found else None
 
-    def completed_write(self, id, identifier):
+    def completed_write(self, id: str, identifier: str) -> tuple[str, str | None] | None:
         """(result, request digest or None) of an external write that already ran, or None."""
         with Session(self.engine) as s:
             row = s.get(ActionResultRecord, (id, identifier))
             return (row.result, row.payload_sha256) if row else None
 
-    def settle_write(self, id, owner, identifier, result, frames=None, payload_sha256=None):
+    def settle_write(
+        self,
+        id: str,
+        owner: str,
+        identifier: str,
+        result: str,
+        frames: dict[str, Any] | None = None,
+        payload_sha256: str | None = None,
+    ) -> None:
         """Record a completed external write and clear its marker in one transaction.
 
         mark_write records intent; this records the resolved outcome, so a finished write
@@ -1364,6 +1428,7 @@ class Store:
             if not self._fence(s, id, owner):
                 raise ValueError("Execution lease is no longer owned.")
             row = s.get(RunRecord, id)
+            assert row is not None  # the fenced job has its run
             if s.get(ActionResultRecord, (id, identifier)) is None:
                 s.add(
                     ActionResultRecord(
@@ -1382,7 +1447,7 @@ class Store:
             s.commit()
 
     @staticmethod
-    def _write_settled(data, identifier):
+    def _write_settled(data: dict[str, Any], identifier: str) -> bool:
         """A write is settled when its owner produced a durable result.
 
         For a plain node that is its checkpoint. For a loop item ('<node>:<index>') it is
@@ -1397,13 +1462,13 @@ class Store:
         return index in data.get("loop_progress", {}).get(node, {})
 
     @staticmethod
-    def check_resume_writes(data):
+    def check_resume_writes(data: dict[str, Any]) -> None:
         if any(not Store._write_settled(data, id) for id in data.get("write_nodes", [])):
             raise ValueError(
                 "This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming."
             )
 
-    def resume_run(self, id, tenant_id="local"):
+    def resume_run(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
             job = s.get(JobRecord, id)
