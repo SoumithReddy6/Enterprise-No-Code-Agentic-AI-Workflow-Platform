@@ -1,7 +1,9 @@
 """Retrieval options and knowledge-base settings shared by the gateway, services and nodes."""
 
 from typing import Literal
+
 from pydantic import Field, field_validator
+
 from ..models import StrictModel
 
 

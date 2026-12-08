@@ -4,6 +4,7 @@ import hmac
 import json
 import os
 from pathlib import Path
+
 import httpx
 from cryptography.fernet import Fernet
 from fastapi import FastAPI, Request

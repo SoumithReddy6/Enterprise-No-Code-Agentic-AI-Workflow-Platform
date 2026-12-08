@@ -4,17 +4,18 @@ import asyncio
 import base64
 import json
 import logging
-from ..observability import journal, request_id, tenant_id
 import os
-from pathlib import Path
 import re
 import signal
 import sys
 import tempfile
 import uuid
-from .rpc import Client
+from pathlib import Path
+
+from ..observability import journal, request_id, tenant_id
 from .embedding import Embeddings
-from .section_chunking import section_chunks, contextual_text
+from .rpc import Client
+from .section_chunking import contextual_text, section_chunks
 
 log = logging.getLogger("relay.knowledge.ingestion")
 

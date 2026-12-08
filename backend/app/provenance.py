@@ -21,9 +21,9 @@ says. See docs/superpowers/plans/2026-10-08-decision-provenance.md for the rule 
 labels serve and its limits.
 """
 
+import hashlib
 import json
 import re
-import hashlib
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
@@ -727,7 +727,7 @@ def _static_rule(nodes, node, port, field, label):
             STATIC_RUNTIME if port == "text" and field and node.type == "agent" and structured(node) else STATIC_GUESSED
         )
     if node.type == "calculate":
-        from .calculate import CalculationError, parse, dependencies
+        from .calculate import CalculationError, dependencies, parse
 
         try:
             used, conditional = dependencies(parse((node.config or {}).get("expression", "")))
@@ -772,7 +772,7 @@ def decision_warnings(workflow):
             elif static_label(nodes, ref, field) == STATIC_RUNTIME:
                 source = nodes.get(ref.partition(".")[0])
                 if source and source.type == "calculate":
-                    from .calculate import CalculationError, parse, dependencies
+                    from .calculate import CalculationError, dependencies, parse
 
                     try:
                         used, _ = dependencies(parse(source.config.get("expression", "")))

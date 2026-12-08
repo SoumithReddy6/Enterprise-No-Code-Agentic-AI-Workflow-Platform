@@ -1,6 +1,6 @@
 """Search-owned tables; deliberately independent of management and legacy Base."""
 
-from sqlalchemy import Column, String, Integer, Float, Text, JSON, LargeBinary, Index, Boolean
+from sqlalchemy import JSON, Boolean, Column, Float, Index, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import declarative_base
 
 SQLBase = declarative_base()

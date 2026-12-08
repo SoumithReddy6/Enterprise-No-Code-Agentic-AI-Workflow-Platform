@@ -1,6 +1,7 @@
 """Workspace-scoped encrypted connection management."""
 
 from fastapi import Depends, HTTPException
+
 from .tool_service import ConnectionConfig
 
 

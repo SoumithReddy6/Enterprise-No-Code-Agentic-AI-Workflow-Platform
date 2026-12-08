@@ -5,16 +5,15 @@ Call with_retries explicitly around a chat coroutine if retries are desired.
 """
 
 import asyncio
-from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
 import math
 import os
 import random
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 import httpx
 
 from .observability import journal
-
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504, 529}
 MAX_RETRY_DELAY = 30.0

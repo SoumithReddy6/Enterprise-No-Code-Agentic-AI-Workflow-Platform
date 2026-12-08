@@ -2,8 +2,10 @@
 
 import asyncio
 import time
-from sqlalchemy import Column, String, Float, select, text, func, delete
+
+from sqlalchemy import Column, Float, String, delete, func, select, text
 from sqlalchemy.orm import Session
+
 from .storage import Base, JobRecord
 
 PROBE_SECONDS = 3.0  # Tolerate brief database latency; still fail the first unhealthy probe.

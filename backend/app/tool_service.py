@@ -11,10 +11,12 @@ import ssl
 from email.message import EmailMessage
 from typing import Literal
 from urllib.parse import quote, urlsplit
+
 import httpx
 from pydantic import Field
 from sqlalchemy import Column, String, Text, select
 from sqlalchemy.orm import Session
+
 from .models import StrictModel
 from .storage import Base, new_id
 

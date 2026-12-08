@@ -1,15 +1,16 @@
 """Named knowledge-base retrieval and generation over canonical evidence."""
 
-from .evidence_registry import allocate_labels
 import json
+
 from .agent_runtime import (
+    GROUNDED_INSTRUCTIONS,
     evidence_envelope,
-    remember_evidence,
     finalize_grounded_answer,
     immediate_abstention,
-    GROUNDED_INSTRUCTIONS,
+    remember_evidence,
     render_evidence,
 )
+from .evidence_registry import allocate_labels
 
 RETRIEVAL_KEYS = ("mode", "top_k", "candidate_k", "score_threshold", "rrf_k", "vector_weight", "filter", "reranker")
 

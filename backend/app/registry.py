@@ -1,14 +1,17 @@
 """Reusable node contracts and execution handlers. No business workflows live here."""
 
-from dataclasses import dataclass, field
-from typing import Awaitable, Callable, Literal
 import asyncio
 import json
 import string
+from dataclasses import dataclass, field
+from typing import Awaitable, Callable, Literal
+
 from pydantic import Field, model_validator
-from .models import StrictModel
-from .conditions import ConditionConfig, evaluate as evaluate_condition
+
 from .calculate import CalculateConfig, calculate_node
+from .conditions import ConditionConfig
+from .conditions import evaluate as evaluate_condition
+from .models import StrictModel
 
 
 class EmptyConfig(StrictModel):
@@ -276,8 +279,8 @@ async def call_model(ctx, config, call):
     """One provider call through the retry policy. The call is counted once, whatever its retries,
     with the status its HTTP attempts prove (see account_usage). A rejected answer was still
     paid for. A failure before any request was dispatched adds nothing."""
-    from .providers import CallUsage, with_retries
     from .accounting_state import ensure_accounting_ready
+    from .providers import CallUsage, with_retries
 
     # Repair, planning and query generation all reach the provider here, so known spend is
     # durable, and the run's past usage verifiable, before any of them sends a request.
@@ -306,7 +309,9 @@ async def llm_node(inputs, config, ctx):
     if config.provider == "demo":
         await asyncio.sleep(0.15)
         return {"text": f"[Demo · no model called]\n\nReceived prompt:\n{inputs['prompt']}", "provider": "demo"}
-    from .token_budget import TokenBudgetExhausted, exhausted as tokens_exhausted, reason as token_reason
+    from .token_budget import TokenBudgetExhausted
+    from .token_budget import exhausted as tokens_exhausted
+    from .token_budget import reason as token_reason
 
     # A plain model node has no partial-answer contract; refuse before spending more.
     if tokens_exhausted(ctx.run):
@@ -586,7 +591,7 @@ class QueryConfig(LLMConfig, SearchConfig):
     pass
 
 
-from .platform_nodes import retrieve_node, query_node
+from .platform_nodes import query_node, retrieve_node
 
 register(
     NodeDefinition(
@@ -631,8 +636,8 @@ register(
     )
 )
 
-from .request_router import request_router_node
 from .request_contracts import RequestRouterConfig
+from .request_router import request_router_node
 
 register(
     NodeDefinition(
@@ -649,8 +654,8 @@ register(
     )
 )
 
-from .request_safety import verify_extraction_node
 from .request_contracts import ExtractionCheckConfig
+from .request_safety import verify_extraction_node
 
 register(
     NodeDefinition(
@@ -667,7 +672,8 @@ register(
     )
 )
 
-from .switch import SwitchConfig, routes as switch_routes, switch_node
+from .switch import SwitchConfig, switch_node
+from .switch import routes as switch_routes
 
 register(
     NodeDefinition(
@@ -683,8 +689,8 @@ register(
     )
 )
 
-from .request_safety import request_reader_node
 from .request_reader import RequestReaderConfig
+from .request_safety import request_reader_node
 
 register(
     NodeDefinition(

@@ -9,13 +9,13 @@ from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import Column, Integer, String, delete, select, update, text
+from sqlalchemy import Column, Integer, String, delete, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .auth_security import clear_success, client_address, reserve_login, security_transaction
 from .observability import journal
-from .auth_security import reserve_login, clear_success, client_address, security_transaction
-from .storage import Base, ModelRecord, CredentialRecord, RunRecord, RunEventRecord, WorkflowRecord, new_id
+from .storage import Base, CredentialRecord, ModelRecord, RunEventRecord, RunRecord, WorkflowRecord, new_id
 
 COOKIE_NAME = "relay_session"
 SESSION_SECONDS = 7 * 24 * 60 * 60
@@ -232,9 +232,9 @@ def install_auth(app, store, enabled=True):
                 if first:
                     session.add(BootstrapRecord(id=1, tenant_id=account.tenant_id))
                     session.flush()
-                    from .tool_service import TENANT_MODELS as TOOL_MODELS
                     from .agent_memory import TENANT_MODELS as MEMORY_MODELS
                     from .approvals import TENANT_MODELS as APPROVAL_MODELS
+                    from .tool_service import TENANT_MODELS as TOOL_MODELS
 
                     for model in (
                         WorkflowRecord,

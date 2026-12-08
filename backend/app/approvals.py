@@ -5,11 +5,13 @@ import hmac
 import json
 import os
 import time
-from sqlalchemy import Column, String, Text, JSON, Float, Integer, UniqueConstraint, CheckConstraint, select, update
+
+from sqlalchemy import JSON, CheckConstraint, Column, Float, Integer, String, Text, UniqueConstraint, select, update
 from sqlalchemy.orm import Session
-from .storage import Base, RunRecord, JobRecord, new_id, now
-from .accounting_state import AccountingUnavailable, PAUSE, checked_snapshot
+
+from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
 from .observability import journal
+from .storage import Base, JobRecord, RunRecord, new_id, now
 
 
 class ApprovalPause(Exception):
@@ -259,12 +261,13 @@ def expire_pending(store, run_id=None):
 
 
 def _rate_limit(store, tenant):
-    from .auth_security import security_transaction
     from fastapi import HTTPException
 
+    from .auth_security import security_transaction
+
     window = int(time.time() // 60)
-    from sqlalchemy.dialects.sqlite import insert as sqlite_insert
     from sqlalchemy.dialects.postgresql import insert as pg_insert
+    from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
     insert = pg_insert if store.engine.dialect.name == "postgresql" else sqlite_insert
     with security_transaction(store.engine) as s:

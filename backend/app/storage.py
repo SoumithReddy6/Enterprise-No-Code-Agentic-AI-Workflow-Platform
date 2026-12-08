@@ -1,38 +1,40 @@
 """Tenant-scoped relational storage and a leased, fenced execution queue."""
 
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
-import os
 import base64
 import json
+import os
 import time
 import uuid
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
 from cryptography.fernet import Fernet, InvalidToken
 from sqlalchemy import (
-    create_engine,
+    JSON,
+    Boolean,
     Column,
+    Float,
+    Index,
+    Integer,
     String,
     Text,
-    JSON,
-    Float,
-    Boolean,
-    select,
-    update,
-    or_,
-    and_,
-    inspect,
-    text,
     UniqueConstraint,
-    Integer,
-    Index,
+    and_,
+    create_engine,
+    inspect,
+    or_,
+    select,
+    text,
+    update,
 )
-from sqlalchemy.orm import DeclarativeBase, Session
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import DeclarativeBase, Session
+
 from .accounting_state import (
     CONTRACT,
-    AccountingUnavailable,
     MISSING,
     STALE,
+    AccountingUnavailable,
     checked_snapshot,
     restored_tokens,
     zero_snapshot,
@@ -367,9 +369,7 @@ class Store:
             connect_args={"check_same_thread": False, "timeout": 30} if database_url.startswith("sqlite") else {},
         )
         self.cipher = Fernet(encryption_key)
-        from . import readiness, operator_metrics, approvals  # noqa: F401 - registers their tables
-        from . import tool_service, agent_memory  # noqa: F401 - register feature tables before schema creation
-        from . import schema
+        from . import agent_memory, approvals, operator_metrics, readiness, schema, tool_service  # noqa: F401 - registers their tables  # noqa: F401 - register feature tables before schema creation
         from .observability import journal
 
         started = time.perf_counter()
@@ -957,6 +957,7 @@ class Store:
         replaced by a marker whose 'unavailable' reason resume refuses to proceed past.
         """
         import re
+
         from .iteration import MAX_ITEMS_CEILING
 
         marker = outputs.get("results")

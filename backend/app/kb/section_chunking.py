@@ -1,7 +1,7 @@
 """Paragraph-sized chunks with conservative structural context; no corpus-specific rules."""
 
-from collections import Counter
 import re
+from collections import Counter
 
 
 def heading(line):

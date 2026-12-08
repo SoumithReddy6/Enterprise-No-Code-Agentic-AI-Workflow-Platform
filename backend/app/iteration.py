@@ -11,12 +11,12 @@ import json
 
 from .execution_policy import (
     ExecutionIdentity,
+    accounting_snapshot,
+    charges_action,
     execute_with_policy,
     invoke_attached,
-    charges_action,
-    accounting_snapshot,
-    with_own_usage,
     outcome_saved,
+    with_own_usage,
 )
 
 MAX_ITEMS_CEILING = 1000
@@ -437,11 +437,12 @@ async def _run_item(ctx, body, emit, index, value):
     admits, persists and publishes the entry.
     """
     from dataclasses import replace
-    from .tool_service import UncertainWriteError
-    from .approvals import ApprovalPause
-    from .request_safety import UnsafeExecutionError
+
     from .accounting_state import AccountingUnavailable
+    from .approvals import ApprovalPause
     from .observability import journal
+    from .request_safety import UnsafeExecutionError
+    from .tool_service import UncertainWriteError
 
     invocation = f"{ctx.node_id}:{index}:{body.id}"
     identity = ExecutionIdentity(body.id, item_owner(ctx, index), invocation, ctx.node_id, index)

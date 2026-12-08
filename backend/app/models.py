@@ -1,6 +1,7 @@
 """Portable, versioned workflow representation, independent of the editor/runtime."""
 
 from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 

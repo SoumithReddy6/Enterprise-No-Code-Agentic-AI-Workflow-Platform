@@ -7,26 +7,26 @@ SQLite flock are released by the OS on process exit. Inventories and permanent
 tombstones survive crashes and remote eventually-consistent late writes.
 """
 
-from ..observability import log_failures
 import asyncio
-from collections import Counter
-from contextlib import asynccontextmanager
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
 import time
+from collections import Counter
+from contextlib import asynccontextmanager
+from pathlib import Path
 
 from cryptography.fernet import Fernet
-from sqlalchemy import create_engine, select, delete, func, text, inspect
+from sqlalchemy import create_engine, delete, func, inspect, select, text
 from sqlalchemy.orm import Session
-from .search_models import SQLBase, Segment, Chunk, Posting, ChunkOwner
-from ..vector_adapters import ADAPTERS, CAPABILITIES, RETIRED_CHROMA
-from .options import RetrievalOptions
-from .section_chunking import contextual_text
-from . import reranking
 
+from ..observability import log_failures
+from ..vector_adapters import ADAPTERS, CAPABILITIES, RETIRED_CHROMA
+from . import reranking
+from .options import RetrievalOptions
+from .search_models import Chunk, ChunkOwner, Posting, Segment, SQLBase
+from .section_chunking import contextual_text
 
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 

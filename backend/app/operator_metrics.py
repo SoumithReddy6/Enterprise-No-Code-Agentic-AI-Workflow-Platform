@@ -1,10 +1,12 @@
 """Indexed, SQL-computed operator summaries; no prompts or outputs are returned."""
 
 import json
-from datetime import datetime, timezone, timedelta
-from sqlalchemy import Column, String, Integer, Boolean, select, func, case
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import Boolean, Column, Integer, String, case, func, select
 from sqlalchemy.orm import Session
-from .storage import Base, RunRecord, RunEventRecord, SchemaMigrationRecord
+
+from .storage import Base, RunEventRecord, RunRecord, SchemaMigrationRecord
 
 
 class RunAdmissionRecord(Base):

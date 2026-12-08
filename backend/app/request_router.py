@@ -104,9 +104,10 @@ def checked_router_checkpoint(outputs: dict, message: str, config: RequestRouter
 
 
 async def request_router_node(inputs: dict, config: RequestRouterConfig, ctx) -> dict[str, str]:
-    from .registry import LLMConfig, llm_node
-    from .observability import journal
     from pydantic import Field
+
+    from .observability import journal
+    from .registry import LLMConfig, llm_node
 
     class RouterCallConfig(LLMConfig):
         # The legal brief can contain 42,000 characters; JSON escaping expands it.

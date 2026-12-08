@@ -1,6 +1,6 @@
 """Service-owned metadata; deliberately independent of Relay's SQL Base."""
 
-from sqlalchemy import Column, JSON, LargeBinary, String, Index
+from sqlalchemy import JSON, Column, Index, LargeBinary, String
 from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()

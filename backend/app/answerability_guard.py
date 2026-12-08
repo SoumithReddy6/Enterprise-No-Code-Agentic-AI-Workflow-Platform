@@ -2,9 +2,10 @@
 
 import asyncio
 import os
-from pathlib import Path
 import threading
-from .kb.answerability import AnswerabilityReader, MODEL, REVISION, THRESHOLD, FILES
+from pathlib import Path
+
+from .kb.answerability import FILES, MODEL, REVISION, THRESHOLD, AnswerabilityReader
 from .observability import journal
 
 _lock = threading.Lock()

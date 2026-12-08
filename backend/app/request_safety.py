@@ -5,14 +5,14 @@ handler metadata can become authority: bindings are rebuilt by runtime code, and
 grants are checked against the fenced approval store each time they are consumed.
 """
 
-from dataclasses import dataclass, replace
 import json
 import re
+from dataclasses import dataclass, replace
 
 from . import exact_json, provenance
 from .approvals import ReviewPause
 from .extraction_checks import verify_extraction
-from .verification_receipts import make_receipt, checked_receipt, receipt_matches, verification_policy_digest, digest
+from .verification_receipts import checked_receipt, digest, make_receipt, receipt_matches, verification_policy_digest
 
 DECISION_KEY = "_decision_review"
 # Nodes that issue verification receipts. Both are runtime-owned handlers.
@@ -189,8 +189,8 @@ async def verify_extraction_node(inputs, config, ctx):
 
 
 async def request_reader_node(inputs, config, ctx):
-    from .request_reader import prepared_reply, read_request, outcome, reading_text, PREPARED
     from .observability import journal
+    from .request_reader import PREPARED, outcome, prepared_reply, read_request, reading_text
 
     node = next(n for n in ctx.workflow.nodes if n.id == ctx.node_id)
     if inputs["message"] != ctx.message:
@@ -200,8 +200,8 @@ async def request_reader_node(inputs, config, ctx):
         journal(event="request_reader.prepared", node_id=node.id, reason_code="prepared")
         return {"text": "", "branch": "reply", "reply": reply, "report": "", "reading": PREPARED}
     # A review pause keeps the validated reading, so resuming never asks the model again.
-    from .request_reader import validate_reading, reading_record
     from .approvals import ApprovalPause
+    from .request_reader import reading_record, validate_reading
 
     frame_key = node.id + ":reader"
     frame = (ctx.run.get("agent_frames") or {}).pop(frame_key, None)
@@ -376,7 +376,7 @@ async def finalize(ctx, node, inputs, outputs, config, *, cached=False):
         )
     answer = None
     if node.type == "request_reader":
-        from .request_reader import PREPARED, prepared_reply, validate_reading, outcome
+        from .request_reader import PREPARED, outcome, prepared_reply, validate_reading
 
         if inputs["message"] != ctx.message:
             raise UnsafeExecutionError("The request reader does not match this run original input.")
@@ -432,8 +432,8 @@ async def finalize(ctx, node, inputs, outputs, config, *, cached=False):
         ):
             raise UnsafeExecutionError("Verification outputs disagree with their checked result.")
         if answer is not None:
-            from .request_reader import outcome
             from .request_contracts import VerificationReport
+            from .request_reader import outcome
 
             branch, reply, person = outcome(answer, VerificationReport.model_validate(grant.record["report"]), config)
             if (branch, reply) != (outputs["branch"], outputs["reply"]):

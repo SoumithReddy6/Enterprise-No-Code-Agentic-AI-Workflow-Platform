@@ -9,6 +9,7 @@ import re
 from typing import Annotated, Literal
 
 from pydantic import Field, StrictBool, StrictStr, field_validator, model_validator
+
 from .models import StrictModel
 
 Purpose = Annotated[StrictStr, Field(min_length=1, max_length=2000)]
@@ -203,6 +204,7 @@ class ExtractionCheckConfig(StrictModel):
     @model_validator(mode="after")
     def rules_are_complete(self):
         import jsonschema
+
         from .calculate import CalculateConfig
 
         bounded_json(self.model_dump(), 20000, "Extraction configuration")

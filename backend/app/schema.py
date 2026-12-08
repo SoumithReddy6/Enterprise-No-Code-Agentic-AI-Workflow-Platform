@@ -14,6 +14,7 @@ schema_migrations records: the two answer different questions and stay separate.
 """
 
 from pathlib import Path
+
 from sqlalchemy import inspect
 
 BASELINE = "0001_baseline"
@@ -22,8 +23,8 @@ MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
 
 def target_metadata():
     """Every feature table, registered by importing the modules that declare them."""
+    from . import agent_memory, approvals, auth, operator_metrics, readiness, tool_service  # noqa: F401
     from .storage import Base
-    from . import readiness, operator_metrics, approvals, tool_service, agent_memory, auth  # noqa: F401
 
     return Base.metadata
 

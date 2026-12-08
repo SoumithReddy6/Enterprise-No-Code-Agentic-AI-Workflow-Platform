@@ -21,8 +21,8 @@ from typing import Literal
 
 from pydantic import Field
 
+from .conditions import ORDERING, ConditionConfig, evaluate, read_field
 from .models import StrictModel
-from .conditions import ConditionConfig, ORDERING, evaluate, read_field
 
 # The largest saved iteration entry, in serialized UTF-8 bytes. A value is never shortened:
 # a shortened value would give a different next input after a resume. Ten entries stay
@@ -207,8 +207,8 @@ def repeat_outcome(node_id, rows, config):
     'fail', or a budget stop under 'fail' or with no fully evaluated iteration to return.
     A guard abstention is a complete answer: the refusal, not an earlier draft.
     """
-    from .iteration import HALT_REASONS
     from .execution_policy import TRUNCATION_KEY, truncation
+    from .iteration import HALT_REASONS
 
     evaluated = [row for row in rows if row["status"] == "success"]
     halt = rows[-1] if rows and rows[-1]["status"] == "interrupted" else None
@@ -503,15 +503,16 @@ async def _call(ctx, node, index, text, emit, first=False):
     did work first. Any other failure fails the Repeat.
     """
     from dataclasses import replace
+
     from . import provenance
     from .accounting_state import AccountingUnavailable
     from .execution_policy import (
         ExecutionIdentity,
+        charges_action,
         execute_with_policy,
         invoke_attached,
-        charges_action,
-        with_own_usage,
         outcome_saved,
+        with_own_usage,
     )
     from .request_safety import UnsafeExecutionError, guard
     from .tool_service import UncertainWriteError

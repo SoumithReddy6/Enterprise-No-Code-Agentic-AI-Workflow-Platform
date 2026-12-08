@@ -1,9 +1,10 @@
 """Actual local and remote vector operations. No implicit embedding downloads."""
 
-import json
 import asyncio
+import json
 from pathlib import Path
 from urllib.parse import quote
+
 import httpx
 
 RETIRED_CHROMA = "Chroma is disabled because no patched release is recorded for its security advisories. Rebuild this knowledge base with FAISS; original documents are preserved."
@@ -27,7 +28,8 @@ class FaissAdapter:
         return await asyncio.to_thread(self._upsert, key, chunks, vectors)
 
     def _upsert(self, key, chunks, vectors):
-        import faiss, numpy as np
+        import faiss
+        import numpy as np
 
         self.path.mkdir(parents=True, exist_ok=True)
         data = np.asarray(vectors, dtype="float32")
@@ -45,7 +47,8 @@ class FaissAdapter:
         return await asyncio.to_thread(self._search, query, rows, limit)
 
     def _search(self, query, rows, limit):
-        import faiss, numpy as np
+        import faiss
+        import numpy as np
 
         q = np.asarray([query], dtype="float32")
         faiss.normalize_L2(q)

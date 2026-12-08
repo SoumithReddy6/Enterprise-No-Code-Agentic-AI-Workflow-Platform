@@ -4,15 +4,17 @@ Attempts reserve a slot before expensive work; success releases its reservations
 Concurrent requests count conservatively and cannot erase newer failures.
 """
 
-from contextlib import contextmanager
 import hashlib
 import ipaddress
 import math
 import secrets
 import time
+from contextlib import contextmanager
+
 from fastapi import HTTPException
 from sqlalchemy import Column, Integer, String, delete, select, text
 from sqlalchemy.orm import Session
+
 from .storage import Base
 
 LOCK_SECONDS = 15 * 60
@@ -65,8 +67,8 @@ def reserve_login(engine, email, address):
         expired = select(LoginBudget.key).where(LoginBudget.expires_at <= now).limit(200)
         session.execute(delete(LoginBudget).where(LoginBudget.key.in_(expired)))
         keys = sorted((budget_key("account", email), budget_key("ip", address)))
-        from sqlalchemy.dialects.sqlite import insert as sqlite_insert
         from sqlalchemy.dialects.postgresql import insert as pg_insert
+        from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
         insert = pg_insert if engine.dialect.name == "postgresql" else sqlite_insert
         rows = []

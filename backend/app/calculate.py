@@ -28,7 +28,7 @@ is rounded to 50 significant digits, and `round(x, places)` rounds half up, as m
 
 import re
 from dataclasses import dataclass
-from decimal import Decimal, Inexact, InvalidOperation, Overflow, ROUND_HALF_UP, localcontext
+from decimal import ROUND_HALF_UP, Decimal, Inexact, InvalidOperation, Overflow, localcontext
 
 from . import exact_json
 
@@ -404,7 +404,9 @@ def run(expression, text, mode):
 
 
 from typing import Literal
+
 from pydantic import Field, model_validator
+
 from .models import StrictModel
 
 

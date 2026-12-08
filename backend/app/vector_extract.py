@@ -1,8 +1,10 @@
 """Bounded document text extraction in a separate process."""
 
-import json, sys, zipfile
-from pathlib import Path
+import json
+import sys
+import zipfile
 from html.parser import HTMLParser
+from pathlib import Path
 from xml.etree import ElementTree
 
 EXTENSIONS = {".pdf", ".txt", ".md", ".markdown", ".csv", ".json", ".html", ".htm", ".docx"}

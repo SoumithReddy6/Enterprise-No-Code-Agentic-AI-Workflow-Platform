@@ -6,9 +6,10 @@ import json
 import os
 import re
 from dataclasses import replace
-from .tool_service import UncertainWriteError, WriteNotSent, is_write
-from .approvals import ApprovalPause
+
 from . import token_budget
+from .approvals import ApprovalPause
+from .tool_service import UncertainWriteError, WriteNotSent, is_write
 
 # The frames of the Agents on the current call path, while each one's tool call runs. An
 # asyncio task copies its context, so a parallel branch never sees another branch's frames.
@@ -100,6 +101,7 @@ def parse_action(text):
 def validate_structured(text, schema):
     """Parse the answer as JSON and check it against the node's schema (or require an object)."""
     import jsonschema
+
     from . import exact_json
 
     clean = strip_fences(text)
@@ -278,7 +280,7 @@ def immediate_abstention(decision=None):
     }
 
 
-from .evidence_registry import remember_evidence, emit_evidence_notice
+from .evidence_registry import emit_evidence_notice, remember_evidence
 
 
 def evidence_from_outputs(run, outputs):
@@ -586,16 +588,16 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
                 ]
             )
             continue
+        from .accounting_state import AccountingUnavailable
         from .execution_policy import (
+            CONTROL_FLOW,
             ExecutionIdentity,
             execute_with_policy,
             invoke_attached,
-            CONTROL_FLOW,
-            with_own_usage,
             outcome_saved,
+            with_own_usage,
         )
         from .request_safety import UnsafeExecutionError
-        from .accounting_state import AccountingUnavailable
 
         invocation = frame["invocation"] if replay else f"{identity_base}{identity_join}{step + 1}:{target}"
         identity = ExecutionIdentity(target, checkpoint_owner, invocation, node_id)
@@ -603,7 +605,8 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
         await emit({**common, "status": "running", "inputs": {"input": task}})
         target_node = targets[target]
         from dataclasses import replace
-        from .provenance import EvidenceContext, GUESSED
+
+        from .provenance import GUESSED, EvidenceContext
         from .request_safety import guard
 
         attached_ctx = replace(

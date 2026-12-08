@@ -1,30 +1,32 @@
 """Validate supported graph semantics, then compile deterministically to LangGraph."""
 
-from dataclasses import dataclass, replace
-from typing import Annotated, TypedDict
 import asyncio
 import inspect
 import json
 import time
-from langgraph.graph import StateGraph, START, END
+from dataclasses import dataclass, replace
+from typing import Annotated, TypedDict
+
+from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
-from .models import Workflow
-from .request_contracts import is_control, node_routes
-from .request_safety import VERIFIERS
-from .registry import REGISTRY, RESERVED_PORT_PREFIX, Context, validate_template
+
 from . import exact_json
 from .approvals import ApprovalPause
 from .execution_policy import (
+    MAX_NODE_RETRY_DELAY,  # noqa: F401 - re-exported at its historical path
     ExecutionIdentity,
-    execute_with_policy,
-    charges_action,
+    PersistedNodeCancellation,  # re-exported at its historical path
     accounting_snapshot,
-    with_own_usage,
+    charges_action,
+    execute_with_policy,
     outcome_saved,
     retry_delay,
-    MAX_NODE_RETRY_DELAY,  # noqa: F401 - re-exported at its historical path
+    with_own_usage,
 )
-from .execution_policy import PersistedNodeCancellation  # re-exported at its historical path
+from .models import Workflow
+from .registry import REGISTRY, RESERVED_PORT_PREFIX, Context, validate_template
+from .request_contracts import is_control, node_routes
+from .request_safety import VERIFIERS
 
 
 def is_write_node(node, definition):
@@ -845,11 +847,11 @@ def compile_workflow(
     errors = validate_workflow(workflow)
     if errors:
         raise ValueError("\n".join(errors))
-    from .platform_graph import split_graph
-    from .agent_runtime import execute_agent, evidence_from_outputs, run_budget
-    from .evidence_registry import prepare_checkpoint_labels, emit_evidence_notice
+    from . import provenance, request_safety
+    from .agent_runtime import evidence_from_outputs, execute_agent, run_budget
+    from .evidence_registry import emit_evidence_notice, prepare_checkpoint_labels
     from .observability import journal
-    from . import request_safety, provenance
+    from .platform_graph import split_graph
     from .storage import new_id
 
     full_workflow = workflow
@@ -1252,8 +1254,8 @@ def compile_workflow(
                         raise asyncio.CancelledError() from None
                     raise
                 except Exception as exc:
-                    from .tool_service import UncertainWriteError
                     from .accounting_state import AccountingUnavailable
+                    from .tool_service import UncertainWriteError
 
                     error = str(exc) if isinstance(exc, ValueError) else "Node execution failed."
                     failure = with_own_usage(

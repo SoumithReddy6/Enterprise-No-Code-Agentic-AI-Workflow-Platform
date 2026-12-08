@@ -1,12 +1,12 @@
 """Content-free structured journals and request/run context propagation."""
 
-from contextvars import ContextVar
-from datetime import datetime, timezone
 import json
 import logging
 import re
 import time
 import uuid
+from contextvars import ContextVar
+from datetime import datetime, timezone
 
 request_id = ContextVar("request_id", default=None)
 run_id = ContextVar("run_id", default=None)

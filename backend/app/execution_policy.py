@@ -5,17 +5,17 @@ and decide whether an ordinary failure means fail, route, continue or a failed i
 Approval, uncertainty and cancellation never become ordinary failure outcomes.
 """
 
-from dataclasses import dataclass
-from copy import deepcopy
 import asyncio
 import random
+from copy import deepcopy
+from dataclasses import dataclass
 
-from .models import RetryPolicy
-from .approvals import ApprovalPause, ReviewPause
-from .request_safety import UnsafeExecutionError
-from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
-from .storage import LeaseLost
 from .accounting_state import AccountingUnavailable
+from .approvals import ApprovalPause, ReviewPause
+from .models import RetryPolicy
+from .request_safety import UnsafeExecutionError
+from .storage import LeaseLost
+from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
 
 # Outcomes that are not failures of the attempted work, and so must never be retried,
 # recovered, or turned into an observation an agent can plan around. Every handler near
@@ -32,7 +32,6 @@ CONTROL_FLOW = (
     AccountingUnavailable,
 )
 from . import token_budget
-
 
 MAX_NODE_RETRY_DELAY = 30.0
 
@@ -372,8 +371,9 @@ async def execute_with_policy(
 async def invoke_attached(node, input_text, ctx, identity: ExecutionIdentity, emit, depth=0, action_budget=None):
     """Dispatch an attached callable from resolved input and one immutable identity."""
     from dataclasses import replace
-    from .registry import REGISTRY
+
     from .agent_runtime import execute_agent, tool_outputs
+    from .registry import REGISTRY
 
     definition = REGISTRY[node.type]
     config = definition.config_model.model_validate(node.config)

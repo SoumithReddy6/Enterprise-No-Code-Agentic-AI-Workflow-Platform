@@ -94,7 +94,7 @@ def make_receipt(
     # Revalidate mutable report instances; no assumed prior validation.
     result = VerificationReport.model_validate(report.model_dump(mode="json")).model_dump(mode="json")
     if result["verdict"] == "passed":
-        from .extraction_checks import _read, _walk, at_pointer, MISSING
+        from .extraction_checks import MISSING, _read, _walk, at_pointer
 
         try:
             parsed = _read(value)

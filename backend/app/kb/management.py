@@ -5,7 +5,6 @@ is one durable transaction. All processes serialize manifest changes using the
 same database lock (SQLite immediate transaction / PostgreSQL advisory lock).
 """
 
-from ..observability import log_failures, request_id
 import base64
 import copy
 import hashlib
@@ -15,13 +14,15 @@ import uuid
 from pathlib import Path
 
 from cryptography.fernet import Fernet
-from sqlalchemy import create_engine, select, text, delete, inspect
-from sqlalchemy.orm import Session
+from sqlalchemy import create_engine, delete, inspect, select, text
 from sqlalchemy.exc import IntegrityError
-from .rpc import KnowledgeConflict
-from .management_models import Base, KnowledgeBase, Original
+from sqlalchemy.orm import Session
+
+from ..observability import log_failures, request_id
 from ..vector_adapters import CAPABILITIES
+from .management_models import Base, KnowledgeBase, Original
 from .options import RetrievalOptions
+from .rpc import KnowledgeConflict
 
 
 def uid():

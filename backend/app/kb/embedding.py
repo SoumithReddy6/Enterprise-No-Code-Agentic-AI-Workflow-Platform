@@ -2,8 +2,10 @@
 
 import asyncio
 import math
+
 import httpx
-from ..providers import ollama_url, ollama_model, supports
+
+from ..providers import ollama_model, ollama_url, supports
 
 
 class Embeddings:

@@ -1,13 +1,13 @@
 """Optional, local-only cross-encoder. Model installation is an explicit operator step."""
 
 import asyncio
-from functools import lru_cache
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import threading
+from functools import lru_cache
+from pathlib import Path
 
 _lock = threading.Lock()
 

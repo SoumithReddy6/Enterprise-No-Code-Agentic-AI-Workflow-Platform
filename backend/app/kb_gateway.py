@@ -4,16 +4,18 @@ import base64
 import time
 from collections import defaultdict
 from urllib.parse import quote
+
 from fastapi import Depends, HTTPException, Request
 from fastapi.responses import Response
 from pydantic import Field
-from .models import StrictModel
-from .kb.rpc import Client, ServiceUnavailable, KnowledgeConflict
+
 from .kb.embedding import Embeddings
-from .kb.options import RetrievalOptions, KBSettings
+from .kb.options import KBSettings, RetrievalOptions
+from .kb.rpc import Client, KnowledgeConflict, ServiceUnavailable
+from .models import StrictModel
 from .providers import supports
-from .vector_adapters import CAPABILITIES
 from .tool_service import ToolService
+from .vector_adapters import CAPABILITIES
 
 
 class KBCreate(StrictModel):

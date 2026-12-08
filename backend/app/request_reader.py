@@ -247,8 +247,8 @@ def checked_reading_checkpoint(outputs: dict, message: str, config: RequestReade
 
 async def read_request(message: str, config: RequestReaderConfig, ctx) -> ReaderAnswer:
     """One model call and at most one repair. Transport and control-flow errors escape."""
-    from .registry import LLMConfig, llm_node
     from .observability import journal
+    from .registry import LLMConfig, llm_node
 
     class ReaderCallConfig(LLMConfig):
         # The saved contract can be long once JSON-escaped; the plain LLM node's

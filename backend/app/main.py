@@ -1,31 +1,34 @@
 """Authenticated API. Execution jobs are persisted and claimed by Relay workers."""
 
 import asyncio
-from contextlib import asynccontextmanager
 import json
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
-from fastapi import FastAPI, HTTPException, Depends, Request, Query
-from fastapi.middleware.cors import CORSMiddleware
-from starlette.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import StreamingResponse, JSONResponse
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import Field, StrictBool
-from .models import StrictModel, Workflow
-from .registry import REGISTRY
-from .compiler import validate_workflow, type_warnings, locate
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
 from . import sandbox
-from .storage import Store, local_key, WorkflowConflict
 from .auth import install_auth
-from .worker import Worker
-from .providers import ollama_models, supports
-from .tool_service import ToolService
-from .tool_api import install_tool_routes
-from .platform_validation import platform_errors, kb_errors
+from .compiler import locate, type_warnings, validate_workflow
 from .kb_gateway import install_kb_routes
-from .observability import RequestJournalMiddleware, request_id, run_id as trace_run_id
+from .models import StrictModel, Workflow
+from .observability import RequestJournalMiddleware, request_id
+from .observability import run_id as trace_run_id
+from .platform_validation import kb_errors, platform_errors
+from .providers import ollama_models, supports
 from .readiness import Readiness
+from .registry import REGISTRY
+from .storage import Store, WorkflowConflict, local_key
+from .tool_api import install_tool_routes
+from .tool_service import ToolService
+from .worker import Worker
 
 
 class RunRequest(StrictModel):

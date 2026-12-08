@@ -16,9 +16,11 @@ import math
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Literal
+
 from pydantic import Field, model_validator
-from .models import StrictModel
+
 from . import exact_json
+from .models import StrictModel
 
 ORDERING = ("gt", "gte", "lt", "lte")
 NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")

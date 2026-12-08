@@ -1,11 +1,11 @@
 """Isolated PDF extractor. Invoked only with server-generated temporary paths."""
 
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 
 def is_blank_pgm(path):
