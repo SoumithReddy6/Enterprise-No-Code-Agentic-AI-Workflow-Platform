@@ -7,15 +7,21 @@ Approval, uncertainty and cancellation never become ordinary failure outcomes.
 
 import asyncio
 import random
+from collections.abc import Awaitable, Callable, Mapping
 from copy import deepcopy
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
 
 from .accounting_state import AccountingUnavailable
 from .approvals import ApprovalPause, ReviewPause
-from .models import RetryPolicy
+from .models import Node, RetryPolicy
 from .request_safety import UnsafeExecutionError
 from .storage import LeaseLost
 from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
+
+if TYPE_CHECKING:
+    from .models import StrictModel
+    from .registry import Context
 
 # Outcomes that are not failures of the attempted work, and so must never be retried,
 # recovered, or turned into an observation an agent can plan around. Every handler near
@@ -35,8 +41,13 @@ from . import token_budget
 
 MAX_NODE_RETRY_DELAY = 30.0
 
+# A run's shared state, a node's values, and an event: JSON-shaped dictionaries.
+Run = dict[str, Any]
+Values = dict[str, Any]
+Emit = Callable[[dict[str, Any]], Awaitable[object]]
 
-def retry_delay(attempt, base_delay):
+
+def retry_delay(attempt: int, base_delay: float) -> float:
     """Full jitter prevents synchronized workers retrying together."""
     return random.uniform(0, min(MAX_NODE_RETRY_DELAY, base_delay * 2 ** min(attempt, 30)))
 
@@ -53,8 +64,8 @@ class ExecutionIdentity:
     # iteration. None for every other caller, so existing identities do not change.
     child_base: str | None = None
 
-    def event_fields(self, include_invocation=True):
-        fields = {"node_id": self.node_id}
+    def event_fields(self, include_invocation: bool = True) -> dict[str, Any]:
+        fields: dict[str, Any] = {"node_id": self.node_id}
         if include_invocation:
             fields["invocation_id"] = self.invocation_id
         if self.parent_node_id is not None:
@@ -67,10 +78,10 @@ class ExecutionIdentity:
 @dataclass
 class ExecutionOutcome:
     status: str
-    outputs: dict | None
+    outputs: Values | None
     error: str | None
     attempts: int
-    usage: dict | None
+    usage: dict[str, Any] | None
     # A run-wide budget refused an attempt. attempts counts only the attempts that
     # actually executed before the refusal.
     budget_exhausted: bool = False
@@ -93,12 +104,12 @@ TRUNCATION_SOURCES = frozenset({"confirmed", "legacy_checkpoint_unverified"})
 MAX_TRUNCATION_REASON = 2000
 
 
-def truncation(reason, source="confirmed"):
+def truncation(reason: str, source: str = "confirmed") -> dict[str, Any]:
     """The one metadata shape every node uses to report that it did not deliver everything."""
     return checked_truncation({"truncated": True, "truncation_reason": reason, "truncation_source": source})
 
 
-def checked_truncation(value):
+def checked_truncation(value: Any) -> dict[str, Any]:
     """value, if it is well-formed truncation metadata; ValueError otherwise.
 
     Exactly the three keys, truncated True, a non-empty reason of bounded length and a
@@ -116,17 +127,18 @@ def checked_truncation(value):
         and value["truncation_source"] in TRUNCATION_SOURCES
     ):
         raise ValueError("Malformed truncation metadata.")
-    return value
+    checked: dict[str, Any] = value
+    return checked
 
 
-def budget_truncation(node_id, outcome):
+def budget_truncation(node_id: str, outcome: ExecutionOutcome) -> dict[str, Any]:
     """The confirmed truncation a node recovering from budget exhaustion reports."""
     if outcome.attempts:
         return truncation(f"{node_id} stopped after {outcome.attempts} attempt(s): {outcome.error}")
     return truncation(f"{node_id} did not run: {outcome.error}")
 
 
-def accounting_snapshot(run):
+def accounting_snapshot(run: Mapping[str, Any] | None) -> dict[str, Any]:
     """Run-wide spend, for durable persistence beside checkpoints and loop progress.
 
     Recorded as it is spent rather than at the end, so an interrupted run resumes with
@@ -143,7 +155,7 @@ def accounting_snapshot(run):
     }
 
 
-def usage_for(run, identity):
+def usage_for(run: Run | None, identity: ExecutionIdentity) -> dict[str, Any] | None:
     """Tokens this invocation spent, or None.
 
     There is deliberately no fallback to the checkpoint owner's total. Absent usage is
@@ -155,7 +167,7 @@ def usage_for(run, identity):
     return deepcopy(usage) if usage else None
 
 
-def with_own_usage(event, run, identity):
+def with_own_usage(event: dict[str, Any], run: Run | None, identity: ExecutionIdentity) -> dict[str, Any]:
     """An outcome event carrying this invocation's own usage, or none.
 
     Each invocation reports only what it spent, so the outcomes of a parent and its
@@ -172,25 +184,26 @@ class PersistedNodeCancellation(asyncio.CancelledError):
     cancellation report; every enclosing invocation still reports its own usage.
     """
 
-    def __init__(self, invocation=None):
+    def __init__(self, invocation: str | None = None) -> None:
         super().__init__()
         self.invocation = invocation
 
 
-def outcome_saved(exc, identity):
+def outcome_saved(exc: BaseException, identity: ExecutionIdentity) -> bool:
     """True when exc says this invocation's outcome is already saved and must not be reported again."""
     return isinstance(exc, PersistedNodeCancellation) and exc.invocation == identity.invocation_id
 
 
-def _work_done(run):
+def _work_done(run: Run | None) -> int:
     """Work recorded on the run so far: model calls, and platform work the caller counts
     (a request sent, or the stored result of a write already sent). Never a charge."""
     state = run or {}
     calls = sum(totals.get("calls", 0) for totals in (state.get("usage") or {}).values() if isinstance(totals, dict))
-    return calls + (state.get("platform_work") or {}).get("count", 0)
+    done: int = calls + (state.get("platform_work") or {}).get("count", 0)
+    return done
 
 
-def _error(exc, generic):
+def _error(exc: BaseException, generic: str) -> str:
     return str(exc) if isinstance(exc, ValueError) else generic
 
 
@@ -206,7 +219,7 @@ ACTION_BEARING = {
 }
 
 
-def charges_action(node_type):
+def charges_action(node_type: str) -> bool:
     """Whether running this node costs the run-wide action budget.
 
     Two budgets, two kinds of spend, no overlap:
@@ -226,7 +239,7 @@ def charges_action(node_type):
     return node_type in ACTION_BEARING
 
 
-def _debit_action(budget, key=None):
+def _debit_action(budget: dict[str, Any] | None, key: str | None = None) -> bool:
     """Charge one action. Always charges: whether an attempt is free is decided by the
     caller from what actually happens, not from whether its key was seen before.
 
@@ -250,19 +263,19 @@ def _debit_action(budget, key=None):
 
 
 async def execute_with_policy(
-    operation,
+    operation: Callable[[], Awaitable[Values]],
     identity: ExecutionIdentity,
     retry: RetryPolicy,
-    run,
-    emit,
-    generic_error="Node execution failed.",
-    action_budget=None,
-    charge_first_attempt=False,
-    include_invocation_in_retry=True,
-    delay_for=None,
-    free_outcome=None,
-    eligibility=None,
-):
+    run: Run | None,
+    emit: Emit,
+    generic_error: str = "Node execution failed.",
+    action_budget: dict[str, Any] | None = None,
+    charge_first_attempt: bool = False,
+    include_invocation_in_retry: bool = True,
+    delay_for: Callable[[int, float], float] | None = None,
+    free_outcome: Callable[[], Awaitable[Values | None]] | None = None,
+    eligibility: Callable[[], Awaitable[Values | None]] | None = None,
+) -> ExecutionOutcome:
     """Invoke a resolved callable with common retry and budget rules.
 
     Only retrying events are emitted here. The caller receives a structured terminal
@@ -366,9 +379,19 @@ async def execute_with_policy(
                 await asyncio.sleep(delay)
                 continue
             return ExecutionOutcome("failed", None, error, attempt + 1, usage_for(run, identity))
+    # RetryPolicy.attempts >= 0, so the loop runs at least once and always returns.
+    raise AssertionError("unreachable: the attempt loop returns")
 
 
-async def invoke_attached(node, input_text, ctx, identity: ExecutionIdentity, emit, depth=0, action_budget=None):
+async def invoke_attached(
+    node: Node,
+    input_text: str,
+    ctx: "Context",
+    identity: ExecutionIdentity,
+    emit: Emit,
+    depth: int = 0,
+    action_budget: dict[str, Any] | None = None,
+) -> Values:
     """Dispatch an attached callable from resolved input and one immutable identity."""
     from dataclasses import replace
 
@@ -376,7 +399,9 @@ async def invoke_attached(node, input_text, ctx, identity: ExecutionIdentity, em
     from .registry import REGISTRY
 
     definition = REGISTRY[node.type]
-    config = definition.config_model.model_validate(node.config)
+    # NodeDefinition's field named `type` hides the builtin in its annotations.
+    config_model: type[StrictModel] = definition.config_model
+    config = config_model.model_validate(node.config)
     child = replace(
         ctx,
         node_id=node.id,
@@ -386,7 +411,7 @@ async def invoke_attached(node, input_text, ctx, identity: ExecutionIdentity, em
     )
     from .request_safety import guard
 
-    confirmed = await guard(child, node, {"input": input_text}, identity)
+    confirmed: Values | None = await guard(child, node, {"input": input_text}, identity)
     if confirmed is not None:
         return confirmed
     if node.type == "agent":
