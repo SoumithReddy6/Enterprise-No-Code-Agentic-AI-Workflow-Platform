@@ -38,9 +38,7 @@ files = [
 untyped_calls_exclude = [
     "backend.app.agent_memory",
     "backend.app.agent_runtime",
-    "backend.app.answerability_guard",
     "backend.app.common_replies",
-    "backend.app.conditions",
     "backend.app.evidence_registry",
     "backend.app.kb_gateway",
     "backend.app.observability",

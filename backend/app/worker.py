@@ -5,7 +5,9 @@ import json
 import logging
 import os
 import time
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any, cast
 
 from . import approvals
 from .accounting_state import (
@@ -16,10 +18,10 @@ from .accounting_state import (
     accounting_trusted,
 )
 from .agent_memory import MemoryService
-from .compiler import PersistedNodeCancellation, compile_workflow
-from .execution_policy import ExecutionIdentity
+from .compiler import compile_workflow
+from .execution_policy import ExecutionIdentity, PersistedNodeCancellation
 from .kb_gateway import KnowledgeServices
-from .models import Workflow
+from .models import Node, Workflow
 from .platform_validation import kb_errors, platform_errors
 from .storage import Store, local_key, new_id
 from .tool_service import CONFIGS, ToolService, UncertainWriteError, WriteNotSent, WriteReplayMismatch, is_write
@@ -28,7 +30,7 @@ RUN_TIMEOUT_SECONDS = 120
 from .observability import journal, request_id, run_id, tenant_id
 
 
-def run_truncation(workflow, values):
+def run_truncation(workflow: Workflow, values: dict[str, Any]) -> dict[str, Any]:
     """Fold every node's incompleteness into the run's verdict, with one cause per node.
 
     Agents report it in grounding, loops in summary; both are outputs, so values restored
@@ -41,11 +43,11 @@ def run_truncation(workflow, values):
     """
     from .execution_policy import TRUNCATION_KEY
 
-    causes = []
+    causes: list[dict[str, Any]] = []
     loops = {n.id for n in workflow.nodes if n.type == "for_each"}
     repeats = {n.id for n in workflow.nodes if n.type == "repeat"}
     for node_id, outputs in values.items():
-        found = []
+        found: list[tuple[str, Any, str]] = []
         # A Repeat that returned gives one cause, from its summary; its _truncation is kept for
         # the restore check only. A Repeat recovered from a budget failure holds only
         # _truncation and is read as any recovered node: one budget cause.
@@ -83,7 +85,7 @@ def run_truncation(workflow, values):
 
 
 class Worker:
-    def __init__(self, store, concurrency=4):
+    def __init__(self, store: Store, concurrency: int = 4) -> None:
         self.store = store
         self.owner = new_id()
         self.concurrency = concurrency
@@ -91,7 +93,7 @@ class Worker:
         self.memory = MemoryService(store)
         self.kbs = KnowledgeServices()
 
-    async def execute(self, run):
+    async def execute(self, run: dict[str, Any]) -> None:
         tokens = [
             (request_id, request_id.set(run.get("request_id"))),
             (run_id, run_id.set(run["id"])),
@@ -103,7 +105,7 @@ class Worker:
             for var, token in reversed(tokens):
                 var.reset(token)
 
-    async def _execute(self, run):
+    async def _execute(self, run: dict[str, Any]) -> None:
         id = run["id"]
         owner = run.get("_claim_owner", self.owner)
         started = time.perf_counter()
@@ -119,7 +121,7 @@ class Worker:
         durability = AccountingDurability(False)
         accounting = AccountingPublications(durability)
 
-        async def commit(write):
+        async def commit(write: Callable[[dict[str, Any] | None], bool]) -> bool:
             # One commit at a time, each saving the newest publication. Spend that arrives
             # while it runs stays pending until a snapshot containing it is confirmed.
             async with accounting.lock:
@@ -129,7 +131,7 @@ class Worker:
                     durability.acknowledge(generation)
                 return saved
 
-        async def committed(write):
+        async def committed(write: Callable[[dict[str, Any] | None], bool]) -> tuple[bool, bool]:
             # The commit owns the lock until its thread finishes, so a cancelled caller still
             # waits for it: the next commit can never overtake it. Returns (result, cancelled).
             task = asyncio.create_task(commit(write))
@@ -142,7 +144,7 @@ class Worker:
                         raise
                     cancelled = True
 
-        async def persist_accounting(snapshot):
+        async def persist_accounting(snapshot: dict[str, Any]) -> bool:
             accounting.update(snapshot)
             saved, cancelled = await committed(lambda newest: self.store.reserve_accounting(id, owner, newest))
             if cancelled:
@@ -155,20 +157,20 @@ class Worker:
         # reservation) from one before any work.
         work = {"count": 0}
 
-        def did_work():
+        def did_work() -> None:
             work["count"] += 1
 
-        async def action_settled(invocation):
+        async def action_settled(invocation: str) -> bool:
             return await asyncio.to_thread(self.store.completed_action, id, invocation) is not None
 
-        async def persist_spend(snapshot):
+        async def persist_spend(snapshot: dict[str, Any]) -> bool:
             accounting.update(snapshot)
             saved, cancelled = await committed(lambda newest: self.store.record_accounting(id, owner, newest))
             if cancelled:
                 raise asyncio.CancelledError()
             return saved
 
-        async def emit(event):
+        async def emit(event: dict[str, Any]) -> None:
             # The event keeps its own body; it commits with the newest published spend, and
             # only that publication's generation is acknowledged.
             persisted, cancelled = await committed(
@@ -195,7 +197,7 @@ class Worker:
                     raise PersistedNodeCancellation(event.get("invocation_id") or event["node_id"])
                 raise asyncio.CancelledError()
 
-        async def graph_run():
+        async def graph_run() -> dict[str, Any]:
             workflow = Workflow.model_validate(run["workflow"])
             tenant_id = self.store.run_tenant(id, owner)
             self.store.check_resume_writes(run)
@@ -225,7 +227,7 @@ class Worker:
                 raise ValueError("; ".join(errors))
             resolver = lambda credential_id: self.store.resolve_run_credential(id, owner, credential_id)
 
-            async def platform_resolver(action, *args):
+            async def platform_resolver(action: str, *args: Any) -> Any:
                 tenant = self.store.run_tenant(id, owner)
                 try:
                     if action in ("review", "checked_review"):
@@ -257,15 +259,17 @@ class Worker:
                         if not isinstance(identity, ExecutionIdentity):
                             raise ValueError("Tool execution requires a typed execution identity.")
                         checkpoint_owner = identity.checkpoint_owner
-                        config = CONFIGS[node_type].model_validate(settings)
+                        # One of the tool configuration models; each node type reads its own fields.
+                        config = cast(Any, CONFIGS[node_type]).model_validate(settings)
                         self.tools.check(config, tenant)
                         write = is_write(node_type, config)
 
-                        def prepare_write():
+                        def prepare_write() -> dict[str, Any]:
                             # Building and checking the request sends nothing, so a failure here
                             # is an ordinary error, not an outcome to reconcile.
                             try:
-                                return self.tools.prepare(node_type, settings, input_text, tenant)
+                                prepared: dict[str, Any] = self.tools.prepare(node_type, settings, input_text, tenant)
+                                return prepared
                             except ValueError as exc:
                                 raise WriteNotSent(str(exc)) from None
 
@@ -318,7 +322,7 @@ class Worker:
                         sent_digest = None
                         if write:
 
-                            def request_digest():
+                            def request_digest() -> str | None:
                                 # Python has no prepared request, so nothing to compare.
                                 if node_type == "tool_python":
                                     return None
@@ -353,18 +357,15 @@ class Worker:
                                 ) from None
                             raise
                         if write:
-                            self.store.settle_write(
-                                id,
-                                owner,
-                                marker,
-                                result,
+                            optional: dict[str, Any] = {
                                 **({"frames": frames} if frames else {}),
                                 **({"payload_sha256": sent_digest} if sent_digest else {}),
-                            )
+                            }
+                            self.store.settle_write(id, owner, marker, result, **optional)
                         return result
                     if action == "kb_retrieve":
                         did_work()
-                        return await self.kbs.retrieve(*args, tenant)
+                        return await self.kbs.retrieve(*args, tenant)  # type: ignore[call-arg]  # the platform call passes the leading arguments
                     if action == "verify_vector_sources":
                         return await self.kbs.verify(args[0], tenant)
                     if action == "record_vector_sources":
@@ -373,14 +374,14 @@ class Worker:
                             id, owner, checkpoint_owner, await self.kbs.verify(sources, tenant)
                         )
                     if action == "memory_read":
-                        return self.memory.read(*args, tenant)
+                        return self.memory.read(*args, tenant)  # type: ignore[call-arg]  # the platform call passes the leading arguments
                     if action == "memory_write":
-                        return self.memory.write(*args, tenant)
+                        return self.memory.write(*args, tenant)  # type: ignore[call-arg]  # the platform call passes the leading arguments
                 except KeyError:
                     raise ValueError("Platform resource is unavailable in this workspace.") from None
                 raise ValueError("Unsupported platform operation.")
 
-            async def validate_cached(node, outputs):
+            async def validate_cached(node: Node, outputs: dict[str, Any]) -> None:
                 results = outputs.get("results")
                 if isinstance(results, dict) and results.get("unavailable"):
                     raise ValueError(results["unavailable"])
@@ -431,7 +432,7 @@ class Worker:
                 **run_truncation(workflow, result["values"]),
             }
 
-        async def bounded_run():
+        async def bounded_run() -> dict[str, Any]:
             # The deadline covers knowledge-service preflight as well as graph execution.
             async with asyncio.timeout(RUN_TIMEOUT_SECONDS):
                 try:
@@ -457,6 +458,7 @@ class Worker:
                 async with accounting.lock:
                     generation, frozen = accounting.newest()
                     approvals.pause(self.store, id, owner, exc, accounting=frozen)
+                assert generation is not None  # pause refuses a missing snapshot
                 durability.acknowledge(generation)
                 journal(event="run.awaiting_approval", run_id=id)
             except Exception as pause_error:
@@ -502,9 +504,9 @@ class Worker:
                 seconds=round(time.perf_counter() - started, 3),
             )
 
-    async def serve(self):
-        active = set()
-        last_seen = 0
+    async def serve(self) -> None:
+        active: set[asyncio.Task[None]] = set()
+        last_seen: float = 0
         try:
             while True:
                 for task in list(active):
@@ -538,7 +540,7 @@ class Worker:
             await asyncio.gather(*active, return_exceptions=True)
 
 
-async def main():
+async def main() -> None:
     from dotenv import load_dotenv
 
     load_dotenv()
