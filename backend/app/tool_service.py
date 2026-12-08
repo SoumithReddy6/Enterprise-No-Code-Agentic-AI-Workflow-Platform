@@ -591,7 +591,7 @@ class ToolService:
             raise ValueError(
                 "Python tools require Docker and a locally installed python:3.12-alpine image; no host execution fallback"
             ) from None
-        except asyncio.TimeoutError:
+        except TimeoutError:
             raise ValueError("Python tool exceeded its time limit") from None
         finally:
             if process:
@@ -600,5 +600,5 @@ class ToolService:
                 )
                 try:
                     await asyncio.wait_for(cleanup.communicate(), 5)
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     cleanup.kill()

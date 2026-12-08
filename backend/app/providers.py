@@ -8,7 +8,7 @@ import asyncio
 import math
 import os
 import random
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 
 import httpx
@@ -56,8 +56,8 @@ def _retry_after(response):
     try:
         date = parsedate_to_datetime(value)
         if date.tzinfo is None:
-            date = date.replace(tzinfo=timezone.utc)
-        seconds = (date - datetime.now(timezone.utc)).total_seconds()
+            date = date.replace(tzinfo=UTC)
+        seconds = (date - datetime.now(UTC)).total_seconds()
         return min(max(seconds, 0.0), MAX_RETRY_DELAY)
     except (TypeError, ValueError, OverflowError):
         return None

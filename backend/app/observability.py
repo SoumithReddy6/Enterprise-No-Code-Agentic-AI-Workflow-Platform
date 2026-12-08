@@ -6,7 +6,7 @@ import re
 import time
 import uuid
 from contextvars import ContextVar
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 request_id = ContextVar("request_id", default=None)
 run_id = ContextVar("run_id", default=None)
@@ -64,7 +64,7 @@ def valid_request_id(value):
 
 def journal(**fields):
     data = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "request_id": request_id.get(),
         "run_id": run_id.get(),
         "tenant": tenant_id.get(),

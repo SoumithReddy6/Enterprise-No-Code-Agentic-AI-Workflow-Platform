@@ -1,7 +1,7 @@
 """Indexed, SQL-computed operator summaries; no prompts or outputs are returned."""
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Boolean, Column, Integer, String, case, func, select
 from sqlalchemy.orm import Session
@@ -164,7 +164,7 @@ def migrate(conn):
 def metrics(store, hours=168):
     from .approvals import ApprovalRecord
 
-    end = datetime.now(timezone.utc)
+    end = datetime.now(UTC)
     start = end - timedelta(hours=hours)
     window = (RunRecord.created_at >= start.isoformat(), RunRecord.created_at < end.isoformat())
     with Session(store.engine) as session:
