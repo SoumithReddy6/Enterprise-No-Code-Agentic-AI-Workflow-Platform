@@ -5,28 +5,32 @@ import hmac
 import json
 import os
 import time
-from typing import Any
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, cast
 
 from sqlalchemy import JSON, CheckConstraint, Float, Integer, String, Text, UniqueConstraint, select, update
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
 from .observability import journal
-from .storage import Base, JobRecord, RunRecord, new_id, now
+from .storage import Base, JobRecord, RunRecord, Store, new_id, now
+
+if TYPE_CHECKING:
+    from .execution_policy import ExecutionIdentity
 
 
 class ApprovalPause(Exception):
-    def __init__(self, node_id, checkpoint_owner, invocation, prepared):
+    def __init__(self, node_id: str, checkpoint_owner: str, invocation: str, prepared: dict[str, Any]) -> None:
         super().__init__("Human approval required before this external write.")
         self.node_id = node_id
         self.checkpoint_owner = checkpoint_owner
         self.invocation = invocation
         self.prepared = prepared
-        self.frames = {}
+        self.frames: dict[str, Any] = {}
 
 
 class ReviewPause(ApprovalPause):
-    def __init__(self, identity, kind, payload):
+    def __init__(self, identity: "ExecutionIdentity", kind: str, payload: Any) -> None:
         if kind not in ("decision", "verification"):
             raise ValueError("Invalid review kind.")
         if len(preview(payload).encode()) > 1_000_000:
@@ -74,15 +78,15 @@ class ApprovalRate(Base):
 TENANT_MODELS = [ApprovalRecord, ApprovalRate]
 
 
-def preview(payload):
+def preview(payload: Any) -> str:
     return json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False)
 
 
-def digest(payload):
+def digest(payload: Any) -> str:
     return hashlib.sha256(preview(payload).encode()).hexdigest()
 
 
-def public(row):
+def public(row: ApprovalRecord) -> dict[str, Any]:
     return {
         **{
             key: getattr(row, key)
@@ -103,7 +107,7 @@ def public(row):
     }
 
 
-def listing(session, run_id, tenant):
+def listing(session: Session, run_id: str, tenant: str) -> list[dict[str, Any]]:
     return [
         public(r)
         for r in session.scalars(
@@ -114,7 +118,9 @@ def listing(session, run_id, tenant):
     ]
 
 
-def pause(store, run_id, owner, exc, *, accounting=None):
+def pause(
+    store: Store, run_id: str, owner: str, exc: ApprovalPause, *, accounting: Mapping[str, Any] | None = None
+) -> bool:
     """Publish the approval frame and its accounting in one transaction that releases the lease.
 
     accounting is the worker's frozen in-memory snapshot, never the older database copy: an
@@ -126,12 +132,13 @@ def pause(store, run_id, owner, exc, *, accounting=None):
         raise ValueError("APPROVAL_TTL_SECONDS must be between 1 and 604800")
     if accounting is None:
         raise AccountingUnavailable(PAUSE)
-    accounting = checked_snapshot(accounting)
+    snapshot = checked_snapshot(accounting)
     with Session(store.engine) as s:
         if not store._fence(s, run_id, owner):
             raise ValueError("Execution lease is no longer owned.")
         run = s.get(RunRecord, run_id)
         job = s.get(JobRecord, run_id)
+        assert run is not None and job is not None  # the fence found the job, and every job has its run
         if job.cancel_requested:
             raise ValueError("Run was cancelled before approval could be requested.")
         payload = exc.prepared["payload"]
@@ -164,12 +171,12 @@ def pause(store, run_id, owner, exc, *, accounting=None):
         # in the transaction that releases the lease, so the approved execution reuses the
         # reservation instead of being charged twice. The seam cannot do it: by the time
         # the pause reaches it, this worker no longer holds the lease.
-        budget = dict(accounting["action_budget"])
+        budget = dict(snapshot["action_budget"])
         if budget and kind == "write":
             key = f"{exc.invocation}#0"
             budget["deferred"] = [*[k for k in budget.get("deferred", []) if k != key], key]
-            accounting["action_budget"] = budget
-        store._set_accounting(run, accounting)
+            snapshot["action_budget"] = budget
+        store._set_accounting(run, snapshot)
         run.data = {
             **run.data,
             "status": "awaiting_approval",
@@ -195,7 +202,7 @@ def pause(store, run_id, owner, exc, *, accounting=None):
     return True
 
 
-def has_unstarted_approved_write(store, run_id, tenant_id):
+def has_unstarted_approved_write(store: Store, run_id: str, tenant_id: str) -> bool:
     """An approved external write that no attempt has begun: approved, not yet executing."""
     with Session(store.engine) as s:
         return (
@@ -213,7 +220,7 @@ def has_unstarted_approved_write(store, run_id, tenant_id):
         )
 
 
-def _close(store, s, row, run, job, status):
+def _close(store: Store, s: Session, row: ApprovalRecord, run: RunRecord, job: JobRecord, status: str) -> None:
     row.status = status
     job.status = "cancelled"
     job.owner = ""
@@ -233,7 +240,7 @@ def _close(store, s, row, run, job, status):
     store._event(s, run, {"kind": "approval", "node_id": row.node_id, "status": status, "approval_id": row.id})
 
 
-def expire_pending(store, run_id=None):
+def expire_pending(store: Store, run_id: str | None = None) -> None:
     stamp = time.time()
     with Session(store.engine) as s:
         query = (
@@ -254,14 +261,15 @@ def expire_pending(store, run_id=None):
                 row
                 and row.status in ("pending", "approved")
                 and row.expires_at <= time.time()
-                and job.status in ("awaiting_approval", "queued")
+                and cast(JobRecord, job).status in ("awaiting_approval", "queued")
             ):
+                assert run is not None and job is not None  # every approval's run has its job
                 _close(store, s, row, run, job, "expired")
                 s.commit()
                 journal(event="approval.expired", run_id=id, tenant=run.tenant_id)
 
 
-def _rate_limit(store, tenant):
+def _rate_limit(store: Store, tenant: str) -> None:
     from fastapi import HTTPException
 
     from .auth_security import security_transaction
@@ -278,6 +286,7 @@ def _rate_limit(store, tenant):
             .on_conflict_do_nothing(index_elements=["tenant_id"])
         )
         row = s.scalar(select(ApprovalRate).where(ApprovalRate.tenant_id == tenant).with_for_update())
+        assert row is not None  # inserted above if missing
         if row.window != window:
             row.window = window
             row.attempts = 0
@@ -287,7 +296,15 @@ def _rate_limit(store, tenant):
         raise HTTPException(429, "Too many approval decisions. Try again shortly.", headers={"Retry-After": "60"})
 
 
-def decide(store, run_id, tenant, approval_id, payload_digest, action, choice=None):
+def decide(
+    store: Store,
+    run_id: str,
+    tenant: str,
+    approval_id: str,
+    payload_digest: str,
+    action: str,
+    choice: object = None,
+) -> dict[str, Any]:
     _rate_limit(store, tenant)
     if action not in ("approve", "reject"):
         raise ValueError("Invalid approval decision")
@@ -313,6 +330,7 @@ def decide(store, run_id, tenant, approval_id, payload_digest, action, choice=No
                 raise ValueError("This decision was already confirmed with a different choice.")
         if action == "reject" and row.status == "rejected":
             return public(row)
+        assert job is not None  # every approval's run has its job
         if job.cancel_requested or run.data.get("approval_terminal"):
             raise ValueError("This run is cancelled or its review is terminal.")
         if row.status in ("pending", "approved") and row.expires_at <= time.time():
@@ -350,11 +368,12 @@ def decide(store, run_id, tenant, approval_id, payload_digest, action, choice=No
         return public(row)
 
 
-def resolve(store, run_id, owner, invocation):
+def resolve(store: Store, run_id: str, owner: str, invocation: str) -> dict[str, Any] | None:
     with Session(store.engine) as s:
         if not store._fence(s, run_id, owner):
             raise ValueError("Execution lease is no longer owned.")
         run = s.get(RunRecord, run_id)
+        assert run is not None  # the fence found the job, and every job has its run
         row = s.scalar(
             select(ApprovalRecord).where(
                 ApprovalRecord.run_id == run_id,
@@ -376,7 +395,7 @@ def resolve(store, run_id, owner, invocation):
         return value
 
 
-def begin(store, run_id, owner, approval_id):
+def begin(store: Store, run_id: str, owner: str, approval_id: str) -> None:
     from .tool_service import UncertainWriteError
 
     with Session(store.engine) as s:
@@ -385,6 +404,7 @@ def begin(store, run_id, owner, approval_id):
         run = s.get(RunRecord, run_id)
         row = s.get(ApprovalRecord, approval_id)
         job = s.get(JobRecord, run_id)
+        assert run is not None and job is not None  # the fence found the job, and every job has its run
         if not row or row.run_id != run_id or row.tenant_id != run.tenant_id:
             raise ValueError("Approval unavailable")
         if row.kind != "write":
@@ -405,12 +425,15 @@ def begin(store, run_id, owner, approval_id):
         s.commit()
 
 
-def complete(store, run_id, owner, approval_id, result, frames=None):
+def complete(
+    store: Store, run_id: str, owner: str, approval_id: str, result: str, frames: dict[str, Any] | None = None
+) -> None:
     with Session(store.engine) as s:
         if not store._fence(s, run_id, owner):
             raise ValueError("Execution lease lost after external write; reconciliation required")
         row = s.get(ApprovalRecord, approval_id)
         run = s.get(RunRecord, run_id)
+        assert run is not None  # the fence found the job, and every job has its run
         if not row or row.run_id != run_id or row.status != "executing":
             raise ValueError("Approval execution receipt unavailable")
         row.status = "completed"
@@ -427,7 +450,9 @@ def complete(store, run_id, owner, approval_id, result, frames=None):
         s.commit()
 
 
-def consume_review(store, run_id, owner, invocation, kind, payload):
+def consume_review(
+    store: Store, run_id: str, owner: str, invocation: str, kind: str, payload: Any
+) -> dict[str, Any] | None:
     """Validate and settle a typed confirmation under the execution fence, with no I/O."""
     from .storage import LeaseLost
 
@@ -436,6 +461,7 @@ def consume_review(store, run_id, owner, invocation, kind, payload):
             raise LeaseLost("Execution lease is no longer owned.")
         run = s.get(RunRecord, run_id)
         job = s.get(JobRecord, run_id)
+        assert run is not None and job is not None  # the fence found the job, and every job has its run
         row = s.scalar(
             select(ApprovalRecord).where(
                 ApprovalRecord.run_id == run_id,
@@ -490,7 +516,7 @@ def consume_review(store, run_id, owner, invocation, kind, payload):
         return {"id": row.id, "choice": choice}
 
 
-def checked_review(store, run_id, owner, review_id, kind, payload):
+def checked_review(store: Store, run_id: str, owner: str, review_id: str, kind: str, payload: Any) -> dict[str, Any]:
     """Restore only a real confirmation, never a review id supplied by a handler."""
     from .storage import LeaseLost
 
@@ -499,6 +525,7 @@ def checked_review(store, run_id, owner, review_id, kind, payload):
             raise LeaseLost("Execution lease is no longer owned.")
         run = s.get(RunRecord, run_id)
         job = s.get(JobRecord, run_id)
+        assert run is not None and job is not None  # the fence found the job, and every job has its run
         row = s.get(ApprovalRecord, review_id)
         if (
             not row
