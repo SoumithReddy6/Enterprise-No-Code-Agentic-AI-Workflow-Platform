@@ -93,18 +93,27 @@ report `passed: false`, no changed source, exit 1). Runner exit 0. `mutants/resu
 | Runner guard tests | 7 passed (5 failed on `d78866e` for the stated reason) |
 | Workflow YAML | both files parse; triggers `push`, `pull_request`, `workflow_dispatch` |
 | Backend suite, deployed `--all` gate, frontend | not run: no source, test or frontend file changed |
-| GitHub CI on the branch (six jobs) | **not run yet** (needs the push) |
-| CI mutant runs on a scratch branch | **not run yet** (needs the push) |
+| GitHub CI on the branch (six jobs) | 6 of 6 passed at `834bba3` (see Hosted CI) |
+| CI mutant runs on scratch branches | M01 failed at S16; M02 failed at `postgres-repeat-sigkill` (see Hosted CI) |
+
+## Hosted CI (read by the coordinator with `gh`, 2026-12-04)
+
+| Run | Commit | Result |
+|---|---|---|
+| `ci.yml` 47446159503 | `834bba3` (branch) | 5 of 5 passed |
+| `production-scenarios` 47446159564 | `834bba3` | `isolated-deployment` passed. Six of six in all |
+| `production-scenarios` 47446171742 | `89150ad`: M01, skip `mark_write` | **Failed at S16** ("Kill worker after receiver accepts a write"); S03 and S04 also failed |
+| `ci.yml` 47446171537 | `89150ad` | Extra kills: `backend` 4 write-resume tests (`KeyError: 'write_nodes'`); `postgres-conformance` "uncertain" checks on SQLite and PostgreSQL |
+| `ci.yml` 47446181693 | `845cac0`: M02, resume ignores saved Repeat rows | **`postgres-conformance` failed only at `postgres-repeat-sigkill`** (row 0 = "draft 2"); the other 8 checks passed. Extra kills: `backend` 14 `test_repeat.py` tests |
+| `production-scenarios` 47446181787 | `845cac0` | Extra kill: failed at S28 |
+
+The mutant branches are deleted; their commits were never merged. CI wall time per job, before
+(`4c16448`, run 47380084443) and after (`834bba3`): `docs/status-report.md`.
 
 ## Not claimed
 
-- Six green jobs on GitHub, and the two CI mutant runs: they need the push. The card's "Done
-  when" is open until they are recorded in the pull request text.
-- CI wall time for each job, before and after: needs the GitHub API (network). Not yet in
-  `docs/status-report.md`.
-- The A6.1 Part 3 review is done (`docs/reviews/a61-part3-review-2026-12-04.md`, approve; one P3 already
-  fixed by W03). This evidence does not re-verify that review's runs.
-- The W04 review findings R1 and R2 are fixed in the local runner only; the hosted CI is not
-  verified by that fix.
 - `sqlite-repeat-sigkill` and the other SQLite crash twins are still not in CI (out of the card).
-- `docs/resume-evidence.md`: unchanged; no new verified number.
+- The wall times are one run each, not averages. The `backend` change (8:55 → 11:56) is runner
+  variance: W04 did not change that job.
+- The A6.1 Part 3 review's runs are not re-verified here (`docs/reviews/a61-part3-review-2026-12-04.md`).
+- `docs/resume-evidence.md`: only the CI job count changed (six jobs); no new number.

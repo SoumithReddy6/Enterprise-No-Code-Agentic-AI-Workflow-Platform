@@ -211,8 +211,21 @@ evidence directories in `evals/results/`. There are no `TODO`, `FIXME` or `HACK`
 
 CI: 5 jobs (`backend`, `native-macos`, `frontend`, `browser-layout`, `postgres-conformance`) in
 `.github/workflows/ci.yml`, plus the deployed gate job in `production-scenarios.yml`, which runs on
-each push and pull request since W04 (before W04: manual dispatch only). The latest CI run (43738889884, on
-`7c4aa62`) passed 5 of 5. **Job durations: not run** (they need the GitHub API, which is network).
+each push and pull request since W04 (before W04: manual dispatch only). At `834bba3` (W04, 2026-12-04):
+`ci.yml` run 47446159503 passed 5 of 5 and `production-scenarios` run 47446159564 passed: six of six.
+
+CI wall time per job, before (`4c16448`, run 47380084443) and after (`834bba3`), read with `gh` on 2026-12-04:
+
+| Job | Before | After | Note |
+|---|---:|---:|---|
+| `backend` | 8:55 | 11:56 | job unchanged by W04; runner variance |
+| `postgres-conformance` | 5:19 | 5:43 | adds `postgres-repeat-sigkill` |
+| `browser-layout` | 2:58 | 2:39 | |
+| `native-macos` | 0:57 | 0:45 | |
+| `frontend` | 0:35 | 0:29 | |
+| `isolated-deployment` (deployed gate) | manual only | 6:52 | runs on each push and pull request since W04 |
+
+One run each; the numbers are not averages.
 
 ### Lint, type check, coverage
 
