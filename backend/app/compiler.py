@@ -22,9 +22,9 @@ from .execution_policy import (
     with_own_usage,
     outcome_saved,
     retry_delay,
-    MAX_NODE_RETRY_DELAY,
+    MAX_NODE_RETRY_DELAY,  # noqa: F401 - re-exported at its historical path
 )
-from .execution_policy import PersistedNodeCancellation  # noqa: F401 - re-exported at its historical path
+from .execution_policy import PersistedNodeCancellation  # re-exported at its historical path
 
 
 def is_write_node(node, definition):
@@ -642,7 +642,7 @@ def request_contract_errors(workflow, flow, deps):
 
 
 def independent_reference(ref, nodes):
-    source, sep, port = ref.partition(".")
+    source, sep, _port = ref.partition(".")
     node = nodes.get(source)
     # Read configuration and binding are checked normally too. Independence of the
     # returned records still requires the runtime evidence/receipt checks in Task 5.
@@ -815,7 +815,7 @@ async def silent(event):
     pass
 
 
-from .accounting_state import restored_tokens  # noqa: E402 - re-exported at its historical path
+from .accounting_state import restored_tokens  # re-exported at its historical path (after the definitions above)
 
 
 def compile_workflow(
@@ -1233,7 +1233,7 @@ def compile_workflow(
                         event["usage"] = outcome.usage
                     await emit(event)
                     return {"values": {node.id: outputs}}
-                except ApprovalPause as exc:
+                except ApprovalPause:
                     from .execution_policy import usage_for
 
                     paused = {"node_id": node.id, "status": "paused", "transient": True}

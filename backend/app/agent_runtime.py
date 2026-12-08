@@ -596,7 +596,6 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
         )
         from .request_safety import UnsafeExecutionError
         from .accounting_state import AccountingUnavailable
-        from .storage import LeaseLost
 
         invocation = frame["invocation"] if replay else f"{identity_base}{identity_join}{step + 1}:{target}"
         identity = ExecutionIdentity(target, checkpoint_owner, invocation, node_id)

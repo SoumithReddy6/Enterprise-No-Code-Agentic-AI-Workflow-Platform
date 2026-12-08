@@ -367,8 +367,8 @@ class Store:
             connect_args={"check_same_thread": False, "timeout": 30} if database_url.startswith("sqlite") else {},
         )
         self.cipher = Fernet(encryption_key)
-        from . import readiness, operator_metrics, approvals
-        from . import tool_service, agent_memory  # Register feature tables before schema creation.
+        from . import readiness, operator_metrics, approvals  # noqa: F401 - registers their tables
+        from . import tool_service, agent_memory  # noqa: F401 - register feature tables before schema creation
         from . import schema
         from .observability import journal
 
@@ -688,7 +688,6 @@ class Store:
             self.check_model_credential(s, config.provider, config.credential_id, tenant_id)
 
     def model_errors(self, workflow, tenant_id="local"):
-        from .registry import LLMConfig
 
         errors = []
         for node in workflow.nodes:

@@ -352,7 +352,7 @@ def _evaluate(node, value, used):
         if isinstance(left, bool) != isinstance(right, bool):
             raise CalculationError(f"cannot compare true/false with a number ({node.value})")
         if isinstance(left, bool) and node.value not in ("==", "!="):
-            raise CalculationError(f"true/false values can only be compared with == or !=")
+            raise CalculationError("true/false values can only be compared with == or !=")
         return {
             "==": left == right,
             "!=": left != right,

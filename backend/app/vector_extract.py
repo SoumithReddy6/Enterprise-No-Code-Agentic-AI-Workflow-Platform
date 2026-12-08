@@ -1,6 +1,6 @@
 """Bounded document text extraction in a separate process."""
 
-import json, sys, zipfile, io
+import json, sys, zipfile
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree

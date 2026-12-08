@@ -1,7 +1,5 @@
 """Separate executable flow edges from tool and specialist dependencies."""
 
-from .models import Workflow
-
 TOOL_TYPES = {
     "tool_http",
     "tool_email",

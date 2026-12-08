@@ -1,7 +1,7 @@
 """Bounded workspace conversation memory selected explicitly by Memory agents."""
 
 import json
-from sqlalchemy import Column, String, JSON, select, text
+from sqlalchemy import Column, String, JSON, text
 from sqlalchemy.orm import Session
 from .storage import Base
 

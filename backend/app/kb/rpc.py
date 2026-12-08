@@ -1,6 +1,5 @@
 """Authenticated internal RPC; services never access another service's tables."""
 
-import base64
 import hmac
 import json
 import os

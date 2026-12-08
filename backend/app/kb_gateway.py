@@ -1,7 +1,6 @@
 """User-authorized gateway to knowledge service APIs; no service-owned SQL access."""
 
 import base64
-import json
 import time
 from collections import defaultdict
 from urllib.parse import quote
