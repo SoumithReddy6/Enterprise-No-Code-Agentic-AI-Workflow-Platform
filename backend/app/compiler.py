@@ -598,10 +598,11 @@ def request_contract_errors(workflow, flow, deps):
                 errors.append(
                     f"{node.id}: reference must come from an independent read, not a model, echo or transformation."
                 )
-        if node.type == "switch":
-            # The existing trust rule, not a new list; runtime applies the same lineage walk.
-            if not switch_input_allowed(node.inputs.get("value", ""), full, deps, memo=model_memo):
-                errors.append(f"{node.id}: Route on checked values, or use a Condition, which supports review.")
+        # The existing trust rule, not a new list; runtime applies the same lineage walk.
+        if node.type == "switch" and not switch_input_allowed(
+            node.inputs.get("value", ""), full, deps, memo=model_memo
+        ):
+            errors.append(f"{node.id}: Route on checked values, or use a Condition, which supports review.")
         if (
             node.type == "agent"
             and node.config.get("role") in ("extraction", "classification")
@@ -633,13 +634,13 @@ def request_contract_errors(workflow, flow, deps):
                     visit(dep)
 
         visit(node.id)
-        if any(is_write_node(full[id], REGISTRY.get(full[id].type)) for id in attached if id in full):
-            if not any(nodes[id].type in VERIFIERS for id in available.get(node.id, set())) or not any(
-                checked_dependency(ref, nodes) for ref in node.inputs.values()
-            ):
-                errors.append(
-                    f"{node.id}: attached writes require verification before their caller; router acceptance is insufficient."
-                )
+        if any(is_write_node(full[id], REGISTRY.get(full[id].type)) for id in attached if id in full) and (
+            not any(nodes[id].type in VERIFIERS for id in available.get(node.id, set()))
+            or not any(checked_dependency(ref, nodes) for ref in node.inputs.values())
+        ):
+            errors.append(
+                f"{node.id}: attached writes require verification before their caller; router acceptance is insufficient."
+            )
     return errors
 
 

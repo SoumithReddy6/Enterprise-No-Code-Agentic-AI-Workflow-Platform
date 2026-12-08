@@ -493,14 +493,14 @@ class Store:
                 citation_counter = max(citation_counter, source_high_water(event.get("outputs", {})))
                 stamp = event.get("timestamp", created)
                 payload = {k: v for k, v in event.items() if k not in ("seq", "timestamp")}
-                values = dict(
-                    run_id=row["id"],
-                    seq=seq,
-                    tenant_id=row["tenant_id"],
-                    timestamp=stamp,
-                    type=event.get("kind", "node"),
-                    payload=payload,
-                )
+                values = {
+                    "run_id": row["id"],
+                    "seq": seq,
+                    "tenant_id": row["tenant_id"],
+                    "timestamp": stamp,
+                    "type": event.get("kind", "node"),
+                    "payload": payload,
+                }
                 existing = (
                     conn.execute(
                         select(RunEventRecord.__table__).where(
@@ -1179,7 +1179,7 @@ class Store:
             from .evidence_registry import source_high_water
 
             high = source_high_water(event.get("outputs", {}))
-            if high > row.citation_counter:
+            if high > row.citation_counter:  # noqa: PLR1730 - assign only when larger, so an unchanged row stays clean
                 row.citation_counter = high
             if event.get("node_id") and event["status"] == "running" and not event.get("transient"):
                 dependencies = dict(data.get("vector_dependencies", {}))

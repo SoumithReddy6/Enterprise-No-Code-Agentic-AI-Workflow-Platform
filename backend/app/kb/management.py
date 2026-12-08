@@ -12,6 +12,7 @@ import json
 import time
 import uuid
 from pathlib import Path
+from typing import ClassVar
 
 from cryptography.fernet import Fernet
 from sqlalchemy import create_engine, delete, inspect, select, text
@@ -30,7 +31,7 @@ def uid():
 
 
 class Management:
-    ACTIONS = {
+    ACTIONS: ClassVar[set[str]] = {
         "create",
         "list",
         "get",

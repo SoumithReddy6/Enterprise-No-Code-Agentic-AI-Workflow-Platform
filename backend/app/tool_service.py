@@ -248,7 +248,7 @@ def jira_items(text, operation, endpoint):
     if result["truncated"]:
         kept = len(result["items"])
         available = more if more is not None else len(rows)
-        noun = "issue" if (available if available > kept else kept) == 1 else "issues"
+        noun = "issue" if (max(kept, available)) == 1 else "issues"
         returned = (
             f"{kept} of {available} matching {noun}" if available > kept else f"{kept} matching {noun}, and more exist"
         )
@@ -322,14 +322,10 @@ class ToolService:
             raise ValueError("Connection provider does not match this tool")
         if is_write(node_type, config) and not config.enable_writes:
             raise ValueError("This operation requires explicit enable_writes consent")
-        if isinstance(config, HTTPConfig):
-            if (
-                not config.path.startswith("/")
-                or config.path.startswith("//")
-                or "\\" in config.path
-                or "#" in config.path
-            ):
-                raise ValueError("HTTP path must be relative to the connection endpoint")
+        if isinstance(config, HTTPConfig) and (
+            not config.path.startswith("/") or config.path.startswith("//") or "\\" in config.path or "#" in config.path
+        ):
+            raise ValueError("HTTP path must be relative to the connection endpoint")
         if isinstance(config, GithubConfig) and not re.fullmatch(r"[\w.-]+/[\w.-]+", config.repository):
             raise ValueError("GitHub repository must be owner/repository")
         if isinstance(config, JiraConfig):
@@ -362,22 +358,24 @@ class ToolService:
             )
         pinned = u.copy_with(host=addresses[0])
         try:
-            async with httpx.AsyncClient(
-                timeout=15, follow_redirects=False, trust_env=False, transport=self.transport
-            ) as client:
-                async with client.stream(
+            async with (
+                httpx.AsyncClient(
+                    timeout=15, follow_redirects=False, trust_env=False, transport=self.transport
+                ) as client,
+                client.stream(
                     method, pinned, headers=headers, json=body, params=params, extensions={"sni_hostname": u.host}
-                ) as response:
-                    if response.status_code in RETRYABLE_TOOL_STATUS:
-                        raise TransientToolError(f"Tool provider returned HTTP {response.status_code}")
-                    if response.status_code >= 300:
-                        raise ValueError(f"Tool provider returned HTTP {response.status_code}")
-                    output = bytearray()
-                    async for block in response.aiter_bytes():
-                        output.extend(block)
-                        if len(output) > self.max_output:
-                            raise ValueError("Tool response exceeds 64000 bytes; narrow the request")
-                    return output.decode("utf-8", errors="replace")
+                ) as response,
+            ):
+                if response.status_code in RETRYABLE_TOOL_STATUS:
+                    raise TransientToolError(f"Tool provider returned HTTP {response.status_code}")
+                if response.status_code >= 300:
+                    raise ValueError(f"Tool provider returned HTTP {response.status_code}")
+                output = bytearray()
+                async for block in response.aiter_bytes():
+                    output.extend(block)
+                    if len(output) > self.max_output:
+                        raise ValueError("Tool response exceeds 64000 bytes; narrow the request")
+                return output.decode("utf-8", errors="replace")
         except (httpx.TimeoutException, httpx.ConnectError, httpx.ReadError, httpx.WriteError, httpx.PoolTimeout):
             raise TransientToolError(
                 "Tool request did not complete; the provider was unreachable or timed out"

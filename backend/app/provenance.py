@@ -784,10 +784,13 @@ def decision_warnings(workflow):
                             )
                     except CalculationError:
                         pass  # The config validator reports invalid expressions.
-        elif node.type == "calculate" and config.get("mode") == "check":
-            if static_label(nodes, f"{node.id}.text", "result") == STATIC_GUESSED:
-                warnings.append(
-                    f"{node.id}: checks values that are always a model's guess, so the check cannot confirm them. "
-                    "When enforcement is on, every run will pause here for a person. Use fields of a structured Agent output."
-                )
+        elif (
+            node.type == "calculate"
+            and config.get("mode") == "check"
+            and static_label(nodes, f"{node.id}.text", "result") == STATIC_GUESSED
+        ):
+            warnings.append(
+                f"{node.id}: checks values that are always a model's guess, so the check cannot confirm them. "
+                "When enforcement is on, every run will pause here for a person. Use fields of a structured Agent output."
+            )
     return warnings

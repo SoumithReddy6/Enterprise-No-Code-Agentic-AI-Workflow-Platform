@@ -194,10 +194,11 @@ class ResultBudget:
             }
         if entry.get("value_dropped"):
             self.dropping = True
-        elif entry.get("value"):
-            if self.dropping or self.size + separator + serialized_bytes(entry) > RETAINED_VALUE_BYTES:
-                entry = {**entry, "value": "", "value_dropped": True}
-                self.dropping = True
+        elif entry.get("value") and (
+            self.dropping or self.size + separator + serialized_bytes(entry) > RETAINED_VALUE_BYTES
+        ):
+            entry = {**entry, "value": "", "value_dropped": True}
+            self.dropping = True
         if self.size + separator + serialized_bytes(entry) + self.reserve(self.count + 1) > HARD_RESULT_BYTES:
             entry = compact(entry)
             if entry.get("value_dropped"):

@@ -83,21 +83,23 @@ class RemoteAdapter:
         headers.update(kwargs.pop("headers", {}))
         headers["Host"] = url.netloc.decode()
         try:
-            async with httpx.AsyncClient(timeout=60, follow_redirects=False, trust_env=False) as client:
-                async with client.stream(
+            async with (
+                httpx.AsyncClient(timeout=60, follow_redirects=False, trust_env=False) as client,
+                client.stream(
                     method,
                     url.copy_with(host=addresses[0]),
                     headers=headers,
                     extensions={"sni_hostname": url.host},
                     **kwargs,
-                ) as response:
-                    response.raise_for_status()
-                    data = bytearray()
-                    async for block in response.aiter_bytes():
-                        data.extend(block)
-                        if len(data) > 16 * 1024 * 1024:
-                            raise ValueError("Vector server response exceeds 16 MB")
-                    return json.loads(data)
+                ) as response,
+            ):
+                response.raise_for_status()
+                data = bytearray()
+                async for block in response.aiter_bytes():
+                    data.extend(block)
+                    if len(data) > 16 * 1024 * 1024:
+                        raise ValueError("Vector server response exceeds 16 MB")
+                return json.loads(data)
         except (httpx.HTTPError, ValueError):
             # Never persist exception URLs, authorization headers or credential material.
             raise ValueError("Vector server request failed; check the connection, index and permissions") from None

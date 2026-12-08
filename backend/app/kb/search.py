@@ -16,6 +16,7 @@ import time
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import ClassVar
 
 from cryptography.fernet import Fernet
 from sqlalchemy import create_engine, delete, func, inspect, select, text
@@ -42,7 +43,7 @@ def tokens(value):
 
 
 class Search:
-    actions = {"build", "search", "verify", "cleanup", "cleanup_pending", "stats", "preview"}
+    actions: ClassVar[set[str]] = {"build", "search", "verify", "cleanup", "cleanup_pending", "stats", "preview"}
 
     def __init__(self, database_url, root, secret_key):
         self.root = Path(root).resolve()

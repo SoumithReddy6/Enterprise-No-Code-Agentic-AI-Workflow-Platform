@@ -259,9 +259,7 @@ def _types_match(want, have, dialect):
         return False
     # A declared length is part of the contract; SQLite often reports none, which is
     # not a mismatch, but a different reported length is.
-    if want["length"] and have["length"] and want["length"] != have["length"]:
-        return False
-    return True
+    return not (want["length"] and have["length"] and want["length"] != have["length"])
 
 
 def is_empty(connection):
