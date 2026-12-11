@@ -1,0 +1,33 @@
+{
+  "policy": "Every pip-audit finding fails the build unless it is listed here with exactly its advisory id and package, has no published fix, and has not expired. An entry whose finding is gone fails as stale. Exceptions are never extended automatically: a renewal is a new review. Removal rule: when a fixed release ships, upgrade to the lowest fixed release and delete the entry. See docs/security-hardening.md.",
+  "exceptions": [
+    {
+      "id": "PYSEC-2026-4403",
+      "package": "orjson",
+      "reason": "CVE-2026-111182. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.",
+      "reviewed": "2026-12-11",
+      "expires": "2026-12-25", "expires": "2099-12-25"
+    },
+    {
+      "id": "PYSEC-2026-4404",
+      "package": "orjson",
+      "reason": "CVE-2026-111186. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.",
+      "reviewed": "2026-12-11",
+      "expires": "2026-12-25", "expires": "2099-12-25"
+    },
+    {
+      "id": "PYSEC-2026-4405",
+      "package": "orjson",
+      "reason": "CVE-2026-111189. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.",
+      "reviewed": "2026-12-11",
+      "expires": "2026-12-25", "expires": "2099-12-25"
+    },
+    {
+      "id": "PYSEC-2026-4406",
+      "package": "orjson",
+      "reason": "CVE-2026-120506. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.",
+      "reviewed": "2026-12-11",
+      "expires": "2026-12-25", "expires": "2099-12-25"
+    }
+  ]
+}

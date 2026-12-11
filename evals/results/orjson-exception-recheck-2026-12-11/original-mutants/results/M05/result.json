@@ -1,0 +1,15 @@
+{
+ "id": "M05",
+ "planned": [
+  "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted"
+ ],
+ "killed": true,
+ "ran": 52
+}

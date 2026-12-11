@@ -1,0 +1,21 @@
+{
+ "id": "M09",
+ "planned": [
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]",
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]",
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]",
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]",
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]",
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]",
+  "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]"
+ ],
+ "killed": true,
+ "ran": 52
+}

@@ -1,0 +1,15 @@
+.....F..............................................                     [100%]
+=================================== FAILURES ===================================
+____________________ test_exception_holds_on_its_expiry_day ____________________
+
+    def test_exception_holds_on_its_expiry_day():
+        result = run(ORJSON_ONE, document(entry()), today='2026-12-25')
+>       assert result.ok, result.failures
+E       AssertionError: ['The exception for PYSEC-2026-4403 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.']
+E       assert False
+E        +  where False = Result(ok=False, failures=['The exception for PYSEC-2026-4403 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.'], accepted=[], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day
+1 failed, 51 passed in 0.10s

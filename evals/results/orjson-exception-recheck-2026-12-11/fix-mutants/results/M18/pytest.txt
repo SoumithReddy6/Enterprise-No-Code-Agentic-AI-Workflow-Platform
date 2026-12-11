@@ -1,0 +1,99 @@
+............................................FFF.FFFF                     [100%]
+=================================== FAILURES ===================================
+__________ test_record_with_an_invalid_skip_reason_is_malformed[None] __________
+
+skip_reason = None
+
+    @pytest.mark.parametrize('skip_reason', [None, ''])
+    def test_record_with_an_invalid_skip_reason_is_malformed(skip_reason):
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{**UNLISTED_SKIP, 'skip_reason': skip_reason}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['unreviewed-package: None']).ok
+
+backend/tests/test_pip_audit_gate.py:252: AssertionError
+____________ test_record_with_an_invalid_skip_reason_is_malformed[] ____________
+
+skip_reason = ''
+
+    @pytest.mark.parametrize('skip_reason', [None, ''])
+    def test_record_with_an_invalid_skip_reason_is_malformed(skip_reason):
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{**UNLISTED_SKIP, 'skip_reason': skip_reason}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['unreviewed-package: ']).ok
+
+backend/tests/test_pip_audit_gate.py:252: AssertionError
+____________ test_skip_reason_beside_version_and_vulns_is_malformed ____________
+
+    def test_skip_reason_beside_version_and_vulns_is_malformed():
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{**UNLISTED_SKIP, 'skip_reason': 'not on PyPI'}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['unreviewed-package: not on PyPI']).ok
+
+backend/tests/test_pip_audit_gate.py:260: AssertionError
+_______ test_name_only_skipped_record_needs_a_nonempty_text_reason[None] _______
+
+skip_reason = None
+
+    @pytest.mark.parametrize('skip_reason', [None, '', ' ', 5])
+    def test_name_only_skipped_record_needs_a_nonempty_text_reason(skip_reason):
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{'name': 'relay', 'skip_reason': skip_reason}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['relay: None']).ok
+
+backend/tests/test_pip_audit_gate.py:276: AssertionError
+_________ test_name_only_skipped_record_needs_a_nonempty_text_reason[] _________
+
+skip_reason = ''
+
+    @pytest.mark.parametrize('skip_reason', [None, '', ' ', 5])
+    def test_name_only_skipped_record_needs_a_nonempty_text_reason(skip_reason):
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{'name': 'relay', 'skip_reason': skip_reason}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['relay: ']).ok
+
+backend/tests/test_pip_audit_gate.py:276: AssertionError
+________ test_name_only_skipped_record_needs_a_nonempty_text_reason[ ] _________
+
+skip_reason = ' '
+
+    @pytest.mark.parametrize('skip_reason', [None, '', ' ', 5])
+    def test_name_only_skipped_record_needs_a_nonempty_text_reason(skip_reason):
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{'name': 'relay', 'skip_reason': skip_reason}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['relay:  ']).ok
+
+backend/tests/test_pip_audit_gate.py:276: AssertionError
+________ test_name_only_skipped_record_needs_a_nonempty_text_reason[5] _________
+
+skip_reason = 5
+
+    @pytest.mark.parametrize('skip_reason', [None, '', ' ', 5])
+    def test_name_only_skipped_record_needs_a_nonempty_text_reason(skip_reason):
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{'name': 'relay', 'skip_reason': skip_reason}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['relay: 5']).ok
+
+backend/tests/test_pip_audit_gate.py:276: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]
+FAILED backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]
+FAILED backend/tests/test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed
+FAILED backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]
+FAILED backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]
+FAILED backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]
+FAILED backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]
+7 failed, 45 passed in 0.11s

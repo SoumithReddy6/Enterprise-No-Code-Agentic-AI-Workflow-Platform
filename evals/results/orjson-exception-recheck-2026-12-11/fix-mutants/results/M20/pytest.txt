@@ -1,0 +1,15 @@
+..............................................F.....                     [100%]
+=================================== FAILURES ===================================
+____________ test_skip_reason_beside_version_and_vulns_is_malformed ____________
+
+    def test_skip_reason_beside_version_and_vulns_is_malformed():
+        deps = json.loads(ORJSON_ONE)['dependencies'] + [{**UNLISTED_SKIP, 'skip_reason': 'not on PyPI'}]
+        result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=['unreviewed-package: not on PyPI']).ok
+
+backend/tests/test_pip_audit_gate.py:260: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed
+1 failed, 51 passed in 0.09s

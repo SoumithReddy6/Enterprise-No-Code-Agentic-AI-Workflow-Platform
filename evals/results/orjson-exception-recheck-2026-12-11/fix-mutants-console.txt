@@ -1,0 +1,8 @@
+M00 control passes ran=52 planned_hit=0/0
+M15 killed ran=52 planned_hit=1/1
+M16 killed ran=52 planned_hit=1/1
+M17 killed ran=52 planned_hit=2/2
+M18 killed ran=52 planned_hit=3/3
+M19 killed ran=52 planned_hit=4/4
+M20 killed ran=52 planned_hit=1/1
+M21 killed ran=52 planned_hit=2/2

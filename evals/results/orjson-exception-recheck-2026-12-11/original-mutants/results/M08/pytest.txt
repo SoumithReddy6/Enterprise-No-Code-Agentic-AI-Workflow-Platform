@@ -1,0 +1,49 @@
+............F.........F....F........................                     [100%]
+=================================== FAILURES ===================================
+________________ test_malformed_exceptions_file_fails[empty id] ________________
+
+name = 'empty id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.', 'Stale exception : pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d1475a0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_______________ test_malformed_exceptions_file_fails[prefix id] ________________
+
+name = 'prefix id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.', 'Stale exception PYSEC-: pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d16b920>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+______________ test_malformed_exceptions_file_fails[wildcard id] _______________
+
+name = 'wildcard id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.', 'Stale exception *: pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d147840>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]
+3 failed, 49 passed in 0.11s

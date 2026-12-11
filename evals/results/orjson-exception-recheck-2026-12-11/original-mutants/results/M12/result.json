@@ -1,0 +1,15 @@
+{
+ "id": "M12",
+ "planned": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]"
+ ],
+ "killed": true,
+ "ran": 52
+}

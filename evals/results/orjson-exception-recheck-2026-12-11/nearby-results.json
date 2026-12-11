@@ -1,0 +1,456 @@
+{
+  "pip_audit_version": "2.10.1",
+  "cases": [
+    {
+      "case": "policy-root-repeat-policy",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'policy'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-root-repeat-exceptions",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'exceptions'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-entry-repeat-id",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'id'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-entry-repeat-package",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'package'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-entry-repeat-reason",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'reason'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-entry-repeat-reviewed",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'reviewed'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-entry-repeat-expires",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'expires'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "policy-escaped-expiry",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "Malformed exceptions file: repeated member 'expires'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-root-repeat-dependencies",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'dependencies'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-root-repeat-fixes",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'fixes'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-dependency-repeat-name",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'name'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-dependency-repeat-version",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'version'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-dependency-repeat-vulns",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'vulns'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-vulnerability-repeat-id",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'id'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-vulnerability-repeat-fix_versions",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'fix_versions'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-vulnerability-repeat-aliases",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'aliases'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "report-escaped-fix-versions",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'fix_versions'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "nested-equal-duplicate",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'x'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-0",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-1",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-2",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-3",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-4",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-5",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-6",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-7",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-8",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-invalid-reason-9",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-extra-version-28",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-extra-version-29",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-extra-vulns-30",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-extra-vulns-31",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-extra-aliases-32",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-extra-ignore_all-33",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-shape-0",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency 1 has no name."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-shape-1",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency 1 has no name."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-shape-2",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency 1 has no name."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-shape-3",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay has no version or vulns list."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-shape-4",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report dependency relay is a malformed skipped record."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-repeated-reason",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'skip_reason'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "skip-escaped-reason",
+      "expected_ok": false,
+      "ok": false,
+      "failures": [
+        "pip-audit report has a repeated member 'skip_reason'."
+      ],
+      "skipped": [],
+      "accepted": 0
+    },
+    {
+      "case": "formatter-real-skip-only",
+      "expected_ok": true,
+      "ok": true,
+      "failures": [],
+      "skipped": [
+        "relay-local: Dependency not found on PyPI"
+      ],
+      "accepted": 0
+    },
+    {
+      "case": "formatter-real-skip-with-findings",
+      "expected_ok": true,
+      "ok": true,
+      "failures": [],
+      "skipped": [
+        "relay-local: Dependency not found on PyPI"
+      ],
+      "accepted": 4
+    },
+    {
+      "case": "valid-multiple-skips",
+      "expected_ok": true,
+      "ok": true,
+      "failures": [],
+      "skipped": [
+        "relay-local: Dependency not found on PyPI",
+        "another-local: not published"
+      ],
+      "accepted": 4
+    },
+    {
+      "case": "four-advisories-control",
+      "expected_ok": true,
+      "ok": true,
+      "failures": [],
+      "skipped": [],
+      "accepted": 4
+    }
+  ],
+  "count": 45,
+  "all_expected": true
+}

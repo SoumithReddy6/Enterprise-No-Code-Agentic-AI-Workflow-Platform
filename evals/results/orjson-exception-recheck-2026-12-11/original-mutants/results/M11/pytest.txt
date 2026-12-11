@@ -1,0 +1,17 @@
+.........................F..........................                     [100%]
+=================================== FAILURES ===================================
+_____________ test_malformed_exceptions_file_fails[unknown field] ______________
+
+name = 'unknown field'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:141: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]
+1 failed, 51 passed in 0.09s

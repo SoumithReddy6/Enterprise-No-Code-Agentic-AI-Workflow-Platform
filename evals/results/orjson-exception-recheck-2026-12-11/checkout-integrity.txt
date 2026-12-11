@@ -1,0 +1,5 @@
+HEAD unchanged at 5c9dca3786ec6b99880774044c6b7e85eac03f7e.
+Tracked working tree and index unchanged.
+Unrelated status entries match the initial snapshot.
+Original reviewer probe hashes are unchanged; copies executed without modification.
+Only new status entries: requested re-check and its evidence folder.

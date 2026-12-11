@@ -1,0 +1,102 @@
+[
+  {
+    "case": "control-four",
+    "ok": true,
+    "failures": [],
+    "accepted": [
+      "PYSEC-2026-4403",
+      "PYSEC-2026-4404",
+      "PYSEC-2026-4405",
+      "PYSEC-2026-4406"
+    ],
+    "skipped": []
+  },
+  {
+    "case": "no-report",
+    "ok": false,
+    "failures": [
+      "pip-audit printed no JSON report (exit 1)."
+    ],
+    "accepted": [],
+    "skipped": []
+  },
+  {
+    "case": "expired-control",
+    "ok": false,
+    "failures": [
+      "The exception for PYSEC-2026-4403 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.",
+      "The exception for PYSEC-2026-4404 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.",
+      "The exception for PYSEC-2026-4405 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.",
+      "The exception for PYSEC-2026-4406 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it."
+    ],
+    "accepted": [],
+    "skipped": []
+  },
+  {
+    "case": "expiry-day-control",
+    "ok": true,
+    "failures": [],
+    "accepted": [
+      "PYSEC-2026-4403",
+      "PYSEC-2026-4404",
+      "PYSEC-2026-4405",
+      "PYSEC-2026-4406"
+    ],
+    "skipped": []
+  },
+  {
+    "case": "duplicate-expiry",
+    "ok": false,
+    "failures": [
+      "Malformed exceptions file: repeated member 'expires'."
+    ],
+    "accepted": [],
+    "skipped": []
+  },
+  {
+    "case": "skip-hides-unlisted",
+    "ok": false,
+    "failures": [
+      "pip-audit report dependency unreviewed-package is a malformed skipped record."
+    ],
+    "accepted": [],
+    "skipped": []
+  },
+  {
+    "case": "duplicate-fix",
+    "ok": false,
+    "failures": [
+      "pip-audit report has a repeated member 'fix_versions'."
+    ],
+    "accepted": [],
+    "skipped": []
+  },
+  {
+    "case": "separate-fixed-control",
+    "ok": false,
+    "failures": [
+      "PYSEC-2026-4403 in orjson 3.12.0: fixed release 3.14.0 is published. Upgrade to the lowest fixed release and delete the exception."
+    ],
+    "accepted": [
+      "PYSEC-2026-4403",
+      "PYSEC-2026-4404",
+      "PYSEC-2026-4405",
+      "PYSEC-2026-4406"
+    ],
+    "skipped": []
+  },
+  {
+    "case": "unlisted-control",
+    "ok": false,
+    "failures": [
+      "Unaccepted advisory GHSA-aaaa-bbbb-cccc in unreviewed-package 1.0.0."
+    ],
+    "accepted": [
+      "PYSEC-2026-4403",
+      "PYSEC-2026-4404",
+      "PYSEC-2026-4405",
+      "PYSEC-2026-4406"
+    ],
+    "skipped": []
+  }
+]

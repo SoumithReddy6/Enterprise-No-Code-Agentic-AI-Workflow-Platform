@@ -1,0 +1,18 @@
+{
+ "id": "M21",
+ "planned": [
+  "test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes",
+  "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes",
+  "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden",
+  "test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes"
+ ],
+ "killed": true,
+ "ran": 52
+}

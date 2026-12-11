@@ -1,0 +1,17 @@
+[
+  {
+    "case": "duplicate-expiry",
+    "gate_main_exit": 1,
+    "output": "pip-audit gate: FAILED\n  - Malformed exceptions file: repeated member 'expires'.\n"
+  },
+  {
+    "case": "duplicate-fix",
+    "gate_main_exit": 1,
+    "output": "pip-audit gate: FAILED\n  - pip-audit report has a repeated member 'fix_versions'.\n"
+  },
+  {
+    "case": "skip-hides-unlisted",
+    "gate_main_exit": 1,
+    "output": "pip-audit gate: FAILED\n  - pip-audit report dependency unreviewed-package is a malformed skipped record.\n"
+  }
+]
