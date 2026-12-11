@@ -1,0 +1,3 @@
+COMMAND: ['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '-m', 'ruff', 'format', '--check', 'backend/app']
+EXIT: 0
+61 files already formatted

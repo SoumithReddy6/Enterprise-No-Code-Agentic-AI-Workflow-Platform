@@ -1,0 +1,62 @@
+F..F.F..                                                                 [100%]
+=================================== FAILURES ===================================
+____________ test_a_reformat_and_a_comment_change_are_no_difference ____________
+
+repo = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-41/test_a_reformat_and_a_comment_0')
+
+    def test_a_reformat_and_a_comment_change_are_no_difference(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE, 'pkg/b.py': 'z = 3\n'}, 'dense')
+        child = commit(repo, {'pkg/a.py': FORMATTED}, 'format')
+        result = check.compare(parent, child, cwd=repo)
+        assert result.compared == ['pkg/a.py', 'pkg/b.py']
+>       assert result.differences == []
+E       AssertionError: assert ['pkg/a.py: s...tree differs'] == []
+E         
+E         Left contains one more item: 'pkg/a.py: syntax tree differs'
+E         Use -v to get more diff
+
+backend/tests/test_check_format_is_behavior_free.py:57: AssertionError
+____________ test_a_changed_file_that_is_not_python_is_a_difference ____________
+
+repo = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-41/test_a_changed_file_that_is_no0')
+
+    def test_a_changed_file_that_is_not_python_is_a_difference(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE, 'pyproject.toml': '[tool.x]\n'}, 'dense')
+        child = commit(repo, {'pkg/a.py': FORMATTED, 'pyproject.toml': '[tool.y]\n'}, 'format and config')
+        result = check.compare(parent, child, cwd=repo)
+>       assert result.differences == ['pyproject.toml: not a Python file, changed']
+E       AssertionError: assert ['pkg/a.py: s...ile, changed'] == ['pyproject.t...ile, changed']
+E         
+E         At index 0 diff: 'pkg/a.py: syntax tree differs' != 'pyproject.toml: not a Python file, changed'
+E         Left contains one more item: 'pyproject.toml: not a Python file, changed'
+E         Use -v to get more diff
+
+backend/tests/test_check_format_is_behavior_free.py:78: AssertionError
+__________ test_cli_prints_zero_differences_and_exits_0_on_a_reformat __________
+
+repo = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-41/test_cli_prints_zero_differenc0')
+
+    def test_cli_prints_zero_differences_and_exits_0_on_a_reformat(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE}, 'dense')
+        child = commit(repo, {'pkg/a.py': FORMATTED}, 'format')
+        out = run_cli(repo, parent, child)
+>       assert out.returncode == 0, out.stdout + out.stderr
+E       AssertionError: pkg/a.py: syntax tree differs
+E         Python files compared: 1
+E         differences: 1
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...459a820'], returncode=1, stdout='pkg/a.py: syntax tree differs\nPython files compared: 1\ndifferences: 1\n', stderr='').returncode
+
+backend/tests/test_check_format_is_behavior_free.py:99: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_constant_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_added_and_deleted_python_files_are_differences
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_file_that_does_not_parse_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_exits_1_and_names_the_file_on_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_refuses_a_range_with_no_python_file
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_a_reformat_and_a_comment_change_are_no_difference
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_file_that_is_not_python_is_a_difference
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_cli_prints_zero_differences_and_exits_0_on_a_reformat
+3 failed, 5 passed in 2.23s

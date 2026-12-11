@@ -1,0 +1,3206 @@
+['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '-m', 'ruff', 'check', 'backend/app']
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/agent_memory.py:3:1
+  |
+1 |   """Bounded workspace conversation memory selected explicitly by Memory agents."""
+2 |
+3 | / import json
+4 | | from sqlalchemy import Column, String, JSON, select, text
+5 | | from sqlalchemy.orm import Session
+6 | | from .storage import Base
+  | |_________________________^
+help: Organize imports
+  |
+3 | import json
+  - from sqlalchemy import Column, String, JSON, select, text
+4 +
+5 + from sqlalchemy import JSON, Column, String, select, text
+6 | from sqlalchemy.orm import Session
+7 +
+8 | from .storage import Base
+  |
+
+F401 [*] `sqlalchemy.select` imported but unused
+ --> backend/app/agent_memory.py:4:46
+  |
+3 | import json
+4 | from sqlalchemy import Column, String, JSON, select, text
+  |                                              ^^^^^^
+5 | from sqlalchemy.orm import Session
+6 | from .storage import Base
+  |
+help: Remove unused import: `sqlalchemy.select`
+  |
+3 | import json
+  - from sqlalchemy import Column, String, JSON, select, text
+4 + from sqlalchemy import Column, String, JSON, text
+5 | from sqlalchemy.orm import Session
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/agent_runtime.py:3:1
+   |
+ 1 |   """Bounded, explicit tool selection and specialist delegation over text providers."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import contextvars
+ 5 | | import json
+ 6 | | import os
+ 7 | | import re
+ 8 | | from dataclasses import replace
+ 9 | | from .tool_service import UncertainWriteError, WriteNotSent, is_write
+10 | | from .approvals import ApprovalPause
+11 | | from . import token_budget
+   | |__________________________^
+12 |
+13 |   # The frames of the Agents on the current call path, while each one's tool call runs. An
+   |
+help: Organize imports
+   |
+8  | from dataclasses import replace
+   - from .tool_service import UncertainWriteError, WriteNotSent, is_write
+   - from .approvals import ApprovalPause
+9  +
+10 | from . import token_budget
+11 + from .approvals import ApprovalPause
+12 + from .tool_service import UncertainWriteError, WriteNotSent, is_write
+13 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/agent_runtime.py:102:5
+    |
+100 |   def validate_structured(text, schema):
+101 |       """Parse the answer as JSON and check it against the node's schema (or require an object)."""
+102 | /     import jsonschema
+103 | |     from . import exact_json
+    | |____________________________^
+104 |
+105 |       clean = strip_fences(text)
+    |
+help: Organize imports
+    |
+102 |     import jsonschema
+103 +
+104 |     from . import exact_json
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/agent_runtime.py:281:1
+    |
+281 | from .evidence_registry import remember_evidence, emit_evidence_notice
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Organize imports
+    |
+280 |
+    - from .evidence_registry import remember_evidence, emit_evidence_notice
+281 + from .evidence_registry import emit_evidence_notice, remember_evidence
+282 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/agent_runtime.py:589:9
+    |
+587 |               )
+588 |               continue
+589 | /         from .execution_policy import (
+590 | |             ExecutionIdentity,
+591 | |             execute_with_policy,
+592 | |             invoke_attached,
+593 | |             CONTROL_FLOW,
+594 | |             with_own_usage,
+595 | |             outcome_saved,
+596 | |         )
+597 | |         from .request_safety import UnsafeExecutionError
+598 | |         from .accounting_state import AccountingUnavailable
+599 | |         from .storage import LeaseLost
+    | |______________________________________^
+600 |
+601 |           invocation = frame["invocation"] if replay else f"{identity_base}{identity_join}{step + 1}:{target}"
+    |
+help: Organize imports
+    |
+588 |             continue
+589 +         from .accounting_state import AccountingUnavailable
+590 |         from .execution_policy import (
+591 +             CONTROL_FLOW,
+592 |             ExecutionIdentity,
+593 |             execute_with_policy,
+594 |             invoke_attached,
+    -             CONTROL_FLOW,
+595 +             outcome_saved,
+596 |             with_own_usage,
+    -             outcome_saved,
+597 |         )
+598 |         from .request_safety import UnsafeExecutionError
+    -         from .accounting_state import AccountingUnavailable
+599 |         from .storage import LeaseLost
+    |
+
+F401 [*] `.storage.LeaseLost` imported but unused
+   --> backend/app/agent_runtime.py:599:30
+    |
+597 |         from .request_safety import UnsafeExecutionError
+598 |         from .accounting_state import AccountingUnavailable
+599 |         from .storage import LeaseLost
+    |                              ^^^^^^^^^
+600 |
+601 |         invocation = frame["invocation"] if replay else f"{identity_base}{identity_join}{step + 1}:{target}"
+    |
+help: Remove unused import: `.storage.LeaseLost`
+    |
+598 |         from .accounting_state import AccountingUnavailable
+    -         from .storage import LeaseLost
+599 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/agent_runtime.py:606:9
+    |
+604 |           await emit({**common, "status": "running", "inputs": {"input": task}})
+605 |           target_node = targets[target]
+606 | /         from dataclasses import replace
+607 | |         from .provenance import EvidenceContext, GUESSED
+608 | |         from .request_safety import guard
+    | |_________________________________________^
+609 |
+610 |           attached_ctx = replace(
+    |
+help: Organize imports
+    |
+606 |         from dataclasses import replace
+    -         from .provenance import EvidenceContext, GUESSED
+607 +
+608 +         from .provenance import GUESSED, EvidenceContext
+609 |         from .request_safety import guard
+    |
+
+B023 Function definition does not bind loop variable `target_node`
+   --> backend/app/agent_runtime.py:649:25
+    |
+647 |                     # number from elsewhere in the run. Specialists see only this task.
+648 |                     return await invoke_attached(
+649 |                         target_node,
+    |                         ^^^^^^^^^^^
+650 |                         task,
+651 |                         attached_ctx,
+    |
+
+B023 Function definition does not bind loop variable `task`
+   --> backend/app/agent_runtime.py:650:25
+    |
+648 |                     return await invoke_attached(
+649 |                         target_node,
+650 |                         task,
+    |                         ^^^^
+651 |                         attached_ctx,
+652 |                         identity,
+    |
+
+B023 Function definition does not bind loop variable `attached_ctx`
+   --> backend/app/agent_runtime.py:651:25
+    |
+649 |                         target_node,
+650 |                         task,
+651 |                         attached_ctx,
+    |                         ^^^^^^^^^^^^
+652 |                         identity,
+653 |                         emit,
+    |
+
+B023 Function definition does not bind loop variable `identity`
+   --> backend/app/agent_runtime.py:652:25
+    |
+650 |                         task,
+651 |                         attached_ctx,
+652 |                         identity,
+    |                         ^^^^^^^^
+653 |                         emit,
+654 |                         depth + 1 if target in specialists else depth,
+    |
+
+B023 Function definition does not bind loop variable `target`
+   --> backend/app/agent_runtime.py:654:38
+    |
+652 |                         identity,
+653 |                         emit,
+654 |                         depth + 1 if target in specialists else depth,
+    |                                      ^^^^^^
+655 |                         budget,
+656 |                     )
+    |
+
+B023 Function definition does not bind loop variable `write_attempt`
+   --> backend/app/agent_runtime.py:660:24
+    |
+658 | …         raise
+659 | …     except Exception:
+660 | …         if write_attempt:
+    |              ^^^^^^^^^^^^^
+661 | …             raise UncertainWriteError(
+662 | …                 "External write outcome is uncertain; reconciliation is required before trying again. Check the remote system."
+    |
+
+B023 Function definition does not bind loop variable `attached_ctx`
+   --> backend/app/agent_runtime.py:674:43
+    |
+672 |                 generic_error="Attached node execution failed.",
+673 |                 action_budget=budget,
+674 |                 eligibility=lambda: guard(attached_ctx, target_node, {"input": task}, identity),
+    |                                           ^^^^^^^^^^^^
+675 |                 charge_first_attempt=not replay,
+676 |             )
+    |
+
+B023 Function definition does not bind loop variable `target_node`
+   --> backend/app/agent_runtime.py:674:57
+    |
+672 |                 generic_error="Attached node execution failed.",
+673 |                 action_budget=budget,
+674 |                 eligibility=lambda: guard(attached_ctx, target_node, {"input": task}, identity),
+    |                                                         ^^^^^^^^^^^
+675 |                 charge_first_attempt=not replay,
+676 |             )
+    |
+
+B023 Function definition does not bind loop variable `task`
+   --> backend/app/agent_runtime.py:674:80
+    |
+672 |                 generic_error="Attached node execution failed.",
+673 |                 action_budget=budget,
+674 |                 eligibility=lambda: guard(attached_ctx, target_node, {"input": task}, identity),
+    |                                                                                ^^^^
+675 |                 charge_first_attempt=not replay,
+676 |             )
+    |
+
+B023 Function definition does not bind loop variable `identity`
+   --> backend/app/agent_runtime.py:674:87
+    |
+672 |                 generic_error="Attached node execution failed.",
+673 |                 action_budget=budget,
+674 |                 eligibility=lambda: guard(attached_ctx, target_node, {"input": task}, identity),
+    |                                                                                       ^^^^^^^^
+675 |                 charge_first_attempt=not replay,
+676 |             )
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/answerability_guard.py:3:1
+   |
+ 1 |   """Opt-in, local retrieval guard. Unavailable readers skip rather than stop runs."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import os
+ 5 | | from pathlib import Path
+ 6 | | import threading
+ 7 | | from .kb.answerability import AnswerabilityReader, MODEL, REVISION, THRESHOLD, FILES
+ 8 | | from .observability import journal
+   | |__________________________________^
+ 9 |
+10 |   _lock = threading.Lock()
+   |
+help: Organize imports
+  |
+4 | import os
+  - from pathlib import Path
+5 | import threading
+  - from .kb.answerability import AnswerabilityReader, MODEL, REVISION, THRESHOLD, FILES
+6 + from pathlib import Path
+7 +
+8 + from .kb.answerability import FILES, MODEL, REVISION, THRESHOLD, AnswerabilityReader
+9 | from .observability import journal
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/approvals.py:3:1
+   |
+ 1 |   """Immutable write approvals, serialized against the same job lease as execution."""
+ 2 |
+ 3 | / import hashlib
+ 4 | | import hmac
+ 5 | | import json
+ 6 | | import os
+ 7 | | import time
+ 8 | | from sqlalchemy import Column, String, Text, JSON, Float, Integer, UniqueConstraint, CheckConstraint, select, update
+ 9 | | from sqlalchemy.orm import Session
+10 | | from .storage import Base, RunRecord, JobRecord, new_id, now
+11 | | from .accounting_state import AccountingUnavailable, PAUSE, checked_snapshot
+12 | | from .observability import journal
+   | |__________________________________^
+help: Organize imports
+   |
+7  | import time
+   - from sqlalchemy import Column, String, Text, JSON, Float, Integer, UniqueConstraint, CheckConstraint, select, update
+8  +
+9  + from sqlalchemy import JSON, CheckConstraint, Column, Float, Integer, String, Text, UniqueConstraint, select, update
+10 | from sqlalchemy.orm import Session
+   - from .storage import Base, RunRecord, JobRecord, new_id, now
+   - from .accounting_state import AccountingUnavailable, PAUSE, checked_snapshot
+11 +
+12 + from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
+13 | from .observability import journal
+14 + from .storage import Base, JobRecord, RunRecord, new_id, now
+15 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/approvals.py:262:5
+    |
+261 |   def _rate_limit(store, tenant):
+262 | /     from .auth_security import security_transaction
+263 | |     from fastapi import HTTPException
+    | |_____________________________________^
+264 |
+265 |       window = int(time.time() // 60)
+    |
+help: Organize imports
+    |
+261 | def _rate_limit(store, tenant):
+    -     from .auth_security import security_transaction
+262 |     from fastapi import HTTPException
+263 |
+264 +     from .auth_security import security_transaction
+265 +
+266 |     window = int(time.time() // 60)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/approvals.py:266:5
+    |
+265 |       window = int(time.time() // 60)
+266 | /     from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+267 | |     from sqlalchemy.dialects.postgresql import insert as pg_insert
+    | |__________________________________________________________________^
+268 |
+269 |       insert = pg_insert if store.engine.dialect.name == "postgresql" else sqlite_insert
+    |
+help: Organize imports
+    |
+265 |     window = int(time.time() // 60)
+266 +     from sqlalchemy.dialects.postgresql import insert as pg_insert
+267 |     from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+    -     from sqlalchemy.dialects.postgresql import insert as pg_insert
+268 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/auth.py:3:1
+   |
+ 1 |   """Workspace accounts and revocable, opaque browser sessions."""
+ 2 |
+ 3 | / import hashlib
+ 4 | | import hmac
+ 5 | | import os
+ 6 | | import secrets
+ 7 | | import time
+ 8 | | from urllib.parse import urlsplit
+ 9 | |
+10 | | from fastapi import APIRouter, Depends, HTTPException, Request, Response
+11 | | from pydantic import BaseModel, Field, field_validator
+12 | | from sqlalchemy import Column, Integer, String, delete, select, update, text
+13 | | from sqlalchemy.exc import IntegrityError
+14 | | from sqlalchemy.orm import Session
+15 | |
+16 | | from .observability import journal
+17 | | from .auth_security import reserve_login, clear_success, client_address, security_transaction
+18 | | from .storage import Base, ModelRecord, CredentialRecord, RunRecord, RunEventRecord, WorkflowRecord, new_id
+   | |___________________________________________________________________________________________________________^
+19 |
+20 |   COOKIE_NAME = "relay_session"
+   |
+help: Organize imports
+   |
+11 | from pydantic import BaseModel, Field, field_validator
+   - from sqlalchemy import Column, Integer, String, delete, select, update, text
+12 + from sqlalchemy import Column, Integer, String, delete, select, text, update
+13 | from sqlalchemy.exc import IntegrityError
+14 | from sqlalchemy.orm import Session
+15 |
+16 + from .auth_security import clear_success, client_address, reserve_login, security_transaction
+17 | from .observability import journal
+   - from .auth_security import reserve_login, clear_success, client_address, security_transaction
+   - from .storage import Base, ModelRecord, CredentialRecord, RunRecord, RunEventRecord, WorkflowRecord, new_id
+18 + from .storage import Base, CredentialRecord, ModelRecord, RunEventRecord, RunRecord, WorkflowRecord, new_id
+19 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/auth.py:235:21
+    |
+233 |                       session.add(BootstrapRecord(id=1, tenant_id=account.tenant_id))
+234 |                       session.flush()
+235 | /                     from .tool_service import TENANT_MODELS as TOOL_MODELS
+236 | |                     from .agent_memory import TENANT_MODELS as MEMORY_MODELS
+237 | |                     from .approvals import TENANT_MODELS as APPROVAL_MODELS
+    | |___________________________________________________________________________^
+238 |
+239 |                       for model in (
+    |
+help: Organize imports
+    |
+234 |                     session.flush()
+    -                     from .tool_service import TENANT_MODELS as TOOL_MODELS
+235 |                     from .agent_memory import TENANT_MODELS as MEMORY_MODELS
+236 |                     from .approvals import TENANT_MODELS as APPROVAL_MODELS
+237 +                     from .tool_service import TENANT_MODELS as TOOL_MODELS
+238 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/auth_security.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / from contextlib import contextmanager
+ 8 | | import hashlib
+ 9 | | import ipaddress
+10 | | import math
+11 | | import secrets
+12 | | import time
+13 | | from fastapi import HTTPException
+14 | | from sqlalchemy import Column, Integer, String, delete, select, text
+15 | | from sqlalchemy.orm import Session
+16 | | from .storage import Base
+   | |_________________________^
+17 |
+18 |   LOCK_SECONDS = 15 * 60
+   |
+help: Organize imports
+   |
+6  |
+   - from contextlib import contextmanager
+7  | import hashlib
+--------------------------------------------------------------------------------
+11 | import time
+12 + from contextlib import contextmanager
+13 +
+14 | from fastapi import HTTPException
+15 | from sqlalchemy import Column, Integer, String, delete, select, text
+16 | from sqlalchemy.orm import Session
+17 +
+18 | from .storage import Base
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/auth_security.py:68:9
+   |
+66 |           session.execute(delete(LoginBudget).where(LoginBudget.key.in_(expired)))
+67 |           keys = sorted((budget_key("account", email), budget_key("ip", address)))
+68 | /         from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+69 | |         from sqlalchemy.dialects.postgresql import insert as pg_insert
+   | |______________________________________________________________________^
+70 |
+71 |           insert = pg_insert if engine.dialect.name == "postgresql" else sqlite_insert
+   |
+help: Organize imports
+   |
+67 |         keys = sorted((budget_key("account", email), budget_key("ip", address)))
+68 +         from sqlalchemy.dialects.postgresql import insert as pg_insert
+69 |         from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+   -         from sqlalchemy.dialects.postgresql import insert as pg_insert
+70 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/calculate.py:29:1
+   |
+27 |   """
+28 |
+29 | / import re
+30 | | from dataclasses import dataclass
+31 | | from decimal import Decimal, Inexact, InvalidOperation, Overflow, ROUND_HALF_UP, localcontext
+32 | |
+33 | | from . import exact_json
+   | |________________________^
+34 |
+35 |   MAX_LENGTH = 500
+   |
+help: Organize imports
+   |
+30 | from dataclasses import dataclass
+   - from decimal import Decimal, Inexact, InvalidOperation, Overflow, ROUND_HALF_UP, localcontext
+31 + from decimal import ROUND_HALF_UP, Decimal, Inexact, InvalidOperation, Overflow, localcontext
+32 |
+   |
+
+F541 [*] f-string without any placeholders
+   --> backend/app/calculate.py:355:36
+    |
+353 |             raise CalculationError(f"cannot compare true/false with a number ({node.value})")
+354 |         if isinstance(left, bool) and node.value not in ("==", "!="):
+355 |             raise CalculationError(f"true/false values can only be compared with == or !=")
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+356 |         return {
+357 |             "==": left == right,
+    |
+help: Remove extraneous `f` prefix
+    |
+354 |         if isinstance(left, bool) and node.value not in ("==", "!="):
+    -             raise CalculationError(f"true/false values can only be compared with == or !=")
+355 +             raise CalculationError("true/false values can only be compared with == or !=")
+356 |         return {
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/calculate.py:406:1
+    |
+406 | / from typing import Literal
+407 | | from pydantic import Field, model_validator
+408 | | from .models import StrictModel
+    | |_______________________________^
+help: Organize imports
+    |
+406 | from typing import Literal
+407 +
+408 | from pydantic import Field, model_validator
+409 +
+410 | from .models import StrictModel
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/compiler.py:3:1
+   |
+ 1 |   """Validate supported graph semantics, then compile deterministically to LangGraph."""
+ 2 |
+ 3 | / from dataclasses import dataclass, replace
+ 4 | | from typing import Annotated, TypedDict
+ 5 | | import asyncio
+ 6 | | import inspect
+ 7 | | import json
+ 8 | | import time
+ 9 | | from langgraph.graph import StateGraph, START, END
+10 | | from pydantic import ValidationError
+11 | | from .models import Workflow
+12 | | from .request_contracts import is_control, node_routes
+13 | | from .request_safety import VERIFIERS
+14 | | from .registry import REGISTRY, RESERVED_PORT_PREFIX, Context, validate_template
+15 | | from . import exact_json
+16 | | from .approvals import ApprovalPause
+17 | | from .execution_policy import (
+18 | |     ExecutionIdentity,
+19 | |     execute_with_policy,
+20 | |     charges_action,
+21 | |     accounting_snapshot,
+22 | |     with_own_usage,
+23 | |     outcome_saved,
+24 | |     retry_delay,
+25 | |     MAX_NODE_RETRY_DELAY,
+26 | | )
+27 | | from .execution_policy import PersistedNodeCancellation  # noqa: F401 - re-exported at its historical path
+   | |_______________________________________________________^
+help: Organize imports
+   |
+2  |
+   - from dataclasses import dataclass, replace
+   - from typing import Annotated, TypedDict
+3  | import asyncio
+4  | import inspect
+5  | import json
+6  | import time
+   - from langgraph.graph import StateGraph, START, END
+7  + from dataclasses import dataclass, replace
+8  + from typing import Annotated, TypedDict
+9  +
+10 + from langgraph.graph import END, START, StateGraph
+11 | from pydantic import ValidationError
+   - from .models import Workflow
+   - from .request_contracts import is_control, node_routes
+   - from .request_safety import VERIFIERS
+   - from .registry import REGISTRY, RESERVED_PORT_PREFIX, Context, validate_template
+12 +
+13 | from . import exact_json
+14 | from .approvals import ApprovalPause
+15 | from .execution_policy import (
+16 +     MAX_NODE_RETRY_DELAY,
+17 |     ExecutionIdentity,
+   -     execute_with_policy,
+   -     charges_action,
+18 +     PersistedNodeCancellation,  # noqa: F401 - re-exported at its historical path
+19 |     accounting_snapshot,
+   -     with_own_usage,
+20 +     charges_action,
+21 +     execute_with_policy,
+22 |     outcome_saved,
+23 |     retry_delay,
+   -     MAX_NODE_RETRY_DELAY,
+24 +     with_own_usage,
+25 | )
+   - from .execution_policy import PersistedNodeCancellation  # noqa: F401 - re-exported at its historical path
+26 + from .models import Workflow
+27 + from .registry import REGISTRY, RESERVED_PORT_PREFIX, Context, validate_template
+28 + from .request_contracts import is_control, node_routes
+29 + from .request_safety import VERIFIERS
+30 |
+   |
+
+F401 [*] `.execution_policy.MAX_NODE_RETRY_DELAY` imported but unused
+  --> backend/app/compiler.py:25:5
+   |
+23 |     outcome_saved,
+24 |     retry_delay,
+25 |     MAX_NODE_RETRY_DELAY,
+   |     ^^^^^^^^^^^^^^^^^^^^
+26 | )
+27 | from .execution_policy import PersistedNodeCancellation  # noqa: F401 - re-exported at its historical path
+   |
+help: Remove unused import: `.execution_policy.MAX_NODE_RETRY_DELAY`
+   |
+24 |     retry_delay,
+   -     MAX_NODE_RETRY_DELAY,
+25 | )
+   |
+
+RUF100 [*] Unused `noqa` directive (unused: `F401`)
+  --> backend/app/compiler.py:27:58
+   |
+25 |     MAX_NODE_RETRY_DELAY,
+26 | )
+27 | from .execution_policy import PersistedNodeCancellation  # noqa: F401 - re-exported at its historical path
+   |                                                          ^^^^^^^^^^^^
+help: Remove unused `noqa` directive
+   |
+26 | )
+   - from .execution_policy import PersistedNodeCancellation  # noqa: F401 - re-exported at its historical path
+27 + from .execution_policy import PersistedNodeCancellation
+28 |
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/app/compiler.py:599:9
+    |
+597 |                       f"{node.id}: reference must come from an independent read, not a model, echo or transformation."
+598 |                   )
+599 | /         if node.type == "switch":
+600 | |             # The existing trust rule, not a new list; runtime applies the same lineage walk.
+601 | |             if not switch_input_allowed(node.inputs.get("value", ""), full, deps, memo=model_memo):
+    | |___________________________________________________________________________________________________^
+602 |                   errors.append(f"{node.id}: Route on checked values, or use a Condition, which supports review.")
+603 |           if (
+    |
+help: Combine `if` statements using `and`
+
+B023 Function definition does not bind loop variable `attached`
+   --> backend/app/compiler.py:629:31
+    |
+627 |         def visit(id):
+628 |             for dep in deps.get(id, []):
+629 |                 if dep not in attached:
+    |                               ^^^^^^^^
+630 |                     attached.add(dep)
+631 |                     visit(dep)
+    |
+
+B023 Function definition does not bind loop variable `attached`
+   --> backend/app/compiler.py:630:21
+    |
+628 |             for dep in deps.get(id, []):
+629 |                 if dep not in attached:
+630 |                     attached.add(dep)
+    |                     ^^^^^^^^
+631 |                     visit(dep)
+    |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/app/compiler.py:634:9
+    |
+633 |           visit(node.id)
+634 | /         if any(is_write_node(full[id], REGISTRY.get(full[id].type)) for id in attached if id in full):
+635 | |             if not any(nodes[id].type in VERIFIERS for id in available.get(node.id, set())) or not any(
+636 | |                 checked_dependency(ref, nodes) for ref in node.inputs.values()
+637 | |             ):
+    | |______________^
+638 |                   errors.append(
+639 |                       f"{node.id}: attached writes require verification before their caller; router acceptance is insufficient."
+    |
+help: Combine `if` statements using `and`
+
+RUF059 Unpacked variable `port` is never used
+   --> backend/app/compiler.py:645:18
+    |
+644 | def independent_reference(ref, nodes):
+645 |     source, sep, port = ref.partition(".")
+    |                  ^^^^
+646 |     node = nodes.get(source)
+647 |     # Read configuration and binding are checked normally too. Independence of the
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+644 | def independent_reference(ref, nodes):
+    -     source, sep, port = ref.partition(".")
+645 +     source, sep, _port = ref.partition(".")
+646 |     node = nodes.get(source)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+   --> backend/app/compiler.py:818:48
+    |
+818 | from .accounting_state import restored_tokens  # noqa: E402 - re-exported at its historical path
+    |                                                ^^^^^^^^^^^^
+help: Remove unused `noqa` directive
+    |
+817 |
+    - from .accounting_state import restored_tokens  # noqa: E402 - re-exported at its historical path
+818 + from .accounting_state import restored_tokens
+819 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/compiler.py:848:5
+    |
+846 |       if errors:
+847 |           raise ValueError("\n".join(errors))
+848 | /     from .platform_graph import split_graph
+849 | |     from .agent_runtime import execute_agent, evidence_from_outputs, run_budget
+850 | |     from .evidence_registry import prepare_checkpoint_labels, emit_evidence_notice
+851 | |     from .observability import journal
+852 | |     from . import request_safety, provenance
+853 | |     from .storage import new_id
+    | |_______________________________^
+854 |
+855 |       full_workflow = workflow
+    |
+help: Organize imports
+    |
+847 |         raise ValueError("\n".join(errors))
+848 +     from . import provenance, request_safety
+849 +     from .agent_runtime import evidence_from_outputs, execute_agent, run_budget
+850 +     from .evidence_registry import emit_evidence_notice, prepare_checkpoint_labels
+851 +     from .observability import journal
+852 |     from .platform_graph import split_graph
+    -     from .agent_runtime import execute_agent, evidence_from_outputs, run_budget
+    -     from .evidence_registry import prepare_checkpoint_labels, emit_evidence_notice
+    -     from .observability import journal
+    -     from . import request_safety, provenance
+853 |     from .storage import new_id
+    |
+
+F841 [*] Local variable `exc` is assigned to but never used
+    --> backend/app/compiler.py:1236:41
+     |
+1234 |                     await emit(event)
+1235 |                     return {"values": {node.id: outputs}}
+1236 |                 except ApprovalPause as exc:
+     |                                         ^^^
+1237 |                     from .execution_policy import usage_for
+     |
+help: Remove assignment to unused variable `exc`
+     |
+1235 |                     return {"values": {node.id: outputs}}
+     -                 except ApprovalPause as exc:
+1236 +                 except ApprovalPause:
+1237 |                     from .execution_policy import usage_for
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+    --> backend/app/compiler.py:1255:21
+     |
+1253 |                       raise
+1254 |                   except Exception as exc:
+1255 | /                     from .tool_service import UncertainWriteError
+1256 | |                     from .accounting_state import AccountingUnavailable
+     | |_______________________________________________________________________^
+1257 |
+1258 |                       error = str(exc) if isinstance(exc, ValueError) else "Node execution failed."
+     |
+help: Organize imports
+     |
+1254 |                 except Exception as exc:
+1255 +                     from .accounting_state import AccountingUnavailable
+1256 |                     from .tool_service import UncertainWriteError
+     -                     from .accounting_state import AccountingUnavailable
+1257 |
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/conditions.py:14:1
+   |
+12 |   """
+13 |
+14 | / import json
+15 | | import math
+16 | | import re
+17 | | from decimal import Decimal, InvalidOperation
+18 | | from typing import Literal
+19 | | from pydantic import Field, model_validator
+20 | | from .models import StrictModel
+21 | | from . import exact_json
+   | |________________________^
+22 |
+23 |   ORDERING = ("gt", "gte", "lt", "lte")
+   |
+help: Organize imports
+   |
+18 | from typing import Literal
+19 +
+20 | from pydantic import Field, model_validator
+21 +
+22 + from . import exact_json
+23 | from .models import StrictModel
+   - from . import exact_json
+24 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/execution_policy.py:8:1
+   |
+ 6 |   """
+ 7 |
+ 8 | / from dataclasses import dataclass
+ 9 | | from copy import deepcopy
+10 | | import asyncio
+11 | | import random
+12 | |
+13 | | from .models import RetryPolicy
+14 | | from .approvals import ApprovalPause, ReviewPause
+15 | | from .request_safety import UnsafeExecutionError
+16 | | from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
+17 | | from .storage import LeaseLost
+18 | | from .accounting_state import AccountingUnavailable
+   | |___________________________________________________^
+19 |
+20 |   # Outcomes that are not failures of the attempted work, and so must never be retried,
+   |
+help: Organize imports
+   |
+7  |
+   - from dataclasses import dataclass
+   - from copy import deepcopy
+8  | import asyncio
+9  | import random
+10 + from copy import deepcopy
+11 + from dataclasses import dataclass
+12 |
+13 + from .accounting_state import AccountingUnavailable
+14 + from .approvals import ApprovalPause, ReviewPause
+15 | from .models import RetryPolicy
+   - from .approvals import ApprovalPause, ReviewPause
+16 | from .request_safety import UnsafeExecutionError
+   - from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
+17 | from .storage import LeaseLost
+   - from .accounting_state import AccountingUnavailable
+18 + from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
+19 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/execution_policy.py:34:1
+   |
+32 |     AccountingUnavailable,
+33 | )
+34 | from . import token_budget
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Organize imports
+   |
+35 |
+   -
+36 | MAX_NODE_RETRY_DELAY = 30.0
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/execution_policy.py:374:5
+    |
+372 |   async def invoke_attached(node, input_text, ctx, identity: ExecutionIdentity, emit, depth=0, action_budget=None):
+373 |       """Dispatch an attached callable from resolved input and one immutable identity."""
+374 | /     from dataclasses import replace
+375 | |     from .registry import REGISTRY
+376 | |     from .agent_runtime import execute_agent, tool_outputs
+    | |__________________________________________________________^
+377 |
+378 |       definition = REGISTRY[node.type]
+    |
+help: Organize imports
+    |
+374 |     from dataclasses import replace
+    -     from .registry import REGISTRY
+375 +
+376 |     from .agent_runtime import execute_agent, tool_outputs
+377 +     from .registry import REGISTRY
+378 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/iteration.py:9:1
+   |
+ 7 |   """
+ 8 |
+ 9 | / import asyncio
+10 | | import json
+11 | |
+12 | | from .execution_policy import (
+13 | |     ExecutionIdentity,
+14 | |     execute_with_policy,
+15 | |     invoke_attached,
+16 | |     charges_action,
+17 | |     accounting_snapshot,
+18 | |     with_own_usage,
+19 | |     outcome_saved,
+20 | | )
+   | |_^
+21 |
+22 |   MAX_ITEMS_CEILING = 1000
+   |
+help: Organize imports
+   |
+13 |     ExecutionIdentity,
+14 +     accounting_snapshot,
+15 +     charges_action,
+16 |     execute_with_policy,
+17 |     invoke_attached,
+   -     charges_action,
+   -     accounting_snapshot,
+18 +     outcome_saved,
+19 |     with_own_usage,
+   -     outcome_saved,
+20 | )
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/app/iteration.py:197:9
+    |
+195 |           if entry.get("value_dropped"):
+196 |               self.dropping = True
+197 | /         elif entry.get("value"):
+198 | |             if self.dropping or self.size + separator + serialized_bytes(entry) > RETAINED_VALUE_BYTES:
+    | |_______________________________________________________________________________________________________^
+199 |                   entry = {**entry, "value": "", "value_dropped": True}
+200 |                   self.dropping = True
+    |
+help: Combine `if` statements using `and`
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/iteration.py:439:5
+    |
+437 |       admits, persists and publishes the entry.
+438 |       """
+439 | /     from dataclasses import replace
+440 | |     from .tool_service import UncertainWriteError
+441 | |     from .approvals import ApprovalPause
+442 | |     from .request_safety import UnsafeExecutionError
+443 | |     from .accounting_state import AccountingUnavailable
+444 | |     from .observability import journal
+    | |______________________________________^
+445 |
+446 |       invocation = f"{ctx.node_id}:{index}:{body.id}"
+    |
+help: Organize imports
+    |
+439 |     from dataclasses import replace
+    -     from .tool_service import UncertainWriteError
+    -     from .approvals import ApprovalPause
+    -     from .request_safety import UnsafeExecutionError
+440 +
+441 |     from .accounting_state import AccountingUnavailable
+442 +     from .approvals import ApprovalPause
+443 |     from .observability import journal
+444 +     from .request_safety import UnsafeExecutionError
+445 +     from .tool_service import UncertainWriteError
+446 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/embedding.py:3:1
+  |
+1 |   """Pinned local embeddings with bounded transport and no model downloads."""
+2 |
+3 | / import asyncio
+4 | | import math
+5 | | import httpx
+6 | | from ..providers import ollama_url, ollama_model, supports
+  | |__________________________________________________________^
+help: Organize imports
+   |
+4  | import math
+5  +
+6  | import httpx
+   - from ..providers import ollama_url, ollama_model, supports
+7  |
+8  + from ..providers import ollama_model, ollama_url, supports
+9  +
+10 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/kb/ingestion.py:3:1
+   |
+ 1 |   """Durable ingestion worker. All authoritative writes go through service RPCs."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import base64
+ 5 | | import json
+ 6 | | import logging
+ 7 | | from ..observability import journal, request_id, tenant_id
+ 8 | | import os
+ 9 | | from pathlib import Path
+10 | | import re
+11 | | import signal
+12 | | import sys
+13 | | import tempfile
+14 | | import uuid
+15 | | from .rpc import Client
+16 | | from .embedding import Embeddings
+17 | | from .section_chunking import section_chunks, contextual_text
+   | |_____________________________________________________________^
+18 |
+19 |   log = logging.getLogger("relay.knowledge.ingestion")
+   |
+help: Organize imports
+   |
+6  | import logging
+   - from ..observability import journal, request_id, tenant_id
+7  | import os
+   - from pathlib import Path
+8  | import re
+--------------------------------------------------------------------------------
+12 | import uuid
+   - from .rpc import Client
+13 + from pathlib import Path
+14 +
+15 + from ..observability import journal, request_id, tenant_id
+16 | from .embedding import Embeddings
+   - from .section_chunking import section_chunks, contextual_text
+17 + from .rpc import Client
+18 + from .section_chunking import contextual_text, section_chunks
+19 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/kb/management.py:8:1
+   |
+ 6 |   """
+ 7 |
+ 8 | / from ..observability import log_failures, request_id
+ 9 | | import base64
+10 | | import copy
+11 | | import hashlib
+12 | | import json
+13 | | import time
+14 | | import uuid
+15 | | from pathlib import Path
+16 | |
+17 | | from cryptography.fernet import Fernet
+18 | | from sqlalchemy import create_engine, select, text, delete, inspect
+19 | | from sqlalchemy.orm import Session
+20 | | from sqlalchemy.exc import IntegrityError
+21 | | from .rpc import KnowledgeConflict
+22 | | from .management_models import Base, KnowledgeBase, Original
+23 | | from ..vector_adapters import CAPABILITIES
+24 | | from .options import RetrievalOptions
+   | |_____________________________________^
+help: Organize imports
+   |
+7  |
+   - from ..observability import log_failures, request_id
+8  | import base64
+--------------------------------------------------------------------------------
+16 | from cryptography.fernet import Fernet
+   - from sqlalchemy import create_engine, select, text, delete, inspect
+   - from sqlalchemy.orm import Session
+17 + from sqlalchemy import create_engine, delete, inspect, select, text
+18 | from sqlalchemy.exc import IntegrityError
+   - from .rpc import KnowledgeConflict
+   - from .management_models import Base, KnowledgeBase, Original
+19 + from sqlalchemy.orm import Session
+20 +
+21 + from ..observability import log_failures, request_id
+22 | from ..vector_adapters import CAPABILITIES
+23 + from .management_models import Base, KnowledgeBase, Original
+24 | from .options import RetrievalOptions
+25 + from .rpc import KnowledgeConflict
+26 |
+   |
+
+RUF012 Mutable default value for class attribute
+  --> backend/app/kb/management.py:32:15
+   |
+31 |   class Management:
+32 |       ACTIONS = {
+   |  _______________^
+33 | |         "create",
+34 | |         "list",
+35 | |         "get",
+36 | |         "update",
+37 | |         "rebuild",
+38 | |         "upload",
+39 | |         "retry",
+40 | |         "remove_document",
+41 | |         "delete",
+42 | |         "cancel",
+43 | |         "resolve",
+44 | |         "verify",
+45 | |         "claim",
+46 | |         "artifact",
+47 | |         "progress",
+48 | |         "renew",
+49 | |         "fail",
+50 | |         "publish",
+51 | |         "cleanup_list",
+52 | |         "cleanup_result",
+53 | |         "build_status",
+54 | |         "download",
+55 | |     }
+   | |_____^
+56 |
+57 |       def __init__(self, database_url, root, secret_key):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/management_app.py:3:1
+  |
+1 |   """Run independently: uvicorn backend.app.kb.management_app:create_app --factory --port 8011."""
+2 |
+3 | / import os
+4 | | from pathlib import Path
+5 | | from .rpc import app_for, service_key
+  | |_____________________________________^
+help: Organize imports
+  |
+4 | from pathlib import Path
+5 +
+6 | from .rpc import app_for, service_key
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/management_models.py:3:1
+  |
+1 |   """Service-owned metadata; deliberately independent of Relay's SQL Base."""
+2 |
+3 | / from sqlalchemy import Column, JSON, LargeBinary, String, Index
+4 | | from sqlalchemy.orm import declarative_base
+  | |___________________________________________^
+5 |
+6 |   Base = declarative_base()
+  |
+help: Organize imports
+  |
+2 |
+  - from sqlalchemy import Column, JSON, LargeBinary, String, Index
+3 + from sqlalchemy import JSON, Column, Index, LargeBinary, String
+4 | from sqlalchemy.orm import declarative_base
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/options.py:3:1
+  |
+1 |   """Retrieval options and knowledge-base settings shared by the gateway, services and nodes."""
+2 |
+3 | / from typing import Literal
+4 | | from pydantic import Field, field_validator
+5 | | from ..models import StrictModel
+  | |________________________________^
+help: Organize imports
+  |
+3 | from typing import Literal
+4 +
+5 | from pydantic import Field, field_validator
+6 +
+7 | from ..models import StrictModel
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/kb/reranking.py:3:1
+   |
+ 1 |   """Optional, local-only cross-encoder. Model installation is an explicit operator step."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | from functools import lru_cache
+ 5 | | import hashlib
+ 6 | | import json
+ 7 | | import math
+ 8 | | import os
+ 9 | | from pathlib import Path
+10 | | import threading
+   | |________________^
+11 |
+12 |   _lock = threading.Lock()
+   |
+help: Organize imports
+   |
+3  | import asyncio
+   - from functools import lru_cache
+4  | import hashlib
+5  | import json
+6  | import math
+7  | import os
+8  + import threading
+9  + from functools import lru_cache
+10 | from pathlib import Path
+   - import threading
+11 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/kb/rpc.py:3:1
+   |
+ 1 |   """Authenticated internal RPC; services never access another service's tables."""
+ 2 |
+ 3 | / import base64
+ 4 | | import hmac
+ 5 | | import json
+ 6 | | import os
+ 7 | | from pathlib import Path
+ 8 | | import httpx
+ 9 | | from cryptography.fernet import Fernet
+10 | | from fastapi import FastAPI, Request
+11 | | from fastapi.responses import JSONResponse
+   | |__________________________________________^
+help: Organize imports
+  |
+7 | from pathlib import Path
+8 +
+9 | import httpx
+  |
+
+F401 [*] `base64` imported but unused
+ --> backend/app/kb/rpc.py:3:8
+  |
+1 | """Authenticated internal RPC; services never access another service's tables."""
+2 |
+3 | import base64
+  |        ^^^^^^
+4 | import hmac
+5 | import json
+  |
+help: Remove unused import: `base64`
+  |
+2 |
+  - import base64
+3 | import hmac
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/kb/search.py:10:1
+   |
+ 8 |   """
+ 9 |
+10 | / from ..observability import log_failures
+11 | | import asyncio
+12 | | from collections import Counter
+13 | | from contextlib import asynccontextmanager
+14 | | import hashlib
+15 | | import json
+16 | | import math
+17 | | from pathlib import Path
+18 | | import re
+19 | | import time
+20 | |
+21 | | from cryptography.fernet import Fernet
+22 | | from sqlalchemy import create_engine, select, delete, func, text, inspect
+23 | | from sqlalchemy.orm import Session
+24 | | from .search_models import SQLBase, Segment, Chunk, Posting, ChunkOwner
+25 | | from ..vector_adapters import ADAPTERS, CAPABILITIES, RETIRED_CHROMA
+26 | | from .options import RetrievalOptions
+27 | | from .section_chunking import contextual_text
+28 | | from . import reranking
+   | |_______________________^
+help: Organize imports
+   |
+9  |
+   - from ..observability import log_failures
+10 | import asyncio
+   - from collections import Counter
+   - from contextlib import asynccontextmanager
+11 | import hashlib
+12 | import json
+13 | import math
+   - from pathlib import Path
+14 | import re
+15 | import time
+16 + from collections import Counter
+17 + from contextlib import asynccontextmanager
+18 + from pathlib import Path
+19 |
+20 | from cryptography.fernet import Fernet
+   - from sqlalchemy import create_engine, select, delete, func, text, inspect
+21 + from sqlalchemy import create_engine, delete, func, inspect, select, text
+22 | from sqlalchemy.orm import Session
+   - from .search_models import SQLBase, Segment, Chunk, Posting, ChunkOwner
+23 +
+24 + from ..observability import log_failures
+25 | from ..vector_adapters import ADAPTERS, CAPABILITIES, RETIRED_CHROMA
+26 + from . import reranking
+27 | from .options import RetrievalOptions
+28 + from .search_models import Chunk, ChunkOwner, Posting, Segment, SQLBase
+29 | from .section_chunking import contextual_text
+   - from . import reranking
+   -
+30 |
+   |
+
+RUF012 Mutable default value for class attribute
+  --> backend/app/kb/search.py:45:15
+   |
+44 | class Search:
+45 |     actions = {"build", "search", "verify", "cleanup", "cleanup_pending", "stats", "preview"}
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+46 |
+47 |     def __init__(self, database_url, root, secret_key):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/search_app.py:3:1
+  |
+1 |   """Run independently: uvicorn backend.app.kb.search_app:create_app --factory --port 8012."""
+2 |
+3 | / import os
+4 | | from pathlib import Path
+5 | | from .rpc import app_for, service_key
+  | |_____________________________________^
+help: Organize imports
+  |
+4 | from pathlib import Path
+5 +
+6 | from .rpc import app_for, service_key
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/search_models.py:3:1
+  |
+1 |   """Search-owned tables; deliberately independent of management and legacy Base."""
+2 |
+3 | / from sqlalchemy import Column, String, Integer, Float, Text, JSON, LargeBinary, Index, Boolean
+4 | | from sqlalchemy.orm import declarative_base
+  | |___________________________________________^
+5 |
+6 |   SQLBase = declarative_base()
+  |
+help: Organize imports
+  |
+2 |
+  - from sqlalchemy import Column, String, Integer, Float, Text, JSON, LargeBinary, Index, Boolean
+3 + from sqlalchemy import JSON, Boolean, Column, Float, Index, Integer, LargeBinary, String, Text
+4 | from sqlalchemy.orm import declarative_base
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/kb/section_chunking.py:3:1
+  |
+1 |   """Paragraph-sized chunks with conservative structural context; no corpus-specific rules."""
+2 |
+3 | / from collections import Counter
+4 | | import re
+  | |_________^
+help: Organize imports
+  |
+2 |
+3 + import re
+4 | from collections import Counter
+  - import re
+5 |
+  |
+
+B023 Function definition does not bind loop variable `paragraph`
+  --> backend/app/kb/section_chunking.py:90:16
+   |
+89 |         def emit():
+90 |             if paragraph:
+   |                ^^^^^^^^^
+91 |                 append(" ".join(paragraph), page)
+92 |                 paragraph.clear()
+   |
+
+B023 Function definition does not bind loop variable `paragraph`
+  --> backend/app/kb/section_chunking.py:91:33
+   |
+89 |         def emit():
+90 |             if paragraph:
+91 |                 append(" ".join(paragraph), page)
+   |                                 ^^^^^^^^^
+92 |                 paragraph.clear()
+   |
+
+B023 Function definition does not bind loop variable `page`
+  --> backend/app/kb/section_chunking.py:91:45
+   |
+89 |         def emit():
+90 |             if paragraph:
+91 |                 append(" ".join(paragraph), page)
+   |                                             ^^^^
+92 |                 paragraph.clear()
+   |
+
+B023 Function definition does not bind loop variable `paragraph`
+  --> backend/app/kb/section_chunking.py:92:17
+   |
+90 |             if paragraph:
+91 |                 append(" ".join(paragraph), page)
+92 |                 paragraph.clear()
+   |                 ^^^^^^^^^
+93 |
+94 |         value = re.sub(r"(?<=\w)-\s*\n\s*(?=[a-z])", "", value)
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/kb_gateway.py:3:1
+   |
+ 1 |   """User-authorized gateway to knowledge service APIs; no service-owned SQL access."""
+ 2 |
+ 3 | / import base64
+ 4 | | import json
+ 5 | | import time
+ 6 | | from collections import defaultdict
+ 7 | | from urllib.parse import quote
+ 8 | | from fastapi import Depends, HTTPException, Request
+ 9 | | from fastapi.responses import Response
+10 | | from pydantic import Field
+11 | | from .models import StrictModel
+12 | | from .kb.rpc import Client, ServiceUnavailable, KnowledgeConflict
+13 | | from .kb.embedding import Embeddings
+14 | | from .kb.options import RetrievalOptions, KBSettings
+15 | | from .providers import supports
+16 | | from .vector_adapters import CAPABILITIES
+17 | | from .tool_service import ToolService
+   | |_____________________________________^
+help: Organize imports
+   |
+7  | from urllib.parse import quote
+8  +
+9  | from fastapi import Depends, HTTPException, Request
+10 | from fastapi.responses import Response
+11 | from pydantic import Field
+12 +
+13 + from .kb.embedding import Embeddings
+14 + from .kb.options import KBSettings, RetrievalOptions
+15 + from .kb.rpc import Client, KnowledgeConflict, ServiceUnavailable
+16 | from .models import StrictModel
+   - from .kb.rpc import Client, ServiceUnavailable, KnowledgeConflict
+   - from .kb.embedding import Embeddings
+   - from .kb.options import RetrievalOptions, KBSettings
+17 | from .providers import supports
+18 + from .tool_service import ToolService
+19 | from .vector_adapters import CAPABILITIES
+   - from .tool_service import ToolService
+20 |
+   |
+
+F401 [*] `json` imported but unused
+ --> backend/app/kb_gateway.py:4:8
+  |
+3 | import base64
+4 | import json
+  |        ^^^^
+5 | import time
+6 | from collections import defaultdict
+  |
+help: Remove unused import: `json`
+  |
+3 | import base64
+  - import json
+4 | import time
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/main.py:3:1
+   |
+ 1 |   """Authenticated API. Execution jobs are persisted and claimed by Relay workers."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | from contextlib import asynccontextmanager
+ 5 | | import json
+ 6 | | import os
+ 7 | | from pathlib import Path
+ 8 | | from typing import Literal
+ 9 | | from fastapi import FastAPI, HTTPException, Depends, Request, Query
+10 | | from fastapi.middleware.cors import CORSMiddleware
+11 | | from starlette.middleware.trustedhost import TrustedHostMiddleware
+12 | | from fastapi.responses import StreamingResponse, JSONResponse
+13 | | from fastapi.exceptions import RequestValidationError
+14 | | from pydantic import Field, StrictBool
+15 | | from .models import StrictModel, Workflow
+16 | | from .registry import REGISTRY
+17 | | from .compiler import validate_workflow, type_warnings, locate
+18 | | from . import sandbox
+19 | | from .storage import Store, local_key, WorkflowConflict
+20 | | from .auth import install_auth
+21 | | from .worker import Worker
+22 | | from .providers import ollama_models, supports
+23 | | from .tool_service import ToolService
+24 | | from .tool_api import install_tool_routes
+25 | | from .platform_validation import platform_errors, kb_errors
+26 | | from .kb_gateway import install_kb_routes
+27 | | from .observability import RequestJournalMiddleware, request_id, run_id as trace_run_id
+28 | | from .readiness import Readiness
+   | |________________________________^
+help: Organize imports
+   |
+3  | import asyncio
+   - from contextlib import asynccontextmanager
+4  | import json
+5  | import os
+6  + from contextlib import asynccontextmanager
+7  | from pathlib import Path
+8  | from typing import Literal
+   - from fastapi import FastAPI, HTTPException, Depends, Request, Query
+   - from fastapi.middleware.cors import CORSMiddleware
+   - from starlette.middleware.trustedhost import TrustedHostMiddleware
+   - from fastapi.responses import StreamingResponse, JSONResponse
+9  +
+10 + from fastapi import Depends, FastAPI, HTTPException, Query, Request
+11 | from fastapi.exceptions import RequestValidationError
+12 + from fastapi.middleware.cors import CORSMiddleware
+13 + from fastapi.responses import JSONResponse, StreamingResponse
+14 | from pydantic import Field, StrictBool
+   - from .models import StrictModel, Workflow
+   - from .registry import REGISTRY
+   - from .compiler import validate_workflow, type_warnings, locate
+15 + from starlette.middleware.trustedhost import TrustedHostMiddleware
+16 +
+17 | from . import sandbox
+   - from .storage import Store, local_key, WorkflowConflict
+18 | from .auth import install_auth
+   - from .worker import Worker
+19 + from .compiler import locate, type_warnings, validate_workflow
+20 + from .kb_gateway import install_kb_routes
+21 + from .models import StrictModel, Workflow
+22 + from .observability import RequestJournalMiddleware, request_id
+23 + from .observability import run_id as trace_run_id
+24 + from .platform_validation import kb_errors, platform_errors
+25 | from .providers import ollama_models, supports
+26 + from .readiness import Readiness
+27 + from .registry import REGISTRY
+28 + from .storage import Store, WorkflowConflict, local_key
+29 + from .tool_api import install_tool_routes
+30 | from .tool_service import ToolService
+   - from .tool_api import install_tool_routes
+   - from .platform_validation import platform_errors, kb_errors
+   - from .kb_gateway import install_kb_routes
+   - from .observability import RequestJournalMiddleware, request_id, run_id as trace_run_id
+   - from .readiness import Readiness
+31 + from .worker import Worker
+32 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/models.py:3:1
+  |
+1 |   """Portable, versioned workflow representation, independent of the editor/runtime."""
+2 |
+3 | / from typing import Literal
+4 | | from pydantic import BaseModel, ConfigDict, Field, field_validator
+  | |__________________________________________________________________^
+help: Organize imports
+  |
+3 | from typing import Literal
+4 +
+5 | from pydantic import BaseModel, ConfigDict, Field, field_validator
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/observability.py:3:1
+   |
+ 1 |   """Content-free structured journals and request/run context propagation."""
+ 2 |
+ 3 | / from contextvars import ContextVar
+ 4 | | from datetime import datetime, timezone
+ 5 | | import json
+ 6 | | import logging
+ 7 | | import re
+ 8 | | import time
+ 9 | | import uuid
+   | |___________^
+10 |
+11 |   request_id = ContextVar("request_id", default=None)
+   |
+help: Organize imports
+   |
+2  |
+   - from contextvars import ContextVar
+   - from datetime import datetime, timezone
+3  | import json
+--------------------------------------------------------------------------------
+7  | import uuid
+8  + from contextvars import ContextVar
+9  + from datetime import datetime, timezone
+10 |
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+  --> backend/app/observability.py:67:35
+   |
+65 | def journal(**fields):
+66 |     data = {
+67 |         "timestamp": datetime.now(timezone.utc).isoformat(),
+   |                                   ^^^^^^^^^^^^
+68 |         "request_id": request_id.get(),
+69 |         "run_id": run_id.get(),
+   |
+help: Convert to `datetime.UTC` alias
+   |
+3  | from contextvars import ContextVar
+   - from datetime import datetime, timezone
+4  + from datetime import datetime, timezone, UTC
+5  | import json
+--------------------------------------------------------------------------------
+66 |     data = {
+   -         "timestamp": datetime.now(timezone.utc).isoformat(),
+67 +         "timestamp": datetime.now(UTC).isoformat(),
+68 |         "request_id": request_id.get(),
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/operator_metrics.py:3:1
+  |
+1 |   """Indexed, SQL-computed operator summaries; no prompts or outputs are returned."""
+2 |
+3 | / import json
+4 | | from datetime import datetime, timezone, timedelta
+5 | | from sqlalchemy import Column, String, Integer, Boolean, select, func, case
+6 | | from sqlalchemy.orm import Session
+7 | | from .storage import Base, RunRecord, RunEventRecord, SchemaMigrationRecord
+  | |___________________________________________________________________________^
+help: Organize imports
+   |
+3  | import json
+   - from datetime import datetime, timezone, timedelta
+   - from sqlalchemy import Column, String, Integer, Boolean, select, func, case
+4  + from datetime import datetime, timedelta, timezone
+5  +
+6  + from sqlalchemy import Boolean, Column, Integer, String, case, func, select
+7  | from sqlalchemy.orm import Session
+   - from .storage import Base, RunRecord, RunEventRecord, SchemaMigrationRecord
+8  |
+9  + from .storage import Base, RunEventRecord, RunRecord, SchemaMigrationRecord
+10 +
+11 |
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> backend/app/operator_metrics.py:165:24
+    |
+163 |     from .approvals import ApprovalRecord
+164 |
+165 |     end = datetime.now(timezone.utc)
+    |                        ^^^^^^^^^^^^
+166 |     start = end - timedelta(hours=hours)
+167 |     window = (RunRecord.created_at >= start.isoformat(), RunRecord.created_at < end.isoformat())
+    |
+help: Convert to `datetime.UTC` alias
+    |
+3   | import json
+    - from datetime import datetime, timezone, timedelta
+4   + from datetime import datetime, timezone, timedelta, UTC
+5   | from sqlalchemy import Column, String, Integer, Boolean, select, func, case
+--------------------------------------------------------------------------------
+164 |
+    -     end = datetime.now(timezone.utc)
+165 +     end = datetime.now(UTC)
+166 |     start = end - timedelta(hours=hours)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/pdf_extract.py:3:1
+  |
+1 |   """Isolated PDF extractor. Invoked only with server-generated temporary paths."""
+2 |
+3 | / import json
+4 | | from pathlib import Path
+5 | | import shutil
+6 | | import subprocess
+7 | | import sys
+8 | | import tempfile
+  | |_______________^
+help: Organize imports
+  |
+3 | import json
+  - from pathlib import Path
+4 | import shutil
+5 | import subprocess
+6 | import sys
+7 | import tempfile
+8 + from pathlib import Path
+9 |
+  |
+
+F401 [*] `.models.Workflow` imported but unused
+ --> backend/app/platform_graph.py:3:21
+  |
+1 | """Separate executable flow edges from tool and specialist dependencies."""
+2 |
+3 | from .models import Workflow
+  |                     ^^^^^^^^
+4 |
+5 | TOOL_TYPES = {
+  |
+help: Remove unused import: `.models.Workflow`
+  |
+2 |
+  - from .models import Workflow
+3 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/platform_nodes.py:3:1
+   |
+ 1 |   """Named knowledge-base retrieval and generation over canonical evidence."""
+ 2 |
+ 3 | / from .evidence_registry import allocate_labels
+ 4 | | import json
+ 5 | | from .agent_runtime import (
+ 6 | |     evidence_envelope,
+ 7 | |     remember_evidence,
+ 8 | |     finalize_grounded_answer,
+ 9 | |     immediate_abstention,
+10 | |     GROUNDED_INSTRUCTIONS,
+11 | |     render_evidence,
+12 | | )
+   | |_^
+13 |
+14 |   RETRIEVAL_KEYS = ("mode", "top_k", "candidate_k", "score_threshold", "rrf_k", "vector_weight", "filter", "reranker")
+   |
+help: Organize imports
+   |
+2  |
+   - from .evidence_registry import allocate_labels
+3  | import json
+4  +
+5  | from .agent_runtime import (
+6  +     GROUNDED_INSTRUCTIONS,
+7  |     evidence_envelope,
+   -     remember_evidence,
+8  |     finalize_grounded_answer,
+9  |     immediate_abstention,
+   -     GROUNDED_INSTRUCTIONS,
+10 +     remember_evidence,
+11 |     render_evidence,
+12 | )
+13 + from .evidence_registry import allocate_labels
+14 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/provenance.py:24:1
+   |
+22 |   """
+23 |
+24 | / import json
+25 | | import re
+26 | | import hashlib
+27 | | from dataclasses import dataclass
+28 | | from decimal import Decimal, InvalidOperation
+29 | |
+30 | | from . import exact_json
+   | |________________________^
+31 |
+32 |   SOURCE, QUOTED, CALCULATED, GUESSED, ABSENT = "source", "quoted", "calculated", "guessed", "absent"
+   |
+help: Organize imports
+   |
+23 |
+24 + import hashlib
+25 | import json
+26 | import re
+   - import hashlib
+27 | from dataclasses import dataclass
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/provenance.py:730:9
+    |
+728 |         )
+729 |     if node.type == "calculate":
+730 |         from .calculate import CalculationError, parse, dependencies
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+731 |
+732 |         try:
+    |
+help: Organize imports
+    |
+729 |     if node.type == "calculate":
+    -         from .calculate import CalculationError, parse, dependencies
+730 +         from .calculate import CalculationError, dependencies, parse
+731 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/provenance.py:775:21
+    |
+773 |                 source = nodes.get(ref.partition(".")[0])
+774 |                 if source and source.type == "calculate":
+775 |                     from .calculate import CalculationError, parse, dependencies
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+776 |
+777 |                     try:
+    |
+help: Organize imports
+    |
+774 |                 if source and source.type == "calculate":
+    -                     from .calculate import CalculationError, parse, dependencies
+775 +                     from .calculate import CalculationError, dependencies, parse
+776 |
+    |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/app/provenance.py:787:9
+    |
+785 |                       except CalculationError:
+786 |                           pass  # The config validator reports invalid expressions.
+787 | /         elif node.type == "calculate" and config.get("mode") == "check":
+788 | |             if static_label(nodes, f"{node.id}.text", "result") == STATIC_GUESSED:
+    | |__________________________________________________________________________________^
+789 |                   warnings.append(
+790 |                       f"{node.id}: checks values that are always a model's guess, so the check cannot confirm them. "
+    |
+help: Combine `if` statements using `and`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/providers.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / import asyncio
+ 8 | | from datetime import datetime, timezone
+ 9 | | from email.utils import parsedate_to_datetime
+10 | | import math
+11 | | import os
+12 | | import random
+13 | |
+14 | | import httpx
+15 | |
+16 | | from .observability import journal
+   | |__________________________________^
+help: Organize imports
+   |
+7  | import asyncio
+   - from datetime import datetime, timezone
+   - from email.utils import parsedate_to_datetime
+8  | import math
+9  | import os
+10 | import random
+11 + from datetime import datetime, timezone
+12 + from email.utils import parsedate_to_datetime
+13 |
+14 | import httpx
+15 |
+16 | from .observability import journal
+   -
+17 |
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+  --> backend/app/providers.py:60:40
+   |
+58 |         date = parsedate_to_datetime(value)
+59 |         if date.tzinfo is None:
+60 |             date = date.replace(tzinfo=timezone.utc)
+   |                                        ^^^^^^^^^^^^
+61 |         seconds = (date - datetime.now(timezone.utc)).total_seconds()
+62 |         return min(max(seconds, 0.0), MAX_RETRY_DELAY)
+   |
+help: Convert to `datetime.UTC` alias
+   |
+7  | import asyncio
+   - from datetime import datetime, timezone
+8  + from datetime import datetime, timezone, UTC
+9  | from email.utils import parsedate_to_datetime
+--------------------------------------------------------------------------------
+59 |         if date.tzinfo is None:
+   -             date = date.replace(tzinfo=timezone.utc)
+60 +             date = date.replace(tzinfo=UTC)
+61 |         seconds = (date - datetime.now(timezone.utc)).total_seconds()
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+  --> backend/app/providers.py:61:40
+   |
+59 |         if date.tzinfo is None:
+60 |             date = date.replace(tzinfo=timezone.utc)
+61 |         seconds = (date - datetime.now(timezone.utc)).total_seconds()
+   |                                        ^^^^^^^^^^^^
+62 |         return min(max(seconds, 0.0), MAX_RETRY_DELAY)
+63 |     except (TypeError, ValueError, OverflowError):
+   |
+help: Convert to `datetime.UTC` alias
+   |
+7  | import asyncio
+   - from datetime import datetime, timezone
+8  + from datetime import datetime, timezone, UTC
+9  | from email.utils import parsedate_to_datetime
+--------------------------------------------------------------------------------
+60 |             date = date.replace(tzinfo=timezone.utc)
+   -         seconds = (date - datetime.now(timezone.utc)).total_seconds()
+61 +         seconds = (date - datetime.now(UTC)).total_seconds()
+62 |         return min(max(seconds, 0.0), MAX_RETRY_DELAY)
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/readiness.py:3:1
+  |
+1 |   """Cheap liveness is separate; readiness bounds every dependency probe."""
+2 |
+3 | / import asyncio
+4 | | import time
+5 | | from sqlalchemy import Column, String, Float, select, text, func, delete
+6 | | from sqlalchemy.orm import Session
+7 | | from .storage import Base, JobRecord
+  | |____________________________________^
+8 |
+9 |   PROBE_SECONDS = 3.0  # Tolerate brief database latency; still fail the first unhealthy probe.
+  |
+help: Organize imports
+  |
+4 | import time
+  - from sqlalchemy import Column, String, Float, select, text, func, delete
+5 +
+6 + from sqlalchemy import Column, Float, String, delete, func, select, text
+7 | from sqlalchemy.orm import Session
+8 +
+9 | from .storage import Base, JobRecord
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/registry.py:3:1
+   |
+ 1 |   """Reusable node contracts and execution handlers. No business workflows live here."""
+ 2 |
+ 3 | / from dataclasses import dataclass, field
+ 4 | | from typing import Awaitable, Callable, Literal
+ 5 | | import asyncio
+ 6 | | import json
+ 7 | | import string
+ 8 | | from pydantic import Field, model_validator
+ 9 | | from .models import StrictModel
+10 | | from .conditions import ConditionConfig, evaluate as evaluate_condition
+11 | | from .calculate import CalculateConfig, calculate_node
+   | |______________________________________________________^
+help: Organize imports
+   |
+2  |
+   - from dataclasses import dataclass, field
+   - from typing import Awaitable, Callable, Literal
+3  | import asyncio
+4  | import json
+5  | import string
+6  + from dataclasses import dataclass, field
+7  + from typing import Awaitable, Callable, Literal
+8  +
+9  | from pydantic import Field, model_validator
+   - from .models import StrictModel
+   - from .conditions import ConditionConfig, evaluate as evaluate_condition
+10 +
+11 | from .calculate import CalculateConfig, calculate_node
+12 + from .conditions import ConditionConfig
+13 + from .conditions import evaluate as evaluate_condition
+14 + from .models import StrictModel
+15 |
+   |
+
+UP035 [*] Import from `collections.abc` instead: `Awaitable`, `Callable`
+ --> backend/app/registry.py:4:1
+  |
+3 | from dataclasses import dataclass, field
+4 | from typing import Awaitable, Callable, Literal
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5 | import asyncio
+6 | import json
+  |
+help: Import from `collections.abc`
+  |
+3 | from dataclasses import dataclass, field
+  - from typing import Awaitable, Callable, Literal
+4 + from typing import Literal
+5 + from collections.abc import Awaitable, Callable
+6 | import asyncio
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:279:5
+    |
+277 |       with the status its HTTP attempts prove (see account_usage). A rejected answer was still
+278 |       paid for. A failure before any request was dispatched adds nothing."""
+279 | /     from .providers import CallUsage, with_retries
+280 | |     from .accounting_state import ensure_accounting_ready
+    | |_________________________________________________________^
+281 |
+282 |       # Repair, planning and query generation all reach the provider here, so known spend is
+    |
+help: Organize imports
+    |
+278 |     paid for. A failure before any request was dispatched adds nothing."""
+279 +     from .accounting_state import ensure_accounting_ready
+280 |     from .providers import CallUsage, with_retries
+    -     from .accounting_state import ensure_accounting_ready
+281 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:309:5
+    |
+307 |         await asyncio.sleep(0.15)
+308 |         return {"text": f"[Demo · no model called]\n\nReceived prompt:\n{inputs['prompt']}", "provider": "demo"}
+309 |     from .token_budget import TokenBudgetExhausted, exhausted as tokens_exhausted, reason as token_reason
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+310 |
+311 |     # A plain model node has no partial-answer contract; refuse before spending more.
+    |
+help: Organize imports
+    |
+308 |         return {"text": f"[Demo · no model called]\n\nReceived prompt:\n{inputs['prompt']}", "provider": "demo"}
+    -     from .token_budget import TokenBudgetExhausted, exhausted as tokens_exhausted, reason as token_reason
+309 +     from .token_budget import TokenBudgetExhausted
+310 +     from .token_budget import exhausted as tokens_exhausted
+311 +     from .token_budget import reason as token_reason
+312 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:589:1
+    |
+589 | from .platform_nodes import retrieve_node, query_node
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+590 |
+591 | register(
+    |
+help: Organize imports
+    |
+588 |
+    - from .platform_nodes import retrieve_node, query_node
+589 + from .platform_nodes import query_node, retrieve_node
+590 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:634:1
+    |
+632 |   )
+633 |
+634 | / from .request_router import request_router_node
+635 | | from .request_contracts import RequestRouterConfig
+    | |__________________________________________________^
+636 |
+637 |   register(
+    |
+help: Organize imports
+    |
+633 |
+634 + from .request_contracts import RequestRouterConfig
+635 | from .request_router import request_router_node
+    - from .request_contracts import RequestRouterConfig
+636 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:652:1
+    |
+650 |   )
+651 |
+652 | / from .request_safety import verify_extraction_node
+653 | | from .request_contracts import ExtractionCheckConfig
+    | |____________________________________________________^
+654 |
+655 |   register(
+    |
+help: Organize imports
+    |
+651 |
+652 + from .request_contracts import ExtractionCheckConfig
+653 | from .request_safety import verify_extraction_node
+    - from .request_contracts import ExtractionCheckConfig
+654 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:670:1
+    |
+668 | )
+669 |
+670 | from .switch import SwitchConfig, routes as switch_routes, switch_node
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+671 |
+672 | register(
+    |
+help: Organize imports
+    |
+669 |
+    - from .switch import SwitchConfig, routes as switch_routes, switch_node
+670 + from .switch import SwitchConfig, switch_node
+671 + from .switch import routes as switch_routes
+672 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/registry.py:686:1
+    |
+684 |   )
+685 |
+686 | / from .request_safety import request_reader_node
+687 | | from .request_reader import RequestReaderConfig
+    | |_______________________________________________^
+688 |
+689 |   register(
+    |
+help: Organize imports
+    |
+685 |
+686 + from .request_reader import RequestReaderConfig
+687 | from .request_safety import request_reader_node
+    - from .request_reader import RequestReaderConfig
+688 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/repeat.py:17:1
+   |
+15 |   """
+16 |
+17 | / import asyncio
+18 | | import json
+19 | | from decimal import Decimal
+20 | | from typing import Literal
+21 | |
+22 | | from pydantic import Field
+23 | |
+24 | | from .models import StrictModel
+25 | | from .conditions import ConditionConfig, ORDERING, evaluate, read_field
+   | |_______________________________________________________________________^
+26 |
+27 |   # The largest saved iteration entry, in serialized UTF-8 bytes. A value is never shortened:
+   |
+help: Organize imports
+   |
+23 |
+24 + from .conditions import ORDERING, ConditionConfig, evaluate, read_field
+25 | from .models import StrictModel
+   - from .conditions import ConditionConfig, ORDERING, evaluate, read_field
+26 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/repeat.py:210:5
+    |
+208 |       A guard abstention is a complete answer: the refusal, not an earlier draft.
+209 |       """
+210 | /     from .iteration import HALT_REASONS
+211 | |     from .execution_policy import TRUNCATION_KEY, truncation
+    | |____________________________________________________________^
+212 |
+213 |       evaluated = [row for row in rows if row["status"] == "success"]
+    |
+help: Organize imports
+    |
+209 |     """
+210 +     from .execution_policy import TRUNCATION_KEY, truncation
+211 |     from .iteration import HALT_REASONS
+    -     from .execution_policy import TRUNCATION_KEY, truncation
+212 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/repeat.py:505:5
+    |
+503 |       did work first. Any other failure fails the Repeat.
+504 |       """
+505 | /     from dataclasses import replace
+506 | |     from . import provenance
+507 | |     from .accounting_state import AccountingUnavailable
+508 | |     from .execution_policy import (
+509 | |         ExecutionIdentity,
+510 | |         execute_with_policy,
+511 | |         invoke_attached,
+512 | |         charges_action,
+513 | |         with_own_usage,
+514 | |         outcome_saved,
+515 | |     )
+516 | |     from .request_safety import UnsafeExecutionError, guard
+517 | |     from .tool_service import UncertainWriteError
+    | |_________________________________________________^
+518 |
+519 |       node_id = ctx.node_id
+    |
+help: Organize imports
+    |
+505 |     from dataclasses import replace
+506 +
+507 |     from . import provenance
+508 |     from .accounting_state import AccountingUnavailable
+509 |     from .execution_policy import (
+510 |         ExecutionIdentity,
+511 +         charges_action,
+512 |         execute_with_policy,
+513 |         invoke_attached,
+    -         charges_action,
+514 +         outcome_saved,
+515 |         with_own_usage,
+    -         outcome_saved,
+516 |     )
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/request_contracts.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / import json
+ 8 | | import re
+ 9 | | from typing import Annotated, Literal
+10 | |
+11 | | from pydantic import Field, StrictBool, StrictStr, field_validator, model_validator
+12 | | from .models import StrictModel
+   | |_______________________________^
+13 |
+14 |   Purpose = Annotated[StrictStr, Field(min_length=1, max_length=2000)]
+   |
+help: Organize imports
+   |
+11 | from pydantic import Field, StrictBool, StrictStr, field_validator, model_validator
+12 +
+13 | from .models import StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_contracts.py:205:9
+    |
+203 |       @model_validator(mode="after")
+204 |       def rules_are_complete(self):
+205 | /         import jsonschema
+206 | |         from .calculate import CalculateConfig
+    | |______________________________________________^
+207 |
+208 |           bounded_json(self.model_dump(), 20000, "Extraction configuration")
+    |
+help: Organize imports
+    |
+205 |         import jsonschema
+206 +
+207 |         from .calculate import CalculateConfig
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_reader.py:250:5
+    |
+248 |   async def read_request(message: str, config: RequestReaderConfig, ctx) -> ReaderAnswer:
+249 |       """One model call and at most one repair. Transport and control-flow errors escape."""
+250 | /     from .registry import LLMConfig, llm_node
+251 | |     from .observability import journal
+    | |______________________________________^
+252 |
+253 |       class ReaderCallConfig(LLMConfig):
+    |
+help: Organize imports
+    |
+249 |     """One model call and at most one repair. Transport and control-flow errors escape."""
+250 +     from .observability import journal
+251 |     from .registry import LLMConfig, llm_node
+    -     from .observability import journal
+252 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_router.py:107:5
+    |
+106 |   async def request_router_node(inputs: dict, config: RequestRouterConfig, ctx) -> dict[str, str]:
+107 | /     from .registry import LLMConfig, llm_node
+108 | |     from .observability import journal
+109 | |     from pydantic import Field
+    | |______________________________^
+110 |
+111 |       class RouterCallConfig(LLMConfig):
+    |
+help: Organize imports
+    |
+106 | async def request_router_node(inputs: dict, config: RequestRouterConfig, ctx) -> dict[str, str]:
+    -     from .registry import LLMConfig, llm_node
+    -     from .observability import journal
+107 |     from pydantic import Field
+108 |
+109 +     from .observability import journal
+110 +     from .registry import LLMConfig, llm_node
+111 +
+112 |     class RouterCallConfig(LLMConfig):
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/request_safety.py:8:1
+   |
+ 6 |   """
+ 7 |
+ 8 | / from dataclasses import dataclass, replace
+ 9 | | import json
+10 | | import re
+11 | |
+12 | | from . import exact_json, provenance
+13 | | from .approvals import ReviewPause
+14 | | from .extraction_checks import verify_extraction
+15 | | from .verification_receipts import make_receipt, checked_receipt, receipt_matches, verification_policy_digest, digest
+   | |_____________________________________________________________________________________________________________________^
+16 |
+17 |   DECISION_KEY = "_decision_review"
+   |
+help: Organize imports
+   |
+7  |
+   - from dataclasses import dataclass, replace
+8  | import json
+9  | import re
+10 + from dataclasses import dataclass, replace
+11 |
+12 | from . import exact_json, provenance
+13 | from .approvals import ReviewPause
+14 | from .extraction_checks import verify_extraction
+   - from .verification_receipts import make_receipt, checked_receipt, receipt_matches, verification_policy_digest, digest
+15 + from .verification_receipts import checked_receipt, digest, make_receipt, receipt_matches, verification_policy_digest
+16 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_safety.py:192:5
+    |
+191 |   async def request_reader_node(inputs, config, ctx):
+192 | /     from .request_reader import prepared_reply, read_request, outcome, reading_text, PREPARED
+193 | |     from .observability import journal
+    | |______________________________________^
+194 |
+195 |       node = next(n for n in ctx.workflow.nodes if n.id == ctx.node_id)
+    |
+help: Organize imports
+    |
+191 | async def request_reader_node(inputs, config, ctx):
+    -     from .request_reader import prepared_reply, read_request, outcome, reading_text, PREPARED
+192 |     from .observability import journal
+193 +     from .request_reader import PREPARED, outcome, prepared_reply, read_request, reading_text
+194 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_safety.py:203:5
+    |
+201 |           return {"text": "", "branch": "reply", "reply": reply, "report": "", "reading": PREPARED}
+202 |       # A review pause keeps the validated reading, so resuming never asks the model again.
+203 | /     from .request_reader import validate_reading, reading_record
+204 | |     from .approvals import ApprovalPause
+    | |________________________________________^
+205 |
+206 |       frame_key = node.id + ":reader"
+    |
+help: Organize imports
+    |
+202 |     # A review pause keeps the validated reading, so resuming never asks the model again.
+    -     from .request_reader import validate_reading, reading_record
+203 |     from .approvals import ApprovalPause
+204 +     from .request_reader import reading_record, validate_reading
+205 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_safety.py:379:9
+    |
+377 |     answer = None
+378 |     if node.type == "request_reader":
+379 |         from .request_reader import PREPARED, prepared_reply, validate_reading, outcome
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+380 |
+381 |         if inputs["message"] != ctx.message:
+    |
+help: Organize imports
+    |
+378 |     if node.type == "request_reader":
+    -         from .request_reader import PREPARED, prepared_reply, validate_reading, outcome
+379 +         from .request_reader import PREPARED, outcome, prepared_reply, validate_reading
+380 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/request_safety.py:435:13
+    |
+433 |               raise UnsafeExecutionError("Verification outputs disagree with their checked result.")
+434 |           if answer is not None:
+435 | /             from .request_reader import outcome
+436 | |             from .request_contracts import VerificationReport
+    | |_____________________________________________________________^
+437 |
+438 |               branch, reply, person = outcome(answer, VerificationReport.model_validate(grant.record["report"]), config)
+    |
+help: Organize imports
+    |
+434 |         if answer is not None:
+435 +             from .request_contracts import VerificationReport
+436 |             from .request_reader import outcome
+    -             from .request_contracts import VerificationReport
+437 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/schema.py:16:1
+   |
+14 |   """
+15 |
+16 | / from pathlib import Path
+17 | | from sqlalchemy import inspect
+   | |______________________________^
+18 |
+19 |   BASELINE = "0001_baseline"
+   |
+help: Organize imports
+   |
+16 | from pathlib import Path
+17 +
+18 | from sqlalchemy import inspect
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/schema.py:25:5
+   |
+23 |   def target_metadata():
+24 |       """Every feature table, registered by importing the modules that declare them."""
+25 | /     from .storage import Base
+26 | |     from . import readiness, operator_metrics, approvals, tool_service, agent_memory, auth  # noqa: F401
+   | |__________________________________________________________________________________________^
+27 |
+28 |       return Base.metadata
+   |
+help: Organize imports
+   |
+24 |     """Every feature table, registered by importing the modules that declare them."""
+25 +     from . import agent_memory, approvals, auth, operator_metrics, readiness, tool_service  # noqa: F401
+26 |     from .storage import Base
+   -     from . import readiness, operator_metrics, approvals, tool_service, agent_memory, auth  # noqa: F401
+27 |
+   |
+
+SIM103 Return the negated condition directly
+   --> backend/app/schema.py:261:5
+    |
+259 |       # A declared length is part of the contract; SQLite often reports none, which is
+260 |       # not a mismatch, but a different reported length is.
+261 | /     if want["length"] and have["length"] and want["length"] != have["length"]:
+262 | |         return False
+263 | |     return True
+    | |_______________^
+help: Inline condition
+    |
+260 |     # not a mismatch, but a different reported length is.
+    -     if want["length"] and have["length"] and want["length"] != have["length"]:
+    -         return False
+    -     return True
+261 +     return not (want["length"] and have["length"] and want["length"] != have["length"])
+262 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/storage.py:3:1
+   |
+ 1 |   """Tenant-scoped relational storage and a leased, fenced execution queue."""
+ 2 |
+ 3 | / from datetime import datetime, timezone, timedelta
+ 4 | | from pathlib import Path
+ 5 | | import os
+ 6 | | import base64
+ 7 | | import json
+ 8 | | import time
+ 9 | | import uuid
+10 | | from cryptography.fernet import Fernet, InvalidToken
+11 | | from sqlalchemy import (
+12 | |     create_engine,
+13 | |     Column,
+14 | |     String,
+15 | |     Text,
+16 | |     JSON,
+17 | |     Float,
+18 | |     Boolean,
+19 | |     select,
+20 | |     update,
+21 | |     or_,
+22 | |     and_,
+23 | |     inspect,
+24 | |     text,
+25 | |     UniqueConstraint,
+26 | |     Integer,
+27 | |     Index,
+28 | | )
+29 | | from sqlalchemy.orm import DeclarativeBase, Session
+30 | | from sqlalchemy.exc import IntegrityError
+31 | | from .accounting_state import (
+32 | |     CONTRACT,
+33 | |     AccountingUnavailable,
+34 | |     MISSING,
+35 | |     STALE,
+36 | |     checked_snapshot,
+37 | |     restored_tokens,
+38 | |     zero_snapshot,
+39 | | )
+   | |_^
+help: Organize imports
+   |
+2  |
+   - from datetime import datetime, timezone, timedelta
+   - from pathlib import Path
+   - import os
+3  | import base64
+4  | import json
+5  + import os
+6  | import time
+7  | import uuid
+8  + from datetime import datetime, timedelta, timezone
+9  + from pathlib import Path
+10 +
+11 | from cryptography.fernet import Fernet, InvalidToken
+12 | from sqlalchemy import (
+   -     create_engine,
+13 +     JSON,
+14 +     Boolean,
+15 |     Column,
+16 +     Float,
+17 +     Index,
+18 +     Integer,
+19 |     String,
+20 |     Text,
+   -     JSON,
+   -     Float,
+   -     Boolean,
+   -     select,
+   -     update,
+   -     or_,
+21 +     UniqueConstraint,
+22 |     and_,
+23 +     create_engine,
+24 |     inspect,
+25 +     or_,
+26 +     select,
+27 |     text,
+   -     UniqueConstraint,
+   -     Integer,
+   -     Index,
+28 +     update,
+29 | )
+30 + from sqlalchemy.exc import IntegrityError
+31 | from sqlalchemy.orm import DeclarativeBase, Session
+   - from sqlalchemy.exc import IntegrityError
+32 +
+33 | from .accounting_state import (
+34 |     CONTRACT,
+   -     AccountingUnavailable,
+35 |     MISSING,
+36 |     STALE,
+37 +     AccountingUnavailable,
+38 |     checked_snapshot,
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> backend/app/storage.py:167:25
+    |
+166 | def now():
+167 |     return datetime.now(timezone.utc).isoformat()
+    |                         ^^^^^^^^^^^^
+help: Convert to `datetime.UTC` alias
+    |
+2   |
+    - from datetime import datetime, timezone, timedelta
+3   + from datetime import datetime, timezone, timedelta, UTC
+4   | from pathlib import Path
+--------------------------------------------------------------------------------
+166 | def now():
+    -     return datetime.now(timezone.utc).isoformat()
+167 +     return datetime.now(UTC).isoformat()
+168 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/storage.py:370:9
+    |
+368 |           )
+369 |           self.cipher = Fernet(encryption_key)
+370 | /         from . import readiness, operator_metrics, approvals
+371 | |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+372 | |         from . import schema
+373 | |         from .observability import journal
+    | |__________________________________________^
+374 |
+375 |           started = time.perf_counter()
+    |
+help: Organize imports
+    |
+369 |         self.cipher = Fernet(encryption_key)
+    -         from . import readiness, operator_metrics, approvals
+    -         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+    -         from . import schema
+370 +         from . import (  # Register feature tables before schema creation.
+371 +             agent_memory,
+372 +             approvals,
+373 +             operator_metrics,
+374 +             readiness,
+375 +             schema,
+376 +             tool_service,
+377 +         )
+378 |         from .observability import journal
+    |
+
+F401 [*] `.readiness` imported but unused
+   --> backend/app/storage.py:370:23
+    |
+368 |         )
+369 |         self.cipher = Fernet(encryption_key)
+370 |         from . import readiness, operator_metrics, approvals
+    |                       ^^^^^^^^^
+371 |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+372 |         from . import schema
+    |
+help: Remove unused import
+    |
+369 |         self.cipher = Fernet(encryption_key)
+    -         from . import readiness, operator_metrics, approvals
+370 +         from . import operator_metrics
+371 |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+    |
+
+F401 [*] `.approvals` imported but unused
+   --> backend/app/storage.py:370:52
+    |
+368 |         )
+369 |         self.cipher = Fernet(encryption_key)
+370 |         from . import readiness, operator_metrics, approvals
+    |                                                    ^^^^^^^^^
+371 |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+372 |         from . import schema
+    |
+help: Remove unused import
+    |
+369 |         self.cipher = Fernet(encryption_key)
+    -         from . import readiness, operator_metrics, approvals
+370 +         from . import operator_metrics
+371 |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+    |
+
+F401 [*] `.tool_service` imported but unused
+   --> backend/app/storage.py:371:23
+    |
+369 |         self.cipher = Fernet(encryption_key)
+370 |         from . import readiness, operator_metrics, approvals
+371 |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+    |                       ^^^^^^^^^^^^
+372 |         from . import schema
+373 |         from .observability import journal
+    |
+help: Remove unused import
+    |
+370 |         from . import readiness, operator_metrics, approvals
+    -         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+371 |         from . import schema
+    |
+
+F401 [*] `.agent_memory` imported but unused
+   --> backend/app/storage.py:371:37
+    |
+369 |         self.cipher = Fernet(encryption_key)
+370 |         from . import readiness, operator_metrics, approvals
+371 |         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+    |                                     ^^^^^^^^^^^^
+372 |         from . import schema
+373 |         from .observability import journal
+    |
+help: Remove unused import
+    |
+370 |         from . import readiness, operator_metrics, approvals
+    -         from . import tool_service, agent_memory  # Register feature tables before schema creation.
+371 |         from . import schema
+    |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> backend/app/storage.py:496:26
+    |
+494 |                   stamp = event.get("timestamp", created)
+495 |                   payload = {k: v for k, v in event.items() if k not in ("seq", "timestamp")}
+496 |                   values = dict(
+    |  __________________________^
+497 | |                     run_id=row["id"],
+498 | |                     seq=seq,
+499 | |                     tenant_id=row["tenant_id"],
+500 | |                     timestamp=stamp,
+501 | |                     type=event.get("kind", "node"),
+502 | |                     payload=payload,
+503 | |                 )
+    | |_________________^
+504 |                   existing = (
+505 |                       conn.execute(
+    |
+help: Rewrite as a literal
+    |
+495 |                 payload = {k: v for k, v in event.items() if k not in ("seq", "timestamp")}
+    -                 values = dict(
+    -                     run_id=row["id"],
+    -                     seq=seq,
+    -                     tenant_id=row["tenant_id"],
+    -                     timestamp=stamp,
+    -                     type=event.get("kind", "node"),
+    -                     payload=payload,
+    -                 )
+496 +                 values = {
+497 +                     "run_id": row["id"],
+498 +                     "seq": seq,
+499 +                     "tenant_id": row["tenant_id"],
+500 +                     "timestamp": stamp,
+501 +                     "type": event.get("kind", "node"),
+502 +                     "payload": payload,
+503 +                 }
+504 |                 existing = (
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F401 [*] `.registry.LLMConfig` imported but unused
+   --> backend/app/storage.py:691:31
+    |
+690 |     def model_errors(self, workflow, tenant_id="local"):
+691 |         from .registry import LLMConfig
+    |                               ^^^^^^^^^
+692 |
+693 |         errors = []
+    |
+help: Remove unused import: `.registry.LLMConfig`
+    |
+690 |     def model_errors(self, workflow, tenant_id="local"):
+    -         from .registry import LLMConfig
+691 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> backend/app/storage.py:960:9
+    |
+958 |           replaced by a marker whose 'unavailable' reason resume refuses to proceed past.
+959 |           """
+960 | /         import re
+961 | |         from .iteration import MAX_ITEMS_CEILING
+    | |________________________________________________^
+962 |
+963 |           marker = outputs.get("results")
+    |
+help: Organize imports
+    |
+960 |         import re
+961 +
+962 |         from .iteration import MAX_ITEMS_CEILING
+    |
+
+PLR1730 [*] Replace `if` statement with `max` call
+    --> backend/app/storage.py:1182:13
+     |
+1181 |               high = source_high_water(event.get("outputs", {}))
+1182 | /             if high > row.citation_counter:
+1183 | |                 row.citation_counter = high
+     | |___________________________________________^
+1184 |               if event.get("node_id") and event["status"] == "running" and not event.get("transient"):
+1185 |                   dependencies = dict(data.get("vector_dependencies", {}))
+     |
+help: Replace with `max` call
+     |
+1181 |             high = source_high_water(event.get("outputs", {}))
+     -             if high > row.citation_counter:
+     -                 row.citation_counter = high
+1182 +             row.citation_counter = max(row.citation_counter, high)
+1183 |             if event.get("node_id") and event["status"] == "running" and not event.get("transient"):
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/tool_api.py:3:1
+  |
+1 |   """Workspace-scoped encrypted connection management."""
+2 |
+3 | / from fastapi import Depends, HTTPException
+4 | | from .tool_service import ConnectionConfig
+  | |__________________________________________^
+help: Organize imports
+  |
+3 | from fastapi import Depends, HTTPException
+4 +
+5 | from .tool_service import ConnectionConfig
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/tool_service.py:3:1
+   |
+ 1 |   """Encrypted workspace connections and bounded, explicitly configured tool adapters."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import base64
+ 5 | | import ipaddress
+ 6 | | import json
+ 7 | | import re
+ 8 | | import smtplib
+ 9 | | import socket
+10 | | import ssl
+11 | | from email.message import EmailMessage
+12 | | from typing import Literal
+13 | | from urllib.parse import quote, urlsplit
+14 | | import httpx
+15 | | from pydantic import Field
+16 | | from sqlalchemy import Column, String, Text, select
+17 | | from sqlalchemy.orm import Session
+18 | | from .models import StrictModel
+19 | | from .storage import Base, new_id
+   | |_________________________________^
+20 |
+21 |   # 408/425/429 and 5xx are the provider asking for another attempt.
+   |
+help: Organize imports
+   |
+13 | from urllib.parse import quote, urlsplit
+14 +
+15 | import httpx
+16 | from pydantic import Field
+17 | from sqlalchemy import Column, String, Text, select
+18 | from sqlalchemy.orm import Session
+19 +
+20 | from .models import StrictModel
+   |
+
+B023 Function definition does not bind loop variable `fields`
+   --> backend/app/tool_service.py:215:21
+    |
+214 |         def field(name, nested=None):
+215 |             value = fields.get(name)
+    |                     ^^^^^^
+216 |             if nested:
+217 |                 value = value.get(nested) if isinstance(value, dict) else None
+    |
+
+FURB136 [*] Replace `available if available > kept else kept` with `max(kept, available)`
+   --> backend/app/tool_service.py:249:28
+    |
+247 |         kept = len(result["items"])
+248 |         available = more if more is not None else len(rows)
+249 |         noun = "issue" if (available if available > kept else kept) == 1 else "issues"
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+250 |         returned = (
+251 |             f"{kept} of {available} matching {noun}" if available > kept else f"{kept} matching {noun}, and more exist"
+    |
+help: Replace with `max(kept, available)`
+    |
+248 |         available = more if more is not None else len(rows)
+    -         noun = "issue" if (available if available > kept else kept) == 1 else "issues"
+249 +         noun = "issue" if (max(kept, available)) == 1 else "issues"
+250 |         returned = (
+    |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/app/tool_service.py:323:9
+    |
+321 |           if is_write(node_type, config) and not config.enable_writes:
+322 |               raise ValueError("This operation requires explicit enable_writes consent")
+323 | /         if isinstance(config, HTTPConfig):
+324 | |             if (
+325 | |                 not config.path.startswith("/")
+326 | |                 or config.path.startswith("//")
+327 | |                 or "\\" in config.path
+328 | |                 or "#" in config.path
+329 | |             ):
+    | |______________^
+330 |                   raise ValueError("HTTP path must be relative to the connection endpoint")
+331 |           if isinstance(config, GithubConfig) and not re.fullmatch(r"[\w.-]+/[\w.-]+", config.repository):
+    |
+help: Combine `if` statements using `and`
+    |
+322 |             raise ValueError("This operation requires explicit enable_writes consent")
+    -         if isinstance(config, HTTPConfig):
+    -             if (
+    -                 not config.path.startswith("/")
+    -                 or config.path.startswith("//")
+    -                 or "\\" in config.path
+    -                 or "#" in config.path
+    -             ):
+    -                 raise ValueError("HTTP path must be relative to the connection endpoint")
+323 +         if isinstance(config, HTTPConfig) and (
+324 +             not config.path.startswith("/")
+325 +             or config.path.startswith("//")
+326 +             or "\\" in config.path
+327 +             or "#" in config.path
+328 +         ):
+329 +             raise ValueError("HTTP path must be relative to the connection endpoint")
+330 |         if isinstance(config, GithubConfig) and not re.fullmatch(r"[\w.-]+/[\w.-]+", config.repository):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> backend/app/tool_service.py:363:13
+    |
+361 |           pinned = u.copy_with(host=addresses[0])
+362 |           try:
+363 | /             async with httpx.AsyncClient(
+364 | |                 timeout=15, follow_redirects=False, trust_env=False, transport=self.transport
+365 | |             ) as client:
+366 | |                 async with client.stream(
+367 | |                     method, pinned, headers=headers, json=body, params=params, extensions={"sni_hostname": u.host}
+368 | |                 ) as response:
+    | |______________________________^
+369 |                       if response.status_code in RETRYABLE_TOOL_STATUS:
+370 |                           raise TransientToolError(f"Tool provider returned HTTP {response.status_code}")
+    |
+help: Combine `with` statements
+    |
+364 |                 timeout=15, follow_redirects=False, trust_env=False, transport=self.transport
+    -             ) as client:
+    -                 async with client.stream(
+    -                     method, pinned, headers=headers, json=body, params=params, extensions={"sni_hostname": u.host}
+    -                 ) as response:
+    -                     if response.status_code in RETRYABLE_TOOL_STATUS:
+    -                         raise TransientToolError(f"Tool provider returned HTTP {response.status_code}")
+    -                     if response.status_code >= 300:
+    -                         raise ValueError(f"Tool provider returned HTTP {response.status_code}")
+    -                     output = bytearray()
+    -                     async for block in response.aiter_bytes():
+    -                         output.extend(block)
+    -                         if len(output) > self.max_output:
+    -                             raise ValueError("Tool response exceeds 64000 bytes; narrow the request")
+    -                     return output.decode("utf-8", errors="replace")
+365 +             ) as client, client.stream(
+366 +                 method, pinned, headers=headers, json=body, params=params, extensions={"sni_hostname": u.host}
+367 +             ) as response:
+368 +                 if response.status_code in RETRYABLE_TOOL_STATUS:
+369 +                     raise TransientToolError(f"Tool provider returned HTTP {response.status_code}")
+370 +                 if response.status_code >= 300:
+371 +                     raise ValueError(f"Tool provider returned HTTP {response.status_code}")
+372 +                 output = bytearray()
+373 +                 async for block in response.aiter_bytes():
+374 +                     output.extend(block)
+375 +                     if len(output) > self.max_output:
+376 +                         raise ValueError("Tool response exceeds 64000 bytes; narrow the request")
+377 +                 return output.decode("utf-8", errors="replace")
+378 |         except (httpx.TimeoutException, httpx.ConnectError, httpx.ReadError, httpx.WriteError, httpx.PoolTimeout):
+    |
+
+UP041 [*] Replace aliased errors with `TimeoutError`
+   --> backend/app/tool_service.py:592:16
+    |
+590 |                 "Python tools require Docker and a locally installed python:3.12-alpine image; no host execution fallback"
+591 |             ) from None
+592 |         except asyncio.TimeoutError:
+    |                ^^^^^^^^^^^^^^^^^^^^
+593 |             raise ValueError("Python tool exceeded its time limit") from None
+594 |         finally:
+    |
+help: Replace `asyncio.TimeoutError` with builtin `TimeoutError`
+    |
+591 |             ) from None
+    -         except asyncio.TimeoutError:
+592 +         except TimeoutError:
+593 |             raise ValueError("Python tool exceeded its time limit") from None
+    |
+
+UP041 [*] Replace aliased errors with `TimeoutError`
+   --> backend/app/tool_service.py:601:24
+    |
+599 |                 try:
+600 |                     await asyncio.wait_for(cleanup.communicate(), 5)
+601 |                 except asyncio.TimeoutError:
+    |                        ^^^^^^^^^^^^^^^^^^^^
+602 |                     cleanup.kill()
+    |
+help: Replace `asyncio.TimeoutError` with builtin `TimeoutError`
+    |
+600 |                     await asyncio.wait_for(cleanup.communicate(), 5)
+    -                 except asyncio.TimeoutError:
+601 +                 except TimeoutError:
+602 |                     cleanup.kill()
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/vector_adapters.py:3:1
+  |
+1 |   """Actual local and remote vector operations. No implicit embedding downloads."""
+2 |
+3 | / import json
+4 | | import asyncio
+5 | | from pathlib import Path
+6 | | from urllib.parse import quote
+7 | | import httpx
+  | |____________^
+8 |
+9 |   RETIRED_CHROMA = "Chroma is disabled because no patched release is recorded for its security advisories. Rebuild this knowledge base …
+  |
+help: Organize imports
+  |
+2 |
+3 + import asyncio
+4 | import json
+  - import asyncio
+5 | from pathlib import Path
+6 | from urllib.parse import quote
+7 +
+8 | import httpx
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/vector_adapters.py:30:9
+   |
+29 |     def _upsert(self, key, chunks, vectors):
+30 |         import faiss, numpy as np
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+31 |
+32 |         self.path.mkdir(parents=True, exist_ok=True)
+   |
+help: Organize imports
+   |
+29 |     def _upsert(self, key, chunks, vectors):
+   -         import faiss, numpy as np
+30 +         import faiss
+31 +         import numpy as np
+32 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/vector_adapters.py:48:9
+   |
+47 |     def _search(self, query, rows, limit):
+48 |         import faiss, numpy as np
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+49 |
+50 |         q = np.asarray([query], dtype="float32")
+   |
+help: Organize imports
+   |
+47 |     def _search(self, query, rows, limit):
+   -         import faiss, numpy as np
+48 +         import faiss
+49 +         import numpy as np
+50 |
+   |
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> backend/app/vector_adapters.py:83:13
+   |
+81 |           headers["Host"] = url.netloc.decode()
+82 |           try:
+83 | /             async with httpx.AsyncClient(timeout=60, follow_redirects=False, trust_env=False) as client:
+84 | |                 async with client.stream(
+85 | |                     method,
+86 | |                     url.copy_with(host=addresses[0]),
+87 | |                     headers=headers,
+88 | |                     extensions={"sni_hostname": url.host},
+89 | |                     **kwargs,
+90 | |                 ) as response:
+   | |______________________________^
+91 |                       response.raise_for_status()
+92 |                       data = bytearray()
+   |
+help: Combine `with` statements
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/vector_extract.py:3:1
+  |
+1 |   """Bounded document text extraction in a separate process."""
+2 |
+3 | / import json, sys, zipfile, io
+4 | | from pathlib import Path
+5 | | from html.parser import HTMLParser
+6 | | from xml.etree import ElementTree
+  | |_________________________________^
+7 |
+8 |   EXTENSIONS = {".pdf", ".txt", ".md", ".markdown", ".csv", ".json", ".html", ".htm", ".docx"}
+  |
+help: Organize imports
+  |
+2 |
+  - import json, sys, zipfile, io
+  - from pathlib import Path
+3 + import io
+4 + import json
+5 + import sys
+6 + import zipfile
+7 | from html.parser import HTMLParser
+8 + from pathlib import Path
+9 | from xml.etree import ElementTree
+  |
+
+F401 [*] `io` imported but unused
+ --> backend/app/vector_extract.py:3:28
+  |
+1 | """Bounded document text extraction in a separate process."""
+2 |
+3 | import json, sys, zipfile, io
+  |                            ^^
+4 | from pathlib import Path
+5 | from html.parser import HTMLParser
+  |
+help: Remove unused import: `io`
+  |
+2 |
+  - import json, sys, zipfile, io
+3 + import json, sys, zipfile
+4 | from pathlib import Path
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/verification_receipts.py:97:9
+   |
+95 |     result = VerificationReport.model_validate(report.model_dump(mode="json")).model_dump(mode="json")
+96 |     if result["verdict"] == "passed":
+97 |         from .extraction_checks import _read, _walk, at_pointer, MISSING
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+98 |
+99 |         try:
+   |
+help: Organize imports
+   |
+96 |     if result["verdict"] == "passed":
+   -         from .extraction_checks import _read, _walk, at_pointer, MISSING
+97 +         from .extraction_checks import MISSING, _read, _walk, at_pointer
+98 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/worker.py:3:1
+   |
+ 1 |   """Separate worker with renewable leases and durable per-node results."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import json
+ 5 | | import logging
+ 6 | | import os
+ 7 | | import time
+ 8 | | from pathlib import Path
+ 9 | | from .storage import Store, local_key, new_id
+10 | | from .models import Workflow
+11 | | from .compiler import compile_workflow, PersistedNodeCancellation
+12 | | from .tool_service import ToolService, CONFIGS, is_write, UncertainWriteError, WriteNotSent, WriteReplayMismatch
+13 | | from .agent_memory import MemoryService
+14 | | from .platform_validation import platform_errors, kb_errors
+15 | | from .kb_gateway import KnowledgeServices
+16 | | from . import approvals
+17 | | from .execution_policy import ExecutionIdentity
+18 | | from .accounting_state import (
+19 | |     AccountingDurability,
+20 | |     AccountingPublications,
+21 | |     AccountingUnavailable,
+22 | |     LEGACY_APPROVED_WRITE,
+23 | |     accounting_trusted,
+24 | | )
+   | |_^
+25 |
+26 |   RUN_TIMEOUT_SECONDS = 120
+   |
+help: Organize imports
+   |
+8  | from pathlib import Path
+   - from .storage import Store, local_key, new_id
+   - from .models import Workflow
+   - from .compiler import compile_workflow, PersistedNodeCancellation
+   - from .tool_service import ToolService, CONFIGS, is_write, UncertainWriteError, WriteNotSent, WriteReplayMismatch
+   - from .agent_memory import MemoryService
+   - from .platform_validation import platform_errors, kb_errors
+   - from .kb_gateway import KnowledgeServices
+9  +
+10 | from . import approvals
+   - from .execution_policy import ExecutionIdentity
+11 | from .accounting_state import (
+12 +     LEGACY_APPROVED_WRITE,
+13 |     AccountingDurability,
+14 |     AccountingPublications,
+15 |     AccountingUnavailable,
+   -     LEGACY_APPROVED_WRITE,
+16 |     accounting_trusted,
+17 | )
+18 + from .agent_memory import MemoryService
+19 + from .compiler import PersistedNodeCancellation, compile_workflow
+20 + from .execution_policy import ExecutionIdentity
+21 + from .kb_gateway import KnowledgeServices
+22 + from .models import Workflow
+23 + from .platform_validation import kb_errors, platform_errors
+24 + from .storage import Store, local_key, new_id
+25 + from .tool_service import CONFIGS, ToolService, UncertainWriteError, WriteNotSent, WriteReplayMismatch, is_write
+26 |
+   |
+
+Found 137 errors.
+[*] 109 fixable with `--fix` (4 unsafe fixes available with `--fix --unsafe-fixes`).
+
+EXIT: 1

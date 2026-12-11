@@ -1,0 +1,7 @@
+['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head/evals/results/w01-2026-12-07/ddl/controls.py', '/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head', '/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/w01-review-2026-12-07/schema-head.json', '/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a']
+M00 control: same dump
+M01 detected
+M02 detected
+M03 detected
+
+EXIT: 0

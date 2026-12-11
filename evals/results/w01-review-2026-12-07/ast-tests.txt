@@ -1,0 +1,4 @@
+COMMAND: ['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '-m', 'pytest', 'backend/tests/test_check_format_is_behavior_free.py', '-q']
+EXIT: 0
+........                                                                 [100%]
+8 passed in 1.59s

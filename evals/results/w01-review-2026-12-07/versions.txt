@@ -1,0 +1,5 @@
+Python 3.14.6
+ruff 0.17.6
+mypy 2.4.1 (compiled: yes)
+pytest-cov=7.1.0
+coverage=7.18.0

@@ -1,0 +1,9 @@
+backend/app/storage.py:394: error: Call to untyped function "current_revision" in typed context  [no-untyped-call]
+backend/app/storage.py:394: error: Call to untyped function "is_empty" in typed context  [no-untyped-call]
+backend/app/storage.py:396: error: Call to untyped function "prepare" in typed context  [no-untyped-call]
+backend/app/storage.py:397: error: Call to untyped function "retired_tables" in typed context  [no-untyped-call]
+backend/app/storage.py:402: error: Call to untyped function "head_revision" in typed context  [no-untyped-call]
+backend/app/storage.py:468: error: Call to untyped function "baseline_metadata" in typed context  [no-untyped-call]
+Found 6 errors in 1 file (checked 5 source files)
+
+exit=1

@@ -1,0 +1,9 @@
+backend/app/storage.py:401: error: Call to untyped function "migrate" in typed context  [no-untyped-call]
+backend/app/storage.py:941: error: Call to untyped function "usage_rows" in typed context  [no-untyped-call]
+backend/app/storage.py:945: error: Call to untyped function "admission_values" in typed context  [no-untyped-call]
+backend/app/storage.py:1296: error: Call to untyped function "run_values" in typed context  [no-untyped-call]
+backend/app/storage.py:1349: error: Call to untyped function "run_values" in typed context  [no-untyped-call]
+backend/app/approvals.py:238: error: Call to untyped function "run_values" in typed context  [no-untyped-call]
+Found 6 errors in 2 files (checked 5 source files)
+
+exit=1

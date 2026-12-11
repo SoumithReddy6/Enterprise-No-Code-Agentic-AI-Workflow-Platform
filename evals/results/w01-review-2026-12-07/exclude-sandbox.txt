@@ -1,0 +1,4 @@
+backend/app/worker.py:224: error: Call to untyped function "preflight_errors" in typed context  [no-untyped-call]
+Found 1 error in 1 file (checked 5 source files)
+
+exit=1

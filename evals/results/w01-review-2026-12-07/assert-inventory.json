@@ -1,0 +1,127 @@
+[
+  {
+    "file": "backend/app/storage.py",
+    "line": 733,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1179,
+    "assertion": "job is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1202,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1270,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1285,
+    "assertion": "job is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1290,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1310,
+    "assertion": "job is not None and row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1366,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1383,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1393,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1431,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1120,
+    "assertion": "previous is not None"
+  },
+  {
+    "file": "backend/app/storage.py",
+    "line": 1133,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 141,
+    "assertion": "run is not None and job is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 289,
+    "assertion": "row is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 333,
+    "assertion": "job is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 376,
+    "assertion": "run is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 407,
+    "assertion": "run is not None and job is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 436,
+    "assertion": "run is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 464,
+    "assertion": "run is not None and job is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 528,
+    "assertion": "run is not None and job is not None"
+  },
+  {
+    "file": "backend/app/approvals.py",
+    "line": 266,
+    "assertion": "run is not None and job is not None"
+  },
+  {
+    "file": "backend/app/accounting_state.py",
+    "line": 93,
+    "assertion": "run is not None"
+  },
+  {
+    "file": "backend/app/accounting_state.py",
+    "line": 172,
+    "assertion": "run is not None"
+  },
+  {
+    "file": "backend/app/worker.py",
+    "line": 461,
+    "assertion": "generation is not None"
+  }
+]

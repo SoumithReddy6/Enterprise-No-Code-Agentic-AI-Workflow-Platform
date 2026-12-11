@@ -1,0 +1,50 @@
+{
+  "TOTAL": {
+    "covered_lines": 9186,
+    "num_statements": 10264,
+    "covered_branches": 3263,
+    "num_branches": 3936,
+    "percent_statements_covered_display": "89.5",
+    "percent_branches_covered_display": "82.9"
+  },
+  "storage.py": {
+    "covered_lines": 777,
+    "num_statements": 824,
+    "covered_branches": 244,
+    "num_branches": 278,
+    "percent_statements_covered_display": "94.3",
+    "percent_branches_covered_display": "87.8"
+  },
+  "worker.py": {
+    "covered_lines": 296,
+    "num_statements": 333,
+    "covered_branches": 97,
+    "num_branches": 108,
+    "percent_statements_covered_display": "88.9",
+    "percent_branches_covered_display": "89.8"
+  },
+  "approvals.py": {
+    "covered_lines": 283,
+    "num_statements": 319,
+    "covered_branches": 86,
+    "num_branches": 120,
+    "percent_statements_covered_display": "88.7",
+    "percent_branches_covered_display": "71.7"
+  },
+  "accounting_state.py": {
+    "covered_lines": 87,
+    "num_statements": 91,
+    "covered_branches": 21,
+    "num_branches": 24,
+    "percent_statements_covered_display": "95.6",
+    "percent_branches_covered_display": "87.5"
+  },
+  "execution_policy.py": {
+    "covered_lines": 160,
+    "num_statements": 163,
+    "covered_branches": 40,
+    "num_branches": 44,
+    "percent_statements_covered_display": "98.2",
+    "percent_branches_covered_display": "90.9"
+  }
+}

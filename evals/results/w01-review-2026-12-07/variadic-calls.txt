@@ -1,0 +1,1 @@
+All 3 platform calls have identical call ASTs before and after typing. Only their type-ignore comments changed.
