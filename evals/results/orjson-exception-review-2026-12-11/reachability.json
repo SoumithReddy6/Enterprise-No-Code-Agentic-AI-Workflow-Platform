@@ -1,0 +1,15 @@
+{
+  "tracing_enabled": false,
+  "imported": {
+    "orjson": true,
+    "langgraph_sdk": true,
+    "langsmith": true
+  },
+  "orjson_calls": [],
+  "versions": {
+    "orjson": "3.12.0",
+    "langsmith": "0.12.2",
+    "langgraph": "1.2.11",
+    "langgraph-sdk": "0.4.6"
+  }
+}

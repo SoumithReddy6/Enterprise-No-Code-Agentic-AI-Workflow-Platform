@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python",
+    "-m",
+    "pip_audit",
+    "--format",
+    "json",
+    "--aliases",
+    "--progress-spinner",
+    "off"
+  ],
+  "exit": 1,
+  "seconds": 4.783220500001335
+}

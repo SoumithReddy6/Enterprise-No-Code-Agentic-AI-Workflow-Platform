@@ -1,0 +1,15 @@
+{
+ "id": "M02",
+ "planned": [
+  "test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day"
+ ],
+ "killed": true,
+ "ran": 42
+}

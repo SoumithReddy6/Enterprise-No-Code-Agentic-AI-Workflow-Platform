@@ -1,0 +1,32 @@
+....F..................................F..                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_expired_exception_fails _________________________
+
+    def test_expired_exception_fails():
+        result = run(ORJSON_ONE, document(entry()), today='2026-12-26')
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:78: AssertionError
+_______________________ test_main_uses_the_injected_date _______________________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-73/test_main_uses_the_injected_da0')
+
+    def test_main_uses_the_injected_date(tmp_path):
+        path = tmp_path / 'audit-exceptions.json'
+        path.write_text(document(entry()))
+>       assert gate.main(exceptions_path=path, today='2026-12-26', runner=FakeAudit(ORJSON_ONE, 1)) == 1
+E       assert 0 == 1
+E        +  where 0 = <function main at 0x10922e090>(exceptions_path=PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-73/test_main_uses_the_injected_da0/audit-exceptions.json'), today='2026-12-26', runner=<test_pip_audit_gate.FakeAudit object at 0x1092a1310>)
+E        +    where <function main at 0x10922e090> = gate.main
+E        +    and   <test_pip_audit_gate.FakeAudit object at 0x1092a1310> = FakeAudit('{"dependencies": [{"name": "orjson", "version": "3.12.0", "vulns": [{"id": "PYSEC-2026-4403", "fix_versions": [], "aliases": []}]}, {"name": "fastapi", "version": "0.1.0", "vulns": []}], "fixes": []}', 1)
+
+backend/tests/test_pip_audit_gate.py:198: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pip-audit gate: passed with ACCEPTED RESIDUAL VULNERABILITY - not a clean audit
+  - PYSEC-2026-4403 in orjson 3.12.0, accepted until 2026-12-25: no fixed release
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_expired_exception_fails - A...
+FAILED backend/tests/test_pip_audit_gate.py::test_main_uses_the_injected_date
+2 failed, 40 passed in 0.27s

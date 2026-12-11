@@ -1,0 +1,18 @@
+{
+ "id": "M01",
+ "planned": [
+  "test_pip_audit_gate.py::test_expired_exception_fails",
+  "test_pip_audit_gate.py::test_main_uses_the_injected_date"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_expired_exception_fails",
+  "test_pip_audit_gate.py::test_main_uses_the_injected_date"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_expired_exception_fails",
+  "test_pip_audit_gate.py::test_main_uses_the_injected_date"
+ ],
+ "killed": true,
+ "ran": 42
+}

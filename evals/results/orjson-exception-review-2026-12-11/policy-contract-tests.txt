@@ -1,0 +1,36 @@
+...FFF                                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_duplicate_expiry_keys_are_rejected_instead_of_silently_renewing _____
+
+    def test_duplicate_expiry_keys_are_rejected_instead_of_silently_renewing():
+>       assert not evaluate('duplicate-expiry','2026-12-26').ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...k (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.'}], stale=[], skipped=[]).ok
+E        +    where Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...k (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.'}], stale=[], skipped=[]) = evaluate('duplicate-expiry', '2026-12-26')
+
+/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/orjson-exception-review-2026-12-11/test_policy_contract.py:30: AssertionError
+___ test_duplicate_fix_keys_are_rejected_instead_of_hiding_the_fixed_release ___
+
+    def test_duplicate_fix_keys_are_rejected_instead_of_hiding_the_fixed_release():
+>       assert not evaluate('duplicate-fix').ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...k (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.'}], stale=[], skipped=[]).ok
+E        +    where Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...k (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.'}], stale=[], skipped=[]) = evaluate('duplicate-fix')
+
+/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/orjson-exception-review-2026-12-11/test_policy_contract.py:34: AssertionError
+__________ test_skip_reason_cannot_hide_an_explicit_unlisted_finding ___________
+
+    def test_skip_reason_cannot_hide_an_explicit_unlisted_finding():
+>       assert not evaluate('skip-hides-unlisted').ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...nused) and langsmith (tracing). Review: docs/security-hardening.md.'}], stale=[], skipped=['unreviewed-package: None']).ok
+E        +    where Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...nused) and langsmith (tracing). Review: docs/security-hardening.md.'}], stale=[], skipped=['unreviewed-package: None']) = evaluate('skip-hides-unlisted')
+
+/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/orjson-exception-review-2026-12-11/test_policy_contract.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/orjson-exception-review-2026-12-11/test_policy_contract.py::test_duplicate_expiry_keys_are_rejected_instead_of_silently_renewing
+FAILED ../../../../../../../../Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/orjson-exception-review-2026-12-11/test_policy_contract.py::test_duplicate_fix_keys_are_rejected_instead_of_hiding_the_fixed_release
+FAILED ../../../../../../../../Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/orjson-exception-review-2026-12-11/test_policy_contract.py::test_skip_reason_cannot_hide_an_explicit_unlisted_finding
+3 failed, 3 passed in 0.05s
+
+exit=1

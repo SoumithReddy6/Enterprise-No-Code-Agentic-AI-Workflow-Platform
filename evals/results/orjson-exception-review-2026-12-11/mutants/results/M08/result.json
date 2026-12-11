@@ -1,0 +1,21 @@
+{
+ "id": "M08",
+ "planned": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]"
+ ],
+ "killed": true,
+ "ran": 42
+}

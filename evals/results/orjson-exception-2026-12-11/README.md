@@ -136,3 +136,70 @@ variables.
   but the local `.venv` run shows pip-audit can report a finding whose primary id is a CVE id
   (for example in `filelock`). Such a finding fails the gate and cannot be excepted until the
   id rule is widened in a reviewed change.
+
+## Review fixes R1 and R2 (on top of `9a16c95`)
+
+Review: `docs/reviews/orjson-exception-review-2026-12-11.md` (Codex; both findings reproduced by
+the coordinator). Reviewer evidence: `evals/results/orjson-exception-review-2026-12-11/` (not
+edited).
+
+- **R1.** Both files are now decoded with an `object_pairs_hook` that raises on a repeated
+  member. A repeated member makes the exceptions file malformed ("repeated member 'expires'") or
+  the report malformed ("report has a repeated member 'fix_versions'"), and the gate fails.
+- **R2.** A record with `skip_reason` is skipped only when its keys are exactly `name` and
+  `skip_reason` and the reason is nonempty text. Any other record with `skip_reason` is a
+  malformed report ("malformed skipped record"), so its `vulns` are never dropped. Real skipped
+  records are listed as before.
+
+### Tests (10 new, 52 in the file)
+
+| Test | Red on `9a16c95` |
+|---|---|
+| repeated `expires` (2026-12-25, then 2099-12-25), today 2026-12-26 | fails: `ok=True`, accepted until 2099-12-25 |
+| repeated `fix_versions` (`["3.14.0"]`, then `[]`) | fails: `ok=True`, finding accepted |
+| unlisted vuln in a record with `skip_reason` null | fails: `ok=True`, skipped `unreviewed-package: None` |
+| same record with `skip_reason` "" | fails: `ok=True` |
+| same record with a real reason beside `version` and `vulns` | fails: `ok=True` |
+| name-only record with `skip_reason` null, "", " ", 5 (4 cases) | fails: `ok=True` |
+| valid skipped record beside an accepted finding still passes | passes (control) |
+
+Output: `red-r1-r2-9a16c95.txt` (9 failed, 43 passed). The name-only cases were added beyond the
+requested list: without them a mutant that checks only the keys (M19) would survive.
+
+### Mutants (`mutants-r1-r2/`)
+
+Same harness as `mutants/`, in a throwaway repository of `9a16c95` plus the fix. Oracle: the
+gate test file (52 tests each run); M00 control; the run stops when no test ran; every planned
+test must be among the results.
+
+| Id | Mutation | Result | Planned tests that failed |
+|---|---|---|---|
+| M00 | none (control) | passes, 52 ran | – |
+| M15 | plain `json.loads` for the exceptions file | killed | 1 of 1 |
+| M16 | plain `json.loads` for the report | killed | 1 of 1 |
+| M17 | the hook keeps the last repeated member | killed | 2 of 2 |
+| M18 | no skipped-record validation (the reviewed code) | killed | 3 of 3 |
+| M19 | check the keys only, not the reason | killed | 4 of 4 |
+| M20 | check the reason only, not the keys | killed | 1 of 1 |
+| M21 | reject every skipped record | killed | 2 of 2 |
+
+7 of 7 killed. The original 14 mutants (`mutants/mutants.py`) were also re-run against the fixed
+code: M00 passes and 14 of 14 are killed, each by its planned tests
+(`mutants-r1-r2/original-14-rerun-summary.json`).
+
+### Gates
+
+| Gate | Result | File |
+|---|---|---|
+| Gate tests | 52 passed (42 + 10) | (included in the suite) |
+| Backend suite, `PYTHONHASHSEED=0` | 2,254 passed, 3 skipped, 7 xfailed, exit 0 (132 s) | `suite-r1-r2-seed0.txt` |
+| Backend suite, `PYTHONHASHSEED=1` | 2,254 passed, 3 skipped, 7 xfailed, exit 0 (129 s) | `suite-r1-r2-seed1.txt` |
+| Backend suite, `PYTHONHASHSEED=2` | 2,254 passed, 3 skipped, 7 xfailed, exit 0 (129 s) | `suite-r1-r2-seed2.txt` |
+| Backend suite, `PYTHONHASHSEED=3` | 2,254 passed, 3 skipped, 7 xfailed, exit 0 (131 s) | `suite-r1-r2-seed3.txt` |
+| Backend suite, `PYTHONHASHSEED=4` | 2,254 passed, 3 skipped, 7 xfailed, exit 0 (131 s) | `suite-r1-r2-seed4.txt` |
+| `scripts.check_readme_claims` (README counts 2,254 → 2,264 collected, 2,244 → 2,254 passed) | "README claims match", exit 0 | `readme-claims-r1-r2.txt` |
+| Saved real reports through the fixed evaluator (offline) | CI set: passes, 4 accepted, no failure. Reviewer's local `.venv` report: fails, 4 accepted, 61 unaccepted, no malformed-input failure (same as before the fix) | `replay-r1-r2.txt` |
+
+No runtime code changed (`backend/app` is not in the diff). Not run for this fix: the
+real network audit (the fix changes only how malformed input is decoded; the saved real report
+`real-run/audit.json` is well formed), hosted CI.

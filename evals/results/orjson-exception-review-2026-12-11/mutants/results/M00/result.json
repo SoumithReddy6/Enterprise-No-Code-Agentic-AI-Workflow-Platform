@@ -1,0 +1,9 @@
+{
+ "id": "M00",
+ "planned": [],
+ "planned_hit": [],
+ "every_planned_killed": true,
+ "failed": [],
+ "killed": true,
+ "ran": 42
+}

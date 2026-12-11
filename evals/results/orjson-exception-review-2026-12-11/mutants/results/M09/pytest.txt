@@ -1,0 +1,50 @@
+.............................FFF..........                               [100%]
+=================================== FAILURES ===================================
+_________ test_untrusted_pip_audit_result_fails[exit 0 with a finding] _________
+
+name = 'exit 0 with a finding'
+
+    @pytest.mark.parametrize('name', sorted(BAD_REPORTS))
+    def test_untrusted_pip_audit_result_fails(name):
+        text, status = BAD_REPORTS[name]
+        result = run(text, document(entry()), status=status)
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:162: AssertionError
+________ test_untrusted_pip_audit_result_fails[exit 1 with no finding] _________
+
+name = 'exit 1 with no finding'
+
+    @pytest.mark.parametrize('name', sorted(BAD_REPORTS))
+    def test_untrusted_pip_audit_result_fails(name):
+        text, status = BAD_REPORTS[name]
+        result = run(text, document(entry()), status=status)
+        assert not result.ok
+>       assert any(f.startswith('pip-audit') for f in result.failures), result.failures
+E       AssertionError: ['Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = any(<generator object test_untrusted_pip_audit_result_fails.<locals>.<genexpr> at 0x10c9ab300>)
+
+backend/tests/test_pip_audit_gate.py:163: AssertionError
+________________ test_untrusted_pip_audit_result_fails[exit 2] _________________
+
+name = 'exit 2'
+
+    @pytest.mark.parametrize('name', sorted(BAD_REPORTS))
+    def test_untrusted_pip_audit_result_fails(name):
+        text, status = BAD_REPORTS[name]
+        result = run(text, document(entry()), status=status)
+        assert not result.ok
+>       assert any(f.startswith('pip-audit') for f in result.failures), result.failures
+E       AssertionError: ['Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = any(<generator object test_untrusted_pip_audit_result_fails.<locals>.<genexpr> at 0x10cae83c0>)
+
+backend/tests/test_pip_audit_gate.py:163: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]
+FAILED backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]
+FAILED backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]
+3 failed, 39 passed in 0.09s

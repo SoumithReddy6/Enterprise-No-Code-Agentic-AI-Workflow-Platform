@@ -1,0 +1,15 @@
+{
+ "id": "M07",
+ "planned": [
+  "test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade"
+ ],
+ "killed": true,
+ "ran": 42
+}

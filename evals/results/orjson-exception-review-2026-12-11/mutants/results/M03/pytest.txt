@@ -1,0 +1,47 @@
+FF.....F.F................................                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_unlisted_finding_fails __________________________
+
+    def test_unlisted_finding_fails():
+        result = run(report(('orjson', '3.12.0', [vuln('PYSEC-2026-9999')])), document(entry()))
+        assert not result.ok
+>       assert any('Unaccepted' in f and 'PYSEC-2026-9999' in f for f in result.failures)
+E       assert False
+E        +  where False = any(<generator object test_unlisted_finding_fails.<locals>.<genexpr> at 0x10a9313c0>)
+
+backend/tests/test_pip_audit_gate.py:52: AssertionError
+_________________ test_finding_with_no_exceptions_at_all_fails _________________
+
+    def test_finding_with_no_exceptions_at_all_fails():
+        result = run(ORJSON_ONE, document())
+>       assert not result.ok
+E       assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:57: AssertionError
+_______________ test_same_id_in_another_package_is_not_accepted ________________
+
+    def test_same_id_in_another_package_is_not_accepted():
+        result = run(report(('ujson', '5.0.0', [vuln()])), document(entry()))
+        assert not result.ok
+>       assert any('Unaccepted' in f and 'ujson' in f for f in result.failures)
+E       assert False
+E        +  where False = any(<generator object test_same_id_in_another_package_is_not_accepted.<locals>.<genexpr> at 0x10aa2c1e0>)
+
+backend/tests/test_pip_audit_gate.py:97: AssertionError
+________ test_every_unexpired_entry_is_needed_one_unlisted_still_fails _________
+
+    def test_every_unexpired_entry_is_needed_one_unlisted_still_fails():
+        four = [vuln(i) for i in IDS] + [vuln('GHSA-aaaa-bbbb-cccc')]
+        result = run(report(('orjson', '3.12.0', four)), document(*[entry(i) for i in IDS]))
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'orjson', 'version': '3.12.0', 'expires': ...package': 'orjson', 'version': '3.12.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_unlisted_finding_fails - as...
+FAILED backend/tests/test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails
+FAILED backend/tests/test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted
+FAILED backend/tests/test_pip_audit_gate.py::test_every_unexpired_entry_is_needed_one_unlisted_still_fails
+4 failed, 38 passed in 0.12s

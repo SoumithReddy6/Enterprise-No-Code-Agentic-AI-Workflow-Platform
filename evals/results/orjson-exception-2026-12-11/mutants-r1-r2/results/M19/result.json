@@ -1,0 +1,24 @@
+{
+ "id": "M19",
+ "planned": [
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]"
+ ],
+ "killed": true,
+ "ran": 52
+}

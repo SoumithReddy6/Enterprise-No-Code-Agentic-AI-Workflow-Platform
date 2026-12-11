@@ -215,3 +215,63 @@ def test_live_exceptions_file_holds_exactly_the_four_reviewed_orjson_ids():
     assert problems == []
     assert sorted(e['id'] for e in entries) == IDS
     assert {(e['package'], e['reviewed'], e['expires']) for e in entries} == {('orjson', '2026-12-11', '2026-12-25')}
+
+
+# Review R1 (docs/reviews/orjson-exception-review-2026-12-11.md): a repeated JSON member must not
+# silently replace reviewed data. Plain json.loads keeps the last one.
+
+def test_repeated_expires_member_makes_the_file_malformed():
+    reviewed = json.dumps(entry())[:-1]
+    text = '{"policy": "%s", "exceptions": [%s, "expires": "2099-12-25"}]}' % (POLICY, reviewed)
+    result = run(ORJSON_ONE, text, today='2026-12-26')
+    assert not result.ok
+    assert any(f.startswith('Malformed exceptions file') and 'expires' in f for f in result.failures), result.failures
+    assert result.accepted == []
+
+
+def test_repeated_fix_versions_member_makes_the_report_malformed():
+    text = ('{"dependencies": [{"name": "orjson", "version": "3.12.0", "vulns": [{"id": "PYSEC-2026-4403", '
+            '"fix_versions": ["3.14.0"], "fix_versions": [], "aliases": []}]}], "fixes": []}')
+    result = run(text, document(entry()), status=1)
+    assert not result.ok
+    assert any(f.startswith('pip-audit') and 'fix_versions' in f for f in result.failures), result.failures
+    assert result.accepted == []
+
+
+# Review R2: only a well-formed skipped record (a nonempty string skip_reason, no version, no
+# vulns) is skipped; any other record with skip_reason is malformed.
+
+UNLISTED_SKIP = {'name': 'unreviewed-package', 'version': '1.0.0',
+                 'vulns': [{'id': 'GHSA-aaaa-bbbb-cccc', 'fix_versions': ['1.0.1']}]}
+
+
+@pytest.mark.parametrize('skip_reason', [None, ''])
+def test_record_with_an_invalid_skip_reason_is_malformed(skip_reason):
+    deps = json.loads(ORJSON_ONE)['dependencies'] + [{**UNLISTED_SKIP, 'skip_reason': skip_reason}]
+    result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+    assert not result.ok
+    assert any(f.startswith('pip-audit') and 'unreviewed-package' in f for f in result.failures), result.failures
+    assert result.skipped == []
+
+
+def test_skip_reason_beside_version_and_vulns_is_malformed():
+    deps = json.loads(ORJSON_ONE)['dependencies'] + [{**UNLISTED_SKIP, 'skip_reason': 'not on PyPI'}]
+    result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+    assert not result.ok
+    assert any(f.startswith('pip-audit') and 'unreviewed-package' in f for f in result.failures), result.failures
+
+
+def test_valid_skipped_record_beside_an_accepted_finding_still_passes():
+    deps = json.loads(ORJSON_ONE)['dependencies'] + [{'name': 'relay', 'skip_reason': 'not on PyPI'}]
+    result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+    assert result.ok, result.failures
+    assert result.skipped == ['relay: not on PyPI']
+    assert [a['id'] for a in result.accepted] == ['PYSEC-2026-4403']
+
+
+@pytest.mark.parametrize('skip_reason', [None, '', ' ', 5])
+def test_name_only_skipped_record_needs_a_nonempty_text_reason(skip_reason):
+    deps = json.loads(ORJSON_ONE)['dependencies'] + [{'name': 'relay', 'skip_reason': skip_reason}]
+    result = run(json.dumps({'dependencies': deps, 'fixes': []}), document(entry()), status=1)
+    assert not result.ok
+    assert any(f.startswith('pip-audit') and 'relay' in f for f in result.failures), result.failures

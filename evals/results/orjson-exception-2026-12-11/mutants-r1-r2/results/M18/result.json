@@ -1,0 +1,25 @@
+{
+ "id": "M18",
+ "planned": [
+  "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]",
+  "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]",
+  "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]",
+  "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]",
+  "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+  "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]",
+  "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]",
+  "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]",
+  "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+ ],
+ "killed": true,
+ "ran": 52
+}

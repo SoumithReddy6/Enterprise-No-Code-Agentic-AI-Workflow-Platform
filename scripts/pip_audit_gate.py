@@ -15,12 +15,13 @@ Fail closed. The gate fails when:
   the exception);
 - an exception matches no finding (stale: delete it, or it would silently accept the same
   advisory if it came back);
-- the exceptions file is malformed: not the documented shape, an unknown key, an id that is
+- the exceptions file is malformed: not the documented shape, a repeated JSON member, an unknown key, an id that is
   not one full PYSEC or GHSA id (no wildcard or prefix: no blanket ignore), a package that is
   not a canonical name, an empty reason, an invalid date, `reviewed` after `expires` or after
   today, or a duplicate id;
 - pip-audit cannot run, prints no JSON report, prints a report that is not the documented
-  shape, or exits other than 0 with no finding or 1 with findings.
+  shape (including a repeated JSON member, or a skipped record that is not exactly a name and a
+  nonempty skip_reason), or exits other than 0 with no finding or 1 with findings.
 A pass with an exception is reported as accepted residual vulnerability, never a clean audit.
 Skipped dependencies (pip-audit could not audit them) are listed in the output.
 
@@ -64,10 +65,31 @@ def _date(value):
         return None
 
 
+class RepeatedMember(ValueError):
+    """A JSON object names the same member twice (review R1)."""
+
+
+def _unique_members(pairs):
+    """object_pairs_hook: plain json.loads keeps the last repeated member, which could replace a
+    reviewed expiry or a published fix list without notice. Refuse it instead."""
+    doc = {}
+    for key, value in pairs:
+        if key in doc:
+            raise RepeatedMember(f'repeated member {key!r}')
+        doc[key] = value
+    return doc
+
+
+def _loads(text):
+    return json.loads(text, object_pairs_hook=_unique_members)
+
+
 def parse_exceptions(text, today):
     """(entries, problems) for the exceptions file; any problem makes the whole file unusable."""
     try:
-        doc = json.loads(text)
+        doc = _loads(text)
+    except RepeatedMember as error:
+        return [], [str(error)]
     except ValueError as error:
         return [], [f'not JSON ({error})']
     if not isinstance(doc, dict):
@@ -115,7 +137,9 @@ def parse_exceptions(text, today):
 def parse_report(text, status):
     """(findings, skipped, problems). findings: [(package, version, vuln)]."""
     try:
-        doc = json.loads(text)
+        doc = _loads(text)
+    except RepeatedMember as error:
+        return [], [], [f'report has a {error}']
     except ValueError:
         return [], [], [f'printed no JSON report (exit {status})']
     if not isinstance(doc, dict) or not isinstance(doc.get('dependencies'), list):
@@ -126,6 +150,11 @@ def parse_report(text, status):
             problems.append(f'report dependency {index} has no name')
             continue
         if 'skip_reason' in dep:
+            # Review R2: pip-audit writes a skipped dependency as exactly name and skip_reason.
+            # Anything else that carries skip_reason is malformed, so its vulns are never dropped.
+            if set(dep) != {'name', 'skip_reason'} or not _is_text(dep['skip_reason']):
+                problems.append(f'report dependency {dep["name"]} is a malformed skipped record')
+                continue
             skipped.append(f'{dep["name"]}: {dep["skip_reason"]}')
             continue
         if not _is_text(dep.get('version')) or not isinstance(dep.get('vulns'), list):
