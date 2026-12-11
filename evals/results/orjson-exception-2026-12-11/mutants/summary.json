@@ -1,0 +1,206 @@
+{
+ "M00": {
+  "control_passes": true,
+  "every_planned_killed": true,
+  "planned_hit": [],
+  "failed": [],
+  "ran": 42
+ },
+ "M01": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_expired_exception_fails",
+   "test_pip_audit_gate.py::test_main_uses_the_injected_date"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_expired_exception_fails",
+   "test_pip_audit_gate.py::test_main_uses_the_injected_date"
+  ],
+  "ran": 42
+ },
+ "M02": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day"
+  ],
+  "ran": 42
+ },
+ "M03": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_unlisted_finding_fails",
+   "test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_every_unexpired_entry_is_needed_one_unlisted_still_fails",
+   "test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails",
+   "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted",
+   "test_pip_audit_gate.py::test_unlisted_finding_fails"
+  ],
+  "ran": 42
+ },
+ "M04": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_unlisted_finding_fails",
+   "test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_every_unexpired_entry_is_needed_one_unlisted_still_fails",
+   "test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day",
+   "test_pip_audit_gate.py::test_expired_exception_fails",
+   "test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails",
+   "test_pip_audit_gate.py::test_listed_unexpired_finding_passes_as_accepted_residual_risk",
+   "test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag",
+   "test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade",
+   "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted",
+   "test_pip_audit_gate.py::test_unlisted_finding_fails"
+  ],
+  "ran": 42
+ },
+ "M05": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted"
+  ],
+  "ran": 42
+ },
+ "M06": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails"
+  ],
+  "ran": 42
+ },
+ "M07": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade"
+  ],
+  "ran": 42
+ },
+ "M08": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]"
+  ],
+  "ran": 42
+ },
+ "M09": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]",
+   "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]",
+   "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]",
+   "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]",
+   "test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]"
+  ],
+  "ran": 42
+ },
+ "M10": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty reason]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[entry not an object]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[exceptions not a list]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[loose date format]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[missing field]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no expiry]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no policy]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not an object]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed after expiry]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown top-level key]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]",
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard package]"
+  ],
+  "ran": 42
+ },
+ "M11": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]"
+  ],
+  "ran": 42
+ },
+ "M12": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]"
+  ],
+  "ran": 42
+ },
+ "M13": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag"
+  ],
+  "ran": 42
+ },
+ "M14": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+  ],
+  "ran": 42
+ }
+}

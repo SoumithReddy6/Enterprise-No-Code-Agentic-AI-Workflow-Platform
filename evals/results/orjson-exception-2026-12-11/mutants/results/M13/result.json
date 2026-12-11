@@ -1,0 +1,15 @@
+{
+ "id": "M13",
+ "planned": [
+  "test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag"
+ ],
+ "killed": true,
+ "ran": 42
+}

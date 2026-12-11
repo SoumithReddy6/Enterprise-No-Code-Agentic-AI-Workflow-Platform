@@ -22,7 +22,9 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: python -m pip install --upgrade pip==26.2.1
       - run: python -m pip install -r backend/requirements-dev.txt pip-audit==2.10.1
-      - run: python -m pip_audit
+      # Fails on every pip-audit finding except the reviewed, expiring exceptions in
+      # backend/audit-exceptions.json; a pass with an exception is reported as accepted residual risk.
+      - run: python -m scripts.pip_audit_gate
       # W01: format, lint and strict types on the execution core (settings in pyproject.toml).
       - run: python -m ruff format --check backend/app
       - run: python -m ruff check backend/app
