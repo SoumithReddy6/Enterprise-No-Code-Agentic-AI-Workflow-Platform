@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "vulnerabilities": 65,
+  "packages": {
+    "aiohttp": 17,
+    "filelock": 40,
+    "msgpack": 1,
+    "multidict": 1,
+    "opentelemetry-api": 2,
+    "orjson": 4
+  },
+  "accepted": [
+    "PYSEC-2026-4404",
+    "PYSEC-2026-4405",
+    "PYSEC-2026-4403",
+    "PYSEC-2026-4406"
+  ],
+  "failures": 61,
+  "skipped": []
+}

@@ -1,0 +1,7 @@
+backend/app/accounting_state.py:78: error: Call to untyped function "tokens_spent" in typed context  [no-untyped-call]
+backend/app/storage.py:1040: error: Call to untyped function "overshoot" in typed context  [no-untyped-call]
+backend/app/storage.py:1040: error: Call to untyped function "run_token_limit" in typed context  [no-untyped-call]
+backend/app/execution_policy.py:152: error: Call to untyped function "tokens_spent" in typed context  [no-untyped-call]
+Found 4 errors in 3 files (checked 5 source files)
+
+exit=1

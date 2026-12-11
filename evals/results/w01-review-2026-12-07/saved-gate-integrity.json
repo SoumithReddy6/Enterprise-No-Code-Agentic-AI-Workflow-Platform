@@ -1,0 +1,12 @@
+{
+  "request_enforcement_source_files": 72,
+  "mismatches_against_final_tree": [],
+  "source_files_changed": [],
+  "rows": 9,
+  "all_rows_passed": true,
+  "deployed_head": "f5b243c21282e94c041b1383173a3827f0cc806e",
+  "deployed_rows": 40,
+  "deployed_all_passed": true,
+  "deployed_seconds": 271.8546280860901,
+  "runtime_diff_f5b243c_to_final": ""
+}

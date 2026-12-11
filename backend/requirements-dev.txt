@@ -1,0 +1,23 @@
+# Tests and code-quality tools (W01). The runtime set is backend/requirements.txt.
+-r requirements.txt
+
+# Tests
+pytest==9.1.1
+pytest-asyncio==1.4.0
+iniconfig==2.3.0
+pluggy==1.6.0
+Pygments==2.21.0
+
+# Coverage
+pytest-cov==7.1.0
+coverage==7.18.0
+
+# Format and lint (the lint rule set is this release's default set; see pyproject.toml)
+ruff==0.17.6
+
+# Types
+mypy==2.4.1
+mypy_extensions==1.2.0
+pathspec==1.1.1
+librt==0.17.0
+ast-serialize==0.13.1

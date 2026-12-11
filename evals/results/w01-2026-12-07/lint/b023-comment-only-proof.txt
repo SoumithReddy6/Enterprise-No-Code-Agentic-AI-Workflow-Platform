@@ -1,0 +1,4 @@
+# check_format_is_behavior_free 8ee3c2a e9bb621 (commit 7: B023 noqa comments only)
+Python files compared: 365
+differences: 0
+exit=0

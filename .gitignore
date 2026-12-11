@@ -5,6 +5,12 @@
 !.env.example
 __pycache__/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 *.pyc
 *.tsbuildinfo
 frontend/node_modules/

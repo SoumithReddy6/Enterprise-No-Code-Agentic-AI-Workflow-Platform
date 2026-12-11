@@ -393,7 +393,7 @@ the live campaign (`--live-models`).
 From `README.md:283-302`:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r backend/requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r backend/requirements-dev.txt
 (cd frontend && npm ci)
 ollama pull llama3.1 && ollama pull embeddinggemma
 python3 scripts/dev.py

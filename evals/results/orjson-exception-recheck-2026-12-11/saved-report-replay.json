@@ -1,0 +1,16 @@
+[
+  {
+    "source": "evals/results/orjson-exception-2026-12-11/real-run/audit.json",
+    "ok": true,
+    "accepted": 4,
+    "failures": 0,
+    "skipped": []
+  },
+  {
+    "source": "evals/results/orjson-exception-review-2026-12-11/real-audit.json",
+    "ok": false,
+    "accepted": 4,
+    "failures": 61,
+    "skipped": []
+  }
+]

@@ -1,0 +1,10 @@
+== PYTHONHASHSEED=0
+2202 passed, 3 skipped, 7 xfailed, 4 warnings in 132.40s (0:02:12)
+== PYTHONHASHSEED=1
+2202 passed, 3 skipped, 7 xfailed, 4 warnings in 130.09s (0:02:10)
+== PYTHONHASHSEED=2
+2202 passed, 3 skipped, 7 xfailed, 4 warnings in 129.45s (0:02:09)
+== PYTHONHASHSEED=3
+2202 passed, 3 skipped, 7 xfailed, 4 warnings in 130.06s (0:02:10)
+== PYTHONHASHSEED=4
+2202 passed, 3 skipped, 7 xfailed, 4 warnings in 130.06s (0:02:10)

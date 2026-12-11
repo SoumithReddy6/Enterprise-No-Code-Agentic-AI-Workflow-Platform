@@ -1,0 +1,75 @@
+# Python tooling only (W01, docs/tasks/05-W01-python-tooling-baseline.md). Relay is not packaged:
+# install with backend/requirements.txt (runtime) or backend/requirements-dev.txt (tests and tools).
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Ruff formats and lints the runtime code only. Tests and scripts keep their layout, so the
+# unchanged tests check the format commit (user decision, 2026-12-07).
+include = ["backend/app/**/*.py"]
+
+[tool.ruff.lint]
+# The default rule set of the pinned ruff release (backend/requirements-dev.txt), except two
+# rules whose fixes change behavior (user decision, 2026-12-07):
+ignore = [
+    "TRY004",  # ValueError -> TypeError changes the error that callers and the API map
+    "BLE001",  # broad `except Exception` is deliberate at the process and node boundaries
+]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI reads dependencies from argument defaults; Depends() there is the documented form.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.mypy]
+python_version = "3.12"
+explicit_package_bases = true
+strict = true
+# Strict on the execution core only. The other modules are analysed for their types but their
+# own errors are not reported (Q3 continues them).
+files = [
+    "backend/app/storage.py",
+    "backend/app/worker.py",
+    "backend/app/approvals.py",
+    "backend/app/accounting_state.py",
+    "backend/app/execution_policy.py",
+]
+# Calls from the core into functions that are not annotated yet return Any instead of an error
+# (user decision, 2026-12-07). Remove a module here when it gets annotations.
+untyped_calls_exclude = [
+    "backend.app.agent_memory",
+    "backend.app.agent_runtime",
+    "backend.app.common_replies",
+    "backend.app.evidence_registry",
+    "backend.app.kb_gateway",
+    "backend.app.observability",
+    "backend.app.operator_metrics",
+    "backend.app.platform_validation",
+    "backend.app.provenance",
+    "backend.app.readiness",
+    "backend.app.request_safety",
+    "backend.app.sandbox",
+    "backend.app.schema",
+    "backend.app.token_budget",
+    "backend.app.tool_service",
+]
+
+[[tool.mypy.overrides]]
+module = ["backend.app.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = [
+    "backend.app.storage",
+    "backend.app.worker",
+    "backend.app.approvals",
+    "backend.app.accounting_state",
+    "backend.app.execution_policy",
+]
+ignore_errors = false
+
+[tool.coverage.run]
+branch = true
+source = ["backend/app"]
+
+[tool.coverage.report]
+precision = 1

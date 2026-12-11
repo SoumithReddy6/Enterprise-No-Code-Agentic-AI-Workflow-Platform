@@ -1,0 +1,26 @@
+......................................F.............                     [100%]
+=================================== FAILURES ===================================
+____________ test_main_runs_pip_audit_once_without_any_ignore_flag _____________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-144/test_main_runs_pip_audit_once_0')
+capsys = <_pytest.capture.CaptureFixture object at 0x10d04e120>
+
+    def test_main_runs_pip_audit_once_without_any_ignore_flag(tmp_path, capsys):
+        path = tmp_path / 'audit-exceptions.json'
+        path.write_text(document(entry()))
+        fake = FakeAudit(ORJSON_ONE, 1)
+        assert gate.main(exceptions_path=path, today='2026-12-11', runner=fake) == 0
+        [command] = fake.calls
+        assert command[:3] == [sys.executable, '-m', 'pip_audit']
+        assert '--format' in command and 'json' in command
+>       assert not any('ignore' in part for part in command)
+E       assert not True
+E        +  where True = any(<generator object test_main_runs_pip_audit_once_without_any_ignore_flag.<locals>.<genexpr> at 0x10d112dc0>)
+
+backend/tests/test_pip_audit_gate.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pip-audit gate: passed with ACCEPTED RESIDUAL VULNERABILITY - not a clean audit
+  - PYSEC-2026-4403 in orjson 3.12.0, accepted until 2026-12-25: no fixed release
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag
+1 failed, 51 passed in 0.10s

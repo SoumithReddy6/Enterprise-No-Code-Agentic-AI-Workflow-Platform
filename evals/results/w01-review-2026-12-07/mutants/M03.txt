@@ -1,0 +1,29 @@
+..F.....                                                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_added_and_deleted_python_files_are_differences ______________
+
+repo = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-36/test_added_and_deleted_python_0')
+
+    def test_added_and_deleted_python_files_are_differences(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE, 'pkg/old.py': 'z = 3\n'}, 'dense')
+        child = commit(repo, {'pkg/old.py': None, 'pkg/new.py': 'z = 3\n'}, 'move')
+        result = check.compare(parent, child, cwd=repo)
+>       assert result.differences == ['pkg/new.py: only in the second commit', 'pkg/old.py: only in the first commit']
+E       AssertionError: assert ['pkg/old.py:...first commit'] == ['pkg/new.py:...first commit']
+E         
+E         At index 0 diff: 'pkg/old.py: only in the first commit' != 'pkg/new.py: only in the second commit'
+E         Right contains one more item: 'pkg/old.py: only in the first commit'
+E         Use -v to get more diff
+
+backend/tests/test_check_format_is_behavior_free.py:71: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_reformat_and_a_comment_change_are_no_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_constant_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_file_that_is_not_python_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_file_that_does_not_parse_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_prints_zero_differences_and_exits_0_on_a_reformat
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_exits_1_and_names_the_file_on_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_refuses_a_range_with_no_python_file
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_added_and_deleted_python_files_are_differences
+1 failed, 7 passed in 1.52s

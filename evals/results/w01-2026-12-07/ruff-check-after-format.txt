@@ -1,0 +1,19 @@
+82	I001   	[*] unsorted-imports
+17	B023   	[ ] function-uses-loop-variable
+12	F401   	[*] unused-import
+ 5	SIM102 	[ ] collapsible-if
+ 5	UP017  	[*] datetime-timezone-utc
+ 2	SIM117 	[-] multiple-with-statements
+ 2	RUF012 	[ ] mutable-class-default
+ 2	UP041  	[*] timeout-error-alias
+ 2	RUF100 	[*] unused-noqa
+ 1	UP035  	[*] deprecated-import
+ 1	F541   	[*] f-string-missing-placeholders
+ 1	FURB136	[*] if-expr-min-max
+ 1	PLR1730	[*] if-stmt-min-max
+ 1	SIM103 	[ ] needless-bool
+ 1	C408   	[ ] unnecessary-collection-call
+ 1	RUF059 	[ ] unused-unpacked-variable
+ 1	F841   	[*] unused-variable
+Found 137 errors.
+[*] 109 fixable with `--fix` (4 unsafe fixes available with `--fix --unsafe-fixes`).

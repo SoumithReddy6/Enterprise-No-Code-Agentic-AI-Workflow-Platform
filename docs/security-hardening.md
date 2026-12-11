@@ -58,7 +58,7 @@ pip is upgraded to 26.2.1. As of 2026-10-05 the backend pins `urllib3` 2.8.0 and
 
 On 2026-11-11 the gate failed closed on [GHSA-xqc2-xf4c-x3h3](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3) (critical, published 2026-11-10: unauthenticated remote code execution in React Server Components; `react-server-dom-webpack` >=19.2.0 <19.2.9). `react-server-dom-webpack` is a direct dependency (the RSC runtime of `@vitejs/plugin-rsc`). It is pinned at the lowest fixed release, 19.2.9; its peer range `^19.2.9` moves `react` and `react-dom` to 19.2.9 as well. The lockfile changed only these three versions. No exception was added.
 
-CI upgrades pip, installs the application and pip-audit 2.10.1 into a fresh environment, then runs `python -m pip_audit`. A local virtualenv can hold packages the project does not declare - for example an unrelated `kubernetes` install pulling in `oauthlib` - so audit the declared set with `pip-audit -r backend/requirements.txt` when the environment is not fresh. Frontend CI runs `node scripts/audit-gate.mjs`, described below, including build dependencies. Audits run on push/PR/manual dispatch and weekly Monday at 09:23 UTC. Registry failures also fail CI.
+CI upgrades pip, installs the application and pip-audit 2.10.1 into a fresh environment, then runs `python -m scripts.pip_audit_gate` (since 2026-12-11; before that, `python -m pip_audit`), described below. A local virtualenv can hold packages the project does not declare - for example an unrelated `kubernetes` install pulling in `oauthlib` - so audit the declared set with `pip-audit -r backend/requirements.txt` when the environment is not fresh. Frontend CI runs `node scripts/audit-gate.mjs`, described below, including build dependencies. Audits run on push/PR/manual dispatch and weekly Monday at 09:23 UTC. Registry failures also fail CI.
 
 ### Accepted residual vulnerability
 
@@ -75,6 +75,40 @@ The evaluator (`audit-gate-core.mjs`) is tested directly, and the CLI is tested 
 
 The removed exception, as reviewed on 2026-10-05, until **2026-12-04**: [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm), stack-exhaustion denial of service in `braces` 3.0.3, through `vinext@1.0.0-beta.9 > vite-plugin-commonjs@0.10.4 > vite-plugin-dynamic-import@1.6.0 > fast-glob@3.3.3 > micromatch@4.0.8 > braces@3.0.3`. No patched `braces` release exists, and npm's only proposed fix downgrades `vinext` to 0.0.15. `vinext`'s CLI imports the plugin with its config loader, so the code is loaded in development, build and the production process; it is used only by development, build and configuration transformation of glob patterns from this repository's source, and no request data or user input reaches it. The gate fails as soon as a compatible patched `braces` is published, the path changes, or the date passes.
 
+### Accepted residual vulnerability (Python)
+
+`scripts/pip_audit_gate.py` is the Python counterpart of the npm gate. It runs `python -m pip_audit --format json --aliases` once, with no `--ignore-vuln` flag, and decides from the full report against `backend/audit-exceptions.json`. Each entry has exactly five keys: `id` (one full PYSEC or GHSA id), `package`, `reason`, `reviewed` and `expires` (YYYY-MM-DD). The gate fails closed:
+
+- **Findings.** A finding fails unless an entry names exactly its id and package. An entry holds through its `expires` day, never after. A listed finding that now has a published fix fails. An entry that matches no finding fails as stale, so it cannot silently accept the same advisory if it comes back.
+- **File.** The file fails as malformed on anything other than the documented shape: a repeated JSON member (for example two `expires`), an unknown key, an id that is not one full PYSEC or GHSA id (no wildcard, prefix or empty id: no blanket ignore), a non-canonical package name, an empty reason, an invalid date, `reviewed` after `expires` or after today, or a duplicate id.
+- **Command.** pip-audit must print a JSON report of the documented shape and exit 0 with no finding or 1 with findings. A repeated JSON member fails the report. A skipped record must be exactly a name and a nonempty `skip_reason`; any other record with `skip_reason` fails, so it cannot hide its `vulns`. A network failure prints no report and fails the gate. Skipped dependencies are listed in the output.
+
+The gate is tested with fake pip-audit results and an injected date (`backend/tests/test_pip_audit_gate.py`; no network, no real clock). A pass with an exception prints **accepted residual vulnerability - not a clean audit**. Exceptions are never extended automatically; renewal is a new review.
+
+**In force: four orjson advisories, reviewed 2026-12-11, until 2026-12-25** (user decision, 2026-12-11). pip-audit reports four advisories in `orjson` 3.12.0 (`backend/requirements.txt`):
+
+| Advisory | Aliases | OSV summary | Function | Affected (OSV) |
+|---|---|---|---|---|
+| [PYSEC-2026-4403](https://osv.dev/vulnerability/PYSEC-2026-4403) | CVE-2026-111182, GHSA-8w9h-qcf8-jg86 | Hash collisions can substitute one JSON object key for another | `loads` | 2.0.10 – 3.13.0 |
+| [PYSEC-2026-4404](https://osv.dev/vulnerability/PYSEC-2026-4404) | CVE-2026-111186, GHSA-gxwc-9pfr-x84p | Heap buffer overflow when serializing strings followed by numbers | `dumps` | 3.12.0, 3.13.0 |
+| [PYSEC-2026-4405](https://osv.dev/vulnerability/PYSEC-2026-4405) | CVE-2026-111189, GHSA-xx49-6mph-j9xm | Use-after-free when decoding a released memoryview | `loads` | 3.5.0 – 3.13.0 |
+| [PYSEC-2026-4406](https://osv.dev/vulnerability/PYSEC-2026-4406) | CVE-2026-120506, GHSA-x24x-6cph-g679 | Heap buffer overflow when closing nested arrays | `dumps` | 3.8.4 – 3.8.9, 3.10.6 – 3.13.0 |
+
+Source: the OSV records, read on 2026-12-11 (copies in the evidence folder), and the [Trail of Bits post of 2026-12-10](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/). The post says the maintainer released new versions without fixing these issues, and it names three ways out: the standard library `json`, `jiter`, or the patched fork `meteorjson`. Relay cannot use any of them alone, because `langsmith` and `langgraph-sdk` import `orjson` by name.
+
+OSV lists `last_affected` 3.13.0 for all four, and 3.13.0 is the latest orjson on PyPI, so no fixed release exists and no older version avoids all four. orjson cannot be removed: `langsmith` and `langgraph-sdk` require it.
+
+Reachability (a reading of the code, not a test, except the one import check named below):
+
+- Relay code never imports orjson (`backend/app`, `scripts`). Relay's only LangGraph import is `from langgraph.graph`.
+- orjson is still loaded in every backend process. `langgraph/runtime.py` imports `langgraph_sdk.auth.types`, and the `langgraph_sdk` package imports its HTTP client, which imports orjson. Import check: after `import langgraph.graph`, `orjson`, `langgraph_sdk` and `langsmith` are all in `sys.modules`.
+- `langgraph_sdk` is the client for a remote LangGraph server (`langgraph/pregel/remote.py`). Relay does not use it; its orjson calls (`_async/http.py`, `stream/transport/ws.py`) serialize requests to and parse responses from that server. Relay never calls them, so the two `loads` advisories and the two `dumps` advisories are not reached through this package.
+- `langsmith` uses orjson (`langsmith/_internal/_orjson.py`, `_serde.py`) to serialize trace data. Tracing is off unless `LANGSMITH_TRACING` / `LANGSMITH_TRACING_V2` (or the `LANGCHAIN_` forms) is `true` in the process environment (`langsmith/utils.py`, `tracing_is_enabled`). Relay has no setting that turns it on, but it does not clear these variables either: an operator who exports one would turn tracing on, and workflow state would then pass through `orjson.dumps` (PYSEC-2026-4404, -4406), and through `loads` in the OpenTelemetry exporter path.
+
+**Risk: a fix may never ship.** The Trail of Bits post reports no maintainer response. If no fixed release exists on 2026-12-25, renewing the exception is a new review; the lasting fix is upstream (`langsmith` and `langgraph-sdk` dropping or replacing `orjson`).
+
+**Removal rule.** When a fixed orjson release ships, upgrade `backend/requirements.txt` to the lowest fixed release and delete the four entries. The gate enforces it: a published fix fails the listed finding, and an entry whose finding is gone fails as stale. If no fix ships by 2026-12-25, the gate fails and the exception needs a new review (any CI run after that day fails; the first scheduled weekly run after it is Monday 2026-12-28). Evidence: `evals/results/orjson-exception-2026-12-11/`.
+
 ## Verification
 
 [Saved audit summary](security-audit-2026-09-19.json): pip-audit reports zero vulnerable packages among 129 installed packages; npm audit reports zero advisories at all severities. `pip check` reports no broken requirements. Audits describe known advisories at the time of execution, not a guarantee of vulnerability absence.
@@ -88,7 +122,7 @@ The real service smoke requires installed Ollama `embeddinggemma:latest` and `ll
 ```bash
 .venv/bin/python -m pytest backend/tests -q
 .venv/bin/python -m scripts.check_knowledge_services
-.venv/bin/python -m pip_audit
+.venv/bin/python -m scripts.pip_audit_gate
 cd frontend
 cd frontend && node scripts/audit-gate.mjs
 npm test

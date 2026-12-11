@@ -1,0 +1,15 @@
+{
+ "id": "M06",
+ "planned": [
+  "test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails"
+ ],
+ "killed": true,
+ "ran": 52
+}

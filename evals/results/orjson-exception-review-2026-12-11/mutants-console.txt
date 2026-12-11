@@ -1,0 +1,15 @@
+M00 control passes ran=42 planned_hit=0/0
+M01 killed ran=42 planned_hit=2/2
+M02 killed ran=42 planned_hit=1/1
+M03 killed ran=42 planned_hit=2/2
+M04 killed ran=42 planned_hit=2/2
+M05 killed ran=42 planned_hit=1/1
+M06 killed ran=42 planned_hit=1/1
+M07 killed ran=42 planned_hit=1/1
+M08 killed ran=42 planned_hit=3/3
+M09 killed ran=42 planned_hit=3/3
+M10 killed ran=42 planned_hit=3/3
+M11 killed ran=42 planned_hit=1/1
+M12 killed ran=42 planned_hit=1/1
+M13 killed ran=42 planned_hit=1/1
+M14 killed ran=42 planned_hit=1/1

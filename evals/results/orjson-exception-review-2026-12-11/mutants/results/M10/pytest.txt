@@ -1,0 +1,289 @@
+..........FFFFFFFFFFFFFFFFFFF.............                               [100%]
+=================================== FAILURES ===================================
+_______________ test_malformed_exceptions_file_fails[bad expiry] _______________
+
+name = 'bad expiry'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bd460>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+______________ test_malformed_exceptions_file_fails[duplicate id] ______________
+
+name = 'duplicate id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bdc40>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+________________ test_malformed_exceptions_file_fails[empty id] ________________
+
+name = 'empty id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bc3c0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+______________ test_malformed_exceptions_file_fails[empty reason] ______________
+
+name = 'empty reason'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d59be60>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+__________ test_malformed_exceptions_file_fails[entry not an object] ___________
+
+name = 'entry not an object'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bc3c0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_________ test_malformed_exceptions_file_fails[exceptions not a list] __________
+
+name = 'exceptions not a list'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bc040>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+___________ test_malformed_exceptions_file_fails[loose date format] ____________
+
+name = 'loose date format'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bd460>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_____________ test_malformed_exceptions_file_fails[missing field] ______________
+
+name = 'missing field'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d507d80>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_______________ test_malformed_exceptions_file_fails[no expiry] ________________
+
+name = 'no expiry'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d507bc0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_______________ test_malformed_exceptions_file_fails[no policy] ________________
+
+name = 'no policy'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d507840>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_____________ test_malformed_exceptions_file_fails[not an object] ______________
+
+name = 'not an object'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5075a0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+________________ test_malformed_exceptions_file_fails[not json] ________________
+
+name = 'not json'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d507300>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_______________ test_malformed_exceptions_file_fails[prefix id] ________________
+
+name = 'prefix id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d507060>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_________ test_malformed_exceptions_file_fails[reviewed after expiry] __________
+
+name = 'reviewed after expiry'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d507ae0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_________ test_malformed_exceptions_file_fails[reviewed in the future] _________
+
+name = 'reviewed in the future'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5065e0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_____________ test_malformed_exceptions_file_fails[unknown field] ______________
+
+name = 'unknown field'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d505fc0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+_________ test_malformed_exceptions_file_fails[unknown top-level key] __________
+
+name = 'unknown top-level key'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bd460>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+______________ test_malformed_exceptions_file_fails[wildcard id] _______________
+
+name = 'wildcard id'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bc040>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+____________ test_malformed_exceptions_file_fails[wildcard package] ____________
+
+name = 'wildcard package'
+
+    @pytest.mark.parametrize('name', sorted(MALFORMED))
+    def test_malformed_exceptions_file_fails(name):
+        result = run(ORJSON_ONE, MALFORMED[name])
+        assert not result.ok
+>       assert any(f.startswith('Malformed exceptions file') for f in result.failures), result.failures
+E       AssertionError: ['Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.']
+E       assert False
+E        +  where False = any(<generator object test_malformed_exceptions_file_fails.<locals>.<genexpr> at 0x10d5bcba0>)
+
+backend/tests/test_pip_audit_gate.py:142: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty reason]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[entry not an object]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[exceptions not a list]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[loose date format]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[missing field]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no expiry]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no policy]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not an object]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed after expiry]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown top-level key]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]
+FAILED backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard package]
+19 failed, 23 passed in 0.16s

@@ -1,0 +1,4 @@
+# mypy (committed pyproject.toml) at be35d7f, before the format: mypy stops at the parse step
+backend/app/evidence_registry.py:16: error: Compound statements are not allowed on the same line as simple statements  [syntax]
+backend/app/evidence_registry.py:38: error: Compound statements are not allowed on the same line as simple statements  [syntax]
+Found 2 errors in 1 file (errors prevented further checking)

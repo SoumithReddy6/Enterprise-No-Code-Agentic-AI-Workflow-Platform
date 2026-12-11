@@ -1,0 +1,115 @@
+FFF.FF.FFF............................F...                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_unlisted_finding_fails __________________________
+
+    def test_unlisted_finding_fails():
+        result = run(report(('orjson', '3.12.0', [vuln('PYSEC-2026-9999')])), document(entry()))
+        assert not result.ok
+>       assert any('Unaccepted' in f and 'PYSEC-2026-9999' in f for f in result.failures)
+E       assert False
+E        +  where False = any(<generator object test_unlisted_finding_fails.<locals>.<genexpr> at 0x10aa013c0>)
+
+backend/tests/test_pip_audit_gate.py:52: AssertionError
+_________________ test_finding_with_no_exceptions_at_all_fails _________________
+
+    def test_finding_with_no_exceptions_at_all_fails():
+        result = run(ORJSON_ONE, document())
+>       assert not result.ok
+E       assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:57: AssertionError
+________ test_listed_unexpired_finding_passes_as_accepted_residual_risk ________
+
+    def test_listed_unexpired_finding_passes_as_accepted_residual_risk():
+        result = run(ORJSON_ONE, document(entry()))
+>       assert result.ok, result.failures
+E       AssertionError: ['Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = Result(ok=False, failures=['Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.'], accepted=[], stale=['PYSEC-2026-4403'], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:63: AssertionError
+_________________________ test_expired_exception_fails _________________________
+
+    def test_expired_exception_fails():
+        result = run(ORJSON_ONE, document(entry()), today='2026-12-26')
+        assert not result.ok
+>       assert any('expired on 2026-12-25' in f for f in result.failures)
+E       assert False
+E        +  where False = any(<generator object test_expired_exception_fails.<locals>.<genexpr> at 0x10aae0040>)
+
+backend/tests/test_pip_audit_gate.py:79: AssertionError
+____________________ test_exception_holds_on_its_expiry_day ____________________
+
+    def test_exception_holds_on_its_expiry_day():
+        result = run(ORJSON_ONE, document(entry()), today='2026-12-25')
+>       assert result.ok, result.failures
+E       AssertionError: ['Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.']
+E       assert False
+E        +  where False = Result(ok=False, failures=['Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.'], accepted=[], stale=['PYSEC-2026-4403'], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:84: AssertionError
+_______________ test_same_id_in_another_package_is_not_accepted ________________
+
+    def test_same_id_in_another_package_is_not_accepted():
+        result = run(report(('ujson', '5.0.0', [vuln()])), document(entry()))
+        assert not result.ok
+>       assert any('Unaccepted' in f and 'ujson' in f for f in result.failures)
+E       assert False
+E        +  where False = any(<generator object test_same_id_in_another_package_is_not_accepted.<locals>.<genexpr> at 0x10aae0fb0>)
+
+backend/tests/test_pip_audit_gate.py:97: AssertionError
+______________ test_published_fix_fails_and_asks_for_the_upgrade _______________
+
+    def test_published_fix_fails_and_asks_for_the_upgrade():
+        result = run(report(('orjson', '3.12.0', [vuln(fix_versions=['3.13.1', '3.14.0'])])), document(entry()))
+        assert not result.ok
+>       assert any('3.13.1' in f and 'Upgrade to the lowest' in f for f in result.failures)
+E       assert False
+E        +  where False = any(<generator object test_published_fix_fails_and_asks_for_the_upgrade.<locals>.<genexpr> at 0x10ab0bed0>)
+
+backend/tests/test_pip_audit_gate.py:103: AssertionError
+________ test_every_unexpired_entry_is_needed_one_unlisted_still_fails _________
+
+    def test_every_unexpired_entry_is_needed_one_unlisted_still_fails():
+        four = [vuln(i) for i in IDS] + [vuln('GHSA-aaaa-bbbb-cccc')]
+        result = run(report(('orjson', '3.12.0', four)), document(*[entry(i) for i in IDS]))
+        assert not result.ok
+>       assert [f for f in result.failures if 'Unaccepted' in f] == [
+            'Unaccepted advisory GHSA-aaaa-bbbb-cccc in orjson 3.12.0.'
+        ]
+E       AssertionError: assert [] == ['Unaccepted ...json 3.12.0.']
+E         
+E         Right contains one more item: 'Unaccepted advisory GHSA-aaaa-bbbb-cccc in orjson 3.12.0.'
+E         Use -v to get more diff
+
+backend/tests/test_pip_audit_gate.py:110: AssertionError
+____________ test_main_runs_pip_audit_once_without_any_ignore_flag _____________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-76/test_main_runs_pip_audit_once_0')
+capsys = <_pytest.capture.CaptureFixture object at 0x10a912270>
+
+    def test_main_runs_pip_audit_once_without_any_ignore_flag(tmp_path, capsys):
+        path = tmp_path / 'audit-exceptions.json'
+        path.write_text(document(entry()))
+        fake = FakeAudit(ORJSON_ONE, 1)
+>       assert gate.main(exceptions_path=path, today='2026-12-11', runner=fake) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x10a91e090>(exceptions_path=PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-76/test_main_runs_pip_audit_once_0/audit-exceptions.json'), today='2026-12-11', runner=<test_pip_audit_gate.FakeAudit object at 0x10a912510>)
+E        +    where <function main at 0x10a91e090> = gate.main
+
+backend/tests/test_pip_audit_gate.py:187: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pip-audit gate: FAILED
+  - Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_unlisted_finding_fails - as...
+FAILED backend/tests/test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails
+FAILED backend/tests/test_pip_audit_gate.py::test_listed_unexpired_finding_passes_as_accepted_residual_risk
+FAILED backend/tests/test_pip_audit_gate.py::test_expired_exception_fails - a...
+FAILED backend/tests/test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day
+FAILED backend/tests/test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted
+FAILED backend/tests/test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade
+FAILED backend/tests/test_pip_audit_gate.py::test_every_unexpired_entry_is_needed_one_unlisted_still_fails
+FAILED backend/tests/test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag
+9 failed, 33 passed in 0.10s

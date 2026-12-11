@@ -1,0 +1,27 @@
+[
+  {
+    "gate": "backend-seed1",
+    "exit": 0,
+    "seconds": 137.5099269170023
+  },
+  {
+    "gate": "backend-seed2",
+    "exit": 0,
+    "seconds": 136.14076087499416
+  },
+  {
+    "gate": "backend-seed3",
+    "exit": 0,
+    "seconds": 133.65909820800152
+  },
+  {
+    "gate": "backend-seed4",
+    "exit": 0,
+    "seconds": 134.21172645800107
+  },
+  {
+    "gate": "deployed-all",
+    "exit": 1,
+    "seconds": 0.13234204099717317
+  }
+]

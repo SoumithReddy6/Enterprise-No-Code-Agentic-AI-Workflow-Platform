@@ -1,0 +1,77 @@
+[
+  {
+    "module": "backend.app.agent_memory",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.agent_runtime",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.common_replies",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.evidence_registry",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.kb_gateway",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.observability",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.operator_metrics",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.platform_validation",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.provenance",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.readiness",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.request_safety",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.sandbox",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.schema",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.token_budget",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  },
+  {
+    "module": "backend.app.tool_service",
+    "exit_without_exclusion": 1,
+    "contains_no_untyped_call": true
+  }
+]

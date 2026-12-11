@@ -1,0 +1,13 @@
+['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head/evals/results/w01-2026-12-07/mutants/mutants.py', '/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI', 'be35d7f', '/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/w01-review-2026-12-07/mutants']
+M00 control passes []
+M01 killed ['test_check_format_is_behavior_free.py::test_a_changed_constant_is_a_difference', 'test_check_format_is_behavior_free.py::test_cli_exits_1_and_names_the_file_on_a_difference']
+M02 killed ['test_check_format_is_behavior_free.py::test_added_and_deleted_python_files_are_differences']
+M03 killed ['test_check_format_is_behavior_free.py::test_added_and_deleted_python_files_are_differences']
+M04 killed ['test_check_format_is_behavior_free.py::test_a_changed_file_that_is_not_python_is_a_difference']
+M05 killed ['test_check_format_is_behavior_free.py::test_a_file_that_does_not_parse_is_a_difference']
+M06 killed ['test_check_format_is_behavior_free.py::test_cli_exits_1_and_names_the_file_on_a_difference']
+M07 killed ['test_check_format_is_behavior_free.py::test_cli_refuses_a_range_with_no_python_file']
+M08 killed ['test_check_format_is_behavior_free.py::test_a_changed_file_that_is_not_python_is_a_difference', 'test_check_format_is_behavior_free.py::test_a_reformat_and_a_comment_change_are_no_difference', 'test_check_format_is_behavior_free.py::test_cli_prints_zero_differences_and_exits_0_on_a_reformat']
+bad: []
+
+EXIT: 0

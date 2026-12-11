@@ -1,0 +1,15 @@
+{
+ "id": "M20",
+ "planned": [
+  "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+ ],
+ "killed": true,
+ "ran": 52
+}

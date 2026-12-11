@@ -1,0 +1,13 @@
+backend/app/worker.py:92: error: Call to untyped function "ToolService" in typed context  [no-untyped-call]
+backend/app/worker.py:264: error: Call to untyped function "check" in typed context  [no-untyped-call]
+backend/app/worker.py:265: error: Call to untyped function "is_write" in typed context  [no-untyped-call]
+backend/app/worker.py:271: error: Call to untyped function "prepare" in typed context  [no-untyped-call]
+backend/app/worker.py:279: error: Call to untyped function "prepare" in typed context  [no-untyped-call]
+backend/app/worker.py:281: error: Call to untyped function "execute_prepared" in typed context  [no-untyped-call]
+backend/app/worker.py:284: error: Call to untyped function "jira_items" in typed context  [no-untyped-call]
+backend/app/worker.py:308: error: Call to untyped function "validate_prepared" in typed context  [no-untyped-call]
+backend/app/worker.py:312: error: Call to untyped function "execute_prepared" in typed context  [no-untyped-call]
+backend/app/worker.py:352: error: Call to untyped function "execute" in typed context  [no-untyped-call]
+Found 10 errors in 1 file (checked 5 source files)
+
+exit=1

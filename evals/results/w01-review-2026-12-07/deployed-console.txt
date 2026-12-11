@@ -1,0 +1,25 @@
+['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '-u', '-m', 'scripts.check_production_scenarios', '--all', '--out', '/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/w01-review-2026-12-07/deployed']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head/scripts/check_production_scenarios.py", line 444, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head/scripts/check_production_scenarios.py", line 362, in main
+    lab=Lab(temp,output)
+  File "/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head/scripts/check_production_scenarios.py", line 101, in __init__
+    self.directory=Path(directory);self.output=output;self.provider=Provider();self.processes=[];self.logs=[]
+                                                                    ~~~~~~~~^^
+  File "/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w01-review-fgsy_n3a/head/scripts/check_production_scenarios.py", line 77, in __init__
+    self.server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted

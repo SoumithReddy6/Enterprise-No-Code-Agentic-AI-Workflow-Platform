@@ -1,0 +1,41 @@
+.F....F.                                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_a_changed_constant_is_a_difference ____________________
+
+repo = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-34/test_a_changed_constant_is_a_d0')
+
+    def test_a_changed_constant_is_a_difference(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE}, 'dense')
+        child = commit(repo, {'pkg/a.py': FORMATTED.replace('x = 1', 'x = 2')}, 'format and change')
+        result = check.compare(parent, child, cwd=repo)
+>       assert result.differences == ['pkg/a.py: syntax tree differs']
+E       AssertionError: assert [] == ['pkg/a.py: s...tree differs']
+E         
+E         Right contains one more item: 'pkg/a.py: syntax tree differs'
+E         Use -v to get more diff
+
+backend/tests/test_check_format_is_behavior_free.py:64: AssertionError
+_____________ test_cli_exits_1_and_names_the_file_on_a_difference ______________
+
+repo = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-34/test_cli_exits_1_and_names_the0')
+
+    def test_cli_exits_1_and_names_the_file_on_a_difference(repo):
+        parent = commit(repo, {'pkg/a.py': DENSE}, 'dense')
+        child = commit(repo, {'pkg/a.py': DENSE.replace('x=1', 'x=2')}, 'change')
+        out = run_cli(repo, parent, child)
+>       assert out.returncode == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = CompletedProcess(args=['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic A...72d4a8b53afa596c978b7cdd059097f279984b'], returncode=0, stdout='Python files compared: 1\ndifferences: 0\n', stderr='').returncode
+
+backend/tests/test_check_format_is_behavior_free.py:107: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_reformat_and_a_comment_change_are_no_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_added_and_deleted_python_files_are_differences
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_file_that_is_not_python_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_a_file_that_does_not_parse_is_a_difference
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_prints_zero_differences_and_exits_0_on_a_reformat
+PASSED backend/tests/test_check_format_is_behavior_free.py::test_cli_refuses_a_range_with_no_python_file
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_a_changed_constant_is_a_difference
+FAILED backend/tests/test_check_format_is_behavior_free.py::test_cli_exits_1_and_names_the_file_on_a_difference
+2 failed, 6 passed in 1.97s

@@ -19,11 +19,19 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: backend/requirements.txt
+          cache-dependency-path: backend/requirements*.txt
       - run: python -m pip install --upgrade pip==26.2.1
-      - run: python -m pip install -r backend/requirements.txt pip-audit==2.10.1
-      - run: python -m pip_audit
-      - run: python -m pytest backend/tests -q
+      - run: python -m pip install -r backend/requirements-dev.txt pip-audit==2.10.1
+      # Fails on every pip-audit finding except the reviewed, expiring exceptions in
+      # backend/audit-exceptions.json; a pass with an exception is reported as accepted residual risk.
+      - run: python -m scripts.pip_audit_gate
+      # W01: format, lint and strict types on the execution core (settings in pyproject.toml).
+      - run: python -m ruff format --check backend/app
+      - run: python -m ruff check backend/app
+      - run: python -m mypy
+      # Line and branch coverage of backend/app, reported only (no threshold). In-process
+      # code only: the API and worker subprocesses that some tests start are not measured.
+      - run: python -m pytest backend/tests -q --cov=backend/app --cov-branch --cov-report=term
       # Hash randomisation catches assertions that depend on set iteration order.
       - run: PYTHONHASHSEED=1 python -m pytest backend/tests -q
       - run: python -m pytest backend/tests/test_schema_migrations.py -q
@@ -51,8 +59,8 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: backend/requirements.txt
-      - run: python -m pip install -r backend/requirements.txt
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r backend/requirements-dev.txt
       - run: python -m pytest backend/tests/test_onnxruntime_telemetry.py -q -rs
   frontend:
     runs-on: ubuntu-latest
@@ -120,8 +128,8 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: backend/requirements.txt
-      - run: python -m pip install -r backend/requirements.txt
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r backend/requirements-dev.txt
       # Registration is explicitly open only in this test process; the script's
       # database is a temporary schema, and the product default remains closed.
       - run: AUTH_REGISTRATION_MODE=open python -m scripts.check_postgres

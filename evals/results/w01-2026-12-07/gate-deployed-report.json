@@ -1,0 +1,172 @@
+{
+ "head_at_start": "f5b243c21282e94c041b1383173a3827f0cc806e",
+ "head": "f5b243c21282e94c041b1383173a3827f0cc806e",
+ "started_at": 1796703751.604115,
+ "completed_at": 1796704023.458743,
+ "source_files_changed": [],
+ "deployment": "isolated localhost API process + worker process + HTTP provider fixture; SQLite",
+ "external_services": "Jira/delivery fixtures over real HTTP; no live external writes",
+ "passed": true,
+ "rows": [
+  {
+   "name": "Ticket batch: approve each exact payload",
+   "status": "passed"
+  },
+  {
+   "name": "Reject customer reply batch without sending",
+   "status": "passed"
+  },
+  {
+   "name": "Uncertain delivery cannot continue",
+   "status": "passed"
+  },
+  {
+   "name": "Uncertain delivery cannot route onward",
+   "status": "passed"
+  },
+  {
+   "name": "Worker restart between batch approvals",
+   "status": "passed"
+  },
+  {
+   "name": "Abrupt crash after a durable write item",
+   "status": "passed"
+  },
+  {
+   "name": "Kill worker after receiver accepts a write",
+   "status": "passed"
+  },
+  {
+   "name": "Transient vendor read retries",
+   "status": "passed"
+  },
+  {
+   "name": "Loop body retries actually apply",
+   "status": "passed"
+  },
+  {
+   "name": "Invalid recovery binding rejected before execution",
+   "status": "passed"
+  },
+  {
+   "name": "Incomplete batch visible at run level",
+   "status": "passed"
+  },
+  {
+   "name": "SSRF denied outside fixture boundary",
+   "status": "passed"
+  },
+  {
+   "name": "Closed registration and anonymous denial",
+   "status": "passed"
+  },
+  {
+   "name": "Tenant isolation through authenticated HTTP",
+   "status": "passed"
+  },
+  {
+   "name": "Two tabs cannot overwrite silently",
+   "status": "passed"
+  },
+  {
+   "name": "Changed destination invalidates reviewed write",
+   "status": "passed"
+  },
+  {
+   "name": "Typed condition routes an external write by amount",
+   "status": "passed"
+  },
+  {
+   "name": "Invalid comparison rejected before execution",
+   "status": "passed"
+  },
+  {
+   "name": "Uncomparable value fails the run and takes no branch",
+   "status": "passed"
+  },
+  {
+   "name": "Fork: branches run together, the Join waits for both, one write is sent",
+   "status": "passed"
+  },
+  {
+   "name": "A failed branch cancels its held sibling; nothing after the Join is sent",
+   "status": "passed"
+  },
+  {
+   "name": "A write inside a branch is refused before any run",
+   "status": "passed"
+  },
+  {
+   "name": "A worker killed in a fork resumes without repeating finished work",
+   "status": "passed"
+  },
+  {
+   "name": "Switch routes a checked support category to exactly one receiver",
+   "status": "passed"
+  },
+  {
+   "name": "A forged saved route is refused before any send",
+   "status": "passed"
+  },
+  {
+   "name": "Routing on an unchecked HTTP value or in contract 1 is refused",
+   "status": "passed"
+  },
+  {
+   "name": "A case named \"approved\" cannot bypass a required approval",
+   "status": "passed"
+  },
+  {
+   "name": "A support reply is drafted, checked and sent once",
+   "status": "passed"
+  },
+  {
+   "name": "A reply that never meets the rule is not sent",
+   "status": "passed"
+  },
+  {
+   "name": "An unaccepted reply under on_limit last waits for a person",
+   "status": "passed"
+  },
+  {
+   "name": "A write inside the loop is refused before any run",
+   "status": "passed"
+  },
+  {
+   "name": "A token budget that stops the checker sends no unchecked draft",
+   "status": "passed"
+  },
+  {
+   "name": "A worker killed in an iteration resumes without repeating saved iterations",
+   "status": "passed"
+  },
+  {
+   "name": "The approval after a Repeat shows the accepted draft",
+   "status": "passed"
+  },
+  {
+   "name": "Mixed approval modes inside one loop agent",
+   "status": "passed"
+  },
+  {
+   "name": "backend",
+   "status": "passed"
+  },
+  {
+   "name": "frontend-tests",
+   "status": "passed"
+  },
+  {
+   "name": "typecheck",
+   "status": "passed"
+  },
+  {
+   "name": "lint",
+   "status": "passed"
+  },
+  {
+   "name": "build",
+   "status": "passed"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+M00 control: same dump
+M01 detected
+M02 detected
+M03 detected
+exit=0

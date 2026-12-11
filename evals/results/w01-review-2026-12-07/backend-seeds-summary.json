@@ -1,0 +1,22 @@
+[
+  {
+    "seed": 0,
+    "summary": "2202 passed, 3 skipped, 7 xfailed, 486 warnings in 137.63s (0:02:17)"
+  },
+  {
+    "seed": 1,
+    "summary": "2202 passed, 3 skipped, 7 xfailed, 4 warnings in 134.67s (0:02:14)"
+  },
+  {
+    "seed": 2,
+    "summary": "2202 passed, 3 skipped, 7 xfailed, 4 warnings in 133.50s (0:02:13)"
+  },
+  {
+    "seed": 3,
+    "summary": "2202 passed, 3 skipped, 7 xfailed, 4 warnings in 131.06s (0:02:11)"
+  },
+  {
+    "seed": 4,
+    "summary": "2202 passed, 3 skipped, 7 xfailed, 4 warnings in 131.55s (0:02:11)"
+  }
+]

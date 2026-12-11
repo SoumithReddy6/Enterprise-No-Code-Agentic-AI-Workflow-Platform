@@ -1,0 +1,14 @@
+......F.............................................                     [100%]
+=================================== FAILURES ===================================
+_____________ test_entry_whose_finding_is_gone_is_stale_and_fails ______________
+
+    def test_entry_whose_finding_is_gone_is_stale_and_fails():
+        result = run(report(('orjson', '3.13.1', [])), document(entry()))
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[], stale=['PYSEC-2026-4403'], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails
+1 failed, 51 passed in 0.09s

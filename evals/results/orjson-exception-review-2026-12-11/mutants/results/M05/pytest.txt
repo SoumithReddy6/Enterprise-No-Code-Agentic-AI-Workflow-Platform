@@ -1,0 +1,14 @@
+.......F..................................                               [100%]
+=================================== FAILURES ===================================
+_______________ test_same_id_in_another_package_is_not_accepted ________________
+
+    def test_same_id_in_another_package_is_not_accepted():
+        result = run(report(('ujson', '5.0.0', [vuln()])), document(entry()))
+>       assert not result.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, failures=[], accepted=[{'id': 'PYSEC-2026-4403', 'package': 'ujson', 'version': '5.0.0', 'expires': '2026-12-25', 'reason': 'no fixed release'}], stale=[], skipped=[]).ok
+
+backend/tests/test_pip_audit_gate.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted
+1 failed, 41 passed in 0.09s

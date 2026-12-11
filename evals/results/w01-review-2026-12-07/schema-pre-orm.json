@@ -1,0 +1,2016 @@
+{
+ "agent_memories": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "key",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=120)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "messages",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "tenant_id",
+     "key"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE agent_memories (\n\ttenant_id VARCHAR(64) NOT NULL, \n\tkey VARCHAR(120) NOT NULL, \n\tmessages JSON NOT NULL, \n\tPRIMARY KEY (tenant_id, key)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE agent_memories (\n\ttenant_id VARCHAR(64) NOT NULL, \n\t\"key\" VARCHAR(120) NOT NULL, \n\tmessages JSON NOT NULL, \n\tPRIMARY KEY (tenant_id, \"key\")\n)"
+   ]
+  }
+ },
+ "allowed_models": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'local'"
+    },
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "provider",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "model",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=100)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "''"
+    },
+    "index": null,
+    "name": "credential_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=128)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "True"
+    },
+    "index": null,
+    "name": "enabled",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Boolean()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   },
+   {
+    "columns": [
+     "tenant_id",
+     "provider",
+     "model",
+     "credential_id"
+    ],
+    "kind": "UniqueConstraint",
+    "name": "uq_workspace_model_credential",
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE allowed_models (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tprovider VARCHAR(24) NOT NULL, \n\tmodel VARCHAR(100) NOT NULL, \n\tcredential_id VARCHAR(128) NOT NULL, \n\tenabled BOOLEAN NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_workspace_model_credential UNIQUE (tenant_id, provider, model, credential_id)\n)",
+    "CREATE INDEX ix_allowed_models_tenant_id ON allowed_models (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE allowed_models (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tprovider VARCHAR(24) NOT NULL, \n\tmodel VARCHAR(100) NOT NULL, \n\tcredential_id VARCHAR(128) NOT NULL, \n\tenabled BOOLEAN NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_workspace_model_credential UNIQUE (tenant_id, provider, model, credential_id)\n)",
+    "CREATE INDEX ix_allowed_models_tenant_id ON allowed_models (tenant_id)"
+   ]
+  }
+ },
+ "approval_rate_limits": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "window",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "attempts",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "tenant_id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE approval_rate_limits (\n\ttenant_id VARCHAR(64) NOT NULL, \n\t\"window\" INTEGER NOT NULL, \n\tattempts INTEGER NOT NULL, \n\tPRIMARY KEY (tenant_id)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE approval_rate_limits (\n\ttenant_id VARCHAR(64) NOT NULL, \n\twindow INTEGER NOT NULL, \n\tattempts INTEGER NOT NULL, \n\tPRIMARY KEY (tenant_id)\n)"
+   ]
+  }
+ },
+ "auth_accounts": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "email",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=254)",
+    "unique": true
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "password_hash",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=256)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   },
+   {
+    "columns": [
+     "email"
+    ],
+    "kind": "UniqueConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE auth_accounts (\n\tid VARCHAR(64) NOT NULL, \n\temail VARCHAR(254) NOT NULL, \n\tpassword_hash VARCHAR(256) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (email)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE auth_accounts (\n\tid VARCHAR(64) NOT NULL, \n\temail VARCHAR(254) NOT NULL, \n\tpassword_hash VARCHAR(256) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (email)\n)"
+   ]
+  }
+ },
+ "auth_bootstrap": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE auth_bootstrap (\n\tid SERIAL NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE auth_bootstrap (\n\tid INTEGER NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id)\n)"
+   ]
+  }
+ },
+ "auth_invites": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "token_hash",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "''"
+    },
+    "index": null,
+    "name": "email",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=254)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "expires_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "used_at",
+    "nullable": true,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "token_hash"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE auth_invites (\n\ttoken_hash VARCHAR(64) NOT NULL, \n\temail VARCHAR(254) NOT NULL, \n\texpires_at INTEGER NOT NULL, \n\tused_at INTEGER, \n\tPRIMARY KEY (token_hash)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE auth_invites (\n\ttoken_hash VARCHAR(64) NOT NULL, \n\temail VARCHAR(254) NOT NULL, \n\texpires_at INTEGER NOT NULL, \n\tused_at INTEGER, \n\tPRIMARY KEY (token_hash)\n)"
+   ]
+  }
+ },
+ "auth_login_budgets": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "key",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=80)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "attempts",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "blocked_until",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "expires_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "revision",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=32)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "''"
+    },
+    "index": null,
+    "name": "principal",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=80)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "key"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE auth_login_budgets (\n\tkey VARCHAR(80) NOT NULL, \n\tattempts INTEGER NOT NULL, \n\tblocked_until INTEGER NOT NULL, \n\texpires_at INTEGER NOT NULL, \n\trevision VARCHAR(32) NOT NULL, \n\tprincipal VARCHAR(80) NOT NULL, \n\tPRIMARY KEY (key)\n)",
+    "CREATE INDEX ix_auth_login_budgets_expires_at ON auth_login_budgets (expires_at)"
+   ],
+   "sqlite": [
+    "CREATE TABLE auth_login_budgets (\n\t\"key\" VARCHAR(80) NOT NULL, \n\tattempts INTEGER NOT NULL, \n\tblocked_until INTEGER NOT NULL, \n\texpires_at INTEGER NOT NULL, \n\trevision VARCHAR(32) NOT NULL, \n\tprincipal VARCHAR(80) NOT NULL, \n\tPRIMARY KEY (\"key\")\n)",
+    "CREATE INDEX ix_auth_login_budgets_expires_at ON auth_login_budgets (expires_at)"
+   ]
+  }
+ },
+ "auth_sessions": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "token_hash",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "account_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "expires_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "token_hash"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE auth_sessions (\n\ttoken_hash VARCHAR(64) NOT NULL, \n\taccount_id VARCHAR(64) NOT NULL, \n\texpires_at INTEGER NOT NULL, \n\tPRIMARY KEY (token_hash)\n)",
+    "CREATE INDEX ix_auth_sessions_account_id ON auth_sessions (account_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE auth_sessions (\n\ttoken_hash VARCHAR(64) NOT NULL, \n\taccount_id VARCHAR(64) NOT NULL, \n\texpires_at INTEGER NOT NULL, \n\tPRIMARY KEY (token_hash)\n)",
+    "CREATE INDEX ix_auth_sessions_account_id ON auth_sessions (account_id)"
+   ]
+  }
+ },
+ "credentials": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'local'"
+    },
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "name",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=120)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'openai'"
+    },
+    "index": null,
+    "name": "provider",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "encrypted",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Text()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE credentials (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tname VARCHAR(120) NOT NULL, \n\tprovider VARCHAR(24) NOT NULL, \n\tencrypted TEXT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_credentials_tenant_id ON credentials (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE credentials (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tname VARCHAR(120) NOT NULL, \n\tprovider VARCHAR(24) NOT NULL, \n\tencrypted TEXT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_credentials_tenant_id ON credentials (tenant_id)"
+   ]
+  }
+ },
+ "execution_jobs": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'queued'"
+    },
+    "index": true,
+    "name": "status",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "''"
+    },
+    "index": null,
+    "name": "owner",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "lease_until",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Float()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "False"
+    },
+    "index": null,
+    "name": "cancel_requested",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Boolean()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "callable": "time.time",
+     "code": null
+    },
+    "index": null,
+    "name": "created",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Float()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE execution_jobs (\n\trun_id VARCHAR(64) NOT NULL, \n\tstatus VARCHAR(24) NOT NULL, \n\towner VARCHAR(64) NOT NULL, \n\tlease_until FLOAT NOT NULL, \n\tcancel_requested BOOLEAN NOT NULL, \n\tcreated FLOAT NOT NULL, \n\tPRIMARY KEY (run_id)\n)",
+    "CREATE INDEX ix_execution_jobs_status ON execution_jobs (status)"
+   ],
+   "sqlite": [
+    "CREATE TABLE execution_jobs (\n\trun_id VARCHAR(64) NOT NULL, \n\tstatus VARCHAR(24) NOT NULL, \n\towner VARCHAR(64) NOT NULL, \n\tlease_until FLOAT NOT NULL, \n\tcancel_requested BOOLEAN NOT NULL, \n\tcreated FLOAT NOT NULL, \n\tPRIMARY KEY (run_id)\n)",
+    "CREATE INDEX ix_execution_jobs_status ON execution_jobs (status)"
+   ]
+  }
+ },
+ "run_action_results": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "invocation",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=300)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "result",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Text()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "created_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "payload_sha256",
+    "nullable": true,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id",
+     "invocation"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_action_results (\n\trun_id VARCHAR(64) NOT NULL, \n\tinvocation VARCHAR(300) NOT NULL, \n\tresult TEXT NOT NULL, \n\tcreated_at VARCHAR(64) NOT NULL, \n\tpayload_sha256 VARCHAR(64), \n\tPRIMARY KEY (run_id, invocation)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_action_results (\n\trun_id VARCHAR(64) NOT NULL, \n\tinvocation VARCHAR(300) NOT NULL, \n\tresult TEXT NOT NULL, \n\tcreated_at VARCHAR(64) NOT NULL, \n\tpayload_sha256 VARCHAR(64), \n\tPRIMARY KEY (run_id, invocation)\n)"
+   ]
+  }
+ },
+ "run_admission_metrics": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "seq",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "stage",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "status",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=16)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "outcome",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "replay",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Boolean()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id",
+     "seq"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_admission_metrics (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\tstage VARCHAR(24) NOT NULL, \n\tstatus VARCHAR(16) NOT NULL, \n\toutcome VARCHAR(24) NOT NULL, \n\treplay BOOLEAN NOT NULL, \n\tPRIMARY KEY (run_id, seq)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_admission_metrics (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\tstage VARCHAR(24) NOT NULL, \n\tstatus VARCHAR(16) NOT NULL, \n\toutcome VARCHAR(24) NOT NULL, \n\treplay BOOLEAN NOT NULL, \n\tPRIMARY KEY (run_id, seq)\n)"
+   ]
+  }
+ },
+ "run_approvals": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "node_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=128)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "checkpoint_owner",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=128)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "invocation",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=512)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'write'"
+    },
+    "index": null,
+    "name": "kind",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": {
+     "value": "'write'"
+    },
+    "type": "String(length=20)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "payload",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "digest",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "execution",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Text()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "status",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "created_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Float()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "expires_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Float()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "result",
+    "nullable": true,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Text()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "owns_marker",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [],
+    "kind": "CheckConstraint",
+    "name": "ck_run_approval_kind",
+    "text": "kind IN ('write','decision','verification')"
+   },
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   },
+   {
+    "columns": [
+     "run_id",
+     "invocation"
+    ],
+    "kind": "UniqueConstraint",
+    "name": "uq_run_approval_invocation",
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_approvals (\n\tid VARCHAR(64) NOT NULL, \n\trun_id VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tnode_id VARCHAR(128) NOT NULL, \n\tcheckpoint_owner VARCHAR(128) NOT NULL, \n\tinvocation VARCHAR(512) NOT NULL, \n\tkind VARCHAR(20) DEFAULT 'write' NOT NULL, \n\tpayload JSON NOT NULL, \n\tdigest VARCHAR(64) NOT NULL, \n\texecution TEXT NOT NULL, \n\tstatus VARCHAR(24) NOT NULL, \n\tcreated_at FLOAT NOT NULL, \n\texpires_at FLOAT NOT NULL, \n\tresult TEXT, \n\towns_marker INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_run_approval_invocation UNIQUE (run_id, invocation), \n\tCONSTRAINT ck_run_approval_kind CHECK (kind IN ('write','decision','verification'))\n)",
+    "CREATE INDEX ix_run_approvals_expires_at ON run_approvals (expires_at)",
+    "CREATE INDEX ix_run_approvals_run_id ON run_approvals (run_id)",
+    "CREATE INDEX ix_run_approvals_status ON run_approvals (status)",
+    "CREATE INDEX ix_run_approvals_tenant_id ON run_approvals (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_approvals (\n\tid VARCHAR(64) NOT NULL, \n\trun_id VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tnode_id VARCHAR(128) NOT NULL, \n\tcheckpoint_owner VARCHAR(128) NOT NULL, \n\tinvocation VARCHAR(512) NOT NULL, \n\tkind VARCHAR(20) DEFAULT 'write' NOT NULL, \n\tpayload JSON NOT NULL, \n\tdigest VARCHAR(64) NOT NULL, \n\texecution TEXT NOT NULL, \n\tstatus VARCHAR(24) NOT NULL, \n\tcreated_at FLOAT NOT NULL, \n\texpires_at FLOAT NOT NULL, \n\tresult TEXT, \n\towns_marker INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_run_approval_invocation UNIQUE (run_id, invocation), \n\tCONSTRAINT ck_run_approval_kind CHECK (kind IN ('write','decision','verification'))\n)",
+    "CREATE INDEX ix_run_approvals_expires_at ON run_approvals (expires_at)",
+    "CREATE INDEX ix_run_approvals_run_id ON run_approvals (run_id)",
+    "CREATE INDEX ix_run_approvals_status ON run_approvals (status)",
+    "CREATE INDEX ix_run_approvals_tenant_id ON run_approvals (tenant_id)"
+   ]
+  }
+ },
+ "run_events": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "seq",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "timestamp",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "type",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "payload",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id",
+     "seq"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_events (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\ttimestamp VARCHAR(64) NOT NULL, \n\ttype VARCHAR(64) NOT NULL, \n\tpayload JSON NOT NULL, \n\tPRIMARY KEY (run_id, seq)\n)",
+    "CREATE INDEX ix_run_events_tenant_id ON run_events (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_events (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\ttimestamp VARCHAR(64) NOT NULL, \n\ttype VARCHAR(64) NOT NULL, \n\tpayload JSON NOT NULL, \n\tPRIMARY KEY (run_id, seq)\n)",
+    "CREATE INDEX ix_run_events_tenant_id ON run_events (tenant_id)"
+   ]
+  }
+ },
+ "run_guard_decisions": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "seq",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "decision",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=16)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "reason",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=32)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id",
+     "seq"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_guard_decisions (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\tdecision VARCHAR(16) NOT NULL, \n\treason VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (run_id, seq)\n)",
+    "CREATE INDEX ix_run_guard_decisions_decision ON run_guard_decisions (decision)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_guard_decisions (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\tdecision VARCHAR(16) NOT NULL, \n\treason VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (run_id, seq)\n)",
+    "CREATE INDEX ix_run_guard_decisions_decision ON run_guard_decisions (decision)"
+   ]
+  }
+ },
+ "run_loop_items": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "node_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "item_index",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "entry",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id",
+     "node_id",
+     "item_index"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_loop_items (\n\trun_id VARCHAR(64) NOT NULL, \n\tnode_id VARCHAR(64) NOT NULL, \n\titem_index INTEGER NOT NULL, \n\tentry JSON NOT NULL, \n\tPRIMARY KEY (run_id, node_id, item_index)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_loop_items (\n\trun_id VARCHAR(64) NOT NULL, \n\tnode_id VARCHAR(64) NOT NULL, \n\titem_index INTEGER NOT NULL, \n\tentry JSON NOT NULL, \n\tPRIMARY KEY (run_id, node_id, item_index)\n)"
+   ]
+  }
+ },
+ "run_token_usage": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "run_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "seq",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "provider",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "model",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=100)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "prompt_tokens",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "completion_tokens",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "calls",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "partial_calls",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": {
+     "value": "'0'"
+    },
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "unreported_calls",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": {
+     "value": "'0'"
+    },
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "unanswered_calls",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": {
+     "value": "'0'"
+    },
+    "type": "Integer()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "run_id",
+     "seq",
+     "provider",
+     "model"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE run_token_usage (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\tprovider VARCHAR(24) NOT NULL, \n\tmodel VARCHAR(100) NOT NULL, \n\tprompt_tokens INTEGER NOT NULL, \n\tcompletion_tokens INTEGER NOT NULL, \n\tcalls INTEGER NOT NULL, \n\tpartial_calls INTEGER DEFAULT '0' NOT NULL, \n\tunreported_calls INTEGER DEFAULT '0' NOT NULL, \n\tunanswered_calls INTEGER DEFAULT '0' NOT NULL, \n\tPRIMARY KEY (run_id, seq, provider, model)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE run_token_usage (\n\trun_id VARCHAR(64) NOT NULL, \n\tseq INTEGER NOT NULL, \n\tprovider VARCHAR(24) NOT NULL, \n\tmodel VARCHAR(100) NOT NULL, \n\tprompt_tokens INTEGER NOT NULL, \n\tcompletion_tokens INTEGER NOT NULL, \n\tcalls INTEGER NOT NULL, \n\tpartial_calls INTEGER DEFAULT '0' NOT NULL, \n\tunreported_calls INTEGER DEFAULT '0' NOT NULL, \n\tunanswered_calls INTEGER DEFAULT '0' NOT NULL, \n\tPRIMARY KEY (run_id, seq, provider, model)\n)"
+   ]
+  }
+ },
+ "runs": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'local'"
+    },
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "data",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "callable": "backend.app.storage.RunRecord.<lambda>",
+     "code": "30f431c6a833b5a4"
+    },
+    "index": true,
+    "name": "created_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'queued'"
+    },
+    "index": true,
+    "name": "status",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=24)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "''"
+    },
+    "index": null,
+    "name": "name",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=240)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "0"
+    },
+    "index": null,
+    "name": "citation_counter",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Integer()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "duration_seconds",
+    "nullable": true,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Float()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "False"
+    },
+    "index": null,
+    "name": "grounded",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Boolean()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "False"
+    },
+    "index": null,
+    "name": "abstained",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Boolean()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "False"
+    },
+    "index": null,
+    "name": "truncated",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Boolean()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "''"
+    },
+    "index": null,
+    "name": "truncation_source",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": {
+     "value": "''"
+    },
+    "type": "String(length=40)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "accounting",
+    "nullable": true,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE runs (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tdata JSON NOT NULL, \n\tcreated_at VARCHAR(64) NOT NULL, \n\tstatus VARCHAR(24) NOT NULL, \n\tname VARCHAR(240) NOT NULL, \n\tcitation_counter INTEGER NOT NULL, \n\tduration_seconds FLOAT, \n\tgrounded BOOLEAN NOT NULL, \n\tabstained BOOLEAN NOT NULL, \n\ttruncated BOOLEAN NOT NULL, \n\ttruncation_source VARCHAR(40) DEFAULT '' NOT NULL, \n\taccounting JSON, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_runs_created_at ON runs (created_at)",
+    "CREATE INDEX ix_runs_status ON runs (status)",
+    "CREATE INDEX ix_runs_tenant_created_id ON runs (tenant_id, created_at, id)",
+    "CREATE INDEX ix_runs_tenant_id ON runs (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE runs (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tdata JSON NOT NULL, \n\tcreated_at VARCHAR(64) NOT NULL, \n\tstatus VARCHAR(24) NOT NULL, \n\tname VARCHAR(240) NOT NULL, \n\tcitation_counter INTEGER NOT NULL, \n\tduration_seconds FLOAT, \n\tgrounded BOOLEAN NOT NULL, \n\tabstained BOOLEAN NOT NULL, \n\ttruncated BOOLEAN NOT NULL, \n\ttruncation_source VARCHAR(40) DEFAULT '' NOT NULL, \n\taccounting JSON, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_runs_created_at ON runs (created_at)",
+    "CREATE INDEX ix_runs_status ON runs (status)",
+    "CREATE INDEX ix_runs_tenant_created_id ON runs (tenant_id, created_at, id)",
+    "CREATE INDEX ix_runs_tenant_id ON runs (tenant_id)"
+   ]
+  }
+ },
+ "schema_migrations": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "version",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=80)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "version"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE schema_migrations (\n\tversion VARCHAR(80) NOT NULL, \n\tPRIMARY KEY (version)\n)"
+   ],
+   "sqlite": [
+    "CREATE TABLE schema_migrations (\n\tversion VARCHAR(80) NOT NULL, \n\tPRIMARY KEY (version)\n)"
+   ]
+  }
+ },
+ "tool_connections": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "encrypted",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Text()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE tool_connections (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tencrypted TEXT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_tool_connections_tenant_id ON tool_connections (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE tool_connections (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tencrypted TEXT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_tool_connections_tenant_id ON tool_connections (tenant_id)"
+   ]
+  }
+ },
+ "worker_heartbeats": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": true,
+    "name": "last_seen",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "Float()",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE worker_heartbeats (\n\tid VARCHAR(64) NOT NULL, \n\tlast_seen FLOAT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_worker_heartbeats_last_seen ON worker_heartbeats (last_seen)"
+   ],
+   "sqlite": [
+    "CREATE TABLE worker_heartbeats (\n\tid VARCHAR(64) NOT NULL, \n\tlast_seen FLOAT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_worker_heartbeats_last_seen ON worker_heartbeats (last_seen)"
+   ]
+  }
+ },
+ "workflows": {
+  "columns": [
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": true,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": {
+     "value": "'local'"
+    },
+    "index": true,
+    "name": "tenant_id",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "document",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "JSON()",
+    "unique": null
+   },
+   {
+    "autoincrement": "auto",
+    "default": null,
+    "index": null,
+    "name": "updated_at",
+    "nullable": false,
+    "onupdate": null,
+    "primary_key": false,
+    "server_default": null,
+    "type": "String(length=64)",
+    "unique": null
+   }
+  ],
+  "constraints": [
+   {
+    "columns": [
+     "id"
+    ],
+    "kind": "PrimaryKeyConstraint",
+    "name": null,
+    "text": ""
+   }
+  ],
+  "ddl": {
+   "postgresql": [
+    "CREATE TABLE workflows (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tdocument JSON NOT NULL, \n\tupdated_at VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_workflows_tenant_id ON workflows (tenant_id)"
+   ],
+   "sqlite": [
+    "CREATE TABLE workflows (\n\tid VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tdocument JSON NOT NULL, \n\tupdated_at VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id)\n)",
+    "CREATE INDEX ix_workflows_tenant_id ON workflows (tenant_id)"
+   ]
+  }
+ }
+}

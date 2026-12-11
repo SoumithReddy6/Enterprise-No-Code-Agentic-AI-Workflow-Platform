@@ -1,0 +1,104 @@
+{
+ "M00": {
+  "control_passes": true,
+  "every_planned_killed": true,
+  "planned_hit": [],
+  "failed": [],
+  "ran": 52
+ },
+ "M15": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed"
+  ],
+  "ran": 52
+ },
+ "M16": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+  ],
+  "ran": 52
+ },
+ "M17": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed",
+   "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed",
+   "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+  ],
+  "ran": 52
+ },
+ "M18": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]",
+   "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]",
+   "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]",
+   "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]",
+   "test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]",
+   "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+  ],
+  "ran": 52
+ },
+ "M19": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]",
+   "test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]"
+  ],
+  "ran": 52
+ },
+ "M20": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed"
+  ],
+  "ran": 52
+ },
+ "M21": {
+  "killed": true,
+  "every_planned_killed": true,
+  "planned_hit": [
+   "test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes",
+   "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+  ],
+  "failed": [
+   "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden",
+   "test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes"
+  ],
+  "ran": 52
+ }
+}

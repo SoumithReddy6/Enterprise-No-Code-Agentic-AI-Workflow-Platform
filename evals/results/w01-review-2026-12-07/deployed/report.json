@@ -1,0 +1,749 @@
+{
+  "head_at_start": "a0222b917633fab9fc331c77c1d58c426fd51040",
+  "head": "a0222b917633fab9fc331c77c1d58c426fd51040",
+  "working_tree": " M review-coverage.json\n",
+  "started_at": 1796851128.963747,
+  "completed_at": 1796851411.372022,
+  "source_sha256": {
+    "backend/app/__init__.py": "cea280b799e24d1d0534c6e32a5710de5dc041d9d3fbdce584c24281c913ba4b",
+    "backend/app/accounting_state.py": "c59d777344c31692434ad2997e6f806f60bdac4372073b120c7427224d02d80f",
+    "backend/app/agent_memory.py": "f50714c61f91df62a34e77d646d100e55760220b89dc4efd884a15566ef5a4b2",
+    "backend/app/agent_runtime.py": "c5f7e062858c7d77eefc641c33a93abc7505450d98747c621b12968197e9cd13",
+    "backend/app/answerability_guard.py": "3ab5a1415ec50f79ddc8b055236128618dce2906e128dc7d6bcb97290da6a041",
+    "backend/app/approvals.py": "673f987e421581e76f5cc1f0bc8aaf7a2342cdc75a978bb5f3c37714e8596ecb",
+    "backend/app/auth.py": "457628f5ff528c906d90b5b6e4850cb227174cabbcbb8018ccf0d12cdfff5278",
+    "backend/app/auth_security.py": "7438b93b5cfacb0f9b232b576ead4b8a1c2bf86d12c54853798c35b63a1e8bb9",
+    "backend/app/calculate.py": "195334d095e12075316c71fb8c6c55359b14816724121c635547c37711a1c7e3",
+    "backend/app/common_replies.py": "20e801139560ed39452841687ff838cb362ffe1b97dfafb043d9e047f299635f",
+    "backend/app/compiler.py": "a905fc54bdbfb266ebf1b844d2aa217bd9c777562aafc1864056f180ea6b6816",
+    "backend/app/conditions.py": "9d98af9f0538c294aee1ff6f08999f08a2006a33acde8903d2d90ac6f1aeb7d8",
+    "backend/app/evidence_registry.py": "fcdff5399d64a45d77c5724f490b6e60de0f46571d1edbb6abf1322005c3065b",
+    "backend/app/exact_json.py": "bee439aaf520f6e2e1d6b5f46b7bee19c9b2bc26149ad06fc4f7a964fb9c98ac",
+    "backend/app/execution_policy.py": "597255ae8b7f0d4d5f709a97597b10c45db8409f40044140b70d2dea63c02cd2",
+    "backend/app/extraction_checks.py": "f12c01377a03a952231e81c7ac807e326f3d989a33a94d08e5e7f48c297814d2",
+    "backend/app/iteration.py": "af64eceb313377f680ae0ba711ae79a127ef479c5f65d77dd84fe0eb1fc2f44b",
+    "backend/app/kb/__init__.py": "b466075df148b1ec103d94036e1d215ae9bd891aa096c0aff9364ee155f9bad8",
+    "backend/app/kb/answerability.py": "0494d26f5483cef61bae9cf6dbc7d7bcafddcea080869704fef2186f7ae5067c",
+    "backend/app/kb/embedding.py": "5e8e257e8c406c2682394070a09a2b5d3715101a027340b15b5e8d9053481e56",
+    "backend/app/kb/ingestion.py": "7977e7a07386f2e35a80792eab44f4c86f57fc5e819bee4e5d36014c8e4723a8",
+    "backend/app/kb/management.py": "e60f5673bd3c1b3fc1ca4583d9459eb01b2477001a077c8744d02e29c77a1302",
+    "backend/app/kb/management_app.py": "3397d7fffb968fd656de1225905834f153f745184d9b8bc2ee28be1ac4c5aa68",
+    "backend/app/kb/management_models.py": "410223e8b609ef6f0da3ac072df769a870a6353c1eb5f00f66a8f1bbc62e1155",
+    "backend/app/kb/options.py": "3aa67ebb69428e498bf4414350caa6033209ac0d304559e3935363ac3da8d70c",
+    "backend/app/kb/reranking.py": "eb74b3ac1e86175df4dd22e4ee7d3fdbf6de4f45dd0ede1e982c48eeafbadddc",
+    "backend/app/kb/rpc.py": "e7dce6ca71f274969c88369915b2b0ec4543c2dd098d820f7639e1f7129af208",
+    "backend/app/kb/search.py": "ca52e27bb06772090e1e74227d8bc73d9e95da85d7d0e487d0e44c394a00bffe",
+    "backend/app/kb/search_app.py": "43d835d2b91c7b752de8ee462454c76f3a38223c6e8ac5c4329cefa8171d5324",
+    "backend/app/kb/search_models.py": "ee91ac756ca63da2bf6ba251372558c01c2dd7609478e943bb5a04f97e3e7057",
+    "backend/app/kb/section_chunking.py": "1634fe9d9c80b336d785a1c4b13624cc833d3a87de4a48edcacfc941219c01e2",
+    "backend/app/kb_gateway.py": "c6e1db60e4351f3f4c5b64925ff7aded1c6ec153a7621eb08daf039518a9f13e",
+    "backend/app/main.py": "841de0636b81fcd91db684260a20b6e2a74abdd7ab461943e6789683a03ec82d",
+    "backend/app/models.py": "1cebf95ecd280d070a35fe03b02c7ba2c133228110258b8d3fe51c05b2a51f2f",
+    "backend/app/observability.py": "07c6f1737175671dbe157aae38210f7ccd7133f77902cd1dbf8c1d9c5a59fd1f",
+    "backend/app/operator_metrics.py": "2fad0d1729733abc883c00f80f41e307d27ea9c831f29424e3d2d1b89de6b419",
+    "backend/app/pdf_extract.py": "eda2f681fb939d15f0ecea7b8dcaae0387e7b47b229f98dffd9749d7b5df2daa",
+    "backend/app/platform_graph.py": "7f96c405f96204d0ce4697f8befb154e8f061e95e8f971a1192fb52bdac34f97",
+    "backend/app/platform_nodes.py": "db55bfcf242359b6114c3bf5e2e359e9c9bdf686452da805f600fb417ac60bc8",
+    "backend/app/platform_validation.py": "c5696b3e1731c7cd848e65bbf90173b1df401044d341dae3c6db8b9c25433b94",
+    "backend/app/port_types.py": "326bee9ced9519b2648b340b5304e01e00454076372ca6a8557c138704e95e49",
+    "backend/app/provenance.py": "cda23695ee95370fe452bd7d917c3c2f99087a4129dfafd363de2678d888cf0a",
+    "backend/app/providers.py": "5c21b3dfa6dd7c96bf9fbe5fc1f5a3a103f039d4b33d151b4c3c26a5804cd16a",
+    "backend/app/readiness.py": "4b1cac852fa26e550dafb29a3d5b996070e01594e3c82c0426946c1765c7f4d2",
+    "backend/app/registry.py": "81ac7913796264e335eaec235952254e0b117f1ec1f2e21e80c57294b2d7bae5",
+    "backend/app/repeat.py": "8390b1671af6e5404f5b4902fe6f55dcc18a6db2dc011937495cba43ec1ad83c",
+    "backend/app/request_contracts.py": "1a0ce41b09d563ea05250e6794497c08418d4e5884938d5979aa1654cf6f97c2",
+    "backend/app/request_reader.py": "7051548290a30dd3278db93e11b863f8c55be91d370923c8a757b81dda70ca88",
+    "backend/app/request_router.py": "9b0d5acffb5ed9939e1be37ac25b337c569202a4fc1fda8df1ea7f39cf898bd1",
+    "backend/app/request_safety.py": "c0a8a02fc609c17f471572249f04ed42d9f738907e3638d9eb3c811058cbbaf7",
+    "backend/app/sandbox.py": "879ce240891f95f9779bfdfb6668544eeda2b1a572751cdb1f257deab48635bf",
+    "backend/app/schema.py": "268544fd4e9ac47edbccd08da08ef0fefcb22921a436966e93c9479693c1bdf0",
+    "backend/app/storage.py": "a4a5e9ca381a2a2d037fcaed4fd907d266d7bbe76e3d610bedb0cd676b374c82",
+    "backend/app/switch.py": "6c92425fc5a1a9699603e995d90d5539b78e0f984a189ecb09354d9026ca30d9",
+    "backend/app/token_budget.py": "0735419240300d4f7707059d78ab7da0316e6e108494f38e969215f192d62111",
+    "backend/app/tool_api.py": "887022829af9f8d64960e30464892c15836efbff7ef2a02c5c2d08a2483da85e",
+    "backend/app/tool_service.py": "d6ecaf7f505344b1a07c8bf5695151bab7d9e857bbae5ce0ecb7d3bd2008ce64",
+    "backend/app/vector_adapters.py": "1cf62bc1b502ba8ece9bd0e47b16d74aba919a963b0ad75fb5e92d04b83c2f53",
+    "backend/app/vector_extract.py": "c53a8ff35eaf2526d297e399ca7595f62c07c1cfc1fccdb0030948e2b247ab08",
+    "backend/app/verification_receipts.py": "42afe6248fab316180ae697c7a1a376f6dc2856c1108e6aa6b08664d7052e3c4",
+    "backend/app/worker.py": "437a5d634c46a5abbfcd279675834d540f4ad224643b031853bffb6d9b6b6eac",
+    "scripts/scenarios/extraction_verification.py": "f9a0c31b6ccb92aea9ad83be54a8af7f6fe1e8d4f4540f8083317412d3e2fd48",
+    "scripts/scenarios/lab.py": "9ec412e06a757f0a703b0277e4117ff95141b3f4f47fb50bea1677513139c1e0",
+    "scripts/scenarios/milestone_worker.py": "3bd0eeb3e36862e692eefe13d7dbb2063838793378610c63e83ec47470f24fa4",
+    "scripts/scenarios/mixed_approval.py": "c504203bb31d7bc6215c8d7abe61be3dea16dc90087541944b1c0c35758d25fd",
+    "scripts/scenarios/parallel_branches.py": "ef27b3e3b551d4bea32b186ca8ffecbd4ddb110f3766503871b684b9b7cf2f8f",
+    "scripts/scenarios/repeat_loops.py": "8f40c2a8e6ee099318379ab43bfabcaf7238398a9a3a614495d69c06036b9eff",
+    "scripts/scenarios/request_enforcement.py": "21d95b7a620aac3974d60213972060b79bae95b20380ff1084e47d8cfdaf560f",
+    "scripts/scenarios/request_review_worker.py": "233056a2ef5561e1e56d34859ee322930ae9eb0fe3c758f5a2d42d2deca492f5",
+    "scripts/scenarios/request_routing.py": "36d5bcc6f1c0b5d1fafd58785588847f88a4272db7a8af63ddd04fbaf8e34bf0",
+    "scripts/scenarios/switch_routing.py": "9d903ad40be1649d6c4d02de57833ad50f1302ed3b18ebfec15c7b9fc63bd0a8",
+    "scripts/check_production_scenarios.py": "98e449f64147d5a5947bb8ca3b29fca54495cf20715999cb459f74b8a848d288"
+  },
+  "source_files_changed": [],
+  "deployment": "isolated localhost API process + worker process + HTTP provider fixture; SQLite",
+  "external_services": "Jira/delivery fixtures over real HTTP; no live external writes",
+  "rows": [
+    {
+      "id": "S01",
+      "phase": "Batch1",
+      "name": "Ticket batch: approve each exact payload",
+      "status": "passed",
+      "details": {
+        "run_id": "96256564cc7446e6a15bfb0805707977",
+        "writes": 3,
+        "distinct_approvals": 3
+      },
+      "seconds": 1.251
+    },
+    {
+      "id": "S02",
+      "phase": "Batch1",
+      "name": "Reject customer reply batch without sending",
+      "status": "passed",
+      "details": {
+        "run_id": "a16179a0320c4eb0a861d261cfb4e837",
+        "writes": 0
+      },
+      "seconds": 0.127
+    },
+    {
+      "id": "S03",
+      "phase": "Batch1",
+      "name": "Uncertain delivery cannot continue",
+      "status": "passed",
+      "details": {
+        "run_id": "3313cf54c24e45619186223cd656bec4",
+        "received_writes": 1,
+        "resume_refused": true
+      },
+      "seconds": 0.119
+    },
+    {
+      "id": "S04",
+      "phase": "Batch1",
+      "name": "Uncertain delivery cannot route onward",
+      "status": "passed",
+      "details": {
+        "run_id": "0376ac5dd1174c5eba9cb332e83484ad",
+        "received_writes": 1,
+        "resume_refused": true
+      },
+      "seconds": 0.173
+    },
+    {
+      "id": "S05",
+      "phase": "Batch1",
+      "name": "Worker restart between batch approvals",
+      "status": "passed",
+      "details": {
+        "run_id": "65d1c8c14d884f28aaaf8cbc85dcdce1",
+        "received_writes": 2,
+        "worker_replaced": true
+      },
+      "seconds": 0.993
+    },
+    {
+      "id": "S15",
+      "phase": "Batch1",
+      "name": "Abrupt crash after a durable write item",
+      "status": "passed",
+      "details": {
+        "run_id": "e7bf07b85b404851832435179262857c",
+        "writes": 2,
+        "crash_after_sql_commit": true,
+        "lease_expiry": "real"
+      },
+      "seconds": 30.259
+    },
+    {
+      "id": "S16",
+      "phase": "Batch1",
+      "name": "Kill worker after receiver accepts a write",
+      "status": "passed",
+      "details": {
+        "run_id": "67e63a05889145a38653714eae385655",
+        "writes": 1,
+        "uncertain_resume_refused": true
+      },
+      "seconds": 30.18
+    },
+    {
+      "id": "S06",
+      "phase": "A3",
+      "name": "Transient vendor read retries",
+      "status": "passed",
+      "details": {
+        "run_id": "c9f128202636436f9a7071a943e3a588",
+        "requests": 2
+      },
+      "seconds": 0.238
+    },
+    {
+      "id": "S07",
+      "phase": "A3-A4",
+      "name": "Loop body retries actually apply",
+      "status": "passed",
+      "details": {
+        "run_id": "31398153fe3540718e988756cdc423bf"
+      },
+      "seconds": 0.228
+    },
+    {
+      "id": "S08",
+      "phase": "A3",
+      "name": "Invalid recovery binding rejected before execution",
+      "status": "passed",
+      "details": {
+        "invalid_binding_rejected": true
+      },
+      "seconds": 0.002
+    },
+    {
+      "id": "S09",
+      "phase": "A4",
+      "name": "Incomplete batch visible at run level",
+      "status": "passed",
+      "details": {
+        "run_id": "b75b13cc69b9482a8dc160c5a0affde7"
+      },
+      "seconds": 0.117
+    },
+    {
+      "id": "S10",
+      "phase": "Security",
+      "name": "SSRF denied outside fixture boundary",
+      "status": "passed",
+      "details": {
+        "run_id": "3b11b496cd26426d9d293b313645e328"
+      },
+      "seconds": 0.119
+    },
+    {
+      "id": "S11",
+      "phase": "Security",
+      "name": "Closed registration and anonymous denial",
+      "status": "passed",
+      "details": {
+        "second_registration": 403,
+        "anonymous_runs": 401
+      },
+      "seconds": 0.006
+    },
+    {
+      "id": "S12",
+      "phase": "Security",
+      "name": "Tenant isolation through authenticated HTTP",
+      "status": "passed",
+      "details": {
+        "foreign_run": 404,
+        "foreign_connections": 0
+      },
+      "seconds": 0.483
+    },
+    {
+      "id": "S13",
+      "phase": "Storage",
+      "name": "Two tabs cannot overwrite silently",
+      "status": "passed",
+      "details": {
+        "fresh": 200,
+        "stale": 409
+      },
+      "seconds": 0.005
+    },
+    {
+      "id": "S14",
+      "phase": "Approvals",
+      "name": "Changed destination invalidates reviewed write",
+      "status": "passed",
+      "details": {
+        "run_id": "c41aa7f605a645a890c34493192f2670",
+        "writes": 0
+      },
+      "seconds": 0.292
+    },
+    {
+      "id": "S17",
+      "phase": "A5.1",
+      "name": "Typed condition routes an external write by amount",
+      "status": "passed",
+      "details": {
+        "branches": {
+          "1200": [
+            "desk",
+            "sent"
+          ],
+          "80": [
+            "kept"
+          ],
+          "1000.00": [
+            "kept"
+          ],
+          "1000.01": [
+            "desk",
+            "sent"
+          ],
+          "9007199254740993.0": [
+            "desk",
+            "sent"
+          ],
+          "1000.00000000000001": "routed to desk; write refused before sending"
+        },
+        "writes": 3
+      },
+      "seconds": 0.873
+    },
+    {
+      "id": "S18",
+      "phase": "A5.1",
+      "name": "Invalid comparison rejected before execution",
+      "status": "passed",
+      "details": {
+        "validation_errors": [
+          "check: gt compares numbers, but compare_to 'a thousand' is not a number."
+        ],
+        "run_created": false
+      },
+      "seconds": 0.007
+    },
+    {
+      "id": "S19",
+      "phase": "A5.1",
+      "name": "Uncomparable value fails the run and takes no branch",
+      "status": "passed",
+      "details": {
+        "run_id": "5dacf0edb62f47658d53263b5e0d8a5e",
+        "error": "Condition field amount 'twelve hundred' is not a number.",
+        "writes": 0
+      },
+      "seconds": 0.173
+    },
+    {
+      "id": "S22",
+      "phase": "A5.3",
+      "name": "Fork: branches run together, the Join waits for both, one write is sent",
+      "status": "passed",
+      "details": {
+        "run_id": "2baa8ae982fe4bad886ac511157244a3",
+        "join_runs": 1,
+        "join_running_event": 9,
+        "branch_success_events": {
+          "a1": 6,
+          "b2": 8
+        },
+        "deliveries": [
+          {
+            "lookup": "a"
+          }
+        ],
+        "output": "{\"lookup\": \"s22-b2\"}",
+        "actions_charged": [
+          "a1#0",
+          "b1#0",
+          "b2#0",
+          "send#0"
+        ]
+      },
+      "seconds": 0.173
+    },
+    {
+      "id": "S23a",
+      "phase": "A5.3",
+      "name": "A failed branch cancels its held sibling; nothing after the Join is sent",
+      "status": "passed",
+      "details": {
+        "run_id": "f8aa4b1082734704861f2ee4b3c7949d",
+        "error": "Tool provider returned HTTP 500",
+        "a1": "failed",
+        "b1": "cancelled while its answer was held",
+        "join_events": 0,
+        "deliveries": 0,
+        "b1_requests": 1
+      },
+      "seconds": 0.138
+    },
+    {
+      "id": "S23b",
+      "phase": "A5.3",
+      "name": "A write inside a branch is refused before any run",
+      "status": "passed",
+      "details": {
+        "validation_errors": [
+          "b1: external writes belong after the Join."
+        ],
+        "submission": 422,
+        "runs_created": 0,
+        "requests": 0
+      },
+      "seconds": 0.006
+    },
+    {
+      "id": "S24",
+      "phase": "A5.3",
+      "name": "A worker killed in a fork resumes without repeating finished work",
+      "status": "passed",
+      "details": {
+        "run_id": "77ac7709641c4696aa5a3877b2b0b059",
+        "checkpoints_at_kill": [
+          "a1",
+          "input"
+        ],
+        "deliveries_at_kill": 0,
+        "resumed_after_seconds": 30.2,
+        "a1_requests": 1,
+        "b1_requests": 2,
+        "join_runs": 1,
+        "deliveries": [
+          {
+            "lookup": "a"
+          }
+        ],
+        "lease_expiry": "real",
+        "claimed_after_lease_end_seconds": 0.04
+      },
+      "seconds": 30.302
+    },
+    {
+      "id": "S20",
+      "phase": "A5.2",
+      "name": "Switch routes a checked support category to exactly one receiver",
+      "status": "passed",
+      "details": {
+        "routes": {
+          "billing": {
+            "run_id": "ce9f0864712142a4a8697ba5dd715488",
+            "route": "billing",
+            "receiver": "/deliver/switch/billing"
+          },
+          "technical": {
+            "run_id": "f92e712259424614a574f30e024f3575",
+            "route": "technical",
+            "receiver": "/deliver/switch/technical"
+          }
+        },
+        "receivers_called": [
+          "/deliver/switch/billing",
+          "/deliver/switch/technical"
+        ],
+        "model_reads": 2
+      },
+      "seconds": 0.833
+    },
+    {
+      "id": "S21a",
+      "phase": "A5.2",
+      "name": "A forged saved route is refused before any send",
+      "status": "passed",
+      "details": {
+        "run_id": "b5f528fe6c284b87be550d5358bea244",
+        "forged_route": "technical",
+        "error": "Switch route does not match its checked input and cases.",
+        "sends": 0
+      },
+      "seconds": 0.358
+    },
+    {
+      "id": "S21b",
+      "phase": "A5.2",
+      "name": "Routing on an unchecked HTTP value or in contract 1 is refused",
+      "status": "passed",
+      "details": {
+        "validation_errors": [
+          "route: Route on checked values, or use a Condition, which supports review."
+        ],
+        "run_status": 422,
+        "contract_1": [
+          "route: Switch requires a contract-2 workflow."
+        ],
+        "contract_1_submission": 422,
+        "runs_created": 0,
+        "sends": 0
+      },
+      "seconds": 0.012
+    },
+    {
+      "id": "S21c",
+      "phase": "A5.2",
+      "name": "A case named \"approved\" cannot bypass a required approval",
+      "status": "passed",
+      "details": {
+        "run_id": "a2763b25f5dd4e93a40d4090569c3ecd",
+        "approval_kind": "write",
+        "after_reject": "cancelled",
+        "sends": 0
+      },
+      "seconds": 0.236
+    },
+    {
+      "id": "S25",
+      "phase": "A6.1",
+      "name": "A support reply is drafted, checked and sent once",
+      "status": "passed",
+      "details": {
+        "run_id": "cb5789535f864bab828aaba3d81deaa4",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "second_writer_input": {
+          "input": "Customer case",
+          "previous": "Draft 1: your refund is on its way.",
+          "feedback": "{\"pass\": false, \"feedback\": \"add the refund number\"}"
+        },
+        "iterations": 2,
+        "deliveries": [
+          {
+            "input": "Draft 2: refund R-42 is on its way."
+          }
+        ],
+        "tokens_spent": 60,
+        "actions_charged": [
+          "send#0"
+        ]
+      },
+      "seconds": 0.968
+    },
+    {
+      "id": "S26a",
+      "phase": "A6.1",
+      "name": "A reply that never meets the rule is not sent",
+      "status": "passed",
+      "details": {
+        "run_id": "2ce61aa5c3a94cf8b445267516f9a07e",
+        "error": "r: the stop rule was not met after 2 iterations.",
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "send_events": 0,
+        "deliveries": 0
+      },
+      "seconds": 0.293
+    },
+    {
+      "id": "S26b",
+      "phase": "A6.1",
+      "name": "An unaccepted reply under on_limit last waits for a person",
+      "status": "passed",
+      "details": {
+        "refused": [
+          "send: a write after r needs approval: true, because r can return an answer that did not meet its stop rule (on_limit: last)."
+        ],
+        "limit": {
+          "run_id": "2a4126a41acb482b809f17a710554610",
+          "calls": {
+            "writer": 2,
+            "judge": 2
+          },
+          "stopped_by": "limit",
+          "offered": "Draft 2",
+          "deliveries": 0,
+          "run_truncated_key": false
+        },
+        "budget": {
+          "run_id": "35e215cbb81d45c7baaa6656d6b925fa",
+          "calls": {
+            "writer": 2,
+            "judge": 1
+          },
+          "stopped_by": "budget",
+          "offered": "Draft 1",
+          "deliveries": 0,
+          "run_truncated_key": false
+        }
+      },
+      "seconds": 0.469
+    },
+    {
+      "id": "S26c",
+      "phase": "A6.1",
+      "name": "A write inside the loop is refused before any run",
+      "status": "passed",
+      "details": {
+        "validation_errors": [
+          "writer: external writes belong after the Repeat."
+        ],
+        "submission": 422,
+        "runs_created": 0,
+        "requests": 0,
+        "model_calls": 0
+      },
+      "seconds": 0.006
+    },
+    {
+      "id": "S27",
+      "phase": "A6.1-budget",
+      "name": "A token budget that stops the checker sends no unchecked draft",
+      "status": "passed",
+      "details": {
+        "run_id": "d4d1b5f5fb994f658ad6ed8f49978fa8",
+        "error": "r: the run budget stopped iteration 2 before it was checked. Run token budget exhausted; raise RELAY_RUN_TOKEN_LIMIT.",
+        "calls": {
+          "writer": 2,
+          "judge": 1
+        },
+        "deliveries": 0,
+        "token_limit": {
+          "policy": "admission",
+          "limit": 100,
+          "spent": 120,
+          "over": 20
+        }
+      },
+      "seconds": 0.112
+    },
+    {
+      "id": "S28",
+      "phase": "A6.1-recovery",
+      "name": "A worker killed in an iteration resumes without repeating saved iterations",
+      "status": "passed",
+      "details": {
+        "run_id": "fd82f3d64106475cb6972d996001e4fc",
+        "rows_at_kill": 1,
+        "deliveries_at_kill": 0,
+        "tokens_at_kill": 30,
+        "resumed_after_seconds": 30.2,
+        "calls": {
+          "writer": 3,
+          "judge": 2
+        },
+        "deliveries": [
+          {
+            "input": "Draft 2"
+          }
+        ],
+        "tokens_spent": 60,
+        "lease_expiry": "real",
+        "claimed_after_lease_end_seconds": 0.092
+      },
+      "seconds": 30.353
+    },
+    {
+      "id": "S29",
+      "phase": "A6.1-approvals",
+      "name": "The approval after a Repeat shows the accepted draft",
+      "status": "passed",
+      "details": {
+        "run_id": "ceef2a1f1f634de09da1fc96537f887c",
+        "reviewed": {
+          "input": "Draft 2: refund R-42."
+        },
+        "deliveries": [
+          {
+            "input": "Draft 2: refund R-42."
+          }
+        ],
+        "calls": {
+          "writer": 2,
+          "judge": 2
+        },
+        "r_after_approval": [
+          {
+            "status": "success",
+            "cached": true
+          }
+        ]
+      },
+      "seconds": 0.249
+    },
+    {
+      "id": "M01",
+      "phase": "Batch1-contract",
+      "name": "Mixed approval modes inside one loop agent",
+      "status": "passed",
+      "details": {
+        "command": [
+          "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python",
+          "-m",
+          "scripts.scenarios.mixed_approval"
+        ],
+        "exit_code": 0
+      },
+      "seconds": 1.146
+    },
+    {
+      "id": "backend",
+      "phase": "repository",
+      "name": "backend",
+      "status": "passed",
+      "details": {
+        "command": [
+          "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python",
+          "-m",
+          "pytest",
+          "backend/tests",
+          "-q"
+        ],
+        "exit_code": 0
+      },
+      "seconds": 136.253
+    },
+    {
+      "id": "frontend-tests",
+      "phase": "repository",
+      "name": "frontend-tests",
+      "status": "passed",
+      "details": {
+        "command": [
+          "npm",
+          "--prefix",
+          "frontend",
+          "test"
+        ],
+        "exit_code": 0
+      },
+      "seconds": 1.554
+    },
+    {
+      "id": "typecheck",
+      "phase": "repository",
+      "name": "typecheck",
+      "status": "passed",
+      "details": {
+        "command": [
+          "npm",
+          "--prefix",
+          "frontend",
+          "run",
+          "typecheck"
+        ],
+        "exit_code": 0
+      },
+      "seconds": 2.856
+    },
+    {
+      "id": "lint",
+      "phase": "repository",
+      "name": "lint",
+      "status": "passed",
+      "details": {
+        "command": [
+          "npm",
+          "--prefix",
+          "frontend",
+          "run",
+          "lint"
+        ],
+        "exit_code": 0
+      },
+      "seconds": 1.732
+    },
+    {
+      "id": "build",
+      "phase": "repository",
+      "name": "build",
+      "status": "passed",
+      "details": {
+        "command": [
+          "npm",
+          "--prefix",
+          "frontend",
+          "run",
+          "build"
+        ],
+        "exit_code": 0
+      },
+      "seconds": 4.219
+    }
+  ],
+  "passed": true
+}

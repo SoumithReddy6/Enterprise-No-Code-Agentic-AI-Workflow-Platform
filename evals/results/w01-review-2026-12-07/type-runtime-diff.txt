@@ -1,0 +1,748 @@
+--- backend/app/accounting_state.py before
+
++++ backend/app/accounting_state.py after
+
+@@ -8,7 +8,9 @@
+
+ Deliberately free of storage and approval imports: both of those modules use it.
+ """
+ import asyncio
++from collections.abc import Awaitable, Callable, Mapping
+ from copy import deepcopy
++from typing import Any
+ CONTRACT = 1
+ FIELDS = ('action_budget', 'tokens_spent', 'usage', 'usage_by_invocation')
+ LEGACY_MODEL = 'Past token usage cannot be verified for this older run. No further model request was started. Saved results were kept.'
+@@ -18,6 +20,7 @@
+
+ STALE = 'The accounting write was refused because it would lower tokens_spent.'
+ PAUSE = 'Current accounting is unavailable; the approval pause could not be confirmed. Saved results were kept.'
+ MISSING = 'This result was not saved because its token accounting was not supplied.'
++Snapshot = dict[str, Any]
+ 
+ class AccountingUnavailable(ValueError):
+     """Known spend cannot be shown to be durable, so no further model request may start.
+@@ -48,7 +51,8 @@
+
+     if type(value) is int and value >= 0:
+         return value
+     from .token_budget import tokens_spent
+-    return tokens_spent({'usage': (accounting or {}).get('usage') or {}})
++    spent = tokens_spent({'usage': (accounting or {}).get('usage') or {}})
++    return spent
+ 
+ def accounting_trusted(run):
+     """True for a run under the contract with a well-formed snapshot; False for an older run.
+@@ -61,6 +65,7 @@
+
+         return False
+     if type(marker) is not int or marker != CONTRACT:
+         raise AccountingUnavailable(INVALID)
++    assert run is not None
+     checked_snapshot(run.get('accounting'))
+     return True
+ 
+@@ -117,7 +122,7 @@
+
+ 
+     def newest(self):
+         """(spend generation, snapshot) of the newest publication, or (None, None)."""
+-        return self.latest[1:] if self.latest else (None, None)
++        return (self.latest[1], self.latest[2]) if self.latest else (None, None)
+ 
+ async def ensure_accounting_ready(run):
+     """Before a new provider request: the run's known spend is trusted and durably saved.
+@@ -136,6 +141,7 @@
+
+         raise AccountingUnavailable(LEGACY_MODEL)
+     if not durability.pending:
+         return
++    assert run is not None
+     persist = run.get('persist_accounting')
+     if persist is None:
+         raise AccountingUnavailable(PENDING)
+--- backend/app/approvals.py before
+
++++ backend/app/approvals.py after
+
+@@ -4,11 +4,15 @@
+
+ import json
+ import os
+ import time
+-from sqlalchemy import JSON, CheckConstraint, Column, Float, Integer, String, Text, UniqueConstraint, select, update
+-from sqlalchemy.orm import Session
++from collections.abc import Mapping
++from typing import TYPE_CHECKING, Any, cast
++from sqlalchemy import JSON, CheckConstraint, Float, Integer, String, Text, UniqueConstraint, select, update
++from sqlalchemy.orm import Mapped, Session, mapped_column
+ from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
+ from .observability import journal
+-from .storage import Base, JobRecord, RunRecord, new_id, now
++from .storage import Base, JobRecord, RunRecord, Store, new_id, now
++if TYPE_CHECKING:
++    from .execution_policy import ExecutionIdentity
+ 
+ class ApprovalPause(Exception):
+ 
+@@ -34,27 +38,27 @@
+
+ class ApprovalRecord(Base):
+     __tablename__ = 'run_approvals'
+     __table_args__ = (UniqueConstraint('run_id', 'invocation', name='uq_run_approval_invocation'), CheckConstraint("kind IN ('write','decision','verification')", name='ck_run_approval_kind'))
+-    id = Column(String(64), primary_key=True)
+-    run_id = Column(String(64), nullable=False, index=True)
+-    tenant_id = Column(String(64), nullable=False, index=True)
+-    node_id = Column(String(128), nullable=False)
+-    checkpoint_owner = Column(String(128), nullable=False)
+-    invocation = Column(String(512), nullable=False)
+-    kind = Column(String(20), nullable=False, default='write', server_default='write')
+-    payload = Column(JSON, nullable=False)
+-    digest = Column(String(64), nullable=False)
+-    execution = Column(Text, nullable=False)
+-    status = Column(String(24), nullable=False, index=True)
+-    created_at = Column(Float, nullable=False)
+-    expires_at = Column(Float, nullable=False, index=True)
+-    result = Column(Text, nullable=True)
+-    owns_marker = Column(Integer, nullable=False, default=0)
++    id = mapped_column(String(64), primary_key=True)
++    run_id = mapped_column(String(64), nullable=False, index=True)
++    tenant_id = mapped_column(String(64), nullable=False, index=True)
++    node_id = mapped_column(String(128), nullable=False)
++    checkpoint_owner = mapped_column(String(128), nullable=False)
++    invocation = mapped_column(String(512), nullable=False)
++    kind = mapped_column(String(20), nullable=False, default='write', server_default='write')
++    payload = mapped_column(JSON, nullable=False)
++    digest = mapped_column(String(64), nullable=False)
++    execution = mapped_column(Text, nullable=False)
++    status = mapped_column(String(24), nullable=False, index=True)
++    created_at = mapped_column(Float, nullable=False)
++    expires_at = mapped_column(Float, nullable=False, index=True)
++    result = mapped_column(Text, nullable=True)
++    owns_marker = mapped_column(Integer, nullable=False, default=0)
+ 
+ class ApprovalRate(Base):
+     __tablename__ = 'approval_rate_limits'
+-    tenant_id = Column(String(64), primary_key=True)
+-    window = Column(Integer, nullable=False)
+-    attempts = Column(Integer, nullable=False)
++    tenant_id = mapped_column(String(64), primary_key=True)
++    window = mapped_column(Integer, nullable=False)
++    attempts = mapped_column(Integer, nullable=False)
+ TENANT_MODELS = [ApprovalRecord, ApprovalRate]
+ 
+ def preview(payload):
+@@ -81,12 +85,13 @@
+
+         raise ValueError('APPROVAL_TTL_SECONDS must be between 1 and 604800')
+     if accounting is None:
+         raise AccountingUnavailable(PAUSE)
+-    accounting = checked_snapshot(accounting)
++    snapshot = checked_snapshot(accounting)
+     with Session(store.engine) as s:
+         if not store._fence(s, run_id, owner):
+             raise ValueError('Execution lease is no longer owned.')
+         run = s.get(RunRecord, run_id)
+         job = s.get(JobRecord, run_id)
++        assert run is not None and job is not None
+         if job.cancel_requested:
+             raise ValueError('Run was cancelled before approval could be requested.')
+         payload = exc.prepared['payload']
+@@ -99,12 +104,12 @@
+
+         else:
+             row = ApprovalRecord(id=new_id(), run_id=run_id, tenant_id=run.tenant_id, node_id=exc.node_id, checkpoint_owner=exc.checkpoint_owner, invocation=exc.invocation, kind=kind, payload=payload, digest=digest(payload), execution=store.cipher.encrypt(json.dumps(exc.prepared).encode()).decode(), status='pending', created_at=stamp, expires_at=stamp + ttl)
+             s.add(row)
+-        budget = dict(accounting['action_budget'])
++        budget = dict(snapshot['action_budget'])
+         if budget and kind == 'write':
+             key = f'{exc.invocation}#0'
+             budget['deferred'] = [*[k for k in budget.get('deferred', []) if k != key], key]
+-            accounting['action_budget'] = budget
+-        store._set_accounting(run, accounting)
++            snapshot['action_budget'] = budget
++        store._set_accounting(run, snapshot)
+         run.data = {**run.data, 'status': 'awaiting_approval', 'agent_frames': {**run.data.get('agent_frames', {}), **exc.frames}}
+         run.status = 'awaiting_approval'
+         job.status = 'awaiting_approval'
+@@ -147,7 +152,8 @@
+
+             row = s.get(ApprovalRecord, approval_id)
+             run = s.get(RunRecord, id)
+             job = s.get(JobRecord, id)
+-            if row and row.status in ('pending', 'approved') and (row.expires_at <= time.time()) and (job.status in ('awaiting_approval', 'queued')):
++            if row and row.status in ('pending', 'approved') and (row.expires_at <= time.time()) and (cast(JobRecord, job).status in ('awaiting_approval', 'queued')):
++                assert run is not None and job is not None
+                 _close(store, s, row, run, job, 'expired')
+                 s.commit()
+                 journal(event='approval.expired', run_id=id, tenant=run.tenant_id)
+@@ -162,6 +168,7 @@
+
+     with security_transaction(store.engine) as s:
+         s.execute(insert(ApprovalRate).values(tenant_id=tenant, window=window, attempts=0).on_conflict_do_nothing(index_elements=['tenant_id']))
+         row = s.scalar(select(ApprovalRate).where(ApprovalRate.tenant_id == tenant).with_for_update())
++        assert row is not None
+         if row.window != window:
+             row.window = window
+             row.attempts = 0
+@@ -194,6 +201,7 @@
+
+                 raise ValueError('This decision was already confirmed with a different choice.')
+         if action == 'reject' and row.status == 'rejected':
+             return public(row)
++        assert job is not None
+         if job.cancel_requested or run.data.get('approval_terminal'):
+             raise ValueError('This run is cancelled or its review is terminal.')
+         if row.status in ('pending', 'approved') and row.expires_at <= time.time():
+@@ -233,6 +241,7 @@
+
+         if not store._fence(s, run_id, owner):
+             raise ValueError('Execution lease is no longer owned.')
+         run = s.get(RunRecord, run_id)
++        assert run is not None
+         row = s.scalar(select(ApprovalRecord).where(ApprovalRecord.run_id == run_id, ApprovalRecord.invocation == invocation, ApprovalRecord.tenant_id == run.tenant_id))
+         if row is None:
+             return None
+@@ -248,6 +257,7 @@
+
+         run = s.get(RunRecord, run_id)
+         row = s.get(ApprovalRecord, approval_id)
+         job = s.get(JobRecord, run_id)
++        assert run is not None and job is not None
+         if not row or row.run_id != run_id or row.tenant_id != run.tenant_id:
+             raise ValueError('Approval unavailable')
+         if row.kind != 'write':
+@@ -273,6 +283,7 @@
+
+             raise ValueError('Execution lease lost after external write; reconciliation required')
+         row = s.get(ApprovalRecord, approval_id)
+         run = s.get(RunRecord, run_id)
++        assert run is not None
+         if not row or row.run_id != run_id or row.status != 'executing':
+             raise ValueError('Approval execution receipt unavailable')
+         row.status = 'completed'
+@@ -292,6 +303,7 @@
+
+             raise LeaseLost('Execution lease is no longer owned.')
+         run = s.get(RunRecord, run_id)
+         job = s.get(JobRecord, run_id)
++        assert run is not None and job is not None
+         row = s.scalar(select(ApprovalRecord).where(ApprovalRecord.run_id == run_id, ApprovalRecord.invocation == invocation, ApprovalRecord.tenant_id == run.tenant_id))
+         if row is None:
+             return None
+@@ -330,6 +342,7 @@
+
+             raise LeaseLost('Execution lease is no longer owned.')
+         run = s.get(RunRecord, run_id)
+         job = s.get(JobRecord, run_id)
++        assert run is not None and job is not None
+         row = s.get(ApprovalRecord, review_id)
+         if not row or row.run_id != run_id or row.tenant_id != run.tenant_id or (row.kind != kind) or (row.status != 'completed') or (row.expires_at <= time.time()) or job.cancel_requested:
+             raise ValueError('Verification review is no longer eligible.')
+--- backend/app/execution_policy.py before
+
++++ backend/app/execution_policy.py after
+
+@@ -6,17 +6,25 @@
+
+ """
+ import asyncio
+ import random
++from collections.abc import Awaitable, Callable, Mapping
+ from copy import deepcopy
+ from dataclasses import dataclass
++from typing import TYPE_CHECKING, Any
+ from .accounting_state import AccountingUnavailable
+ from .approvals import ApprovalPause, ReviewPause
+-from .models import RetryPolicy
++from .models import Node, RetryPolicy
+ from .request_safety import UnsafeExecutionError
+ from .storage import LeaseLost
+ from .tool_service import TransientToolError, UncertainWriteError, WriteReplayMismatch
++if TYPE_CHECKING:
++    from .models import StrictModel
++    from .registry import Context
+ CONTROL_FLOW = (ApprovalPause, ReviewPause, UnsafeExecutionError, UncertainWriteError, WriteReplayMismatch, asyncio.CancelledError, LeaseLost, AccountingUnavailable)
+ from . import token_budget
+ MAX_NODE_RETRY_DELAY = 30.0
++Run = dict[str, Any]
++Values = dict[str, Any]
++Emit = Callable[[dict[str, Any]], Awaitable[object]]
+ 
+ def retry_delay(attempt, base_delay):
+     """Full jitter prevents synchronized workers retrying together."""
+@@ -62,7 +70,8 @@
+
+     """
+     if not (isinstance(value, dict) and set(value) == {'truncated', 'truncation_reason', 'truncation_source'} and (value['truncated'] is True) and isinstance(value['truncation_reason'], str) and value['truncation_reason'].strip() and (len(value['truncation_reason']) <= MAX_TRUNCATION_REASON) and isinstance(value['truncation_source'], str) and (value['truncation_source'] in TRUNCATION_SOURCES)):
+         raise ValueError('Malformed truncation metadata.')
+-    return value
++    checked = value
++    return checked
+ 
+ def budget_truncation(node_id, outcome):
+     """The confirmed truncation a node recovering from budget exhaustion reports."""
+@@ -120,7 +129,8 @@
+
+     (a request sent, or the stored result of a write already sent). Never a charge."""
+     state = run or {}
+     calls = sum((totals.get('calls', 0) for totals in (state.get('usage') or {}).values() if isinstance(totals, dict)))
+-    return calls + (state.get('platform_work') or {}).get('count', 0)
++    done = calls + (state.get('platform_work') or {}).get('count', 0)
++    return done
+ 
+ def _error(exc, generic):
+     return str(exc) if isinstance(exc, ValueError) else generic
+@@ -230,6 +240,7 @@
+
+                 await asyncio.sleep(delay)
+                 continue
+             return ExecutionOutcome('failed', None, error, attempt + 1, usage_for(run, identity))
++    raise AssertionError('unreachable: the attempt loop returns')
+ 
+ async def invoke_attached(node, input_text, ctx, identity, emit, depth=0, action_budget=None):
+     """Dispatch an attached callable from resolved input and one immutable identity."""
+@@ -237,7 +248,8 @@
+
+     from .agent_runtime import execute_agent, tool_outputs
+     from .registry import REGISTRY
+     definition = REGISTRY[node.type]
+-    config = definition.config_model.model_validate(node.config)
++    config_model = definition.config_model
++    config = config_model.model_validate(node.config)
+     child = replace(ctx, node_id=node.id, node_type=node.type, checkpoint_owner=identity.checkpoint_owner, execution_identity=identity)
+     from .request_safety import guard
+     confirmed = await guard(child, node, {'input': input_text}, identity)
+--- backend/app/storage.py before
+
++++ backend/app/storage.py after
+
+@@ -4,49 +4,54 @@
+
+ import os
+ import time
+ import uuid
++from collections.abc import Mapping
+ from datetime import UTC, datetime, timedelta
+ from pathlib import Path
++from typing import TYPE_CHECKING, Any, cast
+ from cryptography.fernet import Fernet, InvalidToken
+-from sqlalchemy import JSON, Boolean, Column, Float, Index, Integer, String, Text, UniqueConstraint, and_, create_engine, inspect, or_, select, text, update
++from sqlalchemy import JSON, Boolean, Connection, CursorResult, Float, Index, Integer, String, Table, Text, UniqueConstraint, and_, create_engine, inspect, or_, select, text, update
+ from sqlalchemy.exc import IntegrityError
+-from sqlalchemy.orm import DeclarativeBase, Session
++from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+ from .accounting_state import CONTRACT, MISSING, STALE, AccountingUnavailable, checked_snapshot, restored_tokens, zero_snapshot
++if TYPE_CHECKING:
++    from .models import StrictModel, Workflow
++    from .registry import LLMConfig
+ 
+ class Base(DeclarativeBase):
+     pass
+ 
+ class WorkflowRecord(Base):
+     __tablename__ = 'workflows'
+-    id = Column(String(64), primary_key=True)
+-    tenant_id = Column(String(64), nullable=False, default='local', index=True)
+-    document = Column(JSON, nullable=False)
+-    updated_at = Column(String(64), nullable=False)
++    id = mapped_column(String(64), primary_key=True)
++    tenant_id = mapped_column(String(64), nullable=False, default='local', index=True)
++    document = mapped_column(JSON, nullable=False)
++    updated_at = mapped_column(String(64), nullable=False)
+ 
+ class RunRecord(Base):
+     __tablename__ = 'runs'
+     __table_args__ = (Index('ix_runs_tenant_created_id', 'tenant_id', 'created_at', 'id'),)
+-    id = Column(String(64), primary_key=True)
+-    tenant_id = Column(String(64), nullable=False, default='local', index=True)
+-    data = Column(JSON, nullable=False)
+-    created_at = Column(String(64), nullable=False, default=lambda: now(), index=True)
+-    status = Column(String(24), nullable=False, default='queued', index=True)
+-    name = Column(String(240), nullable=False, default='')
+-    citation_counter = Column(Integer, nullable=False, default=0)
+-    duration_seconds = Column(Float, nullable=True)
+-    grounded = Column(Boolean, nullable=False, default=False)
+-    abstained = Column(Boolean, nullable=False, default=False)
+-    truncated = Column(Boolean, nullable=False, default=False)
+-    truncation_source = Column(String(40), nullable=False, default='', server_default='')
+-    accounting = Column(JSON, nullable=True)
++    id = mapped_column(String(64), primary_key=True)
++    tenant_id = mapped_column(String(64), nullable=False, default='local', index=True)
++    data = mapped_column(JSON, nullable=False)
++    created_at = mapped_column(String(64), nullable=False, default=lambda: now(), index=True)
++    status = mapped_column(String(24), nullable=False, default='queued', index=True)
++    name = mapped_column(String(240), nullable=False, default='')
++    citation_counter = mapped_column(Integer, nullable=False, default=0)
++    duration_seconds = mapped_column(Float, nullable=True)
++    grounded = mapped_column(Boolean, nullable=False, default=False)
++    abstained = mapped_column(Boolean, nullable=False, default=False)
++    truncated = mapped_column(Boolean, nullable=False, default=False)
++    truncation_source = mapped_column(String(40), nullable=False, default='', server_default='')
++    accounting = mapped_column(JSON, nullable=True)
+ 
+ class RunEventRecord(Base):
+     __tablename__ = 'run_events'
+-    run_id = Column(String(64), primary_key=True)
+-    seq = Column(Integer, primary_key=True)
+-    tenant_id = Column(String(64), nullable=False, index=True)
+-    timestamp = Column(String(64), nullable=False)
+-    type = Column(String(64), nullable=False)
+-    payload = Column(JSON, nullable=False)
++    run_id = mapped_column(String(64), primary_key=True)
++    seq = mapped_column(Integer, primary_key=True)
++    tenant_id = mapped_column(String(64), nullable=False, index=True)
++    timestamp = mapped_column(String(64), nullable=False)
++    type = mapped_column(String(64), nullable=False)
++    payload = mapped_column(JSON, nullable=False)
+ 
+ class RunLoopItemRecord(Base):
+     """One loop item's durable result, keyed by position.
+@@ -58,32 +63,32 @@
+
+     document; readers merge both, and a row takes precedence for the same index.
+     """
+     __tablename__ = 'run_loop_items'
+-    run_id = Column(String(64), primary_key=True)
+-    node_id = Column(String(64), primary_key=True)
+-    item_index = Column(Integer, primary_key=True)
+-    entry = Column(JSON, nullable=False)
++    run_id = mapped_column(String(64), primary_key=True)
++    node_id = mapped_column(String(64), primary_key=True)
++    item_index = mapped_column(Integer, primary_key=True)
++    entry = mapped_column(JSON, nullable=False)
+ 
+ class SchemaMigrationRecord(Base):
+     __tablename__ = 'schema_migrations'
+-    version = Column(String(80), primary_key=True)
++    version = mapped_column(String(80), primary_key=True)
+ 
+ class CredentialRecord(Base):
+     __tablename__ = 'credentials'
+-    id = Column(String(64), primary_key=True)
+-    tenant_id = Column(String(64), nullable=False, default='local', index=True)
+-    name = Column(String(120), nullable=False)
+-    provider = Column(String(24), nullable=False, default='openai')
+-    encrypted = Column(Text, nullable=False)
++    id = mapped_column(String(64), primary_key=True)
++    tenant_id = mapped_column(String(64), nullable=False, default='local', index=True)
++    name = mapped_column(String(120), nullable=False)
++    provider = mapped_column(String(24), nullable=False, default='openai')
++    encrypted = mapped_column(Text, nullable=False)
+ 
+ class ModelRecord(Base):
+     __tablename__ = 'allowed_models'
+     __table_args__ = (UniqueConstraint('tenant_id', 'provider', 'model', 'credential_id', name='uq_workspace_model_credential'),)
+-    id = Column(String(64), primary_key=True)
+-    tenant_id = Column(String(64), nullable=False, default='local', index=True)
+-    provider = Column(String(24), nullable=False)
+-    model = Column(String(100), nullable=False)
+-    credential_id = Column(String(128), nullable=False, default='')
+-    enabled = Column(Boolean, nullable=False, default=True)
++    id = mapped_column(String(64), primary_key=True)
++    tenant_id = mapped_column(String(64), nullable=False, default='local', index=True)
++    provider = mapped_column(String(24), nullable=False)
++    model = mapped_column(String(100), nullable=False)
++    credential_id = mapped_column(String(128), nullable=False, default='')
++    enabled = mapped_column(Boolean, nullable=False, default=True)
+ 
+ class LeaseLost(RuntimeError):
+     """This worker no longer owns the run. Nothing may be spent or sent on its behalf.
+@@ -100,20 +105,20 @@
+
+     call already happened, and the write is sent twice.
+     """
+     __tablename__ = 'run_action_results'
+-    run_id = Column(String(64), primary_key=True)
+-    invocation = Column(String(300), primary_key=True)
+-    result = Column(Text, nullable=False)
+-    created_at = Column(String(64), nullable=False)
+-    payload_sha256 = Column(String(64), nullable=True)
++    run_id = mapped_column(String(64), primary_key=True)
++    invocation = mapped_column(String(300), primary_key=True)
++    result = mapped_column(Text, nullable=False)
++    created_at = mapped_column(String(64), nullable=False)
++    payload_sha256 = mapped_column(String(64), nullable=True)
+ 
+ class JobRecord(Base):
+     __tablename__ = 'execution_jobs'
+-    run_id = Column(String(64), primary_key=True)
+-    status = Column(String(24), nullable=False, default='queued', index=True)
+-    owner = Column(String(64), nullable=False, default='')
+-    lease_until = Column(Float, nullable=False, default=0)
+-    cancel_requested = Column(Boolean, nullable=False, default=False)
+-    created = Column(Float, nullable=False, default=time.time)
++    run_id = mapped_column(String(64), primary_key=True)
++    status = mapped_column(String(24), nullable=False, default='queued', index=True)
++    owner = mapped_column(String(64), nullable=False, default='')
++    lease_until = mapped_column(Float, nullable=False, default=0)
++    cancel_requested = mapped_column(Boolean, nullable=False, default=False)
++    created = mapped_column(Float, nullable=False, default=time.time)
+ 
+ def now():
+     return datetime.now(UTC).isoformat()
+@@ -352,9 +357,9 @@
+
+                 if existing and dict(existing) != values:
+                     raise ValueError('Run event migration conflicts with existing event ' + row['id'])
+                 if not existing:
+-                    conn.execute(RunEventRecord.__table__.insert().values(**values))
++                    conn.execute(cast(Table, RunEventRecord.__table__).insert().values(**values))
+             conn.execute(update(RunRecord).where(RunRecord.id == row['id']).values(data=data, created_at=created, status=data.get('status', 'queued'), name=data.get('workflow', {}).get('name', ''), citation_counter=citation_counter))
+-        conn.execute(SchemaMigrationRecord.__table__.insert().values(version=version))
++        conn.execute(cast(Table, SchemaMigrationRecord.__table__).insert().values(version=version))
+ 
+     def worker_seen(self, identifier):
+         from .readiness import worker_seen
+@@ -369,7 +374,7 @@
+
+                         stamp = (datetime.fromisoformat(expected_updated_at) + timedelta(microseconds=1)).isoformat()
+                     except (ValueError, OverflowError):
+                         pass
+-                result = s.execute(update(WorkflowRecord).where(WorkflowRecord.id == id, WorkflowRecord.tenant_id == tenant_id, WorkflowRecord.updated_at == expected_updated_at).values(document=document, updated_at=stamp))
++                result = cast(CursorResult[Any], s.execute(update(WorkflowRecord).where(WorkflowRecord.id == id, WorkflowRecord.tenant_id == tenant_id, WorkflowRecord.updated_at == expected_updated_at).values(document=document, updated_at=stamp)))
+                 if result.rowcount != 1:
+                     s.rollback()
+                     current = self.workflow(id, tenant_id)
+@@ -468,7 +473,8 @@
+
+                 continue
+             try:
+                 from .registry import REGISTRY
+-                config = REGISTRY[node.type].config_model.model_validate(node.config)
++                config_model = REGISTRY[node.type].config_model
++                config = cast('LLMConfig', config_model.model_validate(node.config))
+             except ValueError:
+                 continue
+             try:
+@@ -481,7 +487,9 @@
+
+         with Session(self.engine) as s:
+             if not self._fence(s, id, owner):
+                 raise ValueError('Execution lease is no longer owned by this worker.')
+-            return s.get(RunRecord, id).tenant_id
++            row = s.get(RunRecord, id)
++            assert row is not None
++            return row.tenant_id
+ 
+     def authorize_run_model(self, id, owner, config):
+         self.authorize_model(config, self.run_tenant(id, owner))
+@@ -547,7 +555,8 @@
+
+             return self._events(s, id, tenant_id, after, limit)
+ 
+     def runs(self, tenant_id='local'):
+-        return self.runs_page(tenant_id)['items']
++        items = self.runs_page(tenant_id)['items']
++        return items
+ 
+     def runs_page(self, tenant_id='local', cursor=None, limit=100):
+         if type(limit) is not int or not 1 <= limit <= 100:
+@@ -727,11 +736,13 @@
+
+             candidates = s.scalars(select(JobRecord.run_id).where(eligible).order_by(JobRecord.created).limit(20)).all()
+             for id in candidates:
+                 previous = s.get(JobRecord, id)
++                assert previous is not None
+                 expired = previous.status == 'running'
+-                changed = s.execute(update(JobRecord).where(JobRecord.run_id == id, eligible).values(status='running', owner=owner, lease_until=timestamp + lease_seconds))
++                changed = cast(CursorResult[Any], s.execute(update(JobRecord).where(JobRecord.run_id == id, eligible).values(status='running', owner=owner, lease_until=timestamp + lease_seconds)))
+                 if not changed.rowcount:
+                     continue
+                 row = s.get(RunRecord, id)
++                assert row is not None
+                 row.data = {**row.data, 'status': 'running'}
+                 row.status = 'running'
+                 self._event(s, row, {'kind': 'run', 'status': 'running', 'worker': owner})
+@@ -744,7 +755,7 @@
+
+         return None
+ 
+     def _fence(self, s, id, owner):
+-        result = s.execute(update(JobRecord).where(JobRecord.run_id == id, JobRecord.owner == owner, JobRecord.status == 'running', JobRecord.lease_until > time.time()).values(owner=owner))
++        result = cast(CursorResult[Any], s.execute(update(JobRecord).where(JobRecord.run_id == id, JobRecord.owner == owner, JobRecord.status == 'running', JobRecord.lease_until > time.time()).values(owner=owner)))
+         return bool(result.rowcount)
+ 
+     def heartbeat(self, id, owner, lease_seconds=30):
+@@ -752,6 +763,7 @@
+
+             if not self._fence(s, id, owner):
+                 return False
+             job = s.get(JobRecord, id)
++            assert job is not None
+             job.lease_until = time.time() + lease_seconds
+             s.commit()
+             return True
+@@ -772,6 +784,7 @@
+
+             if not self._fence(s, id, owner):
+                 return False
+             row = s.get(RunRecord, id)
++            assert row is not None
+             data = row.data
+             if accounting is not None:
+                 self._set_accounting(row, accounting)
+@@ -810,6 +823,7 @@
+
+             if not self._fence(s, id, owner):
+                 raise ValueError('Execution lease is no longer owned.')
+             row = s.get(RunRecord, id)
++            assert row is not None
+             dependencies = dict(row.data.get('vector_dependencies', {}))
+             merged = {source['id']: source for source in dependencies.get(node_id, [])}
+             merged.update({source['id']: source for source in sources})
+@@ -824,10 +838,12 @@
+
+             if not self._fence(s, id, owner):
+                 return False
+             job = s.get(JobRecord, id)
++            assert job is not None
+             if job.cancel_requested:
+                 status = 'cancelled'
+                 updates.pop('output', None)
+             row = s.get(RunRecord, id)
++            assert row is not None
+             row.data = {**row.data, **updates, 'status': status, 'finished_at': now()}
+             row.status = status
+             Store._settle_token_limit(row)
+@@ -846,6 +862,7 @@
+
+                 return
+             job = s.get(JobRecord, id)
+             row = s.get(RunRecord, id)
++            assert job is not None and row is not None
+             job.status = 'queued'
+             job.lease_until = 0
+             job.owner = ''
+@@ -861,11 +878,12 @@
+
+             if not row or row.tenant_id != tenant_id:
+                 raise KeyError(id)
+             if not job or job.status not in ('queued', 'running', 'awaiting_approval'):
+-                return row.data['status']
++                status = row.data['status']
++                return status
+             job.cancel_requested = True
+             if job.status in ('queued', 'awaiting_approval'):
+                 from .approvals import ApprovalRecord
+-                changed = s.execute(update(ApprovalRecord).where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(('pending', 'approved'))).values(status='cancelled'))
++                changed = cast(CursorResult[Any], s.execute(update(ApprovalRecord).where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(('pending', 'approved'))).values(status='cancelled')))
+                 if changed.rowcount:
+                     row.data = {**row.data, 'approval_terminal': True}
+                 job.status = 'cancelled'
+@@ -877,7 +895,8 @@
+
+                     setattr(row, key, value)
+                 self._event(s, row, {'kind': 'run', 'status': 'cancelled'})
+             s.commit()
+-            return row.data['status']
++            final = row.data['status']
++            return final
+ 
+     def reserve_accounting(self, id, owner, snapshot):
+         """Durably reserve spend before an external call. Raises if it cannot.
+@@ -888,7 +907,9 @@
+
+         with Session(self.engine) as s:
+             if not self._fence(s, id, owner):
+                 raise LeaseLost('Execution lease is no longer owned; the action was not started.')
+-            self._set_accounting(s.get(RunRecord, id), snapshot)
++            row = s.get(RunRecord, id)
++            assert row is not None
++            self._set_accounting(row, snapshot)
+             s.commit()
+             return True
+ 
+@@ -903,7 +924,9 @@
+
+         with Session(self.engine) as s:
+             if not self._fence(s, id, owner):
+                 return False
+-            self._set_accounting(s.get(RunRecord, id), snapshot)
++            row = s.get(RunRecord, id)
++            assert row is not None
++            self._set_accounting(row, snapshot)
+             s.commit()
+             return True
+ 
+@@ -912,6 +935,7 @@
+
+             if not self._fence(s, id, owner):
+                 raise ValueError('Execution lease is no longer owned.')
+             row = s.get(RunRecord, id)
++            assert row is not None
+             row.data = {**row.data, 'write_nodes': list(set(row.data.get('write_nodes', [])) | {node_id})}
+             s.commit()
+ 
+@@ -941,6 +965,7 @@
+
+             if not self._fence(s, id, owner):
+                 raise ValueError('Execution lease is no longer owned.')
+             row = s.get(RunRecord, id)
++            assert row is not None
+             if s.get(ActionResultRecord, (id, identifier)) is None:
+                 s.add(ActionResultRecord(run_id=id, invocation=identifier, result=result, created_at=now(), payload_sha256=payload_sha256))
+             remaining = [n for n in row.data.get('write_nodes', []) if n != identifier]
+--- backend/app/worker.py before
+
++++ backend/app/worker.py after
+
+@@ -4,14 +4,16 @@
+
+ import logging
+ import os
+ import time
++from collections.abc import Callable
+ from pathlib import Path
++from typing import Any, cast
+ from . import approvals
+ from .accounting_state import LEGACY_APPROVED_WRITE, AccountingDurability, AccountingPublications, AccountingUnavailable, accounting_trusted
+ from .agent_memory import MemoryService
+-from .compiler import PersistedNodeCancellation, compile_workflow
+-from .execution_policy import ExecutionIdentity
++from .compiler import compile_workflow
++from .execution_policy import ExecutionIdentity, PersistedNodeCancellation
+ from .kb_gateway import KnowledgeServices
+-from .models import Workflow
++from .models import Node, Workflow
+ from .platform_validation import kb_errors, platform_errors
+ from .storage import Store, local_key, new_id
+ from .tool_service import CONFIGS, ToolService, UncertainWriteError, WriteNotSent, WriteReplayMismatch, is_write
+@@ -166,13 +168,14 @@
+
+                         if not isinstance(identity, ExecutionIdentity):
+                             raise ValueError('Tool execution requires a typed execution identity.')
+                         checkpoint_owner = identity.checkpoint_owner
+-                        config = CONFIGS[node_type].model_validate(settings)
++                        config = cast(Any, CONFIGS[node_type]).model_validate(settings)
+                         self.tools.check(config, tenant)
+                         write = is_write(node_type, config)
+ 
+                         def prepare_write():
+                             try:
+-                                return self.tools.prepare(node_type, settings, input_text, tenant)
++                                prepared = self.tools.prepare(node_type, settings, input_text, tenant)
++                                return prepared
+                             except ValueError as exc:
+                                 raise WriteNotSent(str(exc)) from None
+                         if node_type == 'tool_jira' and (not write):
+@@ -234,7 +237,8 @@
+
+                                 raise UncertainWriteError('External write outcome is uncertain; reconciliation is required before trying again. Check the remote system.') from None
+                             raise
+                         if write:
+-                            self.store.settle_write(id, owner, marker, result, **{'frames': frames} if frames else {}, **{'payload_sha256': sent_digest} if sent_digest else {})
++                            optional = {**({'frames': frames} if frames else {}), **({'payload_sha256': sent_digest} if sent_digest else {})}
++                            self.store.settle_write(id, owner, marker, result, **optional)
+                         return result
+                     if action == 'kb_retrieve':
+                         did_work()
+@@ -288,6 +292,7 @@
+
+                 async with accounting.lock:
+                     generation, frozen = accounting.newest()
+                     approvals.pause(self.store, id, owner, exc, accounting=frozen)
++                assert generation is not None
+                 durability.acknowledge(generation)
+                 journal(event='run.awaiting_approval', run_id=id)
+             except Exception as pause_error:

@@ -1,0 +1,37 @@
+{
+ "id": "M10",
+ "planned": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty reason]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[entry not an object]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[exceptions not a list]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[loose date format]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[missing field]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no expiry]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no policy]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not an object]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed after expiry]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown top-level key]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]",
+  "test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard package]"
+ ],
+ "killed": true,
+ "ran": 42
+}

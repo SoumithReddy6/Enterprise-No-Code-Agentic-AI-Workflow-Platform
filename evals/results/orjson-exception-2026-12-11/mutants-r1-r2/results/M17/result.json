@@ -1,0 +1,18 @@
+{
+ "id": "M17",
+ "planned": [
+  "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed",
+  "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed",
+  "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed",
+  "test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed"
+ ],
+ "killed": true,
+ "ran": 52
+}

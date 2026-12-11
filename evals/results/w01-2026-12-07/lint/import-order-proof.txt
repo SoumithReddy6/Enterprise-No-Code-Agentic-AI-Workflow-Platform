@@ -1,0 +1,17 @@
+# import_only_check.py 2916fdb 4e762f0 (commit 4, I001): only import order changed
+files: 47  differences: 0
+exit=0
+
+# control: commit 3 (93ea379..2916fdb) removed imports, so the check must report differences
+IMPORTED NAMES DIFFER backend/app/agent_memory.py Counter({('Module', '', 'sqlalchemy', 0, 'select', None): 1}) Counter()
+IMPORTED NAMES DIFFER backend/app/agent_runtime.py Counter({('For', '', 'storage', 1, 'LeaseLost', None): 1}) Counter()
+CODE DIFFERS backend/app/calculate.py
+CODE DIFFERS backend/app/compiler.py
+IMPORTED NAMES DIFFER backend/app/compiler.py Counter({('ExceptHandler', 'exc', 'execution_policy', 1, 'usage_for', None): 1}) Counter({('ExceptHandler', None, 'execution_policy', 1, 'usage_for', None): 1})
+IMPORTED NAMES DIFFER backend/app/kb/rpc.py Counter({('Module', '', None, 0, 'base64', None): 1}) Counter()
+IMPORTED NAMES DIFFER backend/app/kb_gateway.py Counter({('Module', '', None, 0, 'json', None): 1}) Counter()
+IMPORTED NAMES DIFFER backend/app/platform_graph.py Counter({('Module', '', 'models', 1, 'Workflow', None): 1}) Counter()
+IMPORTED NAMES DIFFER backend/app/storage.py Counter({('FunctionDef', 'model_errors', 'registry', 1, 'LLMConfig', None): 1}) Counter()
+IMPORTED NAMES DIFFER backend/app/vector_extract.py Counter({('Module', '', None, 0, 'io', None): 1}) Counter()
+files: 9  differences: 10
+exit=1

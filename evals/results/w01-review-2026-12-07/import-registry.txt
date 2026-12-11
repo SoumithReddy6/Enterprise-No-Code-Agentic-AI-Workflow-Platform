@@ -1,0 +1,3 @@
+['/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python', '-c', 'import backend.app.registry']
+
+EXIT: 0

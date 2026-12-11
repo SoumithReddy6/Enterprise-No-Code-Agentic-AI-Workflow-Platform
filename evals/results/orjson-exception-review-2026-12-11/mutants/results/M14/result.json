@@ -1,0 +1,15 @@
+{
+ "id": "M14",
+ "planned": [
+  "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+ ],
+ "planned_hit": [
+  "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+ ],
+ "every_planned_killed": true,
+ "failed": [
+  "test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden"
+ ],
+ "killed": true,
+ "ran": 42
+}
