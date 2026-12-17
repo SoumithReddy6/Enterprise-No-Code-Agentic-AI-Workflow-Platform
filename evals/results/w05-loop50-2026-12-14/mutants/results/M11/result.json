@@ -1,0 +1,15 @@
+{
+ "id": "M11",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs"
+ ],
+ "killed": true,
+ "ran": 26
+}

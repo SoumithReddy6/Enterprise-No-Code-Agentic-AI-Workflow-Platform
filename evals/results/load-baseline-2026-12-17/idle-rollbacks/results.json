@@ -1,0 +1,77 @@
+{
+  "commit": "ddd6f59ace9f3e1e711918452503a2e05d8f8fd3",
+  "source_commit": "f5b243c21282e94c041b1383173a3827f0cc806e",
+  "dirty": false,
+  "started_at": "2026-12-17T20:01:33.661837+00:00",
+  "command": ".venv/bin/python -m scripts.load.run --db postgres --workers 1,4,16,32 --idle-only --out evals/results/load-baseline-2026-12-17/idle-rollbacks",
+  "machine": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "cpu_count": 10,
+    "memory_gb": 16,
+    "python": "3.14.6"
+  },
+  "database": {
+    "sqlite": "3.53.3",
+    "postgres": "17.11",
+    "postgres_settings": {
+      "container": "postgres:17-alpine in Docker on this machine; image defaults except",
+      "args": [
+        "-c",
+        "max_connections=500",
+        "-c",
+        "shared_preload_libraries=pg_stat_statements"
+      ]
+    }
+  },
+  "relay_settings": {
+    "slots_per_worker": 4,
+    "lease_seconds": 30,
+    "heartbeat_seconds": 0.2,
+    "idle_poll_seconds": 0.1,
+    "run_timeout_seconds": 120,
+    "AGENT_RUN_BUDGET": 200
+  },
+  "mode": "closed-queue drain: all runs are queued before the workers start",
+  "cells": [],
+  "idle": [
+    {
+      "database": "postgres",
+      "workers": 1,
+      "seconds": 30,
+      "commits_per_second_per_worker": 0.7,
+      "rollbacks_per_second_per_worker": 9.8,
+      "harness_queries": 2
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "seconds": 30,
+      "commits_per_second_per_worker": 0.3,
+      "rollbacks_per_second_per_worker": 9.7,
+      "harness_queries": 2
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "seconds": 30,
+      "commits_per_second_per_worker": 0.2,
+      "rollbacks_per_second_per_worker": 9.4,
+      "harness_queries": 2
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "seconds": 30,
+      "commits_per_second_per_worker": 0.2,
+      "rollbacks_per_second_per_worker": 9.2,
+      "harness_queries": 2
+    }
+  ],
+  "stub_self_test": {
+    "calls": 1000,
+    "seconds": 0.247,
+    "calls_per_second": 4050.4
+  },
+  "completed_at": "2026-12-17T20:04:01.180022+00:00"
+}

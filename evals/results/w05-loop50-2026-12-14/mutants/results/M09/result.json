@@ -1,0 +1,15 @@
+{
+ "id": "M09",
+ "file": "scripts/load/run.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres"
+ ],
+ "killed": true,
+ "ran": 26
+}

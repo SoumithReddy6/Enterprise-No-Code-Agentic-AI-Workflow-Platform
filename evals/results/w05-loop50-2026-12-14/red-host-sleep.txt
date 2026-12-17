@@ -1,0 +1,13 @@
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   TypeError: cell_flags() got an unexpected keyword argument 'clock_gap_seconds'
+E   KeyError: 'clock_gap_seconds'
+FAILED backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded
+11 failed, 12 passed in 6.54s

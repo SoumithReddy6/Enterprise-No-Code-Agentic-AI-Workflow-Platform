@@ -1,0 +1,4 @@
+E   AssertionError: | sqlite | 200 | 1 × 4 | 40 | 20.0 (3.3–20.5) | 120.00 | 12.000 / 12.500 | unmeasured | unmeasured | 4 | host_sleep, noisy |
+E   AttributeError: module 'scripts.load.measure' has no attribute 'idle_rates'
+E   AttributeError: module 'scripts.load.run' has no attribute 'command_line'
+3 failed, 23 passed in 6.14s

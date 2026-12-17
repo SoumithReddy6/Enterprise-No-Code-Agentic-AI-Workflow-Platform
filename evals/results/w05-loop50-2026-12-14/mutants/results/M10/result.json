@@ -1,0 +1,15 @@
+{
+ "id": "M10",
+ "file": "scripts/load/stack.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget"
+ ],
+ "killed": true,
+ "ran": 26
+}

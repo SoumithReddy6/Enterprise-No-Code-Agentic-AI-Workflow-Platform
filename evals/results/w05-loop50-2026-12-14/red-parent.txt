@@ -1,0 +1,61 @@
+ddd6f59ace9f3e1e711918452503a2e05d8f8fd3
+FFFF....FFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ['w20', 'w3'] == ['loop50', 'w20', 'w3']
+      
+      At index 0 diff: 'w20' != 'loop50'
+      Right contains one more item: 'w3'
+      Use -v to get more diff
+<repo>/backend/tests/test_load_harness.py:21: AssertionError: assert ['w20', 'w3'] == ['loop50', 'w20', 'w3']
+E   TypeError: w20() takes 0 positional arguments but 1 was given
+<repo>/backend/tests/test_load_harness.py:27: TypeError: w20() takes 0 positional arguments but 1 was given
+E   AttributeError: module 'scripts.load.workflows' has no attribute 'loop50'
+<repo>/backend/tests/test_load_harness.py:34: AttributeError: module 'scripts.load.workflows' has no attribute 'loop50'
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+E   KeyError: 'double_successes'
+<repo>/backend/tests/test_load_harness.py:106: KeyError: 'double_successes'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:119: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:132: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:132: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:132: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:132: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:132: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:132: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+<repo>/backend/tests/test_load_harness.py:137: AttributeError: module 'scripts.load.measure' has no attribute 'cell_flags'
+E   AttributeError: module 'scripts.load.measure' has no attribute 'per_run'
+<repo>/backend/tests/test_load_harness.py:141: AttributeError: module 'scripts.load.measure' has no attribute 'per_run'
+E   AttributeError: module 'scripts.load.run' has no attribute 'matrix'
+<repo>/backend/tests/test_load_harness.py:163: AttributeError: module 'scripts.load.run' has no attribute 'matrix'
+E   KeyError: 'double_successes'
+----------------------------- Captured stdout call -----------------------------
+<repo>/backend/tests/test_load_harness.py:172: KeyError: 'double_successes'
+=========================== short test summary info ============================
+FAILED backend/tests/test_load_harness.py::test_the_three_workflows_are_valid
+FAILED backend/tests/test_load_harness.py::test_w20_has_twenty_nodes_and_one_model_call
+FAILED backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each
+FAILED backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls
+FAILED backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes
+FAILED backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded
+FAILED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes0-timeout]
+FAILED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes1-model_call_mismatch]
+FAILED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]
+FAILED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes3-double_success]
+FAILED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes4-degraded]
+FAILED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes5-degraded]
+FAILED backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed
+FAILED backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero
+FAILED backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres
+FAILED backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs - ...
+16 failed, 4 passed in 5.06s
+E   TypeError: Stack.__init__() takes 5 positional arguments but 6 were given
+E   KeyError: 'double_successes'
+2 failed, 19 deselected in 4.65s

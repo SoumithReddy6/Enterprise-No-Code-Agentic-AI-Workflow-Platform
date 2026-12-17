@@ -38,13 +38,15 @@ No file under `backend/app` changes in phase A. The processes are started throug
 |---|---|---|---|
 | `w3` | Input → Agent (stub model, no tools) → Response | 1 | 3 nodes, 3 checkpoints |
 | `w20` | Input → Agent → 17 Prompt nodes in a chain → Response | 1 | 20 nodes, 20 checkpoints, each rewriting the run document (`storage.py:736-737`) |
-| `loop50` | Input → HTTP GET that returns a 50-item JSON list → For each (body: HTTP GET to the receiver) → Response | 0 | 50 item rows, 50 item commits, 51 reads |
+| `loop50` | Input → Jira search that returns 50 issues from the receiver → For each (body: HTTP GET to the receiver) → Response (see the note of 2026-12-14) | 0 | 50 item rows, 50 item commits, 51 reads |
 
 The Agent uses provider `ollama`, model `load-stub`, `max_steps` 1, and the stub answers a final
 text of 200 characters with a reported usage of 100 prompt and 50 completion tokens. `loop50` is
 used in place of a 100-item loop because the default action budget is 40 and its maximum is 200
 (`backend/app/agent_runtime.py:217-226`): the harness sets `AGENT_RUN_BUDGET=200` for the workers
 and records it.
+
+Note of 2026-12-14 (W05, decided by the user). The first `loop50` shape, an HTTP GET whose list feeds For each, does not pass the validator on `ddd6f59`: the HTTP node has only a `text` (string) output, and For each needs its items from a list output (`backend/app/compiler.py`, the `for_each` branch of `validate_workflow`): `each: items must come from a list; fetch.text provides string.` The list now comes from a Jira search (`tool_jira`, output `items: array<object>`) on the same receiver, as in the gate's batch scenario (`scripts/check_production_scenarios.py`, `Lab.batch`). The Jira projection reads all 50 issues with no truncation. The Response reads `each.summary`. The loop body, the item count and the 0 model calls do not change.
 
 ### 2.3 Stub behavior
 
@@ -87,8 +89,9 @@ queue. An open-loop arrival test is phase B.
 | Commits for each run (PostgreSQL) | Δ `xact_commit` of `pg_stat_database` for the cell's database ÷ completed runs | Includes heartbeat, polling and the harness's own status polls; the harness polls at most once a second with one query and reports its own count |
 | Rows written for each run (PostgreSQL) | Δ `tup_inserted`, Δ `tup_updated` ÷ completed runs | |
 | Statement mix (PostgreSQL, optional) | `pg_stat_statements` top 15 by calls, when the extension is loaded | The throwaway container is started with `-c shared_preload_libraries=pg_stat_statements` |
-| Idle load | A second short cell: W workers, empty queue, 30 s: Δ `xact_commit` ÷ 30 ÷ W | Polling and worker heartbeat only |
+| Idle load | A second short cell: W workers, empty queue, 30 s: Δ `xact_commit` ÷ 30 ÷ W, and Δ `xact_rollback` ÷ 30 ÷ W (added 2026-12-17) | An empty claim poll ends without a commit and counts as a rollback; commits alone miss the polls |
 | Database size (SQLite) | File size of the database and its journal, before and after | No statement counters on SQLite |
+| Host sleep (added 2026-12-17) | Wall time minus monotonic time over the cell; above 5 s the cell is flagged `host_sleep` and left out of the median | macOS does not count sleep in the monotonic clock; a lease expires during a sleep |
 | Failures | Counts by run status and by error text; worker log lines that contain `database is locked` or `poll_failure` | A cell with failures is reported with its numbers and marked `degraded` |
 
 Percentiles: nearest-rank on the sorted values. With N = 200, p99 is the 198th value; say so.

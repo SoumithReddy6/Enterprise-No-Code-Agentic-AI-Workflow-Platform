@@ -1,0 +1,95 @@
+{
+  "commit": "ddd6f59ace9f3e1e711918452503a2e05d8f8fd3",
+  "source_commit": "f5b243c21282e94c041b1383173a3827f0cc806e",
+  "dirty": false,
+  "started_at": "2026-12-17T19:58:10.578519+00:00",
+  "command": ".venv/bin/python -m scripts.load.run --db sqlite --workers 1 --workflow loop50 --latency-ms 200 --repeats 1 --idle-seconds 0 --out evals/results/load-baseline-2026-12-17/rerun-host-sleep",
+  "machine": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "cpu_count": 10,
+    "memory_gb": 16,
+    "python": "3.14.6"
+  },
+  "database": {
+    "sqlite": "3.53.3",
+    "postgres": null,
+    "postgres_settings": {
+      "container": "postgres:17-alpine in Docker on this machine; image defaults except",
+      "args": [
+        "-c",
+        "max_connections=500",
+        "-c",
+        "shared_preload_libraries=pg_stat_statements"
+      ]
+    }
+  },
+  "relay_settings": {
+    "slots_per_worker": 4,
+    "lease_seconds": 30,
+    "heartbeat_seconds": 0.2,
+    "idle_poll_seconds": 0.1,
+    "run_timeout_seconds": 120,
+    "AGENT_RUN_BUDGET": 200
+  },
+  "mode": "closed-queue drain: all runs are queued before the workers start",
+  "cells": [
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.07,
+      "worker_start_to_first_claim_seconds": 0.46,
+      "completed": 40,
+      "drain_seconds": 117.920065,
+      "runs_per_min": 20.4,
+      "queue_wait": {
+        "p50": 47.66857,
+        "p95": 106.544865,
+        "p99": 106.670709
+      },
+      "claim_to_finish": {
+        "p50": 11.708052,
+        "p95": 11.800523,
+        "p99": 11.829738
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5500928
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": 0.0,
+      "harness_queries": 121,
+      "flags": []
+    }
+  ],
+  "idle": [],
+  "stub_self_test": {
+    "calls": 1000,
+    "seconds": 0.245,
+    "calls_per_second": 4086.8
+  },
+  "completed_at": "2026-12-17T20:00:13.173062+00:00"
+}
