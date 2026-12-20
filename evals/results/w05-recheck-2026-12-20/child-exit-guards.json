@@ -1,0 +1,37 @@
+[
+  {
+    "case": "pass",
+    "refused": false,
+    "message": null
+  },
+  {
+    "case": "expected-kill",
+    "refused": false,
+    "message": null
+  },
+  {
+    "case": "failed-exit-zero",
+    "refused": true,
+    "message": "oracle-failed-exit-zero: pytest exit 0 does not match the results (failed=True)"
+  },
+  {
+    "case": "passed-exit-one",
+    "refused": true,
+    "message": "oracle-passed-exit-one: pytest exit 1 does not match the results (failed=False)"
+  },
+  {
+    "case": "collection-error",
+    "refused": true,
+    "message": "oracle-collection-error: pytest exit 2 does not match the results (failed=True)"
+  },
+  {
+    "case": "signal",
+    "refused": true,
+    "message": "oracle-signal: pytest exit -9 does not match the results (failed=False)"
+  },
+  {
+    "case": "no-tests",
+    "refused": true,
+    "message": "oracle-no-tests: the oracle selected no test"
+  }
+]

@@ -91,6 +91,32 @@ The mutant oracles ran from a throwaway repository: `git archive 4643da5` with t
 with `<repo>`, `<scratch>` and `<tmp>`; `/Users/someone` in `M20/oracle.txt` is the test's own fake
 path.
 
+## Re-check fix, 2026-12-20 (`recheck-fixes-2026-12-20/`)
+
+Codex re-checked `b0b5a55` (`docs/reviews/w05-recheck-2026-12-20.md`): R1–R3 resolved; one R4
+wording issue remained, reproduced by the coordinator. The report generator, spec §7 and the
+baseline README still called the matrix "a relative baseline for later changes", against
+decision A. One commit on top of `b0b5a55` fixes it.
+
+| Change | Detail |
+|---|---|
+| `scripts/load/report.py` | The first paragraph of `summary.md` now says: recorded first-matrix evidence on one laptop, not a control for a later change; compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20); not a capacity claim. |
+| Spec §7, baseline README line 8 | The same wording. |
+| Three summaries (main, `rerun-host-sleep/`, `idle-rollbacks/`) | Generated again with `python -m scripts.load.report <dir>`. Only line 3 (the first paragraph) changed in each; no number changed; no `results.json` changed (`summary-diff.txt`). No matrix run. |
+| `docs/gap-audit.md` W05 row | The stray ")" after `f5b243c` is removed. |
+
+| Step | Result | File |
+|---|---|---|
+| Red run: the extended first-paragraph test (`test_a_missing_counter_is_null_not_zero`) on the `b0b5a55` source | 1 failed: the first paragraph has no "not a control for a later change" | `red-b0b5a55.txt` |
+| Harness tests after the fix | 29 passed | `harness-tests.txt` |
+| Mutants, serial, fixed driver; new M23 restores the old wording in the generator | **23 of 23 mutants killed, M00 control passes**; M23 killed by its planned test; 29 tests in each oracle; exit 0; 3 min 23 s | `mutants/` |
+| README claims | match (2,284 backend tests) | `python -m scripts.check_readme_claims` |
+| Backend suite, deployed gate, PostgreSQL, frontend | not run: only the harness report, its test and docs changed | — |
+
+Caution, one rule broken: the harness test file (29 tests, 7 s, one real H08 cell) ran once while
+the mutant run was in progress. Every oracle failed only its planned tests and M00 passed, so the
+overlap caused no timing failure, but the two runs were not fully serial.
+
 ## The invalid first attempt (`invalid-run-host-sleep/`)
 
 The first matrix run (2026-12-14, 16:48 local) ran with the lid closed from 16:57, then through

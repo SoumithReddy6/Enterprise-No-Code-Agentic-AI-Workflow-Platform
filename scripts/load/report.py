@@ -24,8 +24,9 @@ def write_summary(out):
     machine = report['machine']
     lines = [
         '# Load baseline', '',
-        '**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** '
-        'One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.', '',
+        '**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change '
+        'only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). '
+        'It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.', '',
         f"- Commit: `{report['commit']}` (last change to `backend/app`: `{report['source_commit']}`); dirty: {report['dirty']}",
         f"- Machine: {machine['platform']}, {machine['cpu_count']} CPUs, {show(machine['memory_gb'])} GB; Python {machine['python']}",
         f"- SQLite {report['database']['sqlite']}; PostgreSQL {report['database']['postgres'] or 'not run'} "

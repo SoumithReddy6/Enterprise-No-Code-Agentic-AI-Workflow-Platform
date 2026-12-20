@@ -1,0 +1,8 @@
+{
+  "spec_decision_A": true,
+  "gap_status_not_fixed_baseline": true,
+  "resume_disallows_control": true,
+  "evidence_disallows_control": true,
+  "report_still_advertises_future_baseline": true,
+  "known_stray_parenthesis": true
+}

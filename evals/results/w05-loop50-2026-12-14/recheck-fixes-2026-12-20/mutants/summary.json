@@ -1,0 +1,312 @@
+{
+ "M00": {
+  "control_passes": true,
+  "planned": [],
+  "planned_hit": [],
+  "failed": [],
+  "ran": 29
+ },
+ "M01": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "ran": 29
+ },
+ "M02": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "ran": 29
+ },
+ "M03": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+  ],
+  "ran": 29
+ },
+ "M04": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls"
+  ],
+  "ran": 29
+ },
+ "M05": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded"
+  ],
+  "ran": 29
+ },
+ "M06": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed"
+  ],
+  "ran": 29
+ },
+ "M07": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes"
+  ],
+  "ran": 29
+ },
+ "M08": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "ran": 29
+ },
+ "M09": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres"
+  ],
+  "ran": 29
+ },
+ "M10": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget"
+  ],
+  "ran": 29
+ },
+ "M11": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs"
+  ],
+  "ran": 29
+ },
+ "M12": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]",
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "ran": 29
+ },
+ "M13": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed"
+  ],
+  "ran": 29
+ },
+ "M14": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero",
+   "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+  ],
+  "ran": 29
+ },
+ "M15": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker"
+  ],
+  "ran": 29
+ },
+ "M16": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep",
+   "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes6-host_sleep]",
+   "backend/tests/test_load_harness.py::test_the_cell_measures_the_clock_gap_and_flags_a_sleep"
+  ],
+  "ran": 29
+ },
+ "M17": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_the_cell_measures_the_clock_gap_and_flags_a_sleep"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_the_cell_measures_the_clock_gap_and_flags_a_sleep"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_the_cell_measures_the_clock_gap_and_flags_a_sleep"
+  ],
+  "ran": 29
+ },
+ "M18": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median"
+  ],
+  "ran": 29
+ },
+ "M19": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+  ],
+  "ran": 29
+ },
+ "M20": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path"
+  ],
+  "ran": 29
+ },
+ "M21": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "ran": 29
+ },
+ "M22": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+  ],
+  "ran": 29
+ },
+ "M23": {
+  "killed": true,
+  "planned": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "planned_hit": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "failed": [
+   "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+  ],
+  "ran": 29
+ }
+}

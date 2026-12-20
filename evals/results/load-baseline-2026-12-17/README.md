@@ -5,7 +5,9 @@ processes, and 32 on PostgreSQL; model and receiver latency 0 and 200 ms; 3 repe
 cell for each database and worker count. Harness: `scripts/load/`. Spec:
 `docs/specs/load-baseline-harness.md`. Harness change evidence: `evals/results/w05-loop50-2026-12-14/`.
 
-**This is a relative baseline for later changes on the same machine. It is not a capacity claim.**
+**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a
+change only with before and after measured on the same cells in the same session (user decision A,
+2026-12-20). It is not a capacity claim.**
 One laptop (Apple M5, 10 CPUs, 16 GB, macOS 26.3.1, Python 3.14.6) ran the API, every worker
 process, the model stub, the receiver and, for PostgreSQL, the database container
 (postgres:17-alpine 17.11 in Docker; image defaults except `max_connections=500` and

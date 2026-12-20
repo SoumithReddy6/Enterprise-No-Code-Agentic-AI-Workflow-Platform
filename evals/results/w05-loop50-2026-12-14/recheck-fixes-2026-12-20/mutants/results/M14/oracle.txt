@@ -1,0 +1,86 @@
+.......................F.F...                                            [100%]
+=================================== FAILURES ===================================
+___________________ test_a_missing_counter_is_null_not_zero ____________________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-329/test_a_missing_counter_is_null0')
+
+    def test_a_missing_counter_is_null_not_zero(tmp_path):
+        assert measure.per_run(None, None, 10, 'commits') is None
+        assert measure.per_run({'commits': 5}, {'commits': 105}, 0, 'commits') is None
+        assert measure.per_run({'commits': 5}, {'commits': 105}, 10, 'commits') == 10.0
+        cell = {'database': 'sqlite', 'workers': 1, 'workflow': 'w3', 'latency_ms': 0, 'runs': 10, 'repeat': 1,
+                'runs_per_min': 100.0, 'drain_seconds': 6.0, 'claim_to_finish': {'p50': 0.1, 'p95': 0.2, 'p99': 0.2},
+                'commits_per_run': None, 'rows_updated_per_run': None, 'reclaims': 0, 'flags': []}
+        (tmp_path / 'results.json').write_text(json.dumps({
+            'commit': 'c', 'source_commit': 's', 'dirty': False, 'command': 'x', 'mode': 'm', 'relay_settings': {},
+            'machine': {'platform': 'p', 'cpu_count': 1, 'memory_gb': None, 'python': '3'},
+            'database': {'sqlite': '3', 'postgres': None, 'postgres_settings': {'container': 'none'}},
+            'stub_self_test': None, 'idle': [{'database': 'sqlite', 'workers': 1, 'seconds': 30, 'commits_per_second_per_worker': None}],
+            'cells': [cell]}))
+        report.write_summary(tmp_path)
+        summary = (tmp_path / 'summary.md').read_text()
+        row = next(line for line in summary.splitlines() if line.startswith('| sqlite | 0 |'))
+        assert row.count('unmeasured') == 2 and ' 0.0 ' not in row
+>       idle = next(line for line in summary.splitlines() if line.startswith('| sqlite | 1 | 30'))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+backend/tests/test_load_harness.py:248: StopIteration
+__ test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters __
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-329/test_idle_rates_count_commits_0')
+
+    def test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters(tmp_path):
+        before, after = {'commits': 100, 'rollbacks': 1000}, {'commits': 130, 'rollbacks': 1600}
+        assert measure.idle_rates(before, after, 30, 2) == {'commits_per_second_per_worker': 0.5,
+                                                             'rollbacks_per_second_per_worker': 10.0}
+        assert measure.idle_rates(None, None, 30, 2) == {'commits_per_second_per_worker': None,
+                                                         'rollbacks_per_second_per_worker': None}
+        idle = [{'database': 'postgres', 'workers': 2, 'seconds': 30, 'commits_per_second_per_worker': 0.5,
+                 'rollbacks_per_second_per_worker': 10.0}]
+        summary = write_report(tmp_path, [], idle)
+>       assert '| postgres | 2 | 30 | 0.5 | 10.0 |' in summary
+E       AssertionError: assert '| postgres | 2 | 30 | 0.5 | 10.0 |' in '# Load baseline\n\n**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare ...ounts on SQLite: unmeasured.\n- Throughput with tuned PostgreSQL settings or a database on its own host: unmeasured.\n'
+
+backend/tests/test_load_harness.py:289: AssertionError
+==================================== PASSES ====================================
+____________ test_the_cell_reports_the_stub_call_count_it_observed _____________
+----------------------------- Captured stdout call -----------------------------
+sqlite-w01-w3-0ms-r1: 5.6 runs/min, drain 32.0 s, commits/run None, reclaims 0, flags []
+____________ test_the_cell_measures_the_clock_gap_and_flags_a_sleep ____________
+----------------------------- Captured stdout call -----------------------------
+sqlite-w01-w3-0ms-r1: 5.6 runs/min, drain 32.0 s, commits/run None, reclaims 0, flags ['host_sleep']
+_______________________ test_smoke_cell_drains_ten_runs ________________________
+----------------------------- Captured stdout call -----------------------------
+sqlite-w01-w3-0ms-r1: 1372.8 runs/min, drain 0.43707 s, commits/run None, reclaims 0, flags []
+=========================== short test summary info ============================
+PASSED backend/tests/test_load_harness.py::test_the_three_workflows_are_valid
+PASSED backend/tests/test_load_harness.py::test_w20_has_twenty_nodes_and_one_model_call
+PASSED backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each
+PASSED backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls
+PASSED backend/tests/test_load_harness.py::test_percentiles_use_nearest_rank
+PASSED backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker
+PASSED backend/tests/test_load_harness.py::test_stack_refuses_a_database_not_named_for_load
+PASSED backend/tests/test_load_harness.py::test_stack_refuses_a_sqlite_file_outside_the_isolated_directory
+PASSED backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget
+PASSED backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes
+PASSED backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes0-timeout]
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes1-model_call_mismatch]
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes3-double_success]
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes4-degraded]
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes5-degraded]
+PASSED backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes6-host_sleep]
+PASSED backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep
+PASSED backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed
+PASSED backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim
+PASSED backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed
+PASSED backend/tests/test_load_harness.py::test_the_cell_measures_the_clock_gap_and_flags_a_sleep
+PASSED backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median
+PASSED backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path
+PASSED backend/tests/test_load_harness.py::test_the_matrix_runs_32_workers_only_on_postgres
+PASSED backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs
+FAILED backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero
+FAILED backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters
+2 failed, 27 passed in 5.92s

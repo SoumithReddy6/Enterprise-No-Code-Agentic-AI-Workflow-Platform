@@ -1,0 +1,22 @@
+[
+  {
+    "seed": 0,
+    "saved_result": "2274 passed, 3 skipped, 7 xfailed, 4 warnings in 138.09s (0:02:18)"
+  },
+  {
+    "seed": 1,
+    "saved_result": "2274 passed, 3 skipped, 7 xfailed, 4 warnings in 136.02s (0:02:16)"
+  },
+  {
+    "seed": 2,
+    "saved_result": "2274 passed, 3 skipped, 7 xfailed, 4 warnings in 135.18s (0:02:15)"
+  },
+  {
+    "seed": 3,
+    "saved_result": "2274 passed, 3 skipped, 7 xfailed, 4 warnings in 134.41s (0:02:14)"
+  },
+  {
+    "seed": 4,
+    "saved_result": "2274 passed, 3 skipped, 7 xfailed, 4 warnings in 135.27s (0:02:15)"
+  }
+]

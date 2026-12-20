@@ -1,0 +1,14 @@
+[
+  {
+    "probe": "probe_flags.py",
+    "exit": 1
+  },
+  {
+    "probe": "probe_mutant_driver.py",
+    "exit": 1
+  },
+  {
+    "probe": "probe_survivors.py",
+    "exit": 0
+  }
+]

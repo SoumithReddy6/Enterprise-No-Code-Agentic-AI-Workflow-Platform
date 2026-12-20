@@ -67,6 +67,10 @@ MUTANTS = {
     'M22': (M, "if item_requests < expected_items or (reclaims == 0 and item_requests != expected_items):",
             "if item_requests != expected_items:",
             [T + 'test_missing_item_requests_are_flagged_even_after_a_reclaim']),
+    # Added on 2026-12-20 for the re-check R4: the first paragraph states decision A.
+    'M23': (P, "'**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change '",
+            "'**This is a relative baseline for later changes on the same machine. Compare a change '",
+            [T + 'test_a_missing_counter_is_null_not_zero']),
 }
 
 

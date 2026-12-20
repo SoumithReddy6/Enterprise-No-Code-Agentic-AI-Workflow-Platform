@@ -1,0 +1,15 @@
+{
+ "id": "M19",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+ ],
+ "killed": true,
+ "ran": 29
+}

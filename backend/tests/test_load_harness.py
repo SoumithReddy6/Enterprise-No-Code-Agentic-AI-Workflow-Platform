@@ -247,7 +247,12 @@ def test_a_missing_counter_is_null_not_zero(tmp_path):
     assert row.count('unmeasured') == 2 and ' 0.0 ' not in row
     idle = next(line for line in summary.splitlines() if line.startswith('| sqlite | 1 | 30'))
     assert 'unmeasured' in idle
-    assert 'not a capacity claim' in summary.split('\n\n')[1]
+    first = summary.split('\n\n')[1]
+    assert 'not a capacity claim' in first
+    # W05 re-check R4 (user decision A, 2026-12-20): recorded evidence, not a control for a later change.
+    assert 'not a control for a later change' in first
+    assert 'same cells in the same session' in first and 'decision A' in first
+    assert 'baseline for later changes' not in first
 
 
 def write_report(tmp_path, cells, idle=()):

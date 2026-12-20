@@ -1,0 +1,17 @@
+[
+  {
+    "file": "evals/results/load-baseline-2026-12-17/results.json",
+    "unchanged": true,
+    "sha256": "5f6aae0c90ec9b33dd669cbee3687b075ec9f210aac0910e4568372766efacd9"
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/rerun-host-sleep/results.json",
+    "unchanged": true,
+    "sha256": "6784e3a2f69600ed46c07c0abe26adf36a7f17318f213f33405f27e0c649376a"
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/idle-rollbacks/results.json",
+    "unchanged": true,
+    "sha256": "85f30b66dd92d2a970d0abfa65d63c99af421765b8246c69f1ab568344ad975e"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "entries_including_M00": 23,
+  "mutants_killed": 22,
+  "M00_passes": true,
+  "test_count_per_oracle": 29,
+  "every_planned_test_seen_failed_in_text": true
+}

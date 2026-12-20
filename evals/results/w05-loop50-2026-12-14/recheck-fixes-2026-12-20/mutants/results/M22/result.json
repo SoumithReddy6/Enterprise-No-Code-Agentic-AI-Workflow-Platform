@@ -1,0 +1,15 @@
+{
+ "id": "M22",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_missing_item_requests_are_flagged_even_after_a_reclaim"
+ ],
+ "killed": true,
+ "ran": 29
+}

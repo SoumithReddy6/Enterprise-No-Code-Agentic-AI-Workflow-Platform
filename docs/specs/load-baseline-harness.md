@@ -189,9 +189,11 @@ throughput medians within 15% of each other for every cell that is not `noisy`. 
 Commit hash; machine model, CPU count, memory; operating system; Python version; database kind
 and version; PostgreSQL settings that differ from the image defaults; whether the database is in a
 container; worker count and slots; `AGENT_RUN_BUDGET`, lease and timeout values; stub latency;
-runs for each cell; the date. Throughput on a laptop with the database in a container is a
-**relative** baseline for later changes on the same machine. It is not a capacity claim. The
-summary must say this in its first paragraph.
+runs for each cell; the date. Throughput on a laptop with the database in a container is
+recorded first-matrix evidence on one laptop, not a control for a later change: compare a change
+only with before and after measured on the same cells in the same session (user decision A,
+2026-12-20; see the §6 note). It is not a capacity claim. The summary must say this in its first
+paragraph.
 
 ## 8. Failure-mode analysis
 

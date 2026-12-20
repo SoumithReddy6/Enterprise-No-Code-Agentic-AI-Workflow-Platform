@@ -1,6 +1,6 @@
 # Load baseline
 
-**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
+**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
 
 - Commit: `ddd6f59ace9f3e1e711918452503a2e05d8f8fd3` (last change to `backend/app`: `f5b243c21282e94c041b1383173a3827f0cc806e`); dirty: False
 - Machine: macOS-26.3.1-arm64-arm-64bit-Mach-O, 10 CPUs, 16 GB; Python 3.14.6

@@ -1,0 +1,93 @@
+[
+  {
+    "reclaims": 0,
+    "items": 0,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 0,
+    "items": 1999,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 0,
+    "items": 2000,
+    "flags": []
+  },
+  {
+    "reclaims": 0,
+    "items": 2001,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 0,
+    "items": 4000,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 1,
+    "items": 0,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 1,
+    "items": 1999,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 1,
+    "items": 2000,
+    "flags": []
+  },
+  {
+    "reclaims": 1,
+    "items": 2001,
+    "flags": []
+  },
+  {
+    "reclaims": 1,
+    "items": 4000,
+    "flags": []
+  },
+  {
+    "reclaims": 7,
+    "items": 0,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 7,
+    "items": 1999,
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "reclaims": 7,
+    "items": 2000,
+    "flags": []
+  },
+  {
+    "reclaims": 7,
+    "items": 2001,
+    "flags": []
+  },
+  {
+    "reclaims": 7,
+    "items": 4000,
+    "flags": []
+  }
+]

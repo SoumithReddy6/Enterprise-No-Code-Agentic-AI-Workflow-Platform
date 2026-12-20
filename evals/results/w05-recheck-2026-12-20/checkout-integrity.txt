@@ -1,0 +1,5 @@
+HEAD unchanged at b0b5a559b3b92a27f6abf7e28108255972e59748.
+Tracked working tree and index unchanged.
+Unrelated status entries match the initial snapshot.
+Prior probe files and their copied replay versions retain their original hashes.
+Only new status entries: requested re-check and its evidence folder.
