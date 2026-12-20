@@ -1,0 +1,58 @@
+[
+  {
+    "location": "W05 design",
+    "file": "docs/gap-audit.md",
+    "line": 330,
+    "decision_A": true,
+    "original_text_preserved": true,
+    "parent": "  plus one chart. **Run it first on the unchanged code** so that every later item has a\n  before-number.",
+    "head": "  plus one chart. **Run it first on the unchanged code** so that every later item has a\n  before-number. *Note, 2026-12-20: superseded by decision A (spec \u00a76 note): no fixed baseline; before and after are measured with the harness in the same session.*"
+  },
+  {
+    "location": "W05 acceptance",
+    "file": "docs/gap-audit.md",
+    "line": 337,
+    "decision_A": true,
+    "original_text_preserved": true,
+    "parent": "  and no fenced write from a lost lease is accepted. Two runs on the same machine differ by less\n  than a stated tolerance, which the report records.",
+    "head": "  and no fenced write from a lost lease is accepted. Two runs on the same machine differ by less\n  than a stated tolerance, which the report records. *Note, 2026-12-20: superseded by decision A (spec \u00a76 note): no fixed baseline; before and after are measured with the harness in the same session.*"
+  },
+  {
+    "location": "W06 measurement",
+    "file": "docs/gap-audit.md",
+    "line": 369,
+    "decision_A": true,
+    "original_text_preserved": true,
+    "parent": "- **Measurement.** Heartbeat commits/s for each active run, before and after (from W05). Runs/min\n  at 16 and 32 workers, before and after. Cancel latency p95.",
+    "head": "- **Measurement.** Heartbeat commits/s for each active run, before and after (from W05). Runs/min\n  at 16 and 32 workers, before and after. Cancel latency p95. *Note, 2026-12-20: superseded by decision A (spec \u00a76 note): no fixed baseline; before and after are measured with the harness in the same session.*"
+  },
+  {
+    "location": "P1 traceability",
+    "file": "docs/gap-audit.md",
+    "line": 980,
+    "decision_A": true,
+    "original_text_preserved": true,
+    "parent": "| P1 | W05 | Correctness asserts under load; repeatability within stated tolerance | [measured value] runs/min at 32 workers; claim p95 [measured value] ms |",
+    "head": "| P1 | W05 | Correctness asserts under load; repeatability within stated tolerance (note, 2026-12-20: superseded by decision A, spec \u00a76 note: no fixed baseline; before and after are measured with the harness in the same session) | [measured value] runs/min at 32 workers; claim p95 [measured value] ms |"
+  },
+  {
+    "location": "November draft bullet",
+    "file": "docs/resume-evidence.md",
+    "line": 156,
+    "decision_A": true,
+    "original_text_preserved": true,
+    "parent": "Draft bullet (use only with the after-numbers of W06 and W07 beside it):",
+    "head": "Draft bullet (use only with the after-numbers of W06 and W07 beside it; note, 2026-12-20: superseded by\ndecision A, spec \u00a76 note: no fixed baseline, so the 2,455 below is not a \"before\"; use only a before-and-after\npair measured with the harness on the same cells in the same session):"
+  },
+  {
+    "location": "Handoff order rule",
+    "file": "docs/tasks/README.md",
+    "line": 14,
+    "decision_A": true,
+    "original_text_preserved": false,
+    "original_prerequisite_preserved": true,
+    "replacement": "obsolete causal clause replaced by paired-measurement rule",
+    "parent": "- The load baseline (W05) comes before every performance change, so that each one has a \"before\".",
+    "head": "- The load baseline (W05) comes before every performance change. Each change measures its own\n  before and after on the same cells in the same session with the W05 harness (user decision A,\n  2026-12-20)."
+  }
+]
