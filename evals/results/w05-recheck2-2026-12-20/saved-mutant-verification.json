@@ -1,0 +1,9 @@
+{
+  "entries": 24,
+  "actual_mutants_killed": 23,
+  "M00_passes": true,
+  "tests_per_oracle": 29,
+  "all_planned_failures_present": true,
+  "saved_driver_exit": 0,
+  "fresh_scope": "only new M23 planned test, not full serial oracle batch"
+}

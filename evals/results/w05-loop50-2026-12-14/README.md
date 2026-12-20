@@ -117,6 +117,8 @@ Caution, one rule broken: the harness test file (29 tests, 7 s, one real H08 cel
 the mutant run was in progress. Every oracle failed only its planned tests and M00 passed, so the
 overlap caused no timing failure, but the two runs were not fully serial.
 
+Second re-check (`docs/reviews/w05-recheck2-2026-12-20.md`, one P3 doc issue), doc-only commit on top of `4c08d92`: `docs/tasks/README.md` says each performance change measures its own before and after on the same cells in the same session with the W05 harness; dated decision A notes added (original text kept) in `docs/gap-audit.md` W05 design and acceptance, W06 measurement and the P1 row, and in `docs/resume-evidence.md` §7 draft bullet; `check_readme_claims` passes; a grep of `docs/` (without `docs/reviews/`) for "before-number", `has a "before"`, "after-numbers", "baseline for later" and "tolerance" finds only lines that carry the note, plus one unrelated hit (partial-failure tolerance in `docs/superpowers/specs/2026-10-24-parallel-branches-design.md`). No code, test or load run.
+
 ## The invalid first attempt (`invalid-run-host-sleep/`)
 
 The first matrix run (2026-12-14, 16:48 local) ran with the lid closed from 16:57, then through

@@ -1,0 +1,37 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_a_missing_counter_is_null_not_zero ____________________
+
+tmp_path = PosixPath('/private/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/pytest-of-soumith/pytest-342/test_a_missing_counter_is_null0')
+
+    def test_a_missing_counter_is_null_not_zero(tmp_path):
+        assert measure.per_run(None, None, 10, 'commits') is None
+        assert measure.per_run({'commits': 5}, {'commits': 105}, 0, 'commits') is None
+        assert measure.per_run({'commits': 5}, {'commits': 105}, 10, 'commits') == 10.0
+        cell = {'database': 'sqlite', 'workers': 1, 'workflow': 'w3', 'latency_ms': 0, 'runs': 10, 'repeat': 1,
+                'runs_per_min': 100.0, 'drain_seconds': 6.0, 'claim_to_finish': {'p50': 0.1, 'p95': 0.2, 'p99': 0.2},
+                'commits_per_run': None, 'rows_updated_per_run': None, 'reclaims': 0, 'flags': []}
+        (tmp_path / 'results.json').write_text(json.dumps({
+            'commit': 'c', 'source_commit': 's', 'dirty': False, 'command': 'x', 'mode': 'm', 'relay_settings': {},
+            'machine': {'platform': 'p', 'cpu_count': 1, 'memory_gb': None, 'python': '3'},
+            'database': {'sqlite': '3', 'postgres': None, 'postgres_settings': {'container': 'none'}},
+            'stub_self_test': None, 'idle': [{'database': 'sqlite', 'workers': 1, 'seconds': 30, 'commits_per_second_per_worker': None}],
+            'cells': [cell]}))
+        report.write_summary(tmp_path)
+        summary = (tmp_path / 'summary.md').read_text()
+        row = next(line for line in summary.splitlines() if line.startswith('| sqlite | 0 |'))
+        assert row.count('unmeasured') == 2 and ' 0.0 ' not in row
+        idle = next(line for line in summary.splitlines() if line.startswith('| sqlite | 1 | 30'))
+        assert 'unmeasured' in idle
+        first = summary.split('\n\n')[1]
+        assert 'not a capacity claim' in first
+        # W05 re-check R4 (user decision A, 2026-12-20): recorded evidence, not a control for a later change.
+>       assert 'not a control for a later change' in first
+E       AssertionError: assert 'not a control for a later change' in '**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.'
+
+backend/tests/test_load_harness.py:253: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero
+1 failed in 0.33s
+
+exit=1

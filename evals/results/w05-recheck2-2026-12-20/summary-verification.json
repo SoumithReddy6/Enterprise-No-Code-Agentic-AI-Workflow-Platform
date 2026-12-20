@@ -1,0 +1,44 @@
+[
+  {
+    "summary": "evals/results/load-baseline-2026-12-17/summary.md",
+    "byte_equal_to_committed_head": true,
+    "sha256_regenerated": "373089d458060d663cb5bab03b77ae0980f132b2c2d39173950090599f32f561",
+    "sha256_committed": "373089d458060d663cb5bab03b77ae0980f132b2c2d39173950090599f32f561",
+    "sha256_results_json": "5f6aae0c90ec9b33dd669cbee3687b075ec9f210aac0910e4568372766efacd9",
+    "results_json_unchanged": true,
+    "changed_lines_from_parent": [
+      3
+    ],
+    "body_after_first_paragraph_byte_equal": true,
+    "body_numeric_tokens_count": 591,
+    "all_measurements_unchanged": true
+  },
+  {
+    "summary": "evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md",
+    "byte_equal_to_committed_head": true,
+    "sha256_regenerated": "12b2c8ba9662a7312533b1e266ccab219ba7187aa22460c04f63e2223d0a6508",
+    "sha256_committed": "12b2c8ba9662a7312533b1e266ccab219ba7187aa22460c04f63e2223d0a6508",
+    "sha256_results_json": "6784e3a2f69600ed46c07c0abe26adf36a7f17318f213f33405f27e0c649376a",
+    "results_json_unchanged": true,
+    "changed_lines_from_parent": [
+      3
+    ],
+    "body_after_first_paragraph_byte_equal": true,
+    "body_numeric_tokens_count": 65,
+    "all_measurements_unchanged": true
+  },
+  {
+    "summary": "evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md",
+    "byte_equal_to_committed_head": true,
+    "sha256_regenerated": "f9b60488bbd413def734af3a3d99b77e68a71e090e22b9a0e629a24a6c6323a6",
+    "sha256_committed": "f9b60488bbd413def734af3a3d99b77e68a71e090e22b9a0e629a24a6c6323a6",
+    "sha256_results_json": "85f30b66dd92d2a970d0abfa65d63c99af421765b8246c69f1ab568344ad975e",
+    "results_json_unchanged": true,
+    "changed_lines_from_parent": [
+      3
+    ],
+    "body_after_first_paragraph_byte_equal": true,
+    "body_numeric_tokens_count": 64,
+    "all_measurements_unchanged": true
+  }
+]

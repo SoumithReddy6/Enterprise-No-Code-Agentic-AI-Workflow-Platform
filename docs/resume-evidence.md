@@ -153,7 +153,9 @@ without the conditions.
 | Scaling from 4 to 16 worker processes | no gain for the 3-node workflow (2,455 → 2,112 runs/min) | cause not determined; the machine had more processes than CPUs |
 | Correctness under this load | every run ended `success`; 0 re-claims; model calls equal to runs | all 48 cells |
 
-Draft bullet (use only with the after-numbers of W06 and W07 beside it):
+Draft bullet (use only with the after-numbers of W06 and W07 beside it; note, 2026-12-20: superseded by
+decision A, spec §6 note: no fixed baseline, so the 2,455 below is not a "before"; use only a before-and-after
+pair measured with the harness on the same cells in the same session):
 
 - **Load baseline:** Built a deployed-process load harness for a leased SQL job queue; measured 2,455 runs/min at 4 workers on PostgreSQL 17 and found no gain at 16 workers, then [measured value] after [change].
 

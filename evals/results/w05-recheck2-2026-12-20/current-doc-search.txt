@@ -1,0 +1,97 @@
+README.md:261:**Done so far.** Error policy and retries (A3), for-each loops (A4), typed conditions (A5.1), the [Switch](docs/multi-way-routing.md) (A5.2), token accounting TA01–TA08, [parallel branches](docs/operations.md#parallel-branches) with a Join (A5.3 Parts 1–3), the [Repeat](docs/operations.md#bounded-loops-repeat) node with its editor and deployed scenarios S25–S29 (A6.1 Parts 1–3), Alembic (B1), the load-baseline harness (W05, part), and the fixes of defects DEF-01, DEF-02 and DEF-03 ([`docs/defects.md`](docs/defects.md)).
+README.md:281:- Loopback-only deployment. There is no application image, and TLS, managed secrets and backups are not done (W22). The load baseline exists for one laptop only ([`docs/resume-evidence.md`](docs/resume-evidence.md) §7); it is not a capacity claim.
+evals/results/load-baseline-2026-12-17/summary.md:1:# Load baseline
+evals/results/load-baseline-2026-12-17/summary.md:3:**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
+evals/results/load-baseline-2026-12-17/summary.md:10:- Command: `.venv/bin/python -m scripts.load.run --db sqlite,postgres --workers 1,4,16,32 --workflow w3,w20,loop50 --latency-ms 0,200 --repeats 3 --out evals/results/load-baseline-2026-12-17`
+evals/results/load-baseline-2026-12-17/README.md:1:# Load baseline, 2026-12-17 (W05 phase A)
+evals/results/load-baseline-2026-12-17/README.md:6:`docs/specs/load-baseline-harness.md`. Harness change evidence: `evals/results/w05-loop50-2026-12-14/`.
+evals/results/load-baseline-2026-12-17/README.md:8:**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a
+evals/results/load-baseline-2026-12-17/README.md:9:change only with before and after measured on the same cells in the same session (user decision A,
+evals/results/load-baseline-2026-12-17/README.md:19:- Run: 2026-12-17 18:31–19:58 UTC, under `caffeinate -i`. 126 cells, 18,480 runs.
+evals/results/load-baseline-2026-12-17/README.md:87:Idle load on PostgreSQL (`idle-rollbacks/`, a second idle run on 2026-12-17 that also records
+evals/results/load-baseline-2026-12-17/README.md:122:  On 2026-12-20, after the W05 review (R4), the user decided that a fixed baseline is not
+evals/results/load-baseline-2026-12-17/README.md:123:  accepted on this laptop (spec section 6 note). This matrix is first-matrix evidence, not a
+evals/results/load-baseline-2026-12-17/README.md:124:  control: later cards measure before and after on the same cells in the same session.
+evals/results/load-baseline-2026-12-17/README.md:140:- The `command` fields of the `results.json` files were rewritten on 2026-12-17 to drop the local
+evals/results/load-baseline-2026-12-17/README.md:148:caffeinate -i .venv/bin/python -u -m scripts.load.run --db sqlite,postgres --workers 1,4,16,32 --workflow w3,w20,loop50 --latency-ms 0,200 --repeats 3 --out evals/results/load-baseline-2026-12-17
+evals/results/load-baseline-2026-12-17/README.md:151:caffeinate -i .venv/bin/python -u -m scripts.load.run --db sqlite --workers 1 --workflow loop50 --latency-ms 200 --repeats 1 --idle-seconds 0 --out evals/results/load-baseline-2026-12-17/rerun-host-sleep
+evals/results/load-baseline-2026-12-17/README.md:154:caffeinate -i .venv/bin/python -u -m scripts.load.run --db postgres --workers 1,4,16,32 --idle-only --out evals/results/load-baseline-2026-12-17/idle-rollbacks
+evals/results/load-baseline-2026-12-17/README.md:157:.venv/bin/python -m scripts.load.report evals/results/load-baseline-2026-12-17
+evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md:1:# Load baseline
+evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md:3:**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
+evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md:10:- Command: `.venv/bin/python -m scripts.load.run --db postgres --workers 1,4,16,32 --idle-only --out evals/results/load-baseline-2026-12-17/idle-rollbacks`
+evals/results/w05-loop50-2026-12-14/README.md:1:# W05 phase A: harness completion (2026-12-14 to 2026-12-17)
+evals/results/w05-loop50-2026-12-14/README.md:3:Card: `docs/tasks/06-W05-load-baseline-harness.md`. Spec: `docs/specs/load-baseline-harness.md`.
+evals/results/w05-loop50-2026-12-14/README.md:5:produced is in `evals/results/load-baseline-2026-12-17/`.
+evals/results/w05-loop50-2026-12-14/README.md:32:## Tests first (`backend/tests/test_load_harness.py`, 26 tests)
+evals/results/w05-loop50-2026-12-14/README.md:38:| `host_sleep` (2 tests and 1 parametrized case), added after the first matrix attempt slept | the harness before the change: 11 failed | `red-host-sleep.txt` |
+evals/results/w05-loop50-2026-12-14/README.md:67:Codex reviewed `4643da5` (`docs/reviews/w05-review-2026-12-17.md`); the coordinator reproduced
+evals/results/w05-loop50-2026-12-14/README.md:75:| R4 | User decision A (2026-12-20): spec §6 note; a fixed baseline is not accepted on this laptop; later cards measure before and after on the same cells in the same session. `docs/gap-audit.md` W05 row, `docs/resume-evidence.md` §10 and the baseline README follow it. No matrix run. |
+evals/results/w05-loop50-2026-12-14/README.md:77:Tests: `backend/tests/test_load_harness.py` now has 29 tests (3 new).
+evals/results/w05-loop50-2026-12-14/README.md:98:baseline README still called the matrix "a relative baseline for later changes", against
+evals/results/w05-loop50-2026-12-14/README.md:103:| `scripts/load/report.py` | The first paragraph of `summary.md` now says: recorded first-matrix evidence on one laptop, not a control for a later change; compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20); not a capacity claim. |
+evals/results/w05-loop50-2026-12-14/README.md:122:The first matrix run (2026-12-14, 16:48 local) ran with the lid closed from 16:57, then through
+evals/results/w05-loop50-2026-12-14/README.md:130:  decision A (2026-12-20) a fixed baseline is not accepted on this laptop; this is not pending.
+docs/specs/concurrency.md:4:Order: do the load baseline (`docs/specs/load-baseline-harness.md`) first. Every step below
+docs/specs/concurrency.md:281:## 7. Measurements to record (from the load harness)
+evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md:1:# Load baseline
+evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md:3:**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
+evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md:10:- Command: `.venv/bin/python -m scripts.load.run --db sqlite --workers 1 --workflow loop50 --latency-ms 200 --repeats 1 --idle-seconds 0 --out evals/results/load-baseline-2026-12-17/rerun-host-sleep`
+docs/tasks/14-W09-organizations-identity-and-tokens.md:59:Do one pull request of the spec in one session: PR 1 first. Do not start PR 5 or PR 6 in the same session.
+docs/specs/database-isolation-rls.md:307:| `test_scope_is_set_again_after_commit_in_one_session` | PostgreSQL: commit, then a second statement in the same session still sees the tenant's rows |
+docs/specs/database-isolation-rls.md:350:| Policy cost | One equality on an indexed column for each statement. The load harness reruns after commit 8; record the difference. Unmeasured until then |
+docs/specs/load-baseline-harness.md:1:# Spec: load baseline harness (audit W05; gap P1)
+docs/specs/load-baseline-harness.md:92:| Idle load | A second short cell: W workers, empty queue, 30 s: Δ `xact_commit` ÷ 30 ÷ W, and Δ `xact_rollback` ÷ 30 ÷ W (added 2026-12-17) | An empty claim poll ends without a commit and counts as a rollback; commits alone miss the polls |
+docs/specs/load-baseline-harness.md:94:| Host sleep (added 2026-12-17) | Wall time minus monotonic time over the cell; above 5 s the cell is flagged `host_sleep` and left out of the median | macOS does not count sleep in the monotonic clock; a lease expires during a sleep |
+docs/specs/load-baseline-harness.md:112:`evals/results/load-baseline-<YYYY-MM-DD>/`:
+docs/specs/load-baseline-harness.md:157:| 1 | Tests first | `backend/tests/test_load_harness.py`: H01–H08 of §6 (red: the modules do not exist) |
+docs/specs/load-baseline-harness.md:163:| 7 | Baseline run and evidence | `evals/results/load-baseline-<date>/` on the unchanged source commit |
+docs/specs/load-baseline-harness.md:165:## 6. Acceptance tests (`backend/tests/test_load_harness.py`)
+docs/specs/load-baseline-harness.md:181:> **Note, 2026-12-20 (user decision A, after the W05 review R4).** A fixed baseline is not
+docs/specs/load-baseline-harness.md:183:> +39%, so the two-run condition above is not used as a gate. The matrix of 2026-12-17 stays as
+docs/specs/load-baseline-harness.md:184:> recorded first-matrix evidence, not as a control. Later cards (W06, W07 and after) measure
+docs/specs/load-baseline-harness.md:185:> before and after on the same cells in the same session, and claim a change only from that pair.
+docs/specs/load-baseline-harness.md:193:recorded first-matrix evidence on one laptop, not a control for a later change: compare a change
+docs/specs/load-baseline-harness.md:194:only with before and after measured on the same cells in the same session (user decision A,
+docs/specs/load-baseline-harness.md:218:- `evals/results/load-baseline-<date>/` holds `results.json`, `summary.md`, logs and the command,
+docs/resume-evidence.md:141:## 7. Load baseline (2026-11-16, source `24e659c`)
+docs/resume-evidence.md:143:Verified numbers, with their conditions. Evidence: `evals/results/load-baseline-2026-11-16/README.md`.
+docs/resume-evidence.md:158:- **Load baseline:** Built a deployed-process load harness for a leased SQL job queue; measured 2,455 runs/min at 4 workers on PostgreSQL 17 and found no gain at 16 workers, then [measured value] after [change].
+docs/resume-evidence.md:194:## 10. Load baseline, full matrix (W05, 2026-12-17, source `ddd6f59`)
+docs/resume-evidence.md:196:Verified numbers, with their conditions. Evidence: `evals/results/load-baseline-2026-12-17/README.md`.
+docs/resume-evidence.md:198:machine, **not capacity claims**. One full run of the matrix. A fixed baseline is not accepted on
+docs/resume-evidence.md:200:change; a later card measures before and after on the same cells in the same session.
+docs/resume-evidence.md:213:- **Load baseline:** Built a deployed-process load harness for a leased SQL job queue (3 workflows, SQLite and PostgreSQL, 1–32 worker processes, 18,480 runs with correctness checks); throughput peaked at 4 workers (stub at 0 ms), and each idle worker cost about 9.5 database transactions a second; [change] moved [cell] from [before] to [after], both measured in the same session.
+docs/resume-evidence.md:219:- 2026-11-16: Added §7, the load baseline. Recorded in `docs/defects.md` that bullet 3 ("external-write safety") has an open Critical defect, DEF-01: an Agent's settled write can be sent again on resume. Do not use bullet 3 for Agent tools until DEF-01 is fixed.
+docs/resume-evidence.md:223:- 2026-12-17: Added §10, the full load matrix of W05 (`loop50`, idle cells, 32 workers). Numbers from `evals/results/load-baseline-2026-12-17/`. Not claimed: repeatability (one full run), capacity, latency below saturation.
+docs/resume-evidence.md:224:- 2026-12-20: §10 after the W05 review (R4, user decision A): the matrix is not a fixed baseline; the draft bullet needs a same-session before-and-after pair; "peaked at 4 workers" qualified to the 0 ms stub.
+docs/specs/multi-tenancy-core.md:633:| The audit chain lock under load | One row lock for each audited change in an organization. Unmeasured; the load harness reruns after PR 4 |
+docs/tasks/09-DEF-06-fenced-memory-write.md:19:- `backend/app/storage.py:703-738` (`worker_event`: when the event has the key, write `agent_memories` in the same session)
+docs/tasks/06-W05-load-baseline-harness.md:1:# W05 — Load baseline harness
+docs/tasks/06-W05-load-baseline-harness.md:9:| Spec | `docs/specs/load-baseline-harness.md`. |
+docs/tasks/06-W05-load-baseline-harness.md:13:A deployed-process load harness and the first throughput, latency and write-rate numbers, on unchanged source.
+docs/tasks/06-W05-load-baseline-harness.md:18:- `backend/tests/test_load_harness.py`
+docs/tasks/06-W05-load-baseline-harness.md:19:- `evals/results/load-baseline-<date>/`
+docs/tasks/06-W05-load-baseline-harness.md:38:.venv/bin/python -m scripts.load.run --db sqlite,postgres --workers 1,4,16 --workflow w3,w20,loop50 --latency-ms 0,200 --repeats 3 --out evals/results/load-baseline-$(date +%F)
+docs/tasks/06-W05-load-baseline-harness.md:53:You are working in the Relay repository. Implement work item W05 (load baseline harness).
+docs/tasks/06-W05-load-baseline-harness.md:54:Read docs/tasks/06-W05-load-baseline-harness.md first, then every file it links.
+docs/tasks/06-W05-load-baseline-harness.md:55:A first version of the harness and a baseline may already exist under scripts/load and evals/results/load-baseline-*; read them first and extend, do not start again.
+docs/gap-audit.md:224:| Content | Organizations, roles, OIDC, API tokens, row-level security, separation of duties, audit log, fair queue; load harness; clock, heartbeat and claim fixes; reconcile, retention, traces; container deploy | Human-labelled held-out sets, hosted models, a validated judge, injection red-team set, agent-task evaluation, evaluation in CI, vLLM serving | A6.2 subgraphs, writes in branches (A5.3b), triggers, more integrations |
+docs/gap-audit.md:322:### W05 — Load harness and baseline (closes P1; measures C2, C3, P2, P3)
+docs/gap-audit.md:331:  before-number.
+docs/gap-audit.md:344:- **Resume line.** "Built a deployed-process load harness for a leased SQL job queue; measured
+docs/gap-audit.md:891:| 2. Multi-user | 3–5 | W08, W24 (alone), W09, W10 (with W02), W12, W23, W13, W11, W14, W15, W16 | Organizations, roles, OIDC, tokens, row-level security, separation of duties, audit, permission-aware retrieval, fair queue. S33–S36 pass. Load harness rerun to show the cost of isolation |
+docs/gap-audit.md:920:authorization matrix; load harness; heartbeat at lease/3; database-clock leases; the
+docs/gap-audit.md:928:1. **Order of the load harness.** The other plan measures in Phase 2, after multi-user. Measure in
+docs/gap-audit.md:980:| P1 | W05 | Correctness asserts under load; repeatability within stated tolerance | [measured value] runs/min at 32 workers; claim p95 [measured value] ms |
+docs/gap-audit.md:1012:| W01–W24 | Not started, except W01, W03, W04 and W05 (harness and first matrix; rows below). Implementation starts only on "implement <phase>" |
+docs/gap-audit.md:1016:| W05 | Harness and first matrix done; fixed-baseline repeatability not accepted (user decision 2026-12-20; spec §6 note): later cards measure before and after on the same cells in the same session. Matrix 2026-12-17, source `ddd6f59`, `backend/app` unchanged since `f5b243c`. First part 2026-11-16 (`w3`, `w20`). Added: `loop50` on a Jira search list (the spec's HTTP list does not validate; user decision 2026-12-14, spec §2.2 note), the receiver fixture, `AGENT_RUN_BUDGET=200`, the correctness flags of spec §2.6, the idle cell with commits and rollbacks, 32 workers on PostgreSQL, `pg_stat_statements`, the stub self-test, a `host_sleep` flag. Tests `backend/tests/test_load_harness.py` (29; H01–H08; 16 failed on the parent for the stated reasons, the later additions failed first too). Review fixes 2026-12-20 (W05 review R1–R3): fewer receiver item requests than runs × 50 is flagged even after a re-claim (regression test red on `4643da5`); the mutant driver runs serially and exits non-zero on a failed M00 or a missed planned kill; wiring tests for the stub call count and the clock gap. Re-check fix 2026-12-20: the report's first paragraph states decision A (test red on `b0b5a55`; three summaries generated again, only that paragraph changed). Mutants, serial re-run with the fixed driver: 23 of 23 killed, M00 control passes (22 of 22 at `b0b5a55`) (at `4643da5` the record was 18 of 20 with M13 and M17 surviving, not 19 of 21). Backend 2,274 passed, 3 skipped, 7 xfailed at PYTHONHASHSEED 0–4; deployed gate 40 of 40. Baseline `evals/results/load-baseline-2026-12-17/`: 126 cells, 18,480 runs, all `success`, 0 re-claims in awake cells; throughput is highest at 4 workers; an idle worker costs about 9.5 rollbacks a second. Open: phase B. Evidence: `evals/results/w05-loop50-2026-12-14/` |
+docs/tasks/20-W11-row-level-security.md:52:- Spec §9. The load harness is run again after commit 8 and the difference is recorded.
+docs/tasks/22-W15-per-organization-fair-scheduling.md:52:- Organization B's p95 queue wait with and without the fair pick, under a 1,000-run backlog of organization A, is measured with the load harness and recorded.
+docs/tasks/11-W20a-event-stream-and-event-sequence.md:60:- Stream queries/s for each client and statements for each event, before and after (load harness phase B cell or a statement counter in the test), are recorded.
+docs/tasks/01-DEF-01-02-agent-write-resume.md:36:   **in the same session, before the single `commit()`**. Nothing else changes in that method.
+docs/tasks/07-W06-database-clock-leases-and-heartbeat.md:57:- Spec §10 items for commits 1–4. Heartbeat commits/s for each run before and after, from the load harness, are in `docs/resume-evidence.md`.
+docs/tasks/07-W06-database-clock-leases-and-heartbeat.md:64:Do only commits 1 to 4 of the spec change list. Rerun the load harness cells w3 and w20 at 4 and 16 workers before and after.
+docs/tasks/README.md:14:- The load baseline (W05) comes before every performance change, so that each one has a "before".
+docs/tasks/README.md:26:| 6 | [W05](06-W05-load-baseline-harness.md) | Load baseline harness | Phase 0 | P1 | — | M |
+docs/tasks/26-W19-observability.md:56:- Throughput with tracing on and off is measured with the load harness.

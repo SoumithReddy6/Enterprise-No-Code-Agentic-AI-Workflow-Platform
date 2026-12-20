@@ -328,14 +328,14 @@ gate (`--all`), the PostgreSQL checks in `ci.yml:126-130`, and a mutant set with
   `pg_stat_database`, and reads claim latency and queue wait from new timestamps on
   `execution_jobs` (`queued_at`, `claimed_at`). Results go to `evals/results/load-<date>/` as JSON
   plus one chart. **Run it first on the unchanged code** so that every later item has a
-  before-number.
+  before-number. *Note, 2026-12-20: superseded by decision A (spec §6 note): no fixed baseline; before and after are measured with the harness in the same session.*
 - **Rejected.** Locust or k6 against the HTTP API only (cannot see claim latency or SQL counts);
   SQLite (one writer; not the target).
 - **Invariants.** The harness adds two timestamp columns only. No behavior change.
 - **Acceptance.** The harness is deterministic in workload (fixed seed). It asserts correctness
   while under load: every run finishes once, the receiver gets exactly one request for each write,
   and no fenced write from a lost lease is accepted. Two runs on the same machine differ by less
-  than a stated tolerance, which the report records.
+  than a stated tolerance, which the report records. *Note, 2026-12-20: superseded by decision A (spec §6 note): no fixed baseline; before and after are measured with the harness in the same session.*
 - **Measurement.** Runs/min at 1, 4, 16 and 32 workers for each workflow and model latency; claim
   latency p50/p95/p99; queue wait p95; commits and SQL statements for each run; heartbeat share of
   all commits; database CPU. Hardware and PostgreSQL settings recorded.
@@ -367,7 +367,7 @@ gate (`--all`), the PostgreSQL checks in `ci.yml:126-130`, and a mutant set with
   operations. (3) S15, S16, S24, S28 pass with their recovery time equal to the lease. (4) Mutants:
   fence compares with the Python clock; heartbeat without the fence; `RETURNING` ignored.
 - **Measurement.** Heartbeat commits/s for each active run, before and after (from W05). Runs/min
-  at 16 and 32 workers, before and after. Cancel latency p95.
+  at 16 and 32 workers, before and after. Cancel latency p95. *Note, 2026-12-20: superseded by decision A (spec §6 note): no fixed baseline; before and after are measured with the harness in the same session.*
 - **Effort.** S–M. After W05.
 - **Resume line.** "Moved lease checks to the database clock and cut heartbeat writes from
   [measured value] to [measured value] commits/s per run; throughput at 32 workers rose from
@@ -977,7 +977,7 @@ all of the cut list.
 | Q2, Q3 | W02 | Unchanged tests; existing write-path mutants still killed | (supports W01) |
 | §2.2, Q4, X4, X5, E6 | W03 | `check_readme_claims.py` in CI | — |
 | X3 | W04 | A pull request that breaks S16 fails CI | — |
-| P1 | W05 | Correctness asserts under load; repeatability within stated tolerance | [measured value] runs/min at 32 workers; claim p95 [measured value] ms |
+| P1 | W05 | Correctness asserts under load; repeatability within stated tolerance (note, 2026-12-20: superseded by decision A, spec §6 note: no fixed baseline; before and after are measured with the harness in the same session) | [measured value] runs/min at 32 workers; claim p95 [measured value] ms |
 | C1, C2, C4 | W06 | ±60 s skew test on PostgreSQL; `postgres-stale-lease`; S15, S16, S24, S28 | Heartbeat [measured value] → [measured value] commits/s per run |
 | C3, C5, C6 | W07 | 16-process, 500-run claim check; `postgres-poison-run`; `sigterm-release` | Claim p95 [measured value] vs [measured value] ms; stop after [measured value] claims |
 | D3 (markers) | W24 | Double-store resume tests; S03, S04, S16, S24; PostgreSQL SIGKILL checks at each release | — |
