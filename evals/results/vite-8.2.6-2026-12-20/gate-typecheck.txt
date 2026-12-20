@@ -1,0 +1,5 @@
+
+> relay-workflow-studio@0.1.0 typecheck
+> tsc --noEmit
+
+exit 0 after 1 s

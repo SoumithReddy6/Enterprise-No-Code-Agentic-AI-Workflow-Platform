@@ -1,0 +1,5 @@
+# Red: node scripts/audit-gate.mjs on the lock at 0d69c50 (vite 8.2.4 installed)
+npm audit gate: FAILED (reported: 5 moderate, 1 critical, 6 total)
+  - Unaccepted critical advisory GHSA-p4f5-76q4-ffq7 in vite (>=8.2.0 <8.2.5).
+  - Unexpected critical finding in vite, outside every reviewed dependency path.
+exit 1
