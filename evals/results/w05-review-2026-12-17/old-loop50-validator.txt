@@ -1,0 +1,1 @@
+each: items must come from a list; fetch.text provides string.

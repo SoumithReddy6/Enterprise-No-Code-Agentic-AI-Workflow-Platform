@@ -178,6 +178,12 @@ Phase A changes no source file, so I1–I8 cannot change. The harness itself mus
 The harness is accepted for a baseline when two full runs of the matrix on the same machine give
 throughput medians within 15% of each other for every cell that is not `noisy`. Record both.
 
+> **Note, 2026-12-20 (user decision A, after the W05 review R4).** A fixed baseline is not
+> accepted on this laptop: single repeats of the same cells on different days moved by −11% to
+> +39%, so the two-run condition above is not used as a gate. The matrix of 2026-12-17 stays as
+> recorded first-matrix evidence, not as a control. Later cards (W06, W07 and after) measure
+> before and after on the same cells in the same session, and claim a change only from that pair.
+
 ## 7. Conditions that must be recorded with every result
 
 Commit hash; machine model, CPU count, memory; operating system; Python version; database kind

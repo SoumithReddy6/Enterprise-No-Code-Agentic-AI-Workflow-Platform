@@ -42,13 +42,13 @@ H08 (one real cell: SQLite, 1 worker, `w3`, 0 ms, 10 runs) takes about 4.5 s.
 
 ## Mutants (`mutants/`)
 
-21 mutants (`mutants.py`), each in a fresh scratch copy of a throwaway repository; oracle: the 26
-harness tests; every result recorded. M00 (no change) passes. 19 of 21 killed, each by its
-planned test (`summary.json`). Two survive, both equivalent for the one real cell that the suite
-runs:
-
-- M13: the model call count is replaced by 10. H08 expects exactly 10 calls.
-- M17: the clock gap is replaced by 0. H08 runs on an awake host.
+At `4643da5`: M00 and 20 mutants (`mutants.py` of that commit), each in a fresh scratch copy of a
+throwaway repository; oracle: the 26 harness tests; every result recorded (`summary.json`,
+`results/`). M00 (no change) passes; **18 of 20 mutants killed**, each by its planned test.
+(Corrected after the W05 review R3: this README said "19 of 21", which counted the passing M00
+control as a kill.) M13 (the model call count replaced by 10) and M17 (the clock gap replaced by
+0) survived. They are not equivalent in general: H08 uses exactly 10 runs on an awake host. The
+review fixes below add tests that kill both; see the serial re-run.
 
 ## Gates
 
@@ -62,6 +62,35 @@ runs:
 | Frontend checks | not run: no frontend or API contract file changed | — |
 | `request_enforcement` on PostgreSQL | not run: the write path, storage and approvals did not change | — |
 
+## Review fixes, 2026-12-20 (`review-fixes-2026-12-20/`)
+
+Codex reviewed `4643da5` (`docs/reviews/w05-review-2026-12-17.md`); the coordinator reproduced
+R1–R4. One commit on top of `4643da5` fixes them.
+
+| Id | Change |
+|---|---|
+| R1 | `measure.cell_flags`: fewer receiver item requests than runs × items is `item_request_mismatch` even after a re-claim (a re-claim can repeat a request, never remove one); the exact count is still required only with 0 re-claims. Model calls are unchanged (judged only with 0 re-claims). |
+| R2 | `mutants/mutants.py`: the oracles run one at a time; the pytest exit code must agree with the results (0: all passed, 1: some failed); the run prints "N of M mutants killed", the M00 state and the survivors, and exits 1 when M00 fails or a planned test does not kill its mutant. M06 now mutates the new model-call condition; M21 and M22 cover the R1 condition. |
+| R3 | Two wiring tests of `run.run_cell` with fake processes and clocks: 3 runs report 3 model calls and no flag (kills M13); a 600 s wall-clock gap reports a gap over 599 s and `host_sleep` (kills M17). The mutant count above is corrected. |
+| R4 | User decision A (2026-12-20): spec §6 note; a fixed baseline is not accepted on this laptop; later cards measure before and after on the same cells in the same session. `docs/gap-audit.md` W05 row, `docs/resume-evidence.md` §10 and the baseline README follow it. No matrix run. |
+
+Tests: `backend/tests/test_load_harness.py` now has 29 tests (3 new).
+
+| Step | Result | File |
+|---|---|---|
+| Red run: the new test file on the `4643da5` source | the R1 regression test fails (1 re-claim, 1,999 item requests: flags `[]`); the two wiring tests pass on `4643da5`, as planned: they pin wiring that is already correct, and their red is the mutant kills of M13 and M17 | `red-4643da5.txt` |
+| Harness tests after the fix | 29 passed in 7.0 s | `harness-tests.txt` |
+| Driver guards, offline (fake oracles, no real cells) | at most 1 oracle at a time; exit 0 when all good; exit 1 on a failed M00; exit 1 on a planned test that does not kill, with the survivor printed | `driver_probe.py`, `driver-probe.json` |
+| Mutants, serial re-run with the fixed driver | **22 of 22 mutants killed, M00 control passes**; every planned test kills its mutant; 29 tests ran in each oracle; driver exit 0; 3 min 14 s | `mutants/console.txt`, `mutants/summary.json`, `mutants/results/` |
+| Backend suite, PYTHONHASHSEED 0–4 | 2,274 passed, 3 skipped, 7 xfailed, each seed | `suite-seed0.txt` … `suite-seed4.txt` |
+| README claims | match (2,284 backend tests) | `python -m scripts.check_readme_claims` |
+| Deployed scenario gate, PostgreSQL, frontend | not run: the change touches only `scripts/load/measure.py` (imported only by the harness tests), tests and docs | — |
+
+The mutant oracles ran from a throwaway repository: `git archive 4643da5` with the fixed
+`measure.py` and test file copied in and committed. Local paths in the saved outputs are replaced
+with `<repo>`, `<scratch>` and `<tmp>`; `/Users/someone` in `M20/oracle.txt` is the test's own fake
+path.
+
 ## The invalid first attempt (`invalid-run-host-sleep/`)
 
 The first matrix run (2026-12-14, 16:48 local) ran with the lid closed from 16:57, then through
@@ -71,7 +100,11 @@ the `host_sleep` flag. Its logs (3 hours) were not kept.
 
 ## Not claimed
 
-- The repeatability check of spec §6 (two full runs within 15%): one full run only.
+- The repeatability check of spec §6 (two full runs within 15%): one full run only. By user
+  decision A (2026-12-20) a fixed baseline is not accepted on this laptop; this is not pending.
+- The R1 fix is not re-checked on a real re-claimed cell: the 125 awake cells had 0 re-claims, so
+  no recorded flag changes: the fixed `cell_flags` recomputes the same flags for all 127 drain
+  cells of the two saved `results.json` files (main matrix and the re-run cell), 0 differ.
 - `ruff` and `mypy` on `scripts/load/`: CI checks only `backend/app`.
 - A sleep during an idle cell is not flagged (only drain cells record the clock gap).
 - Phase B (open-loop arrival, claim timestamps, the event stream, a worker killed in a cell).

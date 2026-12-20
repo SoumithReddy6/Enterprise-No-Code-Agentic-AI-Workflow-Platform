@@ -1,0 +1,15 @@
+{
+ "id": "M08",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+ ],
+ "killed": true,
+ "ran": 29
+}

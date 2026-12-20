@@ -1,0 +1,20 @@
+[
+ {
+  "case": "all-good",
+  "peak_parallel_oracles": 1,
+  "exit_code": 0,
+  "printed": "2 of 2 mutants killed; M00 control passes; survivors: none ; planned tests that did not kill: none"
+ },
+ {
+  "case": "failed-control",
+  "peak_parallel_oracles": 1,
+  "exit_code": 1,
+  "printed": "2 of 2 mutants killed; M00 control FAILS; survivors: none ; planned tests that did not kill: none"
+ },
+ {
+  "case": "missed-planned-kill",
+  "peak_parallel_oracles": 1,
+  "exit_code": 1,
+  "printed": "1 of 2 mutants killed; M00 control passes; survivors: ['M01'] ; planned tests that did not kill: ['M01']"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "id": "M05",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_a_cell_with_a_failed_run_is_flagged_degraded"
+ ],
+ "killed": true,
+ "ran": 29
+}

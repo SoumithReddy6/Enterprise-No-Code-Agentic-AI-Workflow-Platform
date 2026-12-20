@@ -195,8 +195,9 @@ Not claimed: coverage of code that runs in child processes or in the deployed ga
 
 Verified numbers, with their conditions. Evidence: `evals/results/load-baseline-2026-12-17/README.md`.
 One laptop (Apple M5, 10 CPUs, 16 GB) ran everything, PostgreSQL 17 in a container on the same
-machine: relative numbers for later changes on the same machine, **not capacity claims**. One
-full run of the matrix; the repeatability check of the spec (two runs) is not done.
+machine, **not capacity claims**. One full run of the matrix. A fixed baseline is not accepted on
+this laptop (user decision 2026-12-20, spec §6 note): these numbers are not a control for a later
+change; a later card measures before and after on the same cells in the same session.
 
 | Claim | Value | Conditions |
 |---|---|---|
@@ -207,9 +208,9 @@ full run of the matrix; the repeatability check of the spec (two runs) is not do
 | Idle polling cost | about 9.5 rollbacks a second for each idle worker (9.2–9.8) | PostgreSQL, 1–32 workers, empty queue, 30 s |
 | Correctness under this load | 18,480 of 18,480 runs ended `success`; 0 double successes; 0 re-claims and exact call counts in the 125 awake cells | all 126 cells |
 
-Draft bullet (use only with the after-numbers of W06 and W07 beside it):
+Draft bullet (use only with a before-and-after pair measured in one session by W06 or W07):
 
-- **Load baseline:** Built a deployed-process load harness for a leased SQL job queue (3 workflows, SQLite and PostgreSQL, 1–32 worker processes, 18,480 runs with correctness checks); throughput peaked at 4 workers, and each idle worker cost about 9.5 database transactions a second; then [measured value] after [change].
+- **Load baseline:** Built a deployed-process load harness for a leased SQL job queue (3 workflows, SQLite and PostgreSQL, 1–32 worker processes, 18,480 runs with correctness checks); throughput peaked at 4 workers (stub at 0 ms), and each idle worker cost about 9.5 database transactions a second; [change] moved [cell] from [before] to [after], both measured in the same session.
 
 ## Changelog
 
@@ -220,3 +221,4 @@ Draft bullet (use only with the after-numbers of W06 and W07 beside it):
 - 2026-11-27: W03. A6.1 rows changed to DONE (Parts 2 and 3 closed 2026-11-16); the Repeat line is no longer "In progress"; the request reader is FROZEN; the plan rows follow `docs/gap-audit.md` §8; Alembic revisions 0001–0007; OpenAI, Claude, Elasticsearch and Pinecone marked "never run live". Verified in this item: deployed gate 40 of 40 (S25–S29 pass), backend 2,204 collected. No new metric added.
 - 2026-12-07: Added §9, the W01 tooling baseline. Numbers from `evals/results/w01-2026-12-07/`. Line citations in this file are from before the format commit `93ea379` and were not updated.
 - 2026-12-17: Added §10, the full load matrix of W05 (`loop50`, idle cells, 32 workers). Numbers from `evals/results/load-baseline-2026-12-17/`. Not claimed: repeatability (one full run), capacity, latency below saturation.
+- 2026-12-20: §10 after the W05 review (R4, user decision A): the matrix is not a fixed baseline; the draft bullet needs a same-session before-and-after pair; "peaked at 4 workers" qualified to the 0 ms stub.

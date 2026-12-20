@@ -1,0 +1,17 @@
+{
+ "id": "M16",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_a_small_clock_gap_is_not_a_sleep",
+  "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes6-host_sleep]",
+  "backend/tests/test_load_harness.py::test_the_cell_measures_the_clock_gap_and_flags_a_sleep"
+ ],
+ "killed": true,
+ "ran": 29
+}

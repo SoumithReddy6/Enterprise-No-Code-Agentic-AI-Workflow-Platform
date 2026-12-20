@@ -1,0 +1,15 @@
+{
+ "id": "M01",
+ "file": "scripts/load/workflows.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each"
+ ],
+ "killed": true,
+ "ran": 26
+}

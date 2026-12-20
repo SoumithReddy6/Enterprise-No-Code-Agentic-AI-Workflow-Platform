@@ -117,6 +117,9 @@ metric (Δ `xact_commit`) alone misses the polls.
 - Repeatability of the harness (spec section 6: two full runs on the same machine within 15% for
   every cell that is not `noisy`): **one full run only**. The 2026-11-16 baseline is not a
   second run: `backend/app` changed in between (`24e659c` → `f5b243c`), and its `w3` used 600 runs.
+  On 2026-12-20, after the W05 review (R4), the user decided that a fixed baseline is not
+  accepted on this laptop (spec section 6 note). This matrix is first-matrix evidence, not a
+  control: later cards measure before and after on the same cells in the same session.
 - Latency below saturation (open-loop arrival), claim latency as its own number, the event
   stream, a worker killed in a cell: phase B.
 - Several hosts, a real model, approvals, tuned PostgreSQL settings, a database on its own host.

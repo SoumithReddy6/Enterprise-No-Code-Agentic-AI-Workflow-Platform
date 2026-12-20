@@ -1,0 +1,115 @@
+{
+  "source_reviewed": "4643da5",
+  "seconds": 42.36997808300657,
+  "cells": [
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.42,
+      "worker_start_to_first_claim_seconds": 0.48,
+      "completed": 200,
+      "drain_seconds": 10.470402,
+      "runs_per_min": 1146.1,
+      "queue_wait": {
+        "p50": 5.794928,
+        "p95": 10.374367,
+        "p99": 10.81372
+      },
+      "claim_to_finish": {
+        "p50": 0.117828,
+        "p95": 0.251789,
+        "p99": 0.328535
+      },
+      "engine_overhead": {
+        "p50": 0.117828,
+        "p95": 0.251789,
+        "p99": 0.328535
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": 0.0,
+      "harness_queries": 14,
+      "flags": [],
+      "recorded_baseline_median": 1070.9,
+      "delta_from_recorded_median_percent": 7.0
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.24,
+      "worker_start_to_first_claim_seconds": 0.54,
+      "completed": 40,
+      "drain_seconds": 22.068156,
+      "runs_per_min": 108.8,
+      "queue_wait": {
+        "p50": 10.65226,
+        "p95": 20.570771,
+        "p99": 21.691093
+      },
+      "claim_to_finish": {
+        "p50": 2.081189,
+        "p95": 2.884532,
+        "p99": 3.231336
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5509120
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": 0.0,
+      "harness_queries": 26,
+      "flags": [],
+      "recorded_baseline_median": 122.8,
+      "delta_from_recorded_median_percent": -11.4
+    }
+  ],
+  "not_claimed": "single cell measurements do not establish repeatability"
+}

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "name": "Spec HTTP list",
+  "nodes": [
+    {
+      "id": "input",
+      "type": "chat_input"
+    },
+    {
+      "id": "fetch",
+      "type": "tool_http",
+      "inputs": {
+        "input": "input.message"
+      },
+      "config": {
+        "connection_id": "connection-http",
+        "method": "GET",
+        "path": "/items"
+      }
+    },
+    {
+      "id": "each",
+      "type": "for_each",
+      "inputs": {
+        "items": "fetch.text"
+      },
+      "config": {
+        "body": "item",
+        "max_items": 50
+      }
+    },
+    {
+      "id": "item",
+      "type": "tool_http",
+      "inputs": {},
+      "config": {
+        "connection_id": "connection-http",
+        "method": "GET",
+        "path": "/item"
+      }
+    },
+    {
+      "id": "out",
+      "type": "response",
+      "inputs": {
+        "text": "each.summary"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "a",
+      "source": "input",
+      "target": "fetch"
+    },
+    {
+      "id": "b",
+      "source": "fetch",
+      "target": "each"
+    },
+    {
+      "id": "c",
+      "source": "each",
+      "target": "out"
+    },
+    {
+      "id": "body",
+      "source": "each",
+      "target": "item",
+      "kind": "loop",
+      "sourceHandle": "body",
+      "targetHandle": "input"
+    }
+  ]
+}

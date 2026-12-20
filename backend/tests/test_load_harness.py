@@ -156,6 +156,78 @@ def test_call_counts_are_not_compared_when_a_run_was_reclaimed():
     assert 'model_call_mismatch' not in measure.cell_flags(**clean(reclaims=1, model_calls=11))
 
 
+def test_missing_item_requests_are_flagged_even_after_a_reclaim():
+    # W05 review R1: a re-claim can repeat an item request, never remove one.
+    loop = {'runs': 40, 'statuses': {'success': 40}, 'model_calls': 0, 'model_calls_per_run': 0,
+            'item_requests_per_run': 50}
+    assert 'item_request_mismatch' in measure.cell_flags(**clean(**loop, reclaims=1, item_requests=1999))
+    assert 'item_request_mismatch' not in measure.cell_flags(**clean(**loop, reclaims=1, item_requests=2001))
+    assert 'item_request_mismatch' in measure.cell_flags(**clean(**loop, reclaims=0, item_requests=2001))
+    assert measure.cell_flags(**clean(**loop, reclaims=0, item_requests=2000)) == []
+
+
+def fake_cell(monkeypatch, tmp_path, runs, wall_gap):
+    """run_cell with fake processes and clocks (W05 review R3): only its own wiring is real.
+
+    The stub records one call for each submitted run. After the first wall-clock read, the wall
+    clock is wall_gap seconds ahead of the monotonic clock, as after a host sleep.
+    """
+    state = {}
+
+    class Stub:
+        url = 'http://unused.invalid'
+        def __init__(self, *args): self.calls = 0; state['stub'] = self
+        def reset(self): self.calls = 0
+        def close(self): pass
+
+    class Receiver:
+        port = 0
+        def __init__(self, *args): self.items = 0
+        def reset(self): self.items = 0
+        def close(self): pass
+
+    class Stack:
+        connections = {}
+        def __init__(self, *args): pass
+        def start_api(self, *args): pass
+        def submit(self, workflow, n): state['runs'] = n
+        def start_workers(self, n): state['stub'].calls = state['runs']
+        def worker_log_counts(self): return {'database is locked': 0, 'poll_failure': 0}
+        def close(self): pass
+
+    class Reader:
+        queries = 0
+        def __init__(self, *args): pass
+        def reset_statements(self): pass
+        def counters(self): return None
+        def statuses(self): return {'success': state['runs']}
+        def statements(self): return None
+        def timings(self):
+            return {str(i): run_row() for i in range(state['runs'])}
+        def close(self): pass
+
+    class Clock:
+        def __init__(self): self.wall_reads = 0; self.ticks = 0
+        def time(self): self.wall_reads += 1; return 1000.0 + (wall_gap if self.wall_reads > 1 else 0)
+        def monotonic(self): self.ticks += 1; return self.ticks * 0.001
+        def sleep(self, seconds): pass
+
+    for name, value in {'ModelStub': Stub, 'Receiver': Receiver, 'Stack': Stack, 'Reader': Reader,
+                        'time': Clock()}.items():
+        monkeypatch.setattr(run, name, value)
+    return run.run_cell('sqlite', None, 1, 'w3', 0, runs, 1, tmp_path, 10)
+
+
+def test_the_cell_reports_the_stub_call_count_it_observed(monkeypatch, tmp_path):
+    cell = fake_cell(monkeypatch, tmp_path, runs=3, wall_gap=0)
+    assert cell['runs'] == 3 and cell['model_calls'] == 3 and cell['flags'] == [], cell
+
+
+def test_the_cell_measures_the_clock_gap_and_flags_a_sleep(monkeypatch, tmp_path):
+    cell = fake_cell(monkeypatch, tmp_path, runs=3, wall_gap=600)
+    assert cell['clock_gap_seconds'] > 599 and 'host_sleep' in cell['flags'], cell
+
+
 def test_a_missing_counter_is_null_not_zero(tmp_path):
     assert measure.per_run(None, None, 10, 'commits') is None
     assert measure.per_run({'commits': 5}, {'commits': 105}, 0, 'commits') is None

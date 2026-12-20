@@ -134,16 +134,21 @@ def idle_rates(before, after, seconds, workers):
 
 def cell_flags(runs, statuses, reclaims, double_successes, timed_out, model_calls, model_calls_per_run,
                item_requests, item_requests_per_run, lock_lines, poll_failures, clock_gap_seconds):
-    """The correctness checks of spec section 2.6. Call counts are judged only without re-claims."""
+    """The correctness checks of spec section 2.6. Model calls are judged only without re-claims.
+
+    A re-claim can repeat a receiver item request but never remove one, so fewer item requests
+    than runs x items is always a mismatch; the exact count is required only without re-claims.
+    """
     flags = []
     if timed_out:
         flags.append('timeout')
     if statuses.get('success', 0) != runs or lock_lines or poll_failures:
         flags.append('degraded')
-    if reclaims == 0 and not timed_out:
-        if model_calls != runs * model_calls_per_run:
+    if not timed_out:
+        if reclaims == 0 and model_calls != runs * model_calls_per_run:
             flags.append('model_call_mismatch')
-        if item_requests != runs * item_requests_per_run:
+        expected_items = runs * item_requests_per_run
+        if item_requests < expected_items or (reclaims == 0 and item_requests != expected_items):
             flags.append('item_request_mismatch')
     if double_successes:
         flags.append('double_success')

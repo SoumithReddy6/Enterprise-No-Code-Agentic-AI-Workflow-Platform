@@ -1,0 +1,120 @@
+[
+  {
+    "case": "parallel-control",
+    "peak_parallel_oracles": 3,
+    "driver_exception": null,
+    "summary": {
+      "M00": {
+        "control_passes": true,
+        "planned": [],
+        "planned_hit": [],
+        "failed": [],
+        "ran": 26
+      },
+      "M01": {
+        "killed": true,
+        "planned": [
+          "planned_test"
+        ],
+        "planned_hit": [
+          "planned_test"
+        ],
+        "failed": [
+          "planned_test"
+        ],
+        "ran": 26
+      },
+      "M02": {
+        "killed": true,
+        "planned": [
+          "planned_test"
+        ],
+        "planned_hit": [
+          "planned_test"
+        ],
+        "failed": [
+          "planned_test"
+        ],
+        "ran": 26
+      }
+    }
+  },
+  {
+    "case": "failed-control",
+    "peak_parallel_oracles": 3,
+    "driver_exception": null,
+    "summary": {
+      "M00": {
+        "control_passes": false,
+        "planned": [],
+        "planned_hit": [],
+        "failed": [
+          "control_test"
+        ],
+        "ran": 26
+      },
+      "M01": {
+        "killed": true,
+        "planned": [
+          "planned_test"
+        ],
+        "planned_hit": [
+          "planned_test"
+        ],
+        "failed": [
+          "planned_test"
+        ],
+        "ran": 26
+      },
+      "M02": {
+        "killed": true,
+        "planned": [
+          "planned_test"
+        ],
+        "planned_hit": [
+          "planned_test"
+        ],
+        "failed": [
+          "planned_test"
+        ],
+        "ran": 26
+      }
+    }
+  },
+  {
+    "case": "missed-planned-kill",
+    "peak_parallel_oracles": 3,
+    "driver_exception": null,
+    "summary": {
+      "M00": {
+        "control_passes": true,
+        "planned": [],
+        "planned_hit": [],
+        "failed": [],
+        "ran": 26
+      },
+      "M01": {
+        "killed": false,
+        "planned": [
+          "planned_test"
+        ],
+        "planned_hit": [],
+        "failed": [],
+        "ran": 26
+      },
+      "M02": {
+        "killed": true,
+        "planned": [
+          "planned_test"
+        ],
+        "planned_hit": [
+          "planned_test"
+        ],
+        "failed": [
+          "planned_test"
+        ],
+        "ran": 26
+      }
+    }
+  }
+]

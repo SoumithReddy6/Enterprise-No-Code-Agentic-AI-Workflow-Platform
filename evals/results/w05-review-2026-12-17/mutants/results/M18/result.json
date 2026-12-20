@@ -1,0 +1,15 @@
+{
+ "id": "M18",
+ "file": "scripts/load/report.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_a_repeat_that_spans_a_host_sleep_is_left_out_of_the_median"
+ ],
+ "killed": true,
+ "ran": 26
+}

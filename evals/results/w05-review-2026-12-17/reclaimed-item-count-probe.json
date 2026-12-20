@@ -1,0 +1,120 @@
+[
+  {
+    "inputs": {
+      "runs": 40,
+      "statuses": {
+        "success": 40
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "timed_out": false,
+      "model_calls": 0,
+      "model_calls_per_run": 0,
+      "item_requests": 1999,
+      "item_requests_per_run": 50,
+      "lock_lines": 0,
+      "poll_failures": 0,
+      "clock_gap_seconds": 0
+    },
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "inputs": {
+      "runs": 40,
+      "statuses": {
+        "success": 40
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "timed_out": false,
+      "model_calls": 0,
+      "model_calls_per_run": 0,
+      "item_requests": 2000,
+      "item_requests_per_run": 50,
+      "lock_lines": 0,
+      "poll_failures": 0,
+      "clock_gap_seconds": 0
+    },
+    "flags": []
+  },
+  {
+    "inputs": {
+      "runs": 40,
+      "statuses": {
+        "success": 40
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "timed_out": false,
+      "model_calls": 0,
+      "model_calls_per_run": 0,
+      "item_requests": 2001,
+      "item_requests_per_run": 50,
+      "lock_lines": 0,
+      "poll_failures": 0,
+      "clock_gap_seconds": 0
+    },
+    "flags": [
+      "item_request_mismatch"
+    ]
+  },
+  {
+    "inputs": {
+      "runs": 40,
+      "statuses": {
+        "success": 40
+      },
+      "reclaims": 1,
+      "double_successes": 0,
+      "timed_out": false,
+      "model_calls": 0,
+      "model_calls_per_run": 0,
+      "item_requests": 1999,
+      "item_requests_per_run": 50,
+      "lock_lines": 0,
+      "poll_failures": 0,
+      "clock_gap_seconds": 0
+    },
+    "flags": []
+  },
+  {
+    "inputs": {
+      "runs": 40,
+      "statuses": {
+        "success": 40
+      },
+      "reclaims": 1,
+      "double_successes": 0,
+      "timed_out": false,
+      "model_calls": 0,
+      "model_calls_per_run": 0,
+      "item_requests": 2000,
+      "item_requests_per_run": 50,
+      "lock_lines": 0,
+      "poll_failures": 0,
+      "clock_gap_seconds": 0
+    },
+    "flags": []
+  },
+  {
+    "inputs": {
+      "runs": 40,
+      "statuses": {
+        "success": 40
+      },
+      "reclaims": 1,
+      "double_successes": 0,
+      "timed_out": false,
+      "model_calls": 0,
+      "model_calls_per_run": 0,
+      "item_requests": 2001,
+      "item_requests_per_run": 50,
+      "lock_lines": 0,
+      "poll_failures": 0,
+      "clock_gap_seconds": 0
+    },
+    "flags": []
+  }
+]

@@ -1,0 +1,15 @@
+{
+ "id": "M04",
+ "file": "scripts/load/fixtures.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls"
+ ],
+ "killed": true,
+ "ran": 26
+}

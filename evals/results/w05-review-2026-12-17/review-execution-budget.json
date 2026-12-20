@@ -1,0 +1,7 @@
+{
+  "mutant_oracles_total_seconds": 155.76,
+  "focused_head_and_parent_seconds": 12.42,
+  "benchmark_cells_total_seconds": 42.36997808300657,
+  "conservative_real_cell_time_upper_bound_seconds": 210.55,
+  "note": "Oracle and focused-test totals also include non-cell test/fixture time; full matrix not rerun. Initial sequential batch stopped at its 220-second guard; final three ran separately."
+}

@@ -1,0 +1,568 @@
+{
+  "cells": 126,
+  "runs": 18480,
+  "completed": 18480,
+  "awake_cells": 125,
+  "all_flags_recompute": true,
+  "summary_regeneration": [
+    {
+      "report": "matrix",
+      "byte_equal": true
+    },
+    {
+      "report": "rerun-host-sleep",
+      "byte_equal": true
+    },
+    {
+      "report": "idle-rollbacks",
+      "byte_equal": true
+    }
+  ],
+  "groups": [
+    {
+      "database": "postgres",
+      "workers": 1,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        71.2,
+        83.3,
+        83.0
+      ],
+      "median": 83.0,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        17.9,
+        17.4,
+        17.9
+      ],
+      "median": 17.9,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        240.0,
+        240.8,
+        247.0
+      ],
+      "median": 240.8,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        210.7,
+        207.0,
+        223.1
+      ],
+      "median": 210.7,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        832.8,
+        973.8,
+        944.5
+      ],
+      "median": 944.5,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        576.7,
+        596.6,
+        577.5
+      ],
+      "median": 577.5,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        128.5,
+        134.3,
+        123.0
+      ],
+      "median": 128.5,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        59.1,
+        58.8,
+        58.3
+      ],
+      "median": 58.8,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        592.7,
+        598.9,
+        517.4
+      ],
+      "median": 592.7,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        546.3,
+        523.2,
+        518.1
+      ],
+      "median": 523.2,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        1506.3,
+        2484.8,
+        1897.9
+      ],
+      "median": 1897.9,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        1806.5,
+        1876.1,
+        1691.0
+      ],
+      "median": 1806.5,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        95.1,
+        95.1,
+        132.3
+      ],
+      "median": 95.1,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        100.5,
+        87.8,
+        90.2
+      ],
+      "median": 90.2,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        600.9,
+        543.1,
+        579.4
+      ],
+      "median": 579.4,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        665.2,
+        506.3,
+        458.0
+      ],
+      "median": 506.3,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        1801.7,
+        1813.5,
+        1986.4
+      ],
+      "median": 1813.5,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        1989.5,
+        1983.3,
+        1158.9
+      ],
+      "median": 1983.3,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        66.8,
+        76.4,
+        91.1
+      ],
+      "median": 76.4,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        88.8,
+        78.1,
+        82.3
+      ],
+      "median": 82.3,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        542.5,
+        585.9,
+        467.2
+      ],
+      "median": 542.5,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        266.8,
+        401.3,
+        512.9
+      ],
+      "median": 401.3,
+      "noisy": true
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        1408.0,
+        1450.8,
+        1319.4
+      ],
+      "median": 1408.0,
+      "noisy": false
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        1037.0,
+        1383.4,
+        935.5
+      ],
+      "median": 1037.0,
+      "noisy": true
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        110.9,
+        123.6,
+        122.8
+      ],
+      "median": 122.8,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        20.0,
+        20.5
+      ],
+      "median": 20.25,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        268.3,
+        280.7,
+        281.5
+      ],
+      "median": 280.7,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        258.1,
+        267.3,
+        263.9
+      ],
+      "median": 263.9,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        1002.5,
+        1070.9,
+        1100.5
+      ],
+      "median": 1070.9,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        633.8,
+        653.6,
+        646.5
+      ],
+      "median": 646.5,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        128.7,
+        137.1,
+        128.0
+      ],
+      "median": 128.7,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        65.4,
+        68.7,
+        65.9
+      ],
+      "median": 65.9,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        452.3,
+        429.8,
+        441.3
+      ],
+      "median": 441.3,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        439.8,
+        456.5,
+        443.9
+      ],
+      "median": 443.9,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        1760.4,
+        1524.4,
+        1474.0
+      ],
+      "median": 1524.4,
+      "noisy": true
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        1479.2,
+        1531.4,
+        1493.3
+      ],
+      "median": 1493.3,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "rates": [
+        109.8,
+        108.1,
+        110.5
+      ],
+      "median": 109.8,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "rates": [
+        87.0,
+        92.2,
+        83.5
+      ],
+      "median": 87.0,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "rates": [
+        417.2,
+        403.0,
+        433.0
+      ],
+      "median": 417.2,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "rates": [
+        400.2,
+        419.2,
+        412.3
+      ],
+      "median": 412.3,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "rates": [
+        1365.7,
+        1470.3,
+        1440.8
+      ],
+      "median": 1440.8,
+      "noisy": false
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "rates": [
+        1396.4,
+        1498.3,
+        1520.3
+      ],
+      "median": 1498.3,
+      "noisy": false
+    }
+  ]
+}
