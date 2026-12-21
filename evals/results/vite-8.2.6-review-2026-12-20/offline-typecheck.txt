@@ -1,0 +1,7 @@
+Scratch archive with copied installed tree; command: npm run typecheck
+
+> relay-workflow-studio@0.1.0 typecheck
+> tsc --noEmit
+
+
+exit 0 after 2.4 s

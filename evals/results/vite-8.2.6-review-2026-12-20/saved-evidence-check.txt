@@ -1,0 +1,12 @@
+red-audit-gate.txt PASS 3 saved claims
+gate-audit-gate.txt PASS 3 saved claims
+gate-test.txt PASS 4 saved claims
+gate-typecheck.txt PASS 2 saved claims
+gate-lint.txt PASS 2 saved claims
+gate-build.txt PASS 3 saved claims
+gate-test-browser.txt PASS 3 saved claims
+option-b-npm-install.txt PASS 2 saved claims
+option-c-npm-install.txt PASS 3 saved claims
+option-b-8.2.6-npm-install.txt PASS 2 saved claims
+README and dated paragraph explicitly retain residual findings: PASS
+Limits: claim checks compare saved text only; raw registry response, full audit JSON, npm debug resolver logs and removed browser warning lines are not saved.

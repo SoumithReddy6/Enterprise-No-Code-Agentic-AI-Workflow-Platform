@@ -1,0 +1,9 @@
+Cache key: make-fetch-happen:request-cache:https://registry.npmjs.org/vite
+Cached time: 2026-12-20T21:28:14.973Z
+Registry date: Sun, 20 Dec 2026 21:28:14 GMT
+Vite stable 8.2.x versions: [ '8.2.0', '8.2.1', '8.2.2', '8.2.4', '8.2.6' ]
+8.2.5 present: false
+8.2.6 present: true
+Published date (8.2.4, 8.2.6, 8.4.4): [ [ '8.2.4', null ], [ '8.2.6', null ], [ '8.4.4', null ] ]
+dist-tags latest: 8.4.4
+Note: offline cached response, not a fresh registry verification.

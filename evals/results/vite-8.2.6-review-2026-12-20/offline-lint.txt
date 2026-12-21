@@ -1,0 +1,7 @@
+Scratch archive with copied installed tree; command: npm run lint
+
+> relay-workflow-studio@0.1.0 lint
+> oxlint
+
+
+exit 0 after 1.5 s
