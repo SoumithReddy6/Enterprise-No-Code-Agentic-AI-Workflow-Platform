@@ -14,6 +14,7 @@ from cryptography.fernet import Fernet, InvalidToken
 from sqlalchemy import (
     JSON,
     Boolean,
+    ColumnElement,
     Connection,
     CursorResult,
     Float,
@@ -25,6 +26,8 @@ from sqlalchemy import (
     UniqueConstraint,
     and_,
     create_engine,
+    extract,
+    func,
     inspect,
     or_,
     select,
@@ -33,6 +36,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+from sqlalchemy.sql.expression import cast as sql_cast
 
 from .accounting_state import (
     CONTRACT,
@@ -370,6 +374,38 @@ def results_digest(results: Any) -> str:
     ).hexdigest()
 
 
+DEFAULT_LEASE_SECONDS = 30
+MIN_LEASE_SECONDS, MAX_LEASE_SECONDS = 5, 600
+
+
+def lease_setting() -> int:
+    """Seconds a claimed run stays with its worker without a heartbeat (RELAY_LEASE_SECONDS)."""
+    raw = os.getenv("RELAY_LEASE_SECONDS", "").strip()
+    if not raw:
+        return DEFAULT_LEASE_SECONDS
+    message = f"RELAY_LEASE_SECONDS must be an integer between {MIN_LEASE_SECONDS} and {MAX_LEASE_SECONDS}"
+    try:
+        value = int(raw)
+    except ValueError:
+        raise ValueError(message) from None
+    if not MIN_LEASE_SECONDS <= value <= MAX_LEASE_SECONDS:
+        raise ValueError(message)
+    return value
+
+
+def db_epoch(dialect_name: str) -> ColumnElement[float]:
+    """Seconds since the epoch on the database's clock, as a SQL expression.
+
+    Every lease is set and compared with this, never with a host's clock: worker hosts can
+    disagree about the time, and a lease must end at one moment for all of them.
+    """
+    if dialect_name == "postgresql":
+        # clock_timestamp, not now(): now() is the start of the transaction.
+        return sql_cast(extract("epoch", func.clock_timestamp()), Float)
+    # SQLite: its clock is this host's clock. SQLite is a single-host store.
+    return (func.julianday("now", type_=Float) - 2440587.5) * 86400.0
+
+
 class Store:
     def __init__(self, database_url: str, encryption_key: bytes | str, auto_upgrade: bool = True) -> None:
         self.engine = create_engine(
@@ -377,6 +413,8 @@ class Store:
             connect_args={"check_same_thread": False, "timeout": 30} if database_url.startswith("sqlite") else {},
         )
         self.cipher = Fernet(encryption_key)
+        self.now_sql = db_epoch(self.engine.dialect.name)
+        self.lease_seconds = lease_setting()
         from . import agent_memory, approvals, operator_metrics, readiness, schema, tool_service  # noqa: F401 - imported to register their tables before schema creation
         from .observability import journal
 
@@ -1108,10 +1146,10 @@ class Store:
             document["accounting"] = accounting
         return document
 
-    def claim_next(self, owner: str, lease_seconds: float = 30) -> dict[str, Any] | None:
-        timestamp = time.time()
+    def claim_next(self, owner: str, lease_seconds: float | None = None) -> dict[str, Any] | None:
+        lease = self.lease_seconds if lease_seconds is None else lease_seconds
         eligible = or_(
-            JobRecord.status == "queued", and_(JobRecord.status == "running", JobRecord.lease_until < timestamp)
+            JobRecord.status == "queued", and_(JobRecord.status == "running", JobRecord.lease_until < self.now_sql)
         )
         with Session(self.engine) as s:
             candidates = s.scalars(select(JobRecord.run_id).where(eligible).order_by(JobRecord.created).limit(20)).all()
@@ -1124,7 +1162,8 @@ class Store:
                     s.execute(
                         update(JobRecord)
                         .where(JobRecord.run_id == id, eligible)
-                        .values(status="running", owner=owner, lease_until=timestamp + lease_seconds)
+                        .values(status="running", owner=owner, lease_until=self.now_sql + lease)
+                        .execution_options(synchronize_session=False)
                     ),
                 )
                 if not changed.rowcount:
@@ -1164,22 +1203,32 @@ class Store:
                     JobRecord.run_id == id,
                     JobRecord.owner == owner,
                     JobRecord.status == "running",
-                    JobRecord.lease_until > time.time(),
+                    JobRecord.lease_until > self.now_sql,
                 )
                 .values(owner=owner)
+                .execution_options(synchronize_session=False)
             ),
         )
         return bool(result.rowcount)
 
-    def heartbeat(self, id: str, owner: str, lease_seconds: float = 30) -> bool:
+    def heartbeat(self, id: str, owner: str, lease_seconds: float | None = None) -> bool | None:
+        """Renew a live lease in one statement. None: the lease is lost; else whether a cancel was requested."""
+        lease = self.lease_seconds if lease_seconds is None else lease_seconds
         with Session(self.engine) as s:
-            if not self._fence(s, id, owner):
-                return False
-            job = s.get(JobRecord, id)
-            assert job is not None  # the fence found it
-            job.lease_until = time.time() + lease_seconds
+            cancel_requested = s.scalar(
+                update(JobRecord)
+                .where(
+                    JobRecord.run_id == id,
+                    JobRecord.owner == owner,
+                    JobRecord.status == "running",
+                    JobRecord.lease_until > self.now_sql,
+                )
+                .values(lease_until=self.now_sql + lease)
+                .returning(JobRecord.cancel_requested)
+                .execution_options(synchronize_session=False)
+            )
             s.commit()
-            return True
+            return cancel_requested
 
     def cancel_requested(self, id: str, owner: str) -> bool:
         with Session(self.engine) as s:

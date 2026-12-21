@@ -214,6 +214,29 @@ Draft bullet (use only with a before-and-after pair measured in one session by W
 
 - **Load baseline:** Built a deployed-process load harness for a leased SQL job queue (3 workflows, SQLite and PostgreSQL, 1–32 worker processes, 18,480 runs with correctness checks); throughput peaked at 4 workers (stub at 0 ms), and each idle worker cost about 9.5 database transactions a second; [change] moved [cell] from [before] to [after], both measured in the same session.
 
+## 11. Database-clock leases and heartbeat (W06, 2026-12-21, parent `d119f8e`)
+
+Verified numbers, with their conditions. Evidence: `evals/results/w06-2026-12-21/README.md`. Before and
+after on the same cells in one session, sides alternating (user decision A). One laptop (Apple M5),
+PostgreSQL 17 in a container on the same machine, **not capacity claims**.
+
+| Claim | Before | After | Conditions |
+|---|---|---|---|
+| Heartbeat commits/s for each active run | 4.686 | 0.114 | `w3` with a 30 s model call, 16 runs, 4 workers × 4 slots; one cell for each side |
+| All commits for each 30 s run | 157.9 | 18.4 | the same cells |
+| Drain, 20-node workflow, 16 workers | 947.7 runs/min (905.3–948.6) | 1,109.9 (1,099.6–1,120.1) | 200 runs, stub at 0 ms, median of 3 |
+| Drain, 3-node workflow, 16 workers | 3,859.5 runs/min (3,798.2–3,974.5) | 4,041.4 (4,014.2–4,246.1) | the same |
+| Commits for each run, 20 nodes, 16 workers | 57.5 | 46.5 | the same |
+| Lease correctness under a wrong host clock | a live lease was taken | refused | the process's Python clock moved by ±1 hour, SQLite and PostgreSQL |
+
+Not claimed: throughput at 4 workers (the ranges overlap); two hosts with real skew; cancel latency as a
+measured value. Say this if asked: a cancel now reaches the worker in up to a third of the lease (11 s at
+the default); before, it was about 0.2 s.
+
+Draft bullet:
+
+- **Lease protocol:** Moved a SQL job queue's lease checks to the database clock, so a worker with a wrong host clock cannot take a live run, and cut heartbeat writes from 4.7 to 0.11 commits/s for each active run (PostgreSQL 17, same-session before and after); 20-node throughput at 16 workers rose 17%.
+
 ## Changelog
 
 - 2026-11-16: File created at `7c4aa62`. Six draft claims checked; numbers for claims 2, 3, 5 and 6 reproduced or re-checked. Claim 5 moved to an alternate bullet; claims 3, 4 and 6 reworded. Re-ran the deployed gate (33 of 33), 539 targeted backend tests and the storage probe on `bc62b0b`, `11f8773` and HEAD. The PostgreSQL checks and the live grounding run were not re-run (CI and saved evidence used).
@@ -224,3 +247,4 @@ Draft bullet (use only with a before-and-after pair measured in one session by W
 - 2026-12-07: Added §9, the W01 tooling baseline. Numbers from `evals/results/w01-2026-12-07/`. Line citations in this file are from before the format commit `93ea379` and were not updated.
 - 2026-12-17: Added §10, the full load matrix of W05 (`loop50`, idle cells, 32 workers). Numbers from `evals/results/load-baseline-2026-12-17/`. Not claimed: repeatability (one full run), capacity, latency below saturation.
 - 2026-12-20: §10 after the W05 review (R4, user decision A): the matrix is not a fixed baseline; the draft bullet needs a same-session before-and-after pair; "peaked at 4 workers" qualified to the 0 ms stub.
+- 2026-12-21: Added §11, W06. Numbers from `evals/results/w06-2026-12-21/`. Not claimed: throughput at 4 workers, two-host skew, a cancel-latency percentile.

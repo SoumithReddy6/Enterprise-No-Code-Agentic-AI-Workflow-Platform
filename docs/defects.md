@@ -28,7 +28,7 @@ Run them:
 | DEF-04 | High | A run whose worker dies on every attempt is claimed without limit | `test_def04_def05_def07_claim.py::test_def04_…` |
 | DEF-05 | Medium | A cancelled run is claimed and started again | `test_def04_def05_def07_claim.py::test_def05_…` |
 | DEF-06 | Medium | Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `test_def06_memory_write.py` |
-| DEF-09 | Medium | An error in the heartbeat query leaves the graph task running with no supervisor | `test_def09_heartbeat_error_orphans_task.py` |
+| DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
 | DEF-07 | Low | One job row with no run row blocks the whole queue | `test_def04_def05_def07_claim.py::test_def07_…` |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
@@ -300,7 +300,9 @@ paid twice.
 **Suggested fix.** A `finally` after the loop that cancels and awaits the task unless it is done
 (`task.cancel(); await asyncio.gather(task, return_exceptions=True)`), for every exit path.
 
-**Test.** `backend/tests/defects/test_def09_heartbeat_error_orphans_task.py`
+**Fixed (2026-12-21, W06).** The supervisor loop has a `finally` that cancels and awaits the graph task on every exit path.
+
+**Test.** `backend/tests/test_worker_supervision.py`: `test_a_heartbeat_error_cancels_the_graph_task` (moved here without `xfail`) and the same case when `finish_run` fails too.
 
 ## DEF-07 — One job with no run blocks the queue (Low)
 

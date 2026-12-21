@@ -142,6 +142,8 @@ def pause(
         if job.cancel_requested:
             raise ValueError("Run was cancelled before approval could be requested.")
         payload = exc.prepared["payload"]
+        # Approval expiry, here and below, uses the host's clock. It is a 24-hour policy time, not a
+        # lease: seconds of skew do not matter. Leases use the database's clock (storage.db_epoch).
         stamp = time.time()
         kind = exc.kind if isinstance(exc, ReviewPause) else "write"
         row = s.scalar(

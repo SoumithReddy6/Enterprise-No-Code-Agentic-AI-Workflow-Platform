@@ -15,6 +15,14 @@ KB health checks establish HTTP reachability, not successful database/vector-ind
 
 Only one database probe may remain outstanding per API process. Timeout does not kill a database driver call; subsequent probes share the outstanding work rather than accumulating threads. Configure driver/network timeouts for deployment as well. Worker polling and lease renewal use background threads. Other existing runtime/database paths are not all asynchronous; use separate workers (`RELAY_EMBEDDED_WORKER=false`) for production process isolation.
 
+### Leases and heartbeats
+
+A worker holds each run under a lease and renews it at a third of the lease (±10%). `RELAY_LEASE_SECONDS` sets the lease: an integer from 5 to 600, default 30. A value outside the range stops the process at startup. Set the same value for the API and every worker. After a worker dies, another worker takes the run when the lease ends, so a shorter lease recovers sooner and writes more heartbeats.
+
+- **Clock.** Leases are set and compared on the database's clock only; the clocks of the worker hosts do not matter. If the database's clock jumps backward (a failover to a server with an older clock), leases last longer by the jump and recovery is slower by the jump. If it jumps forward, a live lease can end early; the fence then refuses the first worker's writes. SQLite uses its host's clock and is for one host only.
+- **Cancel.** A worker learns of a cancel at its next heartbeat: at most about a third of the lease (11 seconds at the default) after the request. The cancel request waits up to a third of the lease plus one second for the worker, then returns the current status.
+- **Heartbeat error.** An error in the heartbeat stops the run's graph task and finishes the run as failed. If the database cannot record that, the lease ends and another worker takes the run.
+
 Example:
 
 ```sh

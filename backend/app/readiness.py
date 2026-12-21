@@ -1,6 +1,7 @@
 """Cheap liveness is separate; readiness bounds every dependency probe."""
 
 import asyncio
+import math
 import time
 
 from sqlalchemy import Column, Float, String, delete, func, select, text
@@ -10,6 +11,9 @@ from .storage import Base, JobRecord
 
 PROBE_SECONDS = 3.0  # Tolerate brief database latency; still fail the first unhealthy probe.
 WORKER_MAX_AGE = 30.0
+# database_probe's answer for a live lease: a worker is alive now. It is not a timestamp, because
+# a time from the database's clock must not be compared with this host's clock.
+LEASE_IS_LIVE = math.inf
 
 
 class WorkerHeartbeat(Base):
@@ -35,9 +39,11 @@ def database_probe(store):
         connection.execute(text("SELECT 1"))
         latest = connection.scalar(select(func.max(WorkerHeartbeat.last_seen)))
         live_lease = connection.scalar(
-            select(JobRecord.run_id).where(JobRecord.status == "running", JobRecord.lease_until > time.time()).limit(1)
+            select(JobRecord.run_id)
+            .where(JobRecord.status == "running", JobRecord.lease_until > store.now_sql)
+            .limit(1)
         )
-    return time.time() if live_lease else latest
+    return LEASE_IS_LIVE if live_lease else latest
 
 
 class Readiness:
@@ -85,9 +91,8 @@ class Readiness:
         )
         checks = {name: state for name, state, _ in results}
         latest = results[0][2]
-        checks["worker"] = {
-            "status": "ok" if latest is not None and 0 <= time.time() - latest <= WORKER_MAX_AGE else "unavailable"
-        }
+        alive = latest is not None and (latest == LEASE_IS_LIVE or 0 <= time.time() - latest <= WORKER_MAX_AGE)
+        checks["worker"] = {"status": "ok" if alive else "unavailable"}
         checks["python_sandbox"] = sandbox_check
         # The sandbox only runs Python tools: optional unless the deployment requires it.
         healthy = all(c["status"] == "ok" for name, c in checks.items() if c.get("required", True))

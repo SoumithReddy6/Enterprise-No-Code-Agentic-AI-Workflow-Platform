@@ -232,7 +232,7 @@ def main():
               'database': {'sqlite': sqlite3.sqlite_version, 'postgres': postgres.version if postgres else None,
                            'postgres_settings': {'container': 'postgres:17-alpine in Docker on this machine; image defaults except',
                                                  'args': POSTGRES_ARGS}},
-              'relay_settings': {'slots_per_worker': SLOTS, 'lease_seconds': 30, 'heartbeat_seconds': 0.2,
+              'relay_settings': {'slots_per_worker': SLOTS, 'lease_seconds': 30, 'heartbeat_seconds': 10,  # lease/3 (W06)
                                  'idle_poll_seconds': 0.1, 'run_timeout_seconds': 120, 'AGENT_RUN_BUDGET': RUN_BUDGET},
               'mode': 'closed-queue drain: all runs are queued before the workers start', 'cells': [], 'idle': []}
     stub = ModelStub(0)
