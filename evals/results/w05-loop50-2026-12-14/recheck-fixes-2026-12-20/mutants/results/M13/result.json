@@ -1,0 +1,15 @@
+{
+ "id": "M13",
+ "file": "scripts/load/run.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_the_cell_reports_the_stub_call_count_it_observed"
+ ],
+ "killed": true,
+ "ran": 29
+}

@@ -6,6 +6,7 @@ from datetime import datetime
 from sqlalchemy import create_engine, text
 
 DONE = ('success', 'failed', 'cancelled')
+SLEEP_GAP_SECONDS = 5  # Wall time minus monotonic time above this means the host slept (macOS).
 
 
 def percentile(values, p):
@@ -49,12 +50,35 @@ class Reader:
         for run_id, created, status, data in self._all('SELECT id, created_at, status, data FROM runs'):
             document = data if isinstance(data, dict) else json.loads(data)
             runs[run_id] = {'created': created, 'status': status, 'finished': document.get('finished_at'),
-                            'error': document.get('error') or '', 'claims': []}
+                            'error': document.get('error') or '', 'claims': [], 'successes': 0}
         for run_id, stamp, payload in self._all("SELECT run_id, timestamp, payload FROM run_events WHERE type = 'run' ORDER BY run_id, seq"):
             event = payload if isinstance(payload, dict) else json.loads(payload)
-            if event.get('status') == 'running' and run_id in runs:
+            if run_id not in runs:
+                continue
+            if event.get('status') == 'running':
                 runs[run_id]['claims'].append(stamp)
+            elif event.get('status') == 'success':
+                runs[run_id]['successes'] += 1
         return runs
+
+    def statements(self, limit=15):
+        """pg_stat_statements top statements by calls for this database; None when not loaded."""
+        if not self.postgres:
+            return None
+        try:
+            rows = self._all('SELECT calls, rows, round(total_exec_time::numeric, 1), left(query, 160) FROM pg_stat_statements '
+                             'WHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database()) '
+                             f'ORDER BY calls DESC LIMIT {int(limit)}')
+        except Exception:
+            return None
+        return [{'calls': c, 'rows': r, 'total_ms': float(t), 'query': q} for c, r, t, q in rows]
+
+    def reset_statements(self):
+        if self.postgres:
+            try:
+                self._all('SELECT pg_stat_statements_reset()')
+            except Exception:
+                pass
 
     def close(self):
         self.engine.dispose()
@@ -82,9 +106,52 @@ def summarize(runs, model_latency_s, model_calls_per_run):
         'runs_per_min': round(len(succeeded) / drain * 60, 1) if drain else None,
         'queue_wait': spread([seconds(r['claims'][0], r['created']) for r in finished]),
         'claim_to_finish': spread(exec_times),
-        'engine_overhead': spread([t - model_latency_s * model_calls_per_run for t in exec_times]),
+        'engine_overhead': spread([t - model_latency_s * model_calls_per_run for t in exec_times]) if model_calls_per_run else None,
         'reclaims': sum(max(0, len(r['claims']) - 1) for r in runs.values()),
+        'double_successes': sum(r.get('successes', 0) > 1 for r in runs.values()),
+        'success_events': sum(r.get('successes', 0) for r in runs.values()),
         'statuses': {s: sum(r['status'] == s for r in runs.values()) for s in sorted({r['status'] for r in runs.values()})},
         'errors': errors,
         'first_claim_at': first_claim,
     }
+
+
+def per_run(before, after, completed, key):
+    """A database-wide counter delta divided by completed runs; None when it could not be read."""
+    if not before or not after or not completed or before.get(key) is None or after.get(key) is None:
+        return None
+    return round((after[key] - before[key]) / completed, 1)
+
+
+def idle_rates(before, after, seconds, workers):
+    """Commits and rollbacks for each second and worker on an empty queue; None when unread."""
+    def rate(key):
+        if not before or not after or before.get(key) is None or after.get(key) is None:
+            return None
+        return round((after[key] - before[key]) / seconds / workers, 1)
+    return {'commits_per_second_per_worker': rate('commits'), 'rollbacks_per_second_per_worker': rate('rollbacks')}
+
+
+def cell_flags(runs, statuses, reclaims, double_successes, timed_out, model_calls, model_calls_per_run,
+               item_requests, item_requests_per_run, lock_lines, poll_failures, clock_gap_seconds):
+    """The correctness checks of spec section 2.6. Model calls are judged only without re-claims.
+
+    A re-claim can repeat a receiver item request but never remove one, so fewer item requests
+    than runs x items is always a mismatch; the exact count is required only without re-claims.
+    """
+    flags = []
+    if timed_out:
+        flags.append('timeout')
+    if statuses.get('success', 0) != runs or lock_lines or poll_failures:
+        flags.append('degraded')
+    if not timed_out:
+        if reclaims == 0 and model_calls != runs * model_calls_per_run:
+            flags.append('model_call_mismatch')
+        expected_items = runs * item_requests_per_run
+        if item_requests < expected_items or (reclaims == 0 and item_requests != expected_items):
+            flags.append('item_request_mismatch')
+    if double_successes:
+        flags.append('double_success')
+    if clock_gap_seconds is None or clock_gap_seconds > SLEEP_GAP_SECONDS:
+        flags.append('host_sleep')  # Leases and timings span a sleep; the cell is not a measurement.
+    return flags

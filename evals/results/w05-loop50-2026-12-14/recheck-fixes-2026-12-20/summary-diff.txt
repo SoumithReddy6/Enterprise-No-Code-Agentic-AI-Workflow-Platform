@@ -1,0 +1,21 @@
+diff --git a/evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md b/evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md
+index 08cf059..8d3af1b 100644
+--- a/evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md
++++ b/evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md
+@@ -3 +3 @@
+-**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
++**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
+diff --git a/evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md b/evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md
+index 0cee613..e8e373a 100644
+--- a/evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md
++++ b/evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md
+@@ -3 +3 @@
+-**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
++**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
+diff --git a/evals/results/load-baseline-2026-12-17/summary.md b/evals/results/load-baseline-2026-12-17/summary.md
+index ebd0a52..0bfbcea 100644
+--- a/evals/results/load-baseline-2026-12-17/summary.md
++++ b/evals/results/load-baseline-2026-12-17/summary.md
+@@ -3 +3 @@
+-**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.
++**This is recorded first-matrix evidence on one laptop, not a control for a later change. Compare a change only with before and after measured on the same cells in the same session (user decision A, 2026-12-20). It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container.

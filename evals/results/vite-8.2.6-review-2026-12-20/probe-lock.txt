@@ -1,0 +1,98 @@
+LOCK DIFF (all packages including root)
+{"key":"","before":"0.1.0","after":"0.1.0","fields":["devDependencies"],"path":["root pin"]}
+{"key":"node_modules/@emnapi/core","before":"1.10.0","after":"1.10.0","fields":["dev"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@napi-rs/wasm-runtime","peerDependencies:node_modules/@emnapi/core"]}
+{"key":"node_modules/@emnapi/runtime","before":"1.11.3","after":"1.11.3","fields":["dev"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@napi-rs/wasm-runtime","peerDependencies:node_modules/@emnapi/runtime"]}
+{"key":"node_modules/@emnapi/wasi-threads","before":"1.2.1","after":"1.2.1","fields":["dev"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@napi-rs/wasm-runtime","peerDependencies:node_modules/@emnapi/core","dependencies:node_modules/@emnapi/wasi-threads"]}
+{"key":"node_modules/@napi-rs/wasm-runtime","before":"1.2.3","after":"1.2.6","fields":["version","resolved","integrity","dev","peerDependencies"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@napi-rs/wasm-runtime"]}
+{"key":"node_modules/@oxc-project/types","before":"0.148.0","after":"0.156.0","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","dependencies:node_modules/@oxc-project/types"]}
+{"key":"node_modules/@rolldown/binding-android-arm-eabi","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-android-arm-eabi"]}
+{"key":"node_modules/@rolldown/binding-android-arm64","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-android-arm64"]}
+{"key":"node_modules/@rolldown/binding-darwin-arm64","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-darwin-arm64"]}
+{"key":"node_modules/@rolldown/binding-darwin-x64","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-darwin-x64"]}
+{"key":"node_modules/@rolldown/binding-freebsd-x64","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-freebsd-x64"]}
+{"key":"node_modules/@rolldown/binding-linux-arm-gnueabihf","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-arm-gnueabihf"]}
+{"key":"node_modules/@rolldown/binding-linux-arm64-gnu","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-arm64-gnu"]}
+{"key":"node_modules/@rolldown/binding-linux-arm64-musl","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-arm64-musl"]}
+{"key":"node_modules/@rolldown/binding-linux-ppc64-gnu","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-ppc64-gnu"]}
+{"key":"node_modules/@rolldown/binding-linux-s390x-gnu","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-s390x-gnu"]}
+{"key":"node_modules/@rolldown/binding-linux-x64-gnu","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-x64-gnu"]}
+{"key":"node_modules/@rolldown/binding-linux-x64-musl","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-linux-x64-musl"]}
+{"key":"node_modules/@rolldown/binding-openharmony-arm64","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-openharmony-arm64"]}
+{"key":"node_modules/@rolldown/binding-wasm32-wasi","before":null,"after":"1.2.19","fields":["version","resolved","integrity","cpu","license","optional","dependencies","engines"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi"]}
+{"key":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/core","before":null,"after":"2.0.0-beta.2","fields":["version","resolved","integrity","license","optional","dependencies"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/core"]}
+{"key":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/runtime","before":null,"after":"2.0.0-beta.2","fields":["version","resolved","integrity","license","optional","dependencies"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/runtime"]}
+{"key":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/wasi-threads","before":null,"after":"2.2.0","fields":["version","resolved","integrity","license","optional","dependencies"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/core","dependencies:node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/wasi-threads"]}
+{"key":"node_modules/@rolldown/binding-win32-arm64-msvc","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-win32-arm64-msvc"]}
+{"key":"node_modules/@rolldown/binding-win32-x64-msvc","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-win32-x64-msvc"]}
+{"key":"node_modules/@tybys/wasm-util","before":"0.10.3","after":"0.10.3","fields":["dev"],"path":["dependencies:node_modules/rolldown","optionalDependencies:node_modules/@rolldown/binding-wasm32-wasi","dependencies:node_modules/@napi-rs/wasm-runtime","dependencies:node_modules/@tybys/wasm-util"]}
+{"key":"node_modules/rolldown","before":"1.2.7","after":"1.2.19","fields":["version","resolved","integrity","dependencies","optionalDependencies"],"path":["dependencies:node_modules/rolldown"]}
+{"key":"node_modules/vite","before":"8.2.4","after":"8.2.6","fields":["version","resolved","integrity","dependencies"],"path":[]}
+Entry counts: 364 -> 368
+Existing version changes: 19
+Added packages: 4
+Root, policy, overrides and top-level lock keys: PASS
+
+ALL DECLARED INBOUND EDGES TO SHARED WASM RUNTIME (parent)
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@napi-rs/wasm-runtime","range":"^1.1.1","to":"node_modules/@napi-rs/wasm-runtime","version":"1.2.3","satisfies":true,"bundled":true}
+
+ALL DECLARED INBOUND EDGES TO SHARED WASM RUNTIME (head)
+{"from":"node_modules/@rolldown/binding-wasm32-wasi","group":"dependencies","name":"@napi-rs/wasm-runtime","range":"1.2.6","to":"node_modules/@napi-rs/wasm-runtime","version":"1.2.6","satisfies":true,"bundled":false}
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@napi-rs/wasm-runtime","range":"^1.1.1","to":"node_modules/@napi-rs/wasm-runtime","version":"1.2.6","satisfies":true,"bundled":true}
+
+ALL HEAD EDGES INTO CHANGED PACKAGES OR OUT OF CHANGED PACKAGES (resolved)
+{"from":"","group":"devDependencies","name":"vite","range":"8.2.6","to":"node_modules/vite","version":"8.2.6","satisfies":true}
+{"from":"node_modules/@emnapi/core","group":"dependencies","name":"@emnapi/wasi-threads","range":"1.2.1","to":"node_modules/@emnapi/wasi-threads","version":"1.2.1","satisfies":true}
+{"from":"node_modules/@emnapi/core","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@emnapi/runtime","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@emnapi/wasi-threads","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@napi-rs/wasm-runtime","group":"dependencies","name":"@tybys/wasm-util","range":"^0.10.3","to":"node_modules/@tybys/wasm-util","version":"0.10.3","satisfies":true}
+{"from":"node_modules/@napi-rs/wasm-runtime","group":"peerDependencies","name":"@emnapi/core","range":"^1.7.1 || 2.0.0-beta.2","to":"node_modules/@emnapi/core","version":"1.10.0","satisfies":true}
+{"from":"node_modules/@napi-rs/wasm-runtime","group":"peerDependencies","name":"@emnapi/runtime","range":"^1.7.1 || 2.0.0-beta.2","to":"node_modules/@emnapi/runtime","version":"1.11.3","satisfies":true}
+{"from":"node_modules/@openai/sites-vite-plugin","group":"peerDependencies","name":"vite","range":"^8.0.0","to":"node_modules/vite","version":"8.2.6","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi","group":"dependencies","name":"@emnapi/core","range":"2.0.0-beta.2","to":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/core","version":"2.0.0-beta.2","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi","group":"dependencies","name":"@emnapi/runtime","range":"2.0.0-beta.2","to":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/runtime","version":"2.0.0-beta.2","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi","group":"dependencies","name":"@napi-rs/wasm-runtime","range":"1.2.6","to":"node_modules/@napi-rs/wasm-runtime","version":"1.2.6","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/core","group":"dependencies","name":"@emnapi/wasi-threads","range":"2.2.0","to":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/wasi-threads","version":"2.2.0","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/core","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/runtime","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@rolldown/binding-wasm32-wasi/node_modules/@emnapi/wasi-threads","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@emnapi/core","range":"^1.8.1","to":"node_modules/@emnapi/core","version":"1.10.0","satisfies":true}
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@emnapi/runtime","range":"^1.8.1","to":"node_modules/@emnapi/runtime","version":"1.11.3","satisfies":true}
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@emnapi/wasi-threads","range":"^1.1.0","to":"node_modules/@emnapi/wasi-threads","version":"1.2.1","satisfies":true}
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@napi-rs/wasm-runtime","range":"^1.1.1","to":"node_modules/@napi-rs/wasm-runtime","version":"1.2.6","satisfies":true}
+{"from":"node_modules/@tailwindcss/oxide-wasm32-wasi","group":"dependencies","name":"@tybys/wasm-util","range":"^0.10.1","to":"node_modules/@tybys/wasm-util","version":"0.10.3","satisfies":true}
+{"from":"node_modules/@tybys/wasm-util","group":"dependencies","name":"tslib","range":"^2.4.0","to":"node_modules/tslib","version":"2.8.1","satisfies":true}
+{"from":"node_modules/@vitejs/plugin-react","group":"peerDependencies","name":"vite","range":"^8.0.0","to":"node_modules/vite","version":"8.2.6","satisfies":true}
+{"from":"node_modules/@vitejs/plugin-rsc","group":"peerDependencies","name":"vite","range":"*","to":"node_modules/vite","version":"8.2.6","satisfies":true}
+{"from":"node_modules/rolldown","group":"dependencies","name":"@oxc-project/types","range":"=0.156.0","to":"node_modules/@oxc-project/types","version":"0.156.0","satisfies":true}
+{"from":"node_modules/rolldown","group":"dependencies","name":"@rolldown/pluginutils","range":"^1.0.0","to":"node_modules/@rolldown/pluginutils","version":"1.0.1","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-android-arm-eabi","range":"1.2.19","to":"node_modules/@rolldown/binding-android-arm-eabi","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-android-arm64","range":"1.2.19","to":"node_modules/@rolldown/binding-android-arm64","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-darwin-arm64","range":"1.2.19","to":"node_modules/@rolldown/binding-darwin-arm64","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-darwin-x64","range":"1.2.19","to":"node_modules/@rolldown/binding-darwin-x64","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-freebsd-x64","range":"1.2.19","to":"node_modules/@rolldown/binding-freebsd-x64","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-arm-gnueabihf","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-arm-gnueabihf","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-arm64-gnu","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-arm64-gnu","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-arm64-musl","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-arm64-musl","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-ppc64-gnu","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-ppc64-gnu","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-s390x-gnu","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-s390x-gnu","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-x64-gnu","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-x64-gnu","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-linux-x64-musl","range":"1.2.19","to":"node_modules/@rolldown/binding-linux-x64-musl","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-openharmony-arm64","range":"1.2.19","to":"node_modules/@rolldown/binding-openharmony-arm64","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-wasm32-wasi","range":"1.2.19","to":"node_modules/@rolldown/binding-wasm32-wasi","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-win32-arm64-msvc","range":"1.2.19","to":"node_modules/@rolldown/binding-win32-arm64-msvc","version":"1.2.19","satisfies":true}
+{"from":"node_modules/rolldown","group":"optionalDependencies","name":"@rolldown/binding-win32-x64-msvc","range":"1.2.19","to":"node_modules/@rolldown/binding-win32-x64-msvc","version":"1.2.19","satisfies":true}
+{"from":"node_modules/vinext","group":"peerDependencies","name":"vite","range":"^8.0.0","to":"node_modules/vite","version":"8.2.6","satisfies":true}
+{"from":"node_modules/vite","group":"dependencies","name":"lightningcss","range":"^1.33.0","to":"node_modules/vite/node_modules/lightningcss","version":"1.33.0","satisfies":true}
+{"from":"node_modules/vite","group":"dependencies","name":"picomatch","range":"^4.0.5","to":"node_modules/picomatch","version":"4.0.7","satisfies":true}
+{"from":"node_modules/vite","group":"dependencies","name":"postcss","range":"^8.5.26","to":"node_modules/postcss","version":"8.5.28","satisfies":true}
+{"from":"node_modules/vite","group":"dependencies","name":"rolldown","range":"~1.2.18","to":"node_modules/rolldown","version":"1.2.19","satisfies":true}
+{"from":"node_modules/vite","group":"dependencies","name":"tinyglobby","range":"^0.2.17","to":"node_modules/tinyglobby","version":"0.2.17","satisfies":true}
+{"from":"node_modules/vite","group":"optionalDependencies","name":"fsevents","range":"~2.3.3","to":"node_modules/fsevents","version":"2.3.3","satisfies":true}
+{"from":"node_modules/vite","group":"peerDependencies","name":"@types/node","range":"^20.19.0 || >=22.12.0","to":"node_modules/@types/node","version":"22.19.19","satisfies":true}
+{"from":"node_modules/vite","group":"peerDependencies","name":"jiti","range":">=1.21.0","to":"node_modules/jiti","version":"2.7.0","satisfies":true}
+{"from":"node_modules/vite","group":"peerDependencies","name":"terser","range":"^5.16.0","to":"node_modules/terser","version":"5.51.2","satisfies":true}
+{"from":"node_modules/vitefu","group":"peerDependencies","name":"vite","range":"^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0","to":"node_modules/vite","version":"8.2.6","satisfies":true}
+PASS: 53 resolved incident dependency ranges checked
+Vite 8.2.4 in stated advisory: true
+Vite 8.2.6 in stated advisory: false

@@ -1,0 +1,15 @@
+{
+ "id": "M07",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_summary_counts_failures_reclaims_and_double_successes"
+ ],
+ "killed": true,
+ "ran": 29
+}

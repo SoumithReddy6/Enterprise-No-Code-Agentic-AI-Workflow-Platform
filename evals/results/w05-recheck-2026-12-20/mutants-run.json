@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/.venv/bin/python",
+    "/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w05-recheck-cz6_86l1/head/evals/results/w05-loop50-2026-12-14/mutants/mutants.py",
+    "/var/folders/5f/975phmvd4k5_qkpwfsmsch980000gn/T/relay-w05-recheck-cz6_86l1/head",
+    "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/w05-recheck-2026-12-20/mutants"
+  ],
+  "exit": 0,
+  "timed_out": false,
+  "seconds": 265.2028416249959
+}

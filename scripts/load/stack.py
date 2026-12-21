@@ -12,6 +12,8 @@ from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKER = 'SCENARIO_LAB_ONLY'
+RUN_BUDGET = 200  # AGENT_RUN_BUDGET for every process; loop50 needs more than the default 40 (spec 2.2).
+FIXTURE_HOST = 'scenario-provider.invalid'  # Mapped to loopback for the receiver port only (lab.py).
 
 
 def free_port():
@@ -32,7 +34,7 @@ def check_isolated(directory, database_url):
 
 
 class Stack:
-    def __init__(self, directory, database_url, model_url, logs):
+    def __init__(self, directory, database_url, model_url, receiver_port, logs):
         self.directory = Path(directory)
         self.logs = Path(logs)
         self.logs.mkdir(parents=True, exist_ok=True)
@@ -41,8 +43,11 @@ class Stack:
         self.url = f'http://127.0.0.1:{self.port}'
         self.env = {**os.environ, 'DATA_DIR': str(self.directory), 'DATABASE_URL': database_url,
                     'CREDENTIAL_ENCRYPTION_KEY': Fernet.generate_key().decode(), 'RELAY_EMBEDDED_WORKER': 'false',
-                    'AUTH_REGISTRATION_MODE': 'closed', 'SCENARIO_FIXTURE_PORT': '1', 'OLLAMA_BASE_URL': model_url,
+                    'AUTH_REGISTRATION_MODE': 'closed', 'SCENARIO_FIXTURE_PORT': str(receiver_port), 'OLLAMA_BASE_URL': model_url,
+                    'AGENT_RUN_BUDGET': str(RUN_BUDGET),
                     'PYTHONPATH': str(ROOT)}
+        self.receiver = f'http://{FIXTURE_HOST}:{receiver_port}'
+        self.connections = {}
         self.processes = []
         self.handles = []
         self.client = httpx.Client(base_url=self.url, timeout=30, trust_env=False)
@@ -71,6 +76,10 @@ class Stack:
         assert response.status_code == 201, response.text
         response = self.client.post('/api/models', json={'provider': 'ollama', 'model': model})
         assert response.status_code == 201, response.text
+        for provider in ('jira', 'http'):
+            response = self.client.post('/api/connections', json={'name': f'load-{provider}', 'provider': provider, 'endpoint': self.receiver})
+            assert response.status_code == 200, response.text
+            self.connections[provider] = response.json()['id']
 
     def submit(self, workflow, count):
         ids = []
@@ -79,6 +88,15 @@ class Stack:
             assert response.status_code == 201, response.text
             ids.append(response.json()['id'])
         return ids
+
+    def worker_log_counts(self):
+        """Worker log lines that name a lock error or a poll failure (spec section 2.5, Failures)."""
+        counts = {'database is locked': 0, 'poll_failure': 0}
+        for path in sorted(self.logs.glob('worker-*.log')):
+            for line in path.read_text(errors='replace').splitlines():
+                for key in counts:
+                    counts[key] += key in line
+        return counts
 
     def start_workers(self, count):
         return [self._start('worker') for _ in range(count)]

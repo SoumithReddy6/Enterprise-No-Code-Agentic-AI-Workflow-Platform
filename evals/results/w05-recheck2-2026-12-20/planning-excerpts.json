@@ -1,0 +1,57 @@
+[
+  {
+    "file": "docs/tasks/README.md",
+    "line": 14,
+    "text": "- The load baseline (W05) comes before every performance change, so that each one has a \"before\"."
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 330,
+    "text": "  plus one chart. **Run it first on the unchanged code** so that every later item has a"
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 331,
+    "text": "  before-number."
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 337,
+    "text": "  and no fenced write from a lost lease is accepted. Two runs on the same machine differ by less"
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 338,
+    "text": "  than a stated tolerance, which the report records."
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 929,
+    "text": "   Phase 0, on unchanged code. Without a baseline, the clock, heartbeat and claim changes have no"
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 930,
+    "text": "   \"before\", and the cost of row-level security and audit rows cannot be shown. The fixes are also"
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 980,
+    "text": "| P1 | W05 | Correctness asserts under load; repeatability within stated tolerance | [measured value] runs/min at 32 workers; claim p95 [measured value] ms |"
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 1016,
+    "text": "| W05 | Harness and first matrix done; fixed-baseline repeatability not accepted (user decision 2026-12-20; spec \u00a76 note): later cards measure before and after on the same cells in the same session. Matrix 2026-12-17, source `ddd6f59`, `backend/app` unchanged since `f5b243c`. First part 2026-11-16 (`w3`, `w20`). Added: `loop50` on a Jira search list (the spec's HTTP list does not validate; user decision 2026-12-14, spec \u00a72.2 note), the receiver fixture, `AGENT_RUN_BUDGET=200`, the correctness flags of spec \u00a72.6, the idle cell with commits and rollbacks, 32 workers on PostgreSQL, `pg_stat_statements`, the stub self-test, a `host_sleep` flag. Tests `backend/tests/test_load_harness.py` (29; H01\u2013H08; 16 failed on the parent for the stated reasons, the later additions failed first too). Review fixes 2026-12-20 (W05 review R1\u2013R3): fewer receiver item requests than runs \u00d7 50 is flagged even after a re-claim (regression test red on `4643da5`); the mutant driver runs serially and exits non-zero on a failed M00 or a missed planned kill; wiring tests for the stub call count and the clock gap. Re-check fix 2026-12-20: the report's first paragraph states decision A (test red on `b0b5a55`; three summaries generated again, only that paragraph changed). Mutants, serial re-run with the fixed driver: 23 of 23 killed, M00 control passes (22 of 22 at `b0b5a55`) (at `4643da5` the record was 18 of 20 with M13 and M17 surviving, not 19 of 21). Backend 2,274 passed, 3 skipped, 7 xfailed at PYTHONHASHSEED 0\u20134; deployed gate 40 of 40. Baseline `evals/results/load-baseline-2026-12-17/`: 126 cells, 18,480 runs, all `success`, 0 re-claims in awake cells; throughput is highest at 4 workers; an idle worker costs about 9.5 rollbacks a second. Open: phase B. Evidence: `evals/results/w05-loop50-2026-12-14/` |"
+  },
+  {
+    "file": "docs/resume-evidence.md",
+    "line": 199,
+    "text": "this laptop (user decision 2026-12-20, spec \u00a76 note): these numbers are not a control for a later"
+  },
+  {
+    "file": "docs/resume-evidence.md",
+    "line": 200,
+    "text": "change; a later card measures before and after on the same cells in the same session."
+  }
+]

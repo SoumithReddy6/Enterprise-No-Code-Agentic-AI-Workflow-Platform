@@ -1,0 +1,15 @@
+{
+ "id": "M12",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_each_correctness_breach_sets_its_flag[changes2-item_request_mismatch]"
+ ],
+ "killed": true,
+ "ran": 26
+}

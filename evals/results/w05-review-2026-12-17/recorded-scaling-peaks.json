@@ -1,0 +1,140 @@
+[
+  {
+    "workflow": "w3",
+    "database": "sqlite",
+    "latency": 0,
+    "medians": {
+      "1": 1070.9,
+      "4": 1524.4,
+      "16": 1440.8
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "w3",
+    "database": "sqlite",
+    "latency": 200,
+    "medians": {
+      "1": 646.5,
+      "4": 1493.3,
+      "16": 1498.3
+    },
+    "peak_workers": 16
+  },
+  {
+    "workflow": "w3",
+    "database": "postgres",
+    "latency": 0,
+    "medians": {
+      "1": 944.5,
+      "4": 1897.9,
+      "16": 1813.5,
+      "32": 1408.0
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "w3",
+    "database": "postgres",
+    "latency": 200,
+    "medians": {
+      "1": 577.5,
+      "4": 1806.5,
+      "16": 1983.3,
+      "32": 1037.0
+    },
+    "peak_workers": 16
+  },
+  {
+    "workflow": "w20",
+    "database": "sqlite",
+    "latency": 0,
+    "medians": {
+      "1": 280.7,
+      "4": 441.3,
+      "16": 417.2
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "w20",
+    "database": "sqlite",
+    "latency": 200,
+    "medians": {
+      "1": 263.9,
+      "4": 443.9,
+      "16": 412.3
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "w20",
+    "database": "postgres",
+    "latency": 0,
+    "medians": {
+      "1": 240.8,
+      "4": 592.7,
+      "16": 579.4,
+      "32": 542.5
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "w20",
+    "database": "postgres",
+    "latency": 200,
+    "medians": {
+      "1": 210.7,
+      "4": 523.2,
+      "16": 506.3,
+      "32": 401.3
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "loop50",
+    "database": "sqlite",
+    "latency": 0,
+    "medians": {
+      "1": 122.8,
+      "4": 128.7,
+      "16": 109.8
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "loop50",
+    "database": "sqlite",
+    "latency": 200,
+    "medians": {
+      "1": 20.25,
+      "4": 65.9,
+      "16": 87.0
+    },
+    "peak_workers": 16
+  },
+  {
+    "workflow": "loop50",
+    "database": "postgres",
+    "latency": 0,
+    "medians": {
+      "1": 83.0,
+      "4": 128.5,
+      "16": 95.1,
+      "32": 76.4
+    },
+    "peak_workers": 4
+  },
+  {
+    "workflow": "loop50",
+    "database": "postgres",
+    "latency": 200,
+    "medians": {
+      "1": 17.9,
+      "4": 58.8,
+      "16": 90.2,
+      "32": 82.3
+    },
+    "peak_workers": 16
+  }
+]

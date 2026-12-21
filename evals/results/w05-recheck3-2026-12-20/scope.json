@@ -1,0 +1,14 @@
+{
+  "six_checked": 6,
+  "all_six_state_decision_A": true,
+  "five_annotations_preserve_original": true,
+  "sixth_prerequisite_retained_and_obsolete_clause_replaced": true,
+  "saved_matrix_files_unchanged": [
+    "evals/results/load-baseline-2026-12-17/results.json",
+    "evals/results/load-baseline-2026-12-17/summary.md",
+    "evals/results/load-baseline-2026-12-17/rerun-host-sleep/results.json",
+    "evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md",
+    "evals/results/load-baseline-2026-12-17/idle-rollbacks/results.json",
+    "evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md"
+  ]
+}

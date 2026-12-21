@@ -1,0 +1,16 @@
+{
+ "id": "M14",
+ "file": "scripts/load/report.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_a_missing_counter_is_null_not_zero",
+  "backend/tests/test_load_harness.py::test_idle_rates_count_commits_and_rollbacks_and_stay_null_without_counters"
+ ],
+ "killed": true,
+ "ran": 26
+}

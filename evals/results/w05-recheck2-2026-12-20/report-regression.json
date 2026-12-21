@@ -1,0 +1,17 @@
+[
+  {
+    "variant": "head",
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "variant": "parent",
+    "exit": 1,
+    "expected_exit": 1
+  },
+  {
+    "variant": "M23",
+    "exit": 1,
+    "expected_exit": 1
+  }
+]

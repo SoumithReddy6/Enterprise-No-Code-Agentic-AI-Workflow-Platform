@@ -11,7 +11,9 @@ Order rules:
 
 - The two Critical/High defect fixes come first, because the README's first promise depends on
   DEF-01.
-- The load baseline (W05) comes before every performance change, so that each one has a "before".
+- The load baseline (W05) comes before every performance change. Each change measures its own
+  before and after on the same cells in the same session with the W05 harness (user decision A,
+  2026-12-20).
 - W24 (write-intent table) is alone, by rule, and is gated by S03, S04, S16, S24 and the
   PostgreSQL SIGKILL checks.
 - W23 follows W12: `self_approval = true` is temporary.

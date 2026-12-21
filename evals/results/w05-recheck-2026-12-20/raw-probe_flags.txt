@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/w05-recheck-2026-12-20/probe_flags.py", line 14, in <module>
+    assert rows[0]['flags']==['item_request_mismatch'] and rows[3]['flags']==[]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exit=1

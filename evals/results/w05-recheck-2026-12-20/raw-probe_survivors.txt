@@ -1,0 +1,48 @@
+sqlite-w01-w3-0ms-r1: 180.0 runs/min, drain 1.0 s, commits/run None, reclaims 0, flags []
+sqlite-w01-w3-0ms-r1: 180.0 runs/min, drain 1.0 s, commits/run None, reclaims 0, flags ['model_call_mismatch']
+sqlite-w01-w3-0ms-r1: 180.0 runs/min, drain 1.0 s, commits/run None, reclaims 0, flags ['host_sleep']
+sqlite-w01-w3-0ms-r1: 180.0 runs/min, drain 1.0 s, commits/run None, reclaims 0, flags []
+[
+  {
+    "variant": "M00",
+    "injected_wall_gap": 0,
+    "runs": 3,
+    "observed_stub_calls": 3,
+    "reported_model_calls": 3,
+    "reported_clock_gap": -0.0,
+    "flags": []
+  },
+  {
+    "variant": "M13",
+    "injected_wall_gap": 0,
+    "runs": 3,
+    "observed_stub_calls": 3,
+    "reported_model_calls": 10,
+    "reported_clock_gap": -0.0,
+    "flags": [
+      "model_call_mismatch"
+    ]
+  },
+  {
+    "variant": "M00",
+    "injected_wall_gap": 600,
+    "runs": 3,
+    "observed_stub_calls": 3,
+    "reported_model_calls": 3,
+    "reported_clock_gap": 600.0,
+    "flags": [
+      "host_sleep"
+    ]
+  },
+  {
+    "variant": "M17",
+    "injected_wall_gap": 600,
+    "runs": 3,
+    "observed_stub_calls": 3,
+    "reported_model_calls": 3,
+    "reported_clock_gap": 0.0,
+    "flags": []
+  }
+]
+
+exit=0

@@ -1,0 +1,5 @@
+
+> relay-workflow-studio@0.1.0 lint
+> oxlint
+
+exit 0 after 2 s

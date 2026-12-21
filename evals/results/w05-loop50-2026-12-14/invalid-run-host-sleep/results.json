@@ -1,0 +1,4420 @@
+{
+  "commit": "ddd6f59ace9f3e1e711918452503a2e05d8f8fd3",
+  "source_commit": "f5b243c21282e94c041b1383173a3827f0cc806e",
+  "dirty": false,
+  "started_at": "2026-12-14T21:48:18.362400+00:00",
+  "command": ".venv/bin/python -m scripts.load.run --db sqlite,postgres --workers 1,4,16,32 --workflow w3,w20,loop50 --latency-ms 0,200 --repeats 3 --out evals/results/load-baseline-2026-12-14",
+  "machine": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "cpu_count": 10,
+    "memory_gb": 16,
+    "python": "3.14.6"
+  },
+  "database": {
+    "sqlite": "3.53.3",
+    "postgres": "17.11",
+    "postgres_settings": {
+      "container": "postgres:17-alpine in Docker on this machine; image defaults except",
+      "args": [
+        "-c",
+        "max_connections=500",
+        "-c",
+        "shared_preload_libraries=pg_stat_statements"
+      ]
+    }
+  },
+  "relay_settings": {
+    "slots_per_worker": 4,
+    "lease_seconds": 30,
+    "heartbeat_seconds": 0.2,
+    "idle_poll_seconds": 0.1,
+    "run_timeout_seconds": 120,
+    "AGENT_RUN_BUDGET": 200
+  },
+  "mode": "closed-queue drain: all runs are queued before the workers start",
+  "cells": [
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.28,
+      "worker_start_to_first_claim_seconds": 0.51,
+      "completed": 200,
+      "drain_seconds": 11.430483,
+      "runs_per_min": 1049.8,
+      "queue_wait": {
+        "p50": 6.539275,
+        "p95": 11.404191,
+        "p99": 11.780425
+      },
+      "claim_to_finish": {
+        "p50": 0.127921,
+        "p95": 0.287647,
+        "p99": 0.330685
+      },
+      "engine_overhead": {
+        "p50": 0.127921,
+        "p95": 0.287647,
+        "p99": 0.330685
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1929216
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.3,
+      "worker_start_to_first_claim_seconds": 0.47,
+      "completed": 200,
+      "drain_seconds": 11.53196,
+      "runs_per_min": 1040.6,
+      "queue_wait": {
+        "p50": 6.245574,
+        "p95": 11.472811,
+        "p99": 11.83674
+      },
+      "claim_to_finish": {
+        "p50": 0.125171,
+        "p95": 0.266575,
+        "p99": 0.390453
+      },
+      "engine_overhead": {
+        "p50": 0.125171,
+        "p95": 0.266575,
+        "p99": 0.390453
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.28,
+      "worker_start_to_first_claim_seconds": 0.5,
+      "completed": 200,
+      "drain_seconds": 11.491751,
+      "runs_per_min": 1044.2,
+      "queue_wait": {
+        "p50": 6.256066,
+        "p95": 11.478013,
+        "p99": 11.839583
+      },
+      "claim_to_finish": {
+        "p50": 0.129092,
+        "p95": 0.289762,
+        "p99": 0.353371
+      },
+      "engine_overhead": {
+        "p50": 0.129092,
+        "p95": 0.289762,
+        "p99": 0.353371
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1937408
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.3,
+      "worker_start_to_first_claim_seconds": 0.6,
+      "completed": 200,
+      "drain_seconds": 7.810013,
+      "runs_per_min": 1536.5,
+      "queue_wait": {
+        "p50": 4.232214,
+        "p95": 7.718553,
+        "p99": 7.95709
+      },
+      "claim_to_finish": {
+        "p50": 0.283356,
+        "p95": 1.387508,
+        "p99": 1.729452
+      },
+      "engine_overhead": {
+        "p50": 0.283356,
+        "p95": 1.387508,
+        "p99": 1.729452
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1929216
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 12,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.3,
+      "worker_start_to_first_claim_seconds": 0.61,
+      "completed": 200,
+      "drain_seconds": 8.702191,
+      "runs_per_min": 1379.0,
+      "queue_wait": {
+        "p50": 4.735669,
+        "p95": 8.640966,
+        "p99": 9.044243
+      },
+      "claim_to_finish": {
+        "p50": 0.321142,
+        "p95": 1.47847,
+        "p99": 2.177419
+      },
+      "engine_overhead": {
+        "p50": 0.321142,
+        "p95": 1.47847,
+        "p99": 2.177419
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1929216
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 13,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.53,
+      "worker_start_to_first_claim_seconds": 0.75,
+      "completed": 200,
+      "drain_seconds": 8.355908,
+      "runs_per_min": 1436.1,
+      "queue_wait": {
+        "p50": 5.008433,
+        "p95": 8.458594,
+        "p99": 8.739069
+      },
+      "claim_to_finish": {
+        "p50": 0.24182,
+        "p95": 1.302428,
+        "p99": 2.418622
+      },
+      "engine_overhead": {
+        "p50": 0.24182,
+        "p95": 1.302428,
+        "p99": 2.418622
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1929216
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 13,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.62,
+      "worker_start_to_first_claim_seconds": 2.24,
+      "completed": 200,
+      "drain_seconds": 8.320525,
+      "runs_per_min": 1442.2,
+      "queue_wait": {
+        "p50": 6.412916,
+        "p95": 9.497149,
+        "p99": 9.668451
+      },
+      "claim_to_finish": {
+        "p50": 1.239569,
+        "p95": 4.619714,
+        "p99": 6.714166
+      },
+      "engine_overhead": {
+        "p50": 1.239569,
+        "p95": 4.619714,
+        "p99": 6.714166
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 14,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.58,
+      "worker_start_to_first_claim_seconds": 2.99,
+      "completed": 200,
+      "drain_seconds": 8.435172,
+      "runs_per_min": 1422.6,
+      "queue_wait": {
+        "p50": 6.635381,
+        "p95": 9.962116,
+        "p99": 10.468004
+      },
+      "claim_to_finish": {
+        "p50": 1.466548,
+        "p95": 4.830465,
+        "p99": 7.094268
+      },
+      "engine_overhead": {
+        "p50": 1.466548,
+        "p95": 4.830465,
+        "p99": 7.094268
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1937408
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.39,
+      "worker_start_to_first_claim_seconds": 2.66,
+      "completed": 200,
+      "drain_seconds": 8.145676,
+      "runs_per_min": 1473.2,
+      "queue_wait": {
+        "p50": 6.405551,
+        "p95": 9.786119,
+        "p99": 10.00543
+      },
+      "claim_to_finish": {
+        "p50": 1.362409,
+        "p95": 4.594816,
+        "p99": 6.205398
+      },
+      "engine_overhead": {
+        "p50": 1.362409,
+        "p95": 4.594816,
+        "p99": 6.205398
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 14,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.3,
+      "worker_start_to_first_claim_seconds": 0.59,
+      "completed": 200,
+      "drain_seconds": 18.514502,
+      "runs_per_min": 648.1,
+      "queue_wait": {
+        "p50": 10.110892,
+        "p95": 17.975208,
+        "p99": 18.644234
+      },
+      "claim_to_finish": {
+        "p50": 0.294976,
+        "p95": 0.385443,
+        "p99": 0.451722
+      },
+      "engine_overhead": {
+        "p50": 0.094976,
+        "p95": 0.18544299999999997,
+        "p99": 0.251722
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1937408
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 22,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.29,
+      "worker_start_to_first_claim_seconds": 0.46,
+      "completed": 200,
+      "drain_seconds": 18.383172,
+      "runs_per_min": 652.8,
+      "queue_wait": {
+        "p50": 9.519891,
+        "p95": 17.615456,
+        "p99": 18.346461
+      },
+      "claim_to_finish": {
+        "p50": 0.296692,
+        "p95": 0.34809,
+        "p99": 0.428334
+      },
+      "engine_overhead": {
+        "p50": 0.096692,
+        "p95": 0.14809,
+        "p99": 0.22833399999999998
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 22,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.58,
+      "worker_start_to_first_claim_seconds": 0.49,
+      "completed": 200,
+      "drain_seconds": 18.16774,
+      "runs_per_min": 660.5,
+      "queue_wait": {
+        "p50": 9.902432,
+        "p95": 17.598676,
+        "p99": 18.261821
+      },
+      "claim_to_finish": {
+        "p50": 0.290539,
+        "p95": 0.393128,
+        "p99": 0.466112
+      },
+      "engine_overhead": {
+        "p50": 0.09053899999999998,
+        "p95": 0.19312799999999997,
+        "p99": 0.266112
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 22,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.49,
+      "worker_start_to_first_claim_seconds": 0.86,
+      "completed": 200,
+      "drain_seconds": 8.950212,
+      "runs_per_min": 1340.8,
+      "queue_wait": {
+        "p50": 5.323072,
+        "p95": 9.092547,
+        "p99": 9.294909
+      },
+      "claim_to_finish": {
+        "p50": 0.478091,
+        "p95": 1.162197,
+        "p99": 1.535015
+      },
+      "engine_overhead": {
+        "p50": 0.278091,
+        "p95": 0.962197,
+        "p99": 1.335015
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1941504
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 13,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.28,
+      "worker_start_to_first_claim_seconds": 0.56,
+      "completed": 200,
+      "drain_seconds": 8.448768,
+      "runs_per_min": 1420.3,
+      "queue_wait": {
+        "p50": 4.542337,
+        "p95": 8.246123,
+        "p99": 8.563123
+      },
+      "claim_to_finish": {
+        "p50": 0.471972,
+        "p95": 1.028314,
+        "p99": 1.589392
+      },
+      "engine_overhead": {
+        "p50": 0.271972,
+        "p95": 0.828314,
+        "p99": 1.389392
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1929216
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 12,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.66,
+      "worker_start_to_first_claim_seconds": 0.97,
+      "completed": 200,
+      "drain_seconds": 9.67931,
+      "runs_per_min": 1239.8,
+      "queue_wait": {
+        "p50": 5.210183,
+        "p95": 9.850002,
+        "p99": 10.138461
+      },
+      "claim_to_finish": {
+        "p50": 0.52029,
+        "p95": 1.211699,
+        "p99": 1.853293
+      },
+      "engine_overhead": {
+        "p50": 0.32029,
+        "p95": 1.0116990000000001,
+        "p99": 1.6532930000000001
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 14,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.62,
+      "worker_start_to_first_claim_seconds": 1.96,
+      "completed": 200,
+      "drain_seconds": 8.572554,
+      "runs_per_min": 1399.8,
+      "queue_wait": {
+        "p50": 5.996886,
+        "p95": 9.104884,
+        "p99": 9.499793
+      },
+      "claim_to_finish": {
+        "p50": 1.43587,
+        "p95": 4.119219,
+        "p99": 4.691162
+      },
+      "engine_overhead": {
+        "p50": 1.23587,
+        "p95": 3.919219,
+        "p99": 4.491162
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 14,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.31,
+      "worker_start_to_first_claim_seconds": 2.28,
+      "completed": 200,
+      "drain_seconds": 8.650321,
+      "runs_per_min": 1387.2,
+      "queue_wait": {
+        "p50": 6.456006,
+        "p95": 9.642326,
+        "p99": 9.868842
+      },
+      "claim_to_finish": {
+        "p50": 1.653866,
+        "p95": 4.316233,
+        "p99": 6.159148
+      },
+      "engine_overhead": {
+        "p50": 1.453866,
+        "p95": 4.116233,
+        "p99": 5.959148
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 14,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.44,
+      "worker_start_to_first_claim_seconds": 2.32,
+      "completed": 200,
+      "drain_seconds": 7.868051,
+      "runs_per_min": 1525.2,
+      "queue_wait": {
+        "p50": 5.798935,
+        "p95": 8.959835,
+        "p99": 9.198299
+      },
+      "claim_to_finish": {
+        "p50": 1.407645,
+        "p95": 4.63123,
+        "p99": 6.1583
+      },
+      "engine_overhead": {
+        "p50": 1.207645,
+        "p95": 4.43123,
+        "p99": 5.9582999999999995
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 765952,
+        "after": 1933312
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 14,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.49,
+      "worker_start_to_first_claim_seconds": 0.71,
+      "completed": 200,
+      "drain_seconds": 44.10621,
+      "runs_per_min": 272.1,
+      "queue_wait": {
+        "p50": 24.581203,
+        "p95": 42.251555,
+        "p99": 44.196906
+      },
+      "claim_to_finish": {
+        "p50": 0.698993,
+        "p95": 1.346836,
+        "p99": 1.86253
+      },
+      "engine_overhead": {
+        "p50": 0.698993,
+        "p95": 1.346836,
+        "p99": 1.86253
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8175616
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 48,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.4,
+      "worker_start_to_first_claim_seconds": 0.63,
+      "completed": 200,
+      "drain_seconds": 42.985888,
+      "runs_per_min": 279.2,
+      "queue_wait": {
+        "p50": 22.851125,
+        "p95": 41.456578,
+        "p99": 43.036963
+      },
+      "claim_to_finish": {
+        "p50": 0.711399,
+        "p95": 1.289583,
+        "p99": 1.816979
+      },
+      "engine_overhead": {
+        "p50": 0.711399,
+        "p95": 1.289583,
+        "p99": 1.816979
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8167424
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 47,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.34,
+      "worker_start_to_first_claim_seconds": 0.47,
+      "completed": 200,
+      "drain_seconds": 43.260223,
+      "runs_per_min": 277.4,
+      "queue_wait": {
+        "p50": 22.737964,
+        "p95": 41.306131,
+        "p99": 43.09485
+      },
+      "claim_to_finish": {
+        "p50": 0.694735,
+        "p95": 1.230995,
+        "p99": 1.58018
+      },
+      "engine_overhead": {
+        "p50": 0.694735,
+        "p95": 1.230995,
+        "p99": 1.58018
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8187904
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 47,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.34,
+      "worker_start_to_first_claim_seconds": 0.64,
+      "completed": 200,
+      "drain_seconds": 26.942982,
+      "runs_per_min": 445.4,
+      "queue_wait": {
+        "p50": 13.304888,
+        "p95": 25.44989,
+        "p99": 26.407932
+      },
+      "claim_to_finish": {
+        "p50": 1.717171,
+        "p95": 4.102048,
+        "p99": 5.230376
+      },
+      "engine_overhead": {
+        "p50": 1.717171,
+        "p95": 4.102048,
+        "p99": 5.230376
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8175616
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 31,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.44,
+      "worker_start_to_first_claim_seconds": 0.88,
+      "completed": 200,
+      "drain_seconds": 26.658341,
+      "runs_per_min": 450.1,
+      "queue_wait": {
+        "p50": 14.562006,
+        "p95": 25.983525,
+        "p99": 26.702245
+      },
+      "claim_to_finish": {
+        "p50": 1.742415,
+        "p95": 3.795834,
+        "p99": 4.719403
+      },
+      "engine_overhead": {
+        "p50": 1.742415,
+        "p95": 3.795834,
+        "p99": 4.719403
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8159232
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 31,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.35,
+      "worker_start_to_first_claim_seconds": 0.58,
+      "completed": 200,
+      "drain_seconds": 957.185664,
+      "runs_per_min": 12.5,
+      "queue_wait": {
+        "p50": 12.714136,
+        "p95": 53.105873,
+        "p99": 53.854497
+      },
+      "claim_to_finish": {
+        "p50": 1.517206,
+        "p95": 30.471871,
+        "p99": 32.63248
+      },
+      "engine_overhead": {
+        "p50": 1.517206,
+        "p95": 30.471871,
+        "p99": 32.63248
+      },
+      "reclaims": 5,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8212480
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 34,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.34,
+      "worker_start_to_first_claim_seconds": 1.63,
+      "completed": 200,
+      "drain_seconds": 931.21858,
+      "runs_per_min": 12.9,
+      "queue_wait": {
+        "p50": 12.939221,
+        "p95": 25.391238,
+        "p99": 26.239261
+      },
+      "claim_to_finish": {
+        "p50": 7.382563,
+        "p95": 15.454919,
+        "p99": 18.896953
+      },
+      "engine_overhead": {
+        "p50": 7.382563,
+        "p95": 15.454919,
+        "p99": 18.896953
+      },
+      "reclaims": 5,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8208384
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 38,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.7,
+      "worker_start_to_first_claim_seconds": 1.52,
+      "completed": 200,
+      "drain_seconds": 26.146859,
+      "runs_per_min": 458.9,
+      "queue_wait": {
+        "p50": 12.614578,
+        "p95": 23.103982,
+        "p99": 24.458805
+      },
+      "claim_to_finish": {
+        "p50": 6.550399,
+        "p95": 13.191551,
+        "p99": 15.67995
+      },
+      "engine_overhead": {
+        "p50": 6.550399,
+        "p95": 13.191551,
+        "p99": 15.67995
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8163328
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 31,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.36,
+      "worker_start_to_first_claim_seconds": 2.16,
+      "completed": 193,
+      "drain_seconds": 931.267372,
+      "runs_per_min": 12.4,
+      "queue_wait": {
+        "p50": 917.89216,
+        "p95": 928.649001,
+        "p99": 930.006435
+      },
+      "claim_to_finish": {
+        "p50": 6.114387,
+        "p95": 909.538819,
+        "p99": 920.785624
+      },
+      "engine_overhead": {
+        "p50": 6.114387,
+        "p95": 909.538819,
+        "p99": 920.785624
+      },
+      "reclaims": 40,
+      "double_successes": 0,
+      "success_events": 193,
+      "statuses": {
+        "failed": 7,
+        "success": 193
+      },
+      "errors": {
+        "Run failed unexpectedly.": 7
+      },
+      "model_calls": 203,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8167424
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 38,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.33,
+      "worker_start_to_first_claim_seconds": 0.47,
+      "completed": 200,
+      "drain_seconds": 47.257762,
+      "runs_per_min": 253.9,
+      "queue_wait": {
+        "p50": 25.015586,
+        "p95": 45.313392,
+        "p99": 46.909102
+      },
+      "claim_to_finish": {
+        "p50": 0.801603,
+        "p95": 1.290229,
+        "p99": 1.381237
+      },
+      "engine_overhead": {
+        "p50": 0.6016029999999999,
+        "p95": 1.0902290000000001,
+        "p99": 1.181237
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8171520
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 51,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.33,
+      "worker_start_to_first_claim_seconds": 0.63,
+      "completed": 200,
+      "drain_seconds": 43.723537,
+      "runs_per_min": 274.5,
+      "queue_wait": {
+        "p50": 22.365901,
+        "p95": 41.447335,
+        "p99": 43.226516
+      },
+      "claim_to_finish": {
+        "p50": 0.767515,
+        "p95": 1.138289,
+        "p99": 1.314781
+      },
+      "engine_overhead": {
+        "p50": 0.567515,
+        "p95": 0.9382890000000002,
+        "p99": 1.114781
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8192000
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 48,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.33,
+      "worker_start_to_first_claim_seconds": 0.47,
+      "completed": 200,
+      "drain_seconds": 44.028089,
+      "runs_per_min": 272.6,
+      "queue_wait": {
+        "p50": 23.247754,
+        "p95": 41.951593,
+        "p99": 43.595668
+      },
+      "claim_to_finish": {
+        "p50": 0.760979,
+        "p95": 1.154253,
+        "p99": 1.383452
+      },
+      "engine_overhead": {
+        "p50": 0.5609789999999999,
+        "p95": 0.954253,
+        "p99": 1.183452
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8171520
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 48,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.33,
+      "worker_start_to_first_claim_seconds": 0.59,
+      "completed": 199,
+      "drain_seconds": 976.579485,
+      "runs_per_min": 12.2,
+      "queue_wait": {
+        "p50": 14.795694,
+        "p95": 975.087186,
+        "p99": 976.141025
+      },
+      "claim_to_finish": {
+        "p50": 1.559507,
+        "p95": 3.460584,
+        "p99": 952.057702
+      },
+      "engine_overhead": {
+        "p50": 1.359507,
+        "p95": 3.2605839999999997,
+        "p99": 951.8577019999999
+      },
+      "reclaims": 13,
+      "double_successes": 0,
+      "success_events": 199,
+      "statuses": {
+        "failed": 1,
+        "success": 199
+      },
+      "errors": {
+        "Run failed unexpectedly.": 1
+      },
+      "model_calls": 201,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8220672
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 33,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.32,
+      "worker_start_to_first_claim_seconds": 0.61,
+      "completed": 200,
+      "drain_seconds": 23.870757,
+      "runs_per_min": 502.7,
+      "queue_wait": {
+        "p50": 12.587718,
+        "p95": 22.768618,
+        "p99": 23.334377
+      },
+      "claim_to_finish": {
+        "p50": 1.44521,
+        "p95": 3.333593,
+        "p99": 3.837481
+      },
+      "engine_overhead": {
+        "p50": 1.2452100000000002,
+        "p95": 3.133593,
+        "p99": 3.6374809999999997
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8171520
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 28,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.68,
+      "worker_start_to_first_claim_seconds": 0.88,
+      "completed": 199,
+      "drain_seconds": 968.260384,
+      "runs_per_min": 12.3,
+      "queue_wait": {
+        "p50": 13.289768,
+        "p95": 966.899613,
+        "p99": 968.107089
+      },
+      "claim_to_finish": {
+        "p50": 1.803405,
+        "p95": 4.258598,
+        "p99": 939.485092
+      },
+      "engine_overhead": {
+        "p50": 1.603405,
+        "p95": 4.058598,
+        "p99": 939.285092
+      },
+      "reclaims": 13,
+      "double_successes": 0,
+      "success_events": 199,
+      "statuses": {
+        "failed": 1,
+        "success": 199
+      },
+      "errors": {
+        "Run failed unexpectedly.": 1
+      },
+      "model_calls": 201,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8241152
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 35,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.34,
+      "worker_start_to_first_claim_seconds": 1.57,
+      "completed": 200,
+      "drain_seconds": 26.015968,
+      "runs_per_min": 461.3,
+      "queue_wait": {
+        "p50": 11.251282,
+        "p95": 22.658431,
+        "p99": 24.01197
+      },
+      "claim_to_finish": {
+        "p50": 6.273344,
+        "p95": 13.50188,
+        "p99": 19.618352
+      },
+      "engine_overhead": {
+        "p50": 6.073344,
+        "p95": 13.30188,
+        "p99": 19.418352000000002
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8163328
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 31,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.37,
+      "worker_start_to_first_claim_seconds": 1.95,
+      "completed": 195,
+      "drain_seconds": 545.893797,
+      "runs_per_min": 21.4,
+      "queue_wait": {
+        "p50": 533.236867,
+        "p95": 543.73453,
+        "p99": 545.08023
+      },
+      "claim_to_finish": {
+        "p50": 5.464418,
+        "p95": 525.645239,
+        "p99": 530.935327
+      },
+      "engine_overhead": {
+        "p50": 5.264418,
+        "p95": 525.4452389999999,
+        "p99": 530.735327
+      },
+      "reclaims": 45,
+      "double_successes": 0,
+      "success_events": 195,
+      "statuses": {
+        "failed": 5,
+        "success": 195
+      },
+      "errors": {
+        "Run failed unexpectedly.": 5
+      },
+      "model_calls": 205,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8290304
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 37,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 200,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 0.32,
+      "worker_start_to_first_claim_seconds": 2.21,
+      "completed": 197,
+      "drain_seconds": 1013.370735,
+      "runs_per_min": 11.7,
+      "queue_wait": {
+        "p50": 13.121764,
+        "p95": 1011.069487,
+        "p99": 1011.941993
+      },
+      "claim_to_finish": {
+        "p50": 6.603258,
+        "p95": 991.94768,
+        "p99": 1000.693497
+      },
+      "engine_overhead": {
+        "p50": 6.403258,
+        "p95": 991.74768,
+        "p99": 1000.4934969999999
+      },
+      "reclaims": 48,
+      "double_successes": 0,
+      "success_events": 197,
+      "statuses": {
+        "failed": 3,
+        "success": 197
+      },
+      "errors": {
+        "Run failed unexpectedly.": 3
+      },
+      "model_calls": 204,
+      "item_requests": 0,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 1994752,
+        "after": 8327168
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 40,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.07,
+      "worker_start_to_first_claim_seconds": 0.45,
+      "completed": 40,
+      "drain_seconds": 20.54287,
+      "runs_per_min": 116.8,
+      "queue_wait": {
+        "p50": 9.810935,
+        "p95": 18.420319,
+        "p99": 19.856573
+      },
+      "claim_to_finish": {
+        "p50": 1.932557,
+        "p95": 2.474515,
+        "p99": 2.73291
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5492736
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 24,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 2,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.45,
+      "completed": 40,
+      "drain_seconds": 19.455346,
+      "runs_per_min": 123.4,
+      "queue_wait": {
+        "p50": 10.308944,
+        "p95": 17.790689,
+        "p99": 18.814086
+      },
+      "claim_to_finish": {
+        "p50": 1.803827,
+        "p95": 3.167435,
+        "p99": 3.200989
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5509120
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 23,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 3,
+      "submit_seconds": 0.07,
+      "worker_start_to_first_claim_seconds": 0.46,
+      "completed": 40,
+      "drain_seconds": 18.513235,
+      "runs_per_min": 129.6,
+      "queue_wait": {
+        "p50": 9.523516,
+        "p95": 16.9358,
+        "p99": 17.853311
+      },
+      "claim_to_finish": {
+        "p50": 1.765398,
+        "p95": 2.380609,
+        "p99": 2.721819
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5537792
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 22,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.6,
+      "completed": 40,
+      "drain_seconds": 16.485637,
+      "runs_per_min": 145.6,
+      "queue_wait": {
+        "p50": 6.441469,
+        "p95": 13.425783,
+        "p99": 13.785923
+      },
+      "claim_to_finish": {
+        "p50": 5.69563,
+        "p95": 8.707828,
+        "p99": 9.483544
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5492736
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 21,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 2,
+      "submit_seconds": 0.1,
+      "worker_start_to_first_claim_seconds": 0.92,
+      "completed": 40,
+      "drain_seconds": 15.070997,
+      "runs_per_min": 159.2,
+      "queue_wait": {
+        "p50": 6.475196,
+        "p95": 12.725771,
+        "p99": 13.405576
+      },
+      "claim_to_finish": {
+        "p50": 5.406218,
+        "p95": 8.085748,
+        "p99": 9.949977
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5496832
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 19,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 3,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.59,
+      "completed": 40,
+      "drain_seconds": 16.866595,
+      "runs_per_min": 142.3,
+      "queue_wait": {
+        "p50": 6.797304,
+        "p95": 13.317975,
+        "p99": 13.924901
+      },
+      "claim_to_finish": {
+        "p50": 5.683021,
+        "p95": 10.278726,
+        "p99": 13.25124
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5521408
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 21,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 1.52,
+      "completed": 40,
+      "drain_seconds": 21.055904,
+      "runs_per_min": 114.0,
+      "queue_wait": {
+        "p50": 2.007581,
+        "p95": 2.791654,
+        "p99": 2.876436
+      },
+      "claim_to_finish": {
+        "p50": 17.386195,
+        "p95": 20.32047,
+        "p99": 20.44293
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5513216
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 26,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 2,
+      "submit_seconds": 0.08,
+      "worker_start_to_first_claim_seconds": 2.4,
+      "completed": 40,
+      "drain_seconds": 21.639871,
+      "runs_per_min": 110.9,
+      "queue_wait": {
+        "p50": 2.762763,
+        "p95": 3.670873,
+        "p99": 3.701856
+      },
+      "claim_to_finish": {
+        "p50": 19.63571,
+        "p95": 21.032075,
+        "p99": 21.473082
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5509120
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 27,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 0,
+      "runs": 40,
+      "repeat": 3,
+      "submit_seconds": 0.1,
+      "worker_start_to_first_claim_seconds": 1.87,
+      "completed": 40,
+      "drain_seconds": 21.902027,
+      "runs_per_min": 109.6,
+      "queue_wait": {
+        "p50": 2.655461,
+        "p95": 3.579151,
+        "p99": 3.623996
+      },
+      "claim_to_finish": {
+        "p50": 19.340862,
+        "p95": 20.964432,
+        "p99": 21.486301
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5509120
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 27,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.08,
+      "worker_start_to_first_claim_seconds": 0.66,
+      "completed": 40,
+      "drain_seconds": 119.745524,
+      "runs_per_min": 20.0,
+      "queue_wait": {
+        "p50": 48.424563,
+        "p95": 108.432352,
+        "p99": 108.561761
+      },
+      "claim_to_finish": {
+        "p50": 11.927856,
+        "p95": 12.046554,
+        "p99": 12.172079
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5505024
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 123,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 2,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.52,
+      "completed": 40,
+      "drain_seconds": 119.256179,
+      "runs_per_min": 20.1,
+      "queue_wait": {
+        "p50": 48.32315,
+        "p95": 107.762543,
+        "p99": 107.884812
+      },
+      "claim_to_finish": {
+        "p50": 11.847142,
+        "p95": 12.01129,
+        "p99": 12.034206
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5500928
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 122,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 3,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.45,
+      "completed": 40,
+      "drain_seconds": 118.340826,
+      "runs_per_min": 20.3,
+      "queue_wait": {
+        "p50": 47.878276,
+        "p95": 106.027265,
+        "p99": 106.958841
+      },
+      "claim_to_finish": {
+        "p50": 11.723762,
+        "p95": 11.90746,
+        "p99": 11.917867
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5488640
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 122,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.57,
+      "completed": 40,
+      "drain_seconds": 35.837646,
+      "runs_per_min": 67.0,
+      "queue_wait": {
+        "p50": 12.689481,
+        "p95": 24.705972,
+        "p99": 24.747893
+      },
+      "claim_to_finish": {
+        "p50": 11.674773,
+        "p95": 12.644629,
+        "p99": 13.186966
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5521408
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 40,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 2,
+      "submit_seconds": 0.07,
+      "worker_start_to_first_claim_seconds": 0.59,
+      "completed": 40,
+      "drain_seconds": 35.969709,
+      "runs_per_min": 66.7,
+      "queue_wait": {
+        "p50": 13.122928,
+        "p95": 24.863376,
+        "p99": 24.913979
+      },
+      "claim_to_finish": {
+        "p50": 11.642248,
+        "p95": 12.696896,
+        "p99": 12.914247
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5505024
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 40,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 3,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 0.56,
+      "completed": 40,
+      "drain_seconds": 35.804049,
+      "runs_per_min": 67.0,
+      "queue_wait": {
+        "p50": 12.720141,
+        "p95": 24.695269,
+        "p99": 24.8627
+      },
+      "claim_to_finish": {
+        "p50": 11.736692,
+        "p95": 12.437356,
+        "p99": 12.608154
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5484544
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 40,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 1,
+      "submit_seconds": 0.06,
+      "worker_start_to_first_claim_seconds": 1.53,
+      "completed": 38,
+      "drain_seconds": 992.732185,
+      "runs_per_min": 2.3,
+      "queue_wait": {
+        "p50": 2.194424,
+        "p95": 2.884096,
+        "p99": 2.963521
+      },
+      "claim_to_finish": {
+        "p50": 9.199232,
+        "p95": 989.050009,
+        "p99": 991.363521
+      },
+      "engine_overhead": null,
+      "reclaims": 33,
+      "double_successes": 0,
+      "success_events": 38,
+      "statuses": {
+        "failed": 2,
+        "success": 38
+      },
+      "errors": {
+        "Run failed unexpectedly.": 2
+      },
+      "model_calls": 0,
+      "item_requests": 1989,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 6217728
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 35,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 2,
+      "submit_seconds": 0.18,
+      "worker_start_to_first_claim_seconds": 2.43,
+      "completed": 40,
+      "drain_seconds": 25.589358,
+      "runs_per_min": 93.8,
+      "queue_wait": {
+        "p50": 2.837089,
+        "p95": 3.507108,
+        "p99": 3.514564
+      },
+      "claim_to_finish": {
+        "p50": 21.107107,
+        "p95": 24.432515,
+        "p99": 25.106618
+      },
+      "engine_overhead": null,
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 40,
+      "statuses": {
+        "success": 40
+      },
+      "errors": {},
+      "model_calls": 0,
+      "item_requests": 2000,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5537792
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 31,
+      "flags": []
+    },
+    {
+      "database": "sqlite",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "loop50",
+      "latency_ms": 200,
+      "runs": 40,
+      "repeat": 3,
+      "submit_seconds": 0.14,
+      "worker_start_to_first_claim_seconds": 2.23,
+      "completed": 37,
+      "drain_seconds": 979.171336,
+      "runs_per_min": 2.3,
+      "queue_wait": {
+        "p50": 2.949707,
+        "p95": 3.548627,
+        "p99": 3.68118
+      },
+      "claim_to_finish": {
+        "p50": 19.862008,
+        "p95": 975.49036,
+        "p99": 975.858255
+      },
+      "engine_overhead": null,
+      "reclaims": 29,
+      "double_successes": 0,
+      "success_events": 37,
+      "statuses": {
+        "failed": 3,
+        "success": 37
+      },
+      "errors": {
+        "Run failed unexpectedly.": 3
+      },
+      "model_calls": 0,
+      "item_requests": 1886,
+      "commits_per_run": null,
+      "rollbacks_per_run": null,
+      "rows_inserted_per_run": null,
+      "rows_updated_per_run": null,
+      "sqlite_bytes": {
+        "before": 458752,
+        "after": 5939200
+      },
+      "statements": null,
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 36,
+      "flags": [
+        "degraded"
+      ]
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 1.22,
+      "worker_start_to_first_claim_seconds": 0.73,
+      "completed": 200,
+      "drain_seconds": 13.887409,
+      "runs_per_min": 864.1,
+      "queue_wait": {
+        "p50": 8.179867,
+        "p95": 13.917996,
+        "p99": 14.366363
+      },
+      "claim_to_finish": {
+        "p50": 0.187949,
+        "p95": 0.328785,
+        "p99": 0.360105
+      },
+      "engine_overhead": {
+        "p50": 0.187949,
+        "p95": 0.328785,
+        "p99": 0.360105
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 11.1,
+      "rollbacks_per_run": 9.6,
+      "rows_inserted_per_run": 10.3,
+      "rows_updated_per_run": 23.1,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3674,
+          "rows": 0,
+          "total_ms": 1.2,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 36.7,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2410,
+          "rows": 2410,
+          "total_ms": 753.3,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2016,
+          "rows": 0,
+          "total_ms": 0.7,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1658,
+          "rows": 0,
+          "total_ms": 0.4,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 21.8,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 19.2,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 820,
+          "rows": 820,
+          "total_ms": 10.5,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 23.8,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 6.0,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 9.7,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 224,
+          "rows": 3810,
+          "total_ms": 9.3,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 210,
+          "rows": 210,
+          "total_ms": 4.2,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 11.4,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 3.8,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, lease_until=$2 WHERE execution_jobs.run_id = $3::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 22,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 0.74,
+      "worker_start_to_first_claim_seconds": 0.52,
+      "completed": 200,
+      "drain_seconds": 12.356867,
+      "runs_per_min": 971.1,
+      "queue_wait": {
+        "p50": 6.97207,
+        "p95": 12.320719,
+        "p99": 12.686613
+      },
+      "claim_to_finish": {
+        "p50": 0.164177,
+        "p95": 0.304618,
+        "p99": 0.344759
+      },
+      "engine_overhead": {
+        "p50": 0.164177,
+        "p95": 0.304618,
+        "p99": 0.344759
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 11.5,
+      "rollbacks_per_run": 10.3,
+      "rows_inserted_per_run": 15.3,
+      "rows_updated_per_run": 23.3,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3664,
+          "rows": 0,
+          "total_ms": 1.0,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 29.9,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2408,
+          "rows": 2408,
+          "total_ms": 667.7,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2013,
+          "rows": 0,
+          "total_ms": 0.6,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1651,
+          "rows": 0,
+          "total_ms": 0.4,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 16.2,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 18.7,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 816,
+          "rows": 816,
+          "total_ms": 8.8,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 20.4,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 5.0,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 8.8,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 222,
+          "rows": 3810,
+          "total_ms": 8.6,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 208,
+          "rows": 208,
+          "total_ms": 3.5,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 10.3,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 7.8,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR WHERE runs.id = $3::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 20,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 1,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 1.25,
+      "worker_start_to_first_claim_seconds": 0.6,
+      "completed": 200,
+      "drain_seconds": 1018.40853,
+      "runs_per_min": 11.8,
+      "queue_wait": {
+        "p50": 8.331989,
+        "p95": 1018.348043,
+        "p99": 1018.807625
+      },
+      "claim_to_finish": {
+        "p50": 0.183605,
+        "p95": 0.765003,
+        "p99": 1.018698
+      },
+      "engine_overhead": {
+        "p50": 0.183605,
+        "p95": 0.765003,
+        "p99": 1.018698
+      },
+      "reclaims": 4,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 11.3,
+      "rollbacks_per_run": 9.6,
+      "rows_inserted_per_run": 10.3,
+      "rows_updated_per_run": 23.7,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3761,
+          "rows": 0,
+          "total_ms": 1.4,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2620,
+          "rows": 2620,
+          "total_ms": 68.4,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2458,
+          "rows": 2443,
+          "total_ms": 1019.3,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2046,
+          "rows": 0,
+          "total_ms": 0.8,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1715,
+          "rows": 0,
+          "total_ms": 0.5,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1609,
+          "rows": 1609,
+          "total_ms": 23.8,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1609,
+          "rows": 1409,
+          "total_ms": 23.2,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 872,
+          "rows": 872,
+          "total_ms": 24.3,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 27.8,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 604,
+          "rows": 604,
+          "total_ms": 7.2,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 12.7,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 231,
+          "rows": 231,
+          "total_ms": 5.8,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 225,
+          "rows": 3890,
+          "total_ms": 17.3,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 204,
+          "rows": 204,
+          "total_ms": 6.1,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 204,
+          "rows": 0,
+          "total_ms": 1.9,
+          "query": "SELECT run_loop_items.run_id, run_loop_items.node_id, run_loop_items.item_index, run_loop_items.entry \nFROM run_loop_items \nWHERE run_loop_items.run_id = $1::VA"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 25,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 1.13,
+      "worker_start_to_first_claim_seconds": 1.01,
+      "completed": 200,
+      "drain_seconds": 9.844767,
+      "runs_per_min": 1218.9,
+      "queue_wait": {
+        "p50": 5.191348,
+        "p95": 9.863706,
+        "p99": 10.013006
+      },
+      "claim_to_finish": {
+        "p50": 0.542072,
+        "p95": 1.243742,
+        "p99": 1.540351
+      },
+      "engine_overhead": {
+        "p50": 0.542072,
+        "p95": 1.243742,
+        "p99": 1.540351
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 12.3,
+      "rollbacks_per_run": 10.3,
+      "rows_inserted_per_run": 10.0,
+      "rows_updated_per_run": 25.2,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 4118,
+          "rows": 0,
+          "total_ms": 2.6,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 91.6,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2580,
+          "rows": 2580,
+          "total_ms": 6375.5,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2200,
+          "rows": 0,
+          "total_ms": 1.4,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1918,
+          "rows": 0,
+          "total_ms": 1.0,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 36.0,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 53.2,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1302,
+          "rows": 1302,
+          "total_ms": 34.2,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 52.3,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 10.3,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 23.9,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 380,
+          "rows": 380,
+          "total_ms": 13.4,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 342,
+          "rows": 200,
+          "total_ms": 2102.6,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 307,
+          "rows": 3829,
+          "total_ms": 22.0,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 20.6,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 18,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 1.54,
+      "worker_start_to_first_claim_seconds": 1.34,
+      "completed": 200,
+      "drain_seconds": 6.628524,
+      "runs_per_min": 1810.4,
+      "queue_wait": {
+        "p50": 5.067967,
+        "p95": 7.364149,
+        "p99": 7.498406
+      },
+      "claim_to_finish": {
+        "p50": 0.318904,
+        "p95": 0.653072,
+        "p99": 0.768615
+      },
+      "engine_overhead": {
+        "p50": 0.318904,
+        "p95": 0.653072,
+        "p99": 0.768615
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 11.7,
+      "rollbacks_per_run": 10.0,
+      "rows_inserted_per_run": 10.1,
+      "rows_updated_per_run": 24.3,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3924,
+          "rows": 0,
+          "total_ms": 1.9,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 61.3,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2496,
+          "rows": 2496,
+          "total_ms": 3497.7,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2112,
+          "rows": 0,
+          "total_ms": 1.0,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1812,
+          "rows": 0,
+          "total_ms": 0.8,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 35.6,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 39.9,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1131,
+          "rows": 1131,
+          "total_ms": 23.3,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 40.3,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 10.2,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 18.7,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 339,
+          "rows": 200,
+          "total_ms": 1435.7,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 296,
+          "rows": 296,
+          "total_ms": 11.1,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 292,
+          "rows": 3825,
+          "total_ms": 19.4,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 9.7,
+          "query": "INSERT INTO run_token_usage (run_id, seq, provider, model, prompt_tokens, completion_tokens, calls, partial_calls, unreported_calls, unanswered_calls) VALUES ($"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 1.16,
+      "worker_start_to_first_claim_seconds": 0.95,
+      "completed": 200,
+      "drain_seconds": 6.168758,
+      "runs_per_min": 1945.3,
+      "queue_wait": {
+        "p50": 3.621558,
+        "p95": 6.595697,
+        "p99": 6.80246
+      },
+      "claim_to_finish": {
+        "p50": 0.26889,
+        "p95": 0.715115,
+        "p99": 0.821949
+      },
+      "engine_overhead": {
+        "p50": 0.26889,
+        "p95": 0.715115,
+        "p99": 0.821949
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 11.6,
+      "rollbacks_per_run": 10.0,
+      "rows_inserted_per_run": 10.3,
+      "rows_updated_per_run": 24.1,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3914,
+          "rows": 0,
+          "total_ms": 1.9,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 52.7,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2477,
+          "rows": 2477,
+          "total_ms": 2867.4,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2093,
+          "rows": 0,
+          "total_ms": 1.1,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1821,
+          "rows": 0,
+          "total_ms": 0.8,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 30.9,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 35.2,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1116,
+          "rows": 1116,
+          "total_ms": 20.0,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 35.8,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 8.3,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 16.5,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 362,
+          "rows": 200,
+          "total_ms": 1628.4,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 320,
+          "rows": 3833,
+          "total_ms": 21.6,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 277,
+          "rows": 277,
+          "total_ms": 9.0,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 18.6,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 1.45,
+      "worker_start_to_first_claim_seconds": 1.84,
+      "completed": 200,
+      "drain_seconds": 8.303219,
+      "runs_per_min": 1445.2,
+      "queue_wait": {
+        "p50": 6.939709,
+        "p95": 9.123834,
+        "p99": 9.327917
+      },
+      "claim_to_finish": {
+        "p50": 1.095368,
+        "p95": 2.453823,
+        "p99": 3.022606
+      },
+      "engine_overhead": {
+        "p50": 1.095368,
+        "p95": 2.453823,
+        "p99": 3.022606
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 14.0,
+      "rollbacks_per_run": 12.7,
+      "rows_inserted_per_run": 10.3,
+      "rows_updated_per_run": 25.9,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 4690,
+          "rows": 0,
+          "total_ms": 8.5,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2684,
+          "rows": 2684,
+          "total_ms": 41375.1,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 133.1,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2569,
+          "rows": 2569,
+          "total_ms": 109.6,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 2348,
+          "rows": 0,
+          "total_ms": 7.8,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 2342,
+          "rows": 0,
+          "total_ms": 1.2,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 67.1,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 73.2,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1401,
+          "rows": 200,
+          "total_ms": 36160.7,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 148.3,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 15.8,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 596,
+          "rows": 4242,
+          "total_ms": 105.5,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 484,
+          "rows": 484,
+          "total_ms": 22.3,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 51.3,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 29.5,
+          "query": "INSERT INTO run_token_usage (run_id, seq, provider, model, prompt_tokens, completion_tokens, calls, partial_calls, unreported_calls, unanswered_calls) VALUES ($"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 17,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 1.47,
+      "worker_start_to_first_claim_seconds": 1.91,
+      "completed": 200,
+      "drain_seconds": 5.732746,
+      "runs_per_min": 2093.2,
+      "queue_wait": {
+        "p50": 4.230091,
+        "p95": 6.675327,
+        "p99": 6.858238
+      },
+      "claim_to_finish": {
+        "p50": 0.713035,
+        "p95": 2.057118,
+        "p99": 2.507493
+      },
+      "engine_overhead": {
+        "p50": 0.713035,
+        "p95": 2.057118,
+        "p99": 2.507493
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 13.5,
+      "rollbacks_per_run": 12.8,
+      "rows_inserted_per_run": 10.4,
+      "rows_updated_per_run": 25.6,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 4649,
+          "rows": 0,
+          "total_ms": 2.6,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2619,
+          "rows": 2619,
+          "total_ms": 26710.3,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 88.4,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2444,
+          "rows": 2444,
+          "total_ms": 75.7,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 2366,
+          "rows": 0,
+          "total_ms": 1.9,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 2283,
+          "rows": 0,
+          "total_ms": 8.8,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 88.0,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 48.2,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1406,
+          "rows": 200,
+          "total_ms": 22063.7,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 72.1,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 687,
+          "rows": 4358,
+          "total_ms": 60.2,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 11.3,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 419,
+          "rows": 419,
+          "total_ms": 27.1,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 43.1,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 24.5,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 15,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 3,
+      "submit_seconds": 1.34,
+      "worker_start_to_first_claim_seconds": 2.17,
+      "completed": 200,
+      "drain_seconds": 6.708228,
+      "runs_per_min": 1788.8,
+      "queue_wait": {
+        "p50": 5.216145,
+        "p95": 8.484194,
+        "p99": 8.576735
+      },
+      "claim_to_finish": {
+        "p50": 0.736472,
+        "p95": 2.289373,
+        "p99": 3.121763
+      },
+      "engine_overhead": {
+        "p50": 0.736472,
+        "p95": 2.289373,
+        "p99": 3.121763
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 13.5,
+      "rollbacks_per_run": 12.4,
+      "rows_inserted_per_run": 10.3,
+      "rows_updated_per_run": 25.7,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 4601,
+          "rows": 0,
+          "total_ms": 6.0,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2626,
+          "rows": 2626,
+          "total_ms": 29197.7,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 137.6,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2480,
+          "rows": 2480,
+          "total_ms": 83.9,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 2311,
+          "rows": 0,
+          "total_ms": 1.0,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 2290,
+          "rows": 0,
+          "total_ms": 4.7,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 43.2,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 60.9,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1428,
+          "rows": 200,
+          "total_ms": 32746.3,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 70.4,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 624,
+          "rows": 4449,
+          "total_ms": 105.2,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 13.4,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 426,
+          "rows": 426,
+          "total_ms": 25.4,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 41.1,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 24.8,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 16,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 1.51,
+      "worker_start_to_first_claim_seconds": 5.43,
+      "completed": 200,
+      "drain_seconds": 13.663705,
+      "runs_per_min": 878.2,
+      "queue_wait": {
+        "p50": 13.145251,
+        "p95": 17.486425,
+        "p99": 17.523887
+      },
+      "claim_to_finish": {
+        "p50": 1.906271,
+        "p95": 5.102558,
+        "p99": 6.60608
+      },
+      "engine_overhead": {
+        "p50": 1.906271,
+        "p95": 5.102558,
+        "p99": 6.60608
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 15.3,
+      "rollbacks_per_run": 16.1,
+      "rows_inserted_per_run": 10.3,
+      "rows_updated_per_run": 27.0,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 5588,
+          "rows": 0,
+          "total_ms": 13.0,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 3427,
+          "rows": 3427,
+          "total_ms": 279.1,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 3067,
+          "rows": 0,
+          "total_ms": 2.0,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 2780,
+          "rows": 2780,
+          "total_ms": 115767.2,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 211.2,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2521,
+          "rows": 0,
+          "total_ms": 2.2,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 2067,
+          "rows": 200,
+          "total_ms": 119845.2,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 118.1,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 198.3,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1156,
+          "rows": 5090,
+          "total_ms": 319.8,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 216.2,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 51.1,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 580,
+          "rows": 580,
+          "total_ms": 62.7,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 93.8,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 102.8,
+          "query": "INSERT INTO run_token_usage (run_id, seq, provider, model, prompt_tokens, completion_tokens, calls, partial_calls, unreported_calls, unanswered_calls) VALUES ($"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 25,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 32,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 2,
+      "submit_seconds": 1.65,
+      "worker_start_to_first_claim_seconds": 4.18,
+      "completed": 200,
+      "drain_seconds": 12.392224,
+      "runs_per_min": 968.3,
+      "queue_wait": {
+        "p50": 9.674691,
+        "p95": 13.869039,
+        "p99": 14.296884
+      },
+      "claim_to_finish": {
+        "p50": 1.774072,
+        "p95": 4.415006,
+        "p99": 6.358705
+      },
+      "engine_overhead": {
+        "p50": 1.774072,
+        "p95": 4.415006,
+        "p99": 6.358705
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 14.8,
+      "rollbacks_per_run": 15.3,
+      "rows_inserted_per_run": 9.3,
+      "rows_updated_per_run": 26.7,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 5642,
+          "rows": 0,
+          "total_ms": 5.7,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 3563,
+          "rows": 3563,
+          "total_ms": 373.1,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 3143,
+          "rows": 0,
+          "total_ms": 1.8,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 2750,
+          "rows": 2750,
+          "total_ms": 93769.5,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 233.9,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2499,
+          "rows": 0,
+          "total_ms": 1.7,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 2263,
+          "rows": 200,
+          "total_ms": 129594.5,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=$3 WHERE execution_jobs.run_id = $4::VARCHAR AND (execution_jobs.status = $5::VARCH"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 192.8,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 81.5,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1256,
+          "rows": 5149,
+          "total_ms": 586.7,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 271.4,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 22.1,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 550,
+          "rows": 550,
+          "total_ms": 47.4,
+          "query": "UPDATE execution_jobs SET lease_until=$1 WHERE execution_jobs.run_id = $2::VARCHAR"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 87.0,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 39.2,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, lease_until=$2 WHERE execution_jobs.run_id = $3::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "harness_queries": 23,
+      "flags": []
+    }
+  ],
+  "idle": [],
+  "stub_self_test": {
+    "calls": 1000,
+    "seconds": 0.5,
+    "calls_per_second": 1998.9
+  }
+}

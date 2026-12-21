@@ -1,0 +1,47 @@
+2026-12-14 16:08:44 -0500 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wak
+2026-12-14 16:08:44 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 16:57:02 -0500 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeep
+2026-12-14 16:57:04 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=1012 wak
+2026-12-14 16:57:04 -0500 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.s
+2026-12-14 16:57:33 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 16:57:41 -0500 Sleep               	Entering Sleep state due to 'Thermal Emergency Sleep'
+2026-12-14 16:57:42 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=928 wake
+2026-12-14 16:57:42 -0500 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.s
+2026-12-14 17:12:41 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 17:13:18 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 17:13:19 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=1034 wak
+2026-12-14 17:13:19 -0500 PM Client Acks      	Delays to Sleep notifications: [AirPort configd plug-
+2026-12-14 17:28:18 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 17:29:07 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 17:29:08 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=903 wake
+2026-12-14 17:29:08 -0500 PM Client Acks      	Delays to Sleep notifications: [systemstats is slow(1
+2026-12-14 17:44:07 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 17:47:20 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 17:47:21 -0500 Wake Requests       	[*process=dasd request=SleepService deltaSecs=947 wak
+2026-12-14 17:47:21 -0500 PM Client Acks      	Delays to Sleep notifications: [PLSleepWakeAgent is s
+2026-12-14 18:03:09 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 18:04:17 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 18:04:18 -0500 Wake Requests       	[*process=dasd request=SleepService deltaSecs=938 wak
+2026-12-14 18:04:18 -0500 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.s
+2026-12-14 18:19:56 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 18:20:53 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 18:20:55 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=1026 wak
+2026-12-14 18:20:55 -0500 PM Client Acks      	Delays to Sleep notifications: [AirPort configd plug-
+2026-12-14 18:29:29 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 18:30:16 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 18:30:18 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=1057 wak
+2026-12-14 18:30:18 -0500 PM Client Acks      	Delays to Sleep notifications: [AirPort configd plug-
+2026-12-14 18:46:37 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 18:59:06 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 18:59:08 -0500 Wake Requests       	[*process=dasd request=SleepService deltaSecs=962 wak
+2026-12-14 18:59:08 -0500 PM Client Acks      	Delays to Sleep notifications: [PLSleepWakeAgent is s
+2026-12-14 19:15:10 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 19:16:06 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 19:16:08 -0500 Wake Requests       	[*process=dasd request=SleepService deltaSecs=948 wak
+2026-12-14 19:16:08 -0500 PM Client Acks      	Delays to Sleep notifications: [WiFiAgent is slow(272
+2026-12-14 19:31:56 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is
+2026-12-14 19:33:15 -0500 Sleep               	Entering Sleep state due to 'Dark Wake Thermal Emerge
+2026-12-14 19:33:17 -0500 Wake Requests       	[process=dasd request=SleepService deltaSecs=1060 wak
+2026-12-14 19:33:17 -0500 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.s
+2026-12-14 19:49:58 -0500 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wak
+2026-12-14 19:49:58 -0500 Kernel Client Acks  	Delays to Wake notifications: [Codec Output driver is

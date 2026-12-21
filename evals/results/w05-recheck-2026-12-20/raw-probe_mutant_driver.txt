@@ -1,0 +1,10 @@
+2 of 2 mutants killed; M00 control passes; survivors: none ; planned tests that did not kill: none
+2 of 2 mutants killed; M00 control FAILS; survivors: none ; planned tests that did not kill: none
+1 of 2 mutants killed; M00 control passes; survivors: ['M01'] ; planned tests that did not kill: ['M01']
+Traceback (most recent call last):
+  File "/Users/soumith/Library/Mobile Documents/iCloud~md~obsidian/Documents/Soumith/No Code Agentic AI/evals/results/w05-recheck-2026-12-20/probe_mutant_driver.py", line 26, in <module>
+    assert observations[0]['peak_parallel_oracles']==3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exit=1

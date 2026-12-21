@@ -153,7 +153,9 @@ without the conditions.
 | Scaling from 4 to 16 worker processes | no gain for the 3-node workflow (2,455 → 2,112 runs/min) | cause not determined; the machine had more processes than CPUs |
 | Correctness under this load | every run ended `success`; 0 re-claims; model calls equal to runs | all 48 cells |
 
-Draft bullet (use only with the after-numbers of W06 and W07 beside it):
+Draft bullet (use only with the after-numbers of W06 and W07 beside it; note, 2026-12-20: superseded by
+decision A, spec §6 note: no fixed baseline, so the 2,455 below is not a "before"; use only a before-and-after
+pair measured with the harness on the same cells in the same session):
 
 - **Load baseline:** Built a deployed-process load harness for a leased SQL job queue; measured 2,455 runs/min at 4 workers on PostgreSQL 17 and found no gain at 16 workers, then [measured value] after [change].
 
@@ -191,6 +193,27 @@ Source: `evals/results/w01-2026-12-07/`. Commits `be35d7f` … `f5b243c`.
 
 Not claimed: coverage of code that runs in child processes or in the deployed gate; type safety outside the five core files (other modules have `ignore_errors`); ruff on `scripts/`.
 
+## 10. Load baseline, full matrix (W05, 2026-12-17, source `ddd6f59`)
+
+Verified numbers, with their conditions. Evidence: `evals/results/load-baseline-2026-12-17/README.md`.
+One laptop (Apple M5, 10 CPUs, 16 GB) ran everything, PostgreSQL 17 in a container on the same
+machine, **not capacity claims**. One full run of the matrix. A fixed baseline is not accepted on
+this laptop (user decision 2026-12-20, spec §6 note): these numbers are not a control for a later
+change; a later card measures before and after on the same cells in the same session.
+
+| Claim | Value | Conditions |
+|---|---|---|
+| Drain throughput, 3-node workflow | 1,897.9 runs/min at 4 workers (median of 3; 1,506.3–2,484.8, noisy); 1,408.0 at 32 workers | PostgreSQL, 4 slots for each worker, stub at 0 ms, 200 queued runs |
+| Drain throughput, 20-node workflow | 592.7 runs/min at 4 workers (median of 3; 517.4–598.9) | the same |
+| Drain throughput, 50-item loop | 128.5 runs/min at 4 workers (median of 3; 123.0–134.3) | the same, 40 queued runs, 50 HTTP calls to a local receiver for each run |
+| Database cost of a run | 10.9 commits (3 nodes), 47.8 (20 nodes), 229.1 (50-item loop) | PostgreSQL, 1 worker, database-wide counters |
+| Idle polling cost | about 9.5 rollbacks a second for each idle worker (9.2–9.8) | PostgreSQL, 1–32 workers, empty queue, 30 s |
+| Correctness under this load | 18,480 of 18,480 runs ended `success`; 0 double successes; 0 re-claims and exact call counts in the 125 awake cells | all 126 cells |
+
+Draft bullet (use only with a before-and-after pair measured in one session by W06 or W07):
+
+- **Load baseline:** Built a deployed-process load harness for a leased SQL job queue (3 workflows, SQLite and PostgreSQL, 1–32 worker processes, 18,480 runs with correctness checks); throughput peaked at 4 workers (stub at 0 ms), and each idle worker cost about 9.5 database transactions a second; [change] moved [cell] from [before] to [after], both measured in the same session.
+
 ## Changelog
 
 - 2026-11-16: File created at `7c4aa62`. Six draft claims checked; numbers for claims 2, 3, 5 and 6 reproduced or re-checked. Claim 5 moved to an alternate bullet; claims 3, 4 and 6 reworded. Re-ran the deployed gate (33 of 33), 539 targeted backend tests and the storage probe on `bc62b0b`, `11f8773` and HEAD. The PostgreSQL checks and the live grounding run were not re-run (CI and saved evidence used).
@@ -199,3 +222,5 @@ Not claimed: coverage of code that runs in child processes or in the deployed ga
 - 2026-11-27: Added §8, validation cost (DEF-03). Numbers from `evals/results/def03-2026-11-27/`; DEF-10 recorded as not claimed.
 - 2026-11-27: W03. A6.1 rows changed to DONE (Parts 2 and 3 closed 2026-11-16); the Repeat line is no longer "In progress"; the request reader is FROZEN; the plan rows follow `docs/gap-audit.md` §8; Alembic revisions 0001–0007; OpenAI, Claude, Elasticsearch and Pinecone marked "never run live". Verified in this item: deployed gate 40 of 40 (S25–S29 pass), backend 2,204 collected. No new metric added.
 - 2026-12-07: Added §9, the W01 tooling baseline. Numbers from `evals/results/w01-2026-12-07/`. Line citations in this file are from before the format commit `93ea379` and were not updated.
+- 2026-12-17: Added §10, the full load matrix of W05 (`loop50`, idle cells, 32 workers). Numbers from `evals/results/load-baseline-2026-12-17/`. Not claimed: repeatability (one full run), capacity, latency below saturation.
+- 2026-12-20: §10 after the W05 review (R4, user decision A): the matrix is not a fixed baseline; the draft bullet needs a same-session before-and-after pair; "peaked at 4 workers" qualified to the 0 ms stub.

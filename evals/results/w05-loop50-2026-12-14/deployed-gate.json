@@ -1,0 +1,19 @@
+{
+ "head": "ddd6f59ace9f3e1e711918452503a2e05d8f8fd3",
+ "passed": true,
+ "seconds": 277.1,
+ "scenarios": 40,
+ "scenarios_passed": 40,
+ "deployment": "isolated localhost API process + worker process + HTTP provider fixture; SQLite",
+ "changed_files": [
+  " M README.md",
+  " M backend/tests/test_load_harness.py",
+  " M docs/specs/load-baseline-harness.md",
+  " M scripts/load/fixtures.py",
+  " M scripts/load/measure.py",
+  " M scripts/load/report.py",
+  " M scripts/load/run.py",
+  " M scripts/load/stack.py",
+  " M scripts/load/workflows.py"
+ ]
+}

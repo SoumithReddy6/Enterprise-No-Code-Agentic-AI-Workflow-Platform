@@ -1,0 +1,15 @@
+{
+ "id": "M20",
+ "file": "scripts/load/run.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_the_recorded_command_has_no_local_path"
+ ],
+ "killed": true,
+ "ran": 29
+}

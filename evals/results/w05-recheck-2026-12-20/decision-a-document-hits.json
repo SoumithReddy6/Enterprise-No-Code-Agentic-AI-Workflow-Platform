@@ -1,0 +1,37 @@
+[
+  {
+    "file": "scripts/load/report.py",
+    "line": 27,
+    "text": "        '**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** '"
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/README.md",
+    "line": 8,
+    "text": "**This is a relative baseline for later changes on the same machine. It is not a capacity claim.**"
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/summary.md",
+    "line": 3,
+    "text": "**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container."
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md",
+    "line": 3,
+    "text": "**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container."
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md",
+    "line": 3,
+    "text": "**This is a relative baseline for later changes on the same machine. It is not a capacity claim.** One laptop ran the API, the workers, the model stub and (for PostgreSQL) the database container."
+  },
+  {
+    "file": "docs/specs/load-baseline-harness.md",
+    "line": 193,
+    "text": "**relative** baseline for later changes on the same machine. It is not a capacity claim. The"
+  },
+  {
+    "file": "docs/gap-audit.md",
+    "line": 1016,
+    "text": "| W05 | Harness and first matrix done; fixed-baseline repeatability not accepted (user decision 2026-12-20; spec \u00a76 note): later cards measure before and after on the same cells in the same session. Matrix 2026-12-17, source `ddd6f59`, `backend/app` unchanged since `f5b243c`). First part 2026-11-16 (`w3`, `w20`). Added: `loop50` on a Jira search list (the spec's HTTP list does not validate; user decision 2026-12-14, spec \u00a72.2 note), the receiver fixture, `AGENT_RUN_BUDGET=200`, the correctness flags of spec \u00a72.6, the idle cell with commits and rollbacks, 32 workers on PostgreSQL, `pg_stat_statements`, the stub self-test, a `host_sleep` flag. Tests `backend/tests/test_load_harness.py` (29; H01\u2013H08; 16 failed on the parent for the stated reasons, the later additions failed first too). Review fixes 2026-12-20 (W05 review R1\u2013R3): fewer receiver item requests than runs \u00d7 50 is flagged even after a re-claim (regression test red on `4643da5`); the mutant driver runs serially and exits non-zero on a failed M00 or a missed planned kill; wiring tests for the stub call count and the clock gap. Mutants, serial re-run with the fixed driver: 22 of 22 killed, M00 control passes (at `4643da5` the record was 18 of 20 with M13 and M17 surviving, not 19 of 21). Backend 2,274 passed, 3 skipped, 7 xfailed at PYTHONHASHSEED 0\u20134; deployed gate 40 of 40. Baseline `evals/results/load-baseline-2026-12-17/`: 126 cells, 18,480 runs, all `success`, 0 re-claims in awake cells; throughput is highest at 4 workers; an idle worker costs about 9.5 rollbacks a second. Open: phase B. Evidence: `evals/results/w05-loop50-2026-12-14/` |"
+  }
+]

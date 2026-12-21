@@ -1,0 +1,15 @@
+{
+ "id": "M15",
+ "file": "scripts/load/stack.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_stack_refuses_a_directory_without_the_marker"
+ ],
+ "killed": true,
+ "ran": 29
+}

@@ -1,0 +1,15 @@
+{
+ "id": "M06",
+ "file": "scripts/load/measure.py",
+ "planned": [
+  "backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed"
+ ],
+ "planned_hit": [
+  "backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed"
+ ],
+ "failed": [
+  "backend/tests/test_load_harness.py::test_call_counts_are_not_compared_when_a_run_was_reclaimed"
+ ],
+ "killed": true,
+ "ran": 29
+}

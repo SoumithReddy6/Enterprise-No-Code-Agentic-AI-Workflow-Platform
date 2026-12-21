@@ -1,0 +1,32 @@
+[
+  {
+    "file": "scripts/load/report.py",
+    "old_phrase_absent": true,
+    "same_session_rule_present": true
+  },
+  {
+    "file": "docs/specs/load-baseline-harness.md",
+    "old_phrase_absent": true,
+    "same_session_rule_present": true
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/README.md",
+    "old_phrase_absent": true,
+    "same_session_rule_present": true
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/summary.md",
+    "old_phrase_absent": true,
+    "same_session_rule_present": true
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/rerun-host-sleep/summary.md",
+    "old_phrase_absent": true,
+    "same_session_rule_present": true
+  },
+  {
+    "file": "evals/results/load-baseline-2026-12-17/idle-rollbacks/summary.md",
+    "old_phrase_absent": true,
+    "same_session_rule_present": true
+  }
+]

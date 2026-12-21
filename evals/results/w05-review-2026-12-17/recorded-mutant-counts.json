@@ -1,0 +1,10 @@
+{
+  "entries_including_control": 21,
+  "mutants_excluding_control": 20,
+  "killed": 18,
+  "survivors": [
+    "M13",
+    "M17"
+  ],
+  "control_passes": true
+}
