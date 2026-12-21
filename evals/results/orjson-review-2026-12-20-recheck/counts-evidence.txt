@@ -1,0 +1,18 @@
+Saved seed 0: 2277 passed, 3 skipped, 7 xfailed; total 2287
+Saved seed 1: 2277 passed, 3 skipped, 7 xfailed; total 2287
+Saved seed 2: 2277 passed, 3 skipped, 7 xfailed; total 2287
+Saved seed 3: 2277 passed, 3 skipped, 7 xfailed; total 2287
+Saved seed 4: 2277 passed, 3 skipped, 7 xfailed; total 2287
+M00 passes 55 []
+M01 killed 55 ['test_backend_requirements_do_not_pin_orjson']
+M02 killed 55 ['test_live_exceptions_file_holds_no_exception']
+M04 passes 55 []
+M05 killed 55 ['test_backend_requirements_do_not_pin_orjson']
+M06 killed 55 ['test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson']
+M07 killed 55 ['test_installed_environment_has_no_orjson']
+M08 killed 55 ['test_installed_environment_has_no_orjson']
+deselect-M02-summary.json ['M02'] 54 cases, expected exactly 55
+exit0-M05-summary.json ['M05'] pytest exit 0, expected 1 for a mutant
+exit1-M04-summary.json ['M04'] pytest exit 1, expected 0 for a control
+skip-M00-summary.json ['M00'] skipped cases ['test_backend_requirements_do_not_pin_orjson', 'test_clean_report_passes', 'test_entry_whose_finding_is_gone_is_stale_and_fai
+All saved counts match.

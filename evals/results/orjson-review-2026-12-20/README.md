@@ -123,9 +123,9 @@ Review: `docs/reviews/orjson-review-2026-12-20-review.md` (Codex; both findings 
 the coordinator). Reviewer evidence: `evals/results/orjson-review-2026-12-20-review/` (not
 edited).
 
-- **R1.** `mutants/mutants.py` now checks, for every run: exactly 55 JUnit cases, with names equal
-  to those collected from the unmutated tree (no repeated, missing or unexpected case); no skipped
-  or errored case; a control exits 0 with every case passed; a mutant exits 1 and fails exactly its
+- **R1.** `mutants/mutants.py` now checks, for every run: exactly 55 JUnit cases, with full case
+  IDs equal to those collected from the unmutated tree (no repeated, missing or unexpected case;
+  full IDs since the re-check fix below, only leaf names at `d661463`); no skipped or errored case; a control exits 0 with every case passed; a mutant exits 1 and fails exactly its
   planned tests. Any violation marks the row INVALID, and the driver exits 1 at the end.
 - **R2.** `backend/tests/test_pip_audit_gate.py`:
   1. `test_backend_requirements_do_not_pin_orjson` parses every line of
@@ -186,6 +186,42 @@ environment test.
 | `deselect-M02` | M02 with one unrelated case deselected | M02 INVALID: "54 cases, expected exactly 55", "missing cases ['test_clean_report_passes']" | 1 |
 
 In each probe only the faulted row is INVALID.
+
+### R1 re-check fix: full case IDs (on top of `d661463`, `mutants/r1-recheck/`)
+
+Re-check: `docs/reviews/orjson-review-2026-12-20-recheck.md` (Codex; confirmed by the coordinator).
+Reviewer evidence: `evals/results/orjson-review-2026-12-20-recheck/` (not edited).
+
+**Defect.** At `d661463` the driver compared only the last part of each case name, so a test in
+another class with the same name counted as the expected test. The two sections above were
+produced by that driver; the runs below replace them.
+
+**Fix.** The driver uses the full pytest node ID (`path/to/module.py::Class::name[param]`) in the
+collection, the JUnit results, the expected-set comparison and the planned failures. `junit_id()`
+maps the JUnit `classname` and `name` to that form; a classname from another module stays
+unmapped, so it cannot match. Before the mutants, the driver runs the unmutated tree once and stops
+the run from passing unless both ID lists are equal: 55 collected, 55 in JUnit, equal
+(`case-ids.json`, parametrized names included).
+
+Source tree: `git archive d661463`; same scratch venv (new pins, no orjson).
+
+| Run | Result | Driver exit |
+|---|---|---|
+| Normal | 6 of 6 mutants killed by exactly their planned tests; controls M00 and M04 pass; 55 cases in every run | 0 |
+| `skip-M00` | M00 INVALID: skipped cases | 1 |
+| `exit1-M04` | M04 INVALID: "pytest exit 1, expected 0 for a control" | 1 |
+| `exit0-M05` | M05 INVALID: "pytest exit 0, expected 1 for a mutant" | 1 |
+| `deselect-M02` | M02 INVALID: 54 cases, `test_clean_report_passes` missing | 1 |
+| `same-leaf-M04` (new) | M04 INVALID: `...::test_clean_report_passes` missing, `...::TestReplacement::test_clean_report_passes` unexpected | 1 |
+| `same-leaf-M04` with the driver of `d661463` (red) | M04 "passes", 6 of 6 kills reported: the defect | 0 |
+
+`same-leaf-M04` replaces the module-level `test_clean_report_passes`, in the throwaway copy only,
+with a class test of the same name that asserts `True` (55 cases, all passed). In each probe only
+the faulted row is INVALID. Outputs: `mutants/r1-recheck/` and `mutants/r1-recheck/adverse/`.
+
+Not claimed: the driver compares test identity, not test content. A test whose body is weakened but
+keeps its full ID is not detected by the ID check. The backend suite was not run again: this fix
+changes only the evidence driver, its probe and this README.
 
 ### Gates
 

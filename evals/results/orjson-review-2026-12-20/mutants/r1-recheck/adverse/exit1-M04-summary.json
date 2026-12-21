@@ -1,0 +1,125 @@
+{
+  "expected_cases": 55,
+  "collected": 55,
+  "junit_ids_equal_collected": true,
+  "rows": {
+    "M00": {
+      "exit": 0,
+      "cases": 55,
+      "passed": 55,
+      "failed": [],
+      "skipped": 0,
+      "error": 0,
+      "planned": [],
+      "verdict": "passes",
+      "problems": []
+    },
+    "M01": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "verdict": "killed",
+      "problems": []
+    },
+    "M02": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception"
+      ],
+      "verdict": "killed",
+      "problems": []
+    },
+    "M04": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 55,
+      "failed": [],
+      "skipped": 0,
+      "error": 0,
+      "planned": [],
+      "verdict": "INVALID",
+      "problems": [
+        "pytest exit 1, expected 0 for a control"
+      ]
+    },
+    "M05": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "verdict": "killed",
+      "problems": []
+    },
+    "M06": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+      ],
+      "verdict": "killed",
+      "problems": []
+    },
+    "M07": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "verdict": "killed",
+      "problems": []
+    },
+    "M08": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "verdict": "killed",
+      "problems": []
+    }
+  },
+  "fatal": [],
+  "invalid": [
+    "M04"
+  ]
+}

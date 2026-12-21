@@ -1,0 +1,63 @@
+[
+  {
+    "test": "r2-nonexact",
+    "cases": 55,
+    "failed": [
+      "test_backend_requirements_do_not_pin_orjson"
+    ],
+    "exit": 1
+  },
+  {
+    "test": "parent-nonexact",
+    "cases": 53,
+    "failed": [],
+    "exit": 0
+  },
+  {
+    "test": "r2-extras-marker",
+    "cases": 55,
+    "failed": [
+      "test_backend_requirements_do_not_pin_orjson"
+    ],
+    "exit": 1
+  },
+  {
+    "test": "r2-old-langsmith-only",
+    "cases": 55,
+    "failed": [
+      "test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+    ],
+    "exit": 1
+  },
+  {
+    "test": "r2-old-sdk-only",
+    "cases": 55,
+    "failed": [
+      "test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+    ],
+    "exit": 1
+  },
+  {
+    "test": "r2-old-upstreams-only",
+    "cases": 55,
+    "failed": [
+      "test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+    ],
+    "exit": 1
+  },
+  {
+    "test": "parent-old-upstreams-only",
+    "cases": 53,
+    "failed": [],
+    "exit": 0
+  },
+  {
+    "test": "r2-original-M03",
+    "cases": 55,
+    "failed": [
+      "test_backend_requirements_do_not_pin_orjson",
+      "test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+    ],
+    "exit": 1
+  }
+]

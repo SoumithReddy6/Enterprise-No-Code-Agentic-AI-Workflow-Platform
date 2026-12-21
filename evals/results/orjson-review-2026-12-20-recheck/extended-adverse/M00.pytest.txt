@@ -1,0 +1,39 @@
+...E...................................................                  [100%]
+==================================== ERRORS ====================================
+__________________ ERROR at setup of test_clean_report_passes __________________
+
+fixturedef = <FixtureDef argname='review_setup_error' scope='function' baseid=''>
+request = <SubRequest 'review_setup_error' for <Function test_clean_report_passes>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        if (
+            fixturedef.argname == "event_loop_policy"
+            and fixturedef.func.__module__ != __name__
+        ):
+            warnings.warn(
+                PytestDeprecationWarning(_EVENT_LOOP_POLICY_FIXTURE_DEPRECATION_WARNING),
+            )
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+../../venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:924: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = <SubRequest 'review_setup_error' for <Function test_clean_report_passes>>
+
+    @pytest.fixture(autouse=True)
+    def review_setup_error(request):
+        if request.node.name == 'test_clean_report_passes':
+>           raise RuntimeError('review probe: test setup error')
+E           RuntimeError: review probe: test setup error
+
+../../extra_control_plugin.py:6: RuntimeError
+=========================== short test summary info ============================
+ERROR backend/tests/test_pip_audit_gate.py::test_clean_report_passes - Runtim...
+54 passed, 1 error in 0.18s
