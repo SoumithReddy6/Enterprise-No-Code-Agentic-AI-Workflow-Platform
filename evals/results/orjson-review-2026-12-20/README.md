@@ -80,7 +80,9 @@ when no test ran or when a planned test is missing from the results.
 | M03 | restore the old langsmith / langgraph-sdk / orjson pins | killed | 1 of 1 |
 | M04 | a commented `# orjson==3.12.0` line (control: must pass) | passes | – |
 
-3 of 3 killed, both controls pass (`mutants/summary.json`).
+3 of 3 killed, both controls pass (`mutants/summary.json`). Superseded: the driver that produced
+this table did not check the pytest exit code and counted skipped cases as passed (review R1);
+see "Review fixes R1 and R2" below for the re-run with the fixed driver.
 
 ## Gates
 
@@ -114,3 +116,100 @@ Scratch paths in the copied outputs are replaced with `<scratch>`.
   file changed.
 - A hosted CI run with this change.
 - A Codex review of this change.
+
+## Review fixes R1 and R2 (on top of `5fb020f`)
+
+Review: `docs/reviews/orjson-review-2026-12-20-review.md` (Codex; both findings reproduced by
+the coordinator). Reviewer evidence: `evals/results/orjson-review-2026-12-20-review/` (not
+edited).
+
+- **R1.** `mutants/mutants.py` now checks, for every run: exactly 55 JUnit cases, with names equal
+  to those collected from the unmutated tree (no repeated, missing or unexpected case); no skipped
+  or errored case; a control exits 0 with every case passed; a mutant exits 1 and fails exactly its
+  planned tests. Any violation marks the row INVALID, and the driver exits 1 at the end.
+- **R2.** `backend/tests/test_pip_audit_gate.py`:
+  1. `test_backend_requirements_do_not_pin_orjson` parses every line of
+     `backend/requirements.txt` with `packaging.requirements.Requirement` (comments stripped; an
+     invalid line or a repeated name fails), so `orjson` with any specifier fails.
+  2. New `test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson`: each is one exact
+     pin, and `packaging.version` gives `langsmith` >= 0.16.11 and `langgraph-sdk` >= 0.4.16.
+  3. New `test_installed_environment_has_no_orjson`: `importlib.metadata.distribution('orjson')`
+     raises `PackageNotFoundError`, and `importlib.util.find_spec('orjson')` is `None`.
+
+### Red on `5fb020f` (`red-r2-5fb020f.txt`)
+
+Scratch copies of `5fb020f`; `.venv` (which still holds orjson 3.12.0) used read-only with no
+bytecode and no cache.
+
+| Tree | Test file | Interpreter | Result |
+|---|---|---|---|
+| (a) `orjson>=3.12.0` appended | at `5fb020f` | scratch venv | 53 passed, exit 0 (the R2 gap) |
+| (a) same | new | scratch venv | 1 failed: `test_backend_requirements_do_not_pin_orjson` (`'orjson' not in ...`), exit 1 |
+| (b) `langsmith==0.12.2`, `langgraph-sdk==0.4.6`, no orjson line | at `5fb020f` | scratch venv | 53 passed, exit 0 (the R2 gap) |
+| (b) same | new | scratch venv | 1 failed: the pin test (`Version('0.12.2') >= Version('0.16.11')`), exit 1 |
+| (c) `5fb020f` unchanged | new | `.venv` (orjson installed) | 1 failed: `test_installed_environment_has_no_orjson` (`DID NOT RAISE PackageNotFoundError`), exit 1 |
+| control: `5fb020f` unchanged | new | scratch venv | 55 passed, exit 0 |
+
+On the unchanged `5fb020f` tree with the scratch venv the three tests pass: the defect was in the
+oracle, not in the tree, so red applies only to the mutated trees and to an environment with orjson.
+
+### Mutants, fixed driver (`mutants/r1-r2/`)
+
+Throwaway repositories of `git archive 5fb020f` plus the new test file. 55 cases in every run.
+
+| Id | Mutation | Exit | Result | Failed (exactly the planned tests) |
+|---|---|---|---|---|
+| M00 | none (control) | 0 | passes, 55 passed | – |
+| M01 | add `orjson==3.12.0` back | 1 | killed | `test_backend_requirements_do_not_pin_orjson` |
+| M02 | restore the four entries | 1 | killed | `test_live_exceptions_file_holds_no_exception` |
+| M03 | dropped: it restored the old upstream pins and the old direct pin together; the direct pin is M01 and the upstream pins alone are M06 | – | – | – |
+| M04 | a commented `# orjson==3.12.0` line (control) | 0 | passes, 55 passed | – |
+| M05 | append `orjson>=3.12.0` (R2) | 1 | killed | `test_backend_requirements_do_not_pin_orjson` |
+| M06 | old `langsmith` / `langgraph-sdk` pins only, no orjson line (R2) | 1 | killed | `test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson` |
+| M07 | an importable `orjson.py` at the repository root, no distribution | 1 | killed | `test_installed_environment_has_no_orjson` |
+| M08 | an `orjson-3.12.0.dist-info` record at the repository root, no module | 1 | killed | `test_installed_environment_has_no_orjson` |
+
+6 of 6 killed, 2 controls pass, driver exit 0 (`mutants/r1-r2/driver-output.txt`,
+`summary.json`, one pytest log per row). M07 and M08 each break one of the two assertions of the
+environment test.
+
+### Adverse driver probes (`mutants/r1-r2/adverse/`)
+
+`adverse/child_wrapper.py` stands in for the interpreter and injects one fault per run
+(`skip_all_plugin.py` marks every case skipped). Every other row runs unchanged.
+
+| Probe | Fault | Driver verdict | Driver exit |
+|---|---|---|---|
+| `skip-M00` | M00 with all 55 cases skipped (pytest exits 0) | M00 INVALID: "skipped cases [...]" | 1 |
+| `exit1-M04` | M04 passes, then the child exits 1 | M04 INVALID: "pytest exit 1, expected 0 for a control" | 1 |
+| `exit0-M05` | M05 fails its planned test, then the child exits 0 | M05 INVALID: "pytest exit 0, expected 1 for a mutant" | 1 |
+| `deselect-M02` | M02 with one unrelated case deselected | M02 INVALID: "54 cases, expected exactly 55", "missing cases ['test_clean_report_passes']" | 1 |
+
+In each probe only the faulted row is INVALID.
+
+### Gates
+
+| Gate | Result | File |
+|---|---|---|
+| Gate tests (scratch venv) | 55 passed | `gate-tests-r1r2.txt` |
+| Backend suite, `PYTHONHASHSEED=0` | 2,277 passed, 3 skipped, 7 xfailed, exit 0 (141 s) | `suite-r1r2-seed0.txt` |
+| Backend suite, `PYTHONHASHSEED=1` | 2,277 passed, 3 skipped, 7 xfailed, exit 0 (139 s) | `suite-r1r2-seed1.txt` |
+| Backend suite, `PYTHONHASHSEED=2` | 2,277 passed, 3 skipped, 7 xfailed, exit 0 (141 s) | `suite-r1r2-seed2.txt` |
+| Backend suite, `PYTHONHASHSEED=3` | 2,277 passed, 3 skipped, 7 xfailed, exit 0 (140 s) | `suite-r1r2-seed3.txt` |
+| Backend suite, `PYTHONHASHSEED=4` | 2,277 passed, 3 skipped, 7 xfailed, exit 0 (140 s) | `suite-r1r2-seed4.txt` |
+| `scripts.check_readme_claims` (README 2,285 → 2,287 collected, 2,275 → 2,277 passed) | "README claims match", exit 0 | `readme-claims-r1r2.txt` |
+
+The suite ran in the scratch venv with the new pins (no orjson), not in `.venv`.
+
+### Not claimed (R1/R2)
+
+- That `.venv` passes: it still holds orjson 3.12.0, so `test_installed_environment_has_no_orjson`
+  fails there until `.venv/bin/python -m pip install -r backend/requirements-dev.txt` and
+  `.venv/bin/python -m pip uninstall orjson` are run. That is the user's step; `.venv` was not
+  changed.
+- That the pin test covers other upstream packages that could start to require orjson later; the
+  environment test covers that case for the environment that runs the tests (CI's fresh install).
+- That pip-audit's "no finding" holds across all advisory sources: the reviewer's OSV batch query
+  lists GHSA-3fx2-cqw9-xr3c for `langgraph` 1.2.11 (not in PyPI's metadata for that release;
+  the reviewer explains why it does not apply to Relay's SDK pin). Not re-checked here.
+- Hosted CI, a Codex re-check, the deployed scenario gate, PostgreSQL and frontend checks: not run.

@@ -1,0 +1,13 @@
+{
+  "release_dates": {
+    "3.13.0": [
+      "2026-12-09"
+    ]
+  },
+  "latest": "3.13.0",
+  "project_urls": {
+    "changelog": "https://github.com/trailofbits/meteorjson/blob/main/CHANGELOG.md",
+    "documentation": "https://github.com/trailofbits/meteorjson/blob/main/README.md",
+    "source": "https://github.com/trailofbits/meteorjson"
+  }
+}

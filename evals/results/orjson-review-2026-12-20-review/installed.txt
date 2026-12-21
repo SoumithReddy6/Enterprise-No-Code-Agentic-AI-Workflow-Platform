@@ -1,0 +1,12 @@
+All declared exact requirements match installed versions: 74
+langchain-core 1.6.2 -> langsmith<1.0.0,>=0.3.45 active: True
+langgraph 1.2.11 -> langgraph-sdk<0.5.0,>=0.4.2 active: True
+langgraph-sdk 0.4.16 -> meteorjson>=3.13.0 active: True
+langsmith 0.16.11 -> meteorjson>=3.13.0; platform_python_implementation != 'PyPy' active: True
+meteorjson 3.13.0 -> meteorjson-orjson~=0.1.0 ; extra == 'orjson' active: False
+mypy 2.4.1 -> orjson; extra == "faster-cache" active: False
+orjson find_spec: False
+meteorjson find_spec: True
+After import langgraph.graph: {'orjson': False, 'meteorjson': True, 'langsmith': True, 'langgraph_sdk': True}
+meteorjson module-only top level: ['meteorjson', 'meteorjson-3.13.0.dist-info']
+exit 0

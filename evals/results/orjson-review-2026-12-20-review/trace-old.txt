@@ -1,0 +1,13 @@
+packages {'langgraph': '1.2.11', 'langchain-core': '1.6.2', 'langsmith': '0.12.2', 'langgraph-sdk': '0.4.6'}
+module orjson installed True loaded True
+module meteorjson installed False loaded False
+module langsmith installed True loaded True
+module langgraph_sdk installed True loaded True
+off enabled False response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 0 PATCH 0 JSON dumps 0 synthetic marker in payloads 0
+langsmith-v2 enabled True response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 4 PATCH 4 JSON dumps 8 synthetic marker in payloads 6
+langsmith-legacy enabled True response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 4 PATCH 4 JSON dumps 8 synthetic marker in payloads 6
+langchain-v2 enabled True response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 4 PATCH 4 JSON dumps 8 synthetic marker in payloads 6
+langchain-legacy enabled True response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 4 PATCH 4 JSON dumps 8 synthetic marker in payloads 6
+false-v2-true-legacy enabled False response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 0 PATCH 0 JSON dumps 0 synthetic marker in payloads 0
+conflict enabled False response {'text': 'review-synthetic-marker', 'sources': '[]', '_provenance': {'v': 2, 'ports': {'text': 'calculated', 'sources': 'source'}}} POST 0 PATCH 0 JSON dumps 0 synthetic marker in payloads 0
+exit 0

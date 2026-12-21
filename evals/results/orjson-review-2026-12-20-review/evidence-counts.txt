@@ -1,0 +1,7 @@
+Saved seed 0: 2275 passed, 3 skipped, 7 xfailed, 4 warnings total 2285
+Saved seed 1: 2275 passed, 3 skipped, 7 xfailed, 4 warnings total 2285
+Saved seed 2: 2275 passed, 3 skipped, 7 xfailed, 4 warnings total 2285
+Saved seed 3: 2275 passed, 3 skipped, 7 xfailed, 4 warnings total 2285
+Saved seed 4: 2275 passed, 3 skipped, 7 xfailed, 4 warnings total 2285
+README counts agree with 5 saved seed logs.
+Four entries removed; policy unchanged.

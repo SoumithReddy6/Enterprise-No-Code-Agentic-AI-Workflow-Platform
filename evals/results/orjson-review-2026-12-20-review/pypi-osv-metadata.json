@@ -1,0 +1,2865 @@
+{
+  "langsmith": {
+    "rows": [
+      {
+        "version": "0.12.2",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-05T20:26:18.166848Z"
+      },
+      {
+        "version": "0.12.3",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-09T17:15:22.456176Z"
+      },
+      {
+        "version": "0.12.4",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-09T21:19:55.283916Z"
+      },
+      {
+        "version": "0.12.5",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-15T10:36:42.676071Z"
+      },
+      {
+        "version": "0.12.6",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-16T17:35:07.252990Z"
+      },
+      {
+        "version": "0.13.0",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-18T18:07:07.167556Z"
+      },
+      {
+        "version": "0.14.0",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-21T18:59:36.199489Z"
+      },
+      {
+        "version": "0.14.1",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-25T17:38:05.704954Z"
+      },
+      {
+        "version": "0.14.2",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-09-30T14:41:31.669506Z"
+      },
+      {
+        "version": "0.14.3",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-01T23:57:40.615345Z"
+      },
+      {
+        "version": "0.14.4",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-02T17:16:34.724080Z"
+      },
+      {
+        "version": "0.14.5",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-08T22:15:47.368771Z"
+      },
+      {
+        "version": "0.14.6",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-09T14:07:41.034821Z"
+      },
+      {
+        "version": "0.14.7",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-09T16:32:07.815401Z"
+      },
+      {
+        "version": "0.14.8",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-13T00:42:23.530703Z"
+      },
+      {
+        "version": "0.14.9rc1",
+        "pre": true,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-15T13:21:45.045418Z"
+      },
+      {
+        "version": "0.14.9",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-15T13:34:41.319174Z"
+      },
+      {
+        "version": "0.14.10",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-16T06:48:13.552821Z"
+      },
+      {
+        "version": "0.14.11",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-16T07:16:54.634019Z"
+      },
+      {
+        "version": "0.14.12",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-21T20:16:20.039746Z"
+      },
+      {
+        "version": "0.14.13",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-27T08:33:55.505889Z"
+      },
+      {
+        "version": "0.14.14",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-27T20:41:12.241266Z"
+      },
+      {
+        "version": "0.14.15",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-29T12:24:14.020298Z"
+      },
+      {
+        "version": "0.14.16",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-10-29T17:53:25.465640Z"
+      },
+      {
+        "version": "0.14.17",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-02T00:58:43.727601Z"
+      },
+      {
+        "version": "0.15.0",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-17T12:37:17.954767Z"
+      },
+      {
+        "version": "0.15.1",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-20T01:59:22.304106Z"
+      },
+      {
+        "version": "0.16.0",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-21T00:39:37.173038Z"
+      },
+      {
+        "version": "0.16.1",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-23T20:32:22.367690Z"
+      },
+      {
+        "version": "0.16.2",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-24T15:03:05.057659Z"
+      },
+      {
+        "version": "0.16.3",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-11-29T17:51:48.361589Z"
+      },
+      {
+        "version": "0.16.4",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-01T18:49:00.047764Z"
+      },
+      {
+        "version": "0.16.5",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-02T13:53:59.305013Z"
+      },
+      {
+        "version": "0.16.6",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-02T18:32:39.387904Z"
+      },
+      {
+        "version": "0.16.7",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-03T19:35:43.411711Z"
+      },
+      {
+        "version": "0.16.8",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-04T10:57:53.364968Z"
+      },
+      {
+        "version": "0.16.9",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-06T10:26:25.370398Z"
+      },
+      {
+        "version": "0.16.10",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.9.14; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-08T10:15:54.172211Z"
+      },
+      {
+        "version": "0.16.11",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "meteorjson>=3.13.0; platform_python_implementation != \"PyPy\""
+        ],
+        "publish_time": "2026-12-10T18:00:44.158688Z"
+      }
+    ],
+    "first_stable_with_meteorjson": {
+      "version": "0.16.11",
+      "pre": false,
+      "all_yanked": false,
+      "json_deps": [
+        "meteorjson>=3.13.0; platform_python_implementation != \"PyPy\""
+      ],
+      "publish_time": "2026-12-10T18:00:44.158688Z"
+    },
+    "target": {
+      "name": "langsmith",
+      "version": "0.16.11",
+      "requires_dist": [
+        "anyio<5,>=3.5.0",
+        "distro<2,>=1.7.0",
+        "httpx2<3,>=2",
+        "meteorjson>=3.13.0; platform_python_implementation != \"PyPy\"",
+        "packaging>=23.2",
+        "pydantic<3,>=2",
+        "requests-toolbelt>=1.0.0",
+        "requests>=2.0.0",
+        "sniffio",
+        "typing-extensions<5,>=4.14",
+        "uuid-utils<1.0,>=0.12.0",
+        "websockets>=15.0",
+        "xxhash>=3.0.0",
+        "zstandard>=0.23.0",
+        "aiohttp<4,>=3.14.3; extra == \"aiohttp\"",
+        "httpx-aiohttp>=0.1.9; extra == \"aiohttp\"",
+        "claude-agent-sdk>=0.1.0; extra == \"claude-agent-sdk\"",
+        "google-genai>=1.75; extra == \"gemini-live\"",
+        "google-adk>=1.0.0; extra == \"google-adk\"",
+        "wrapt>=1.16.0; extra == \"google-adk\"",
+        "google-adk>=2.3.0; extra == \"google-adk-live\"",
+        "langsmith-pyo3>=0.1.0rc2; extra == \"langsmith-pyo3\"",
+        "cachetools>=5.0.0; extra == \"livekit\"",
+        "livekit-agents<2,>=1.9.0; extra == \"livekit\"",
+        "opentelemetry-api>=1.45.2; extra == \"livekit\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"livekit\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"livekit\"",
+        "openai-agents>=0.0.3; extra == \"openai-agents\"",
+        "openai-agents>=0.0.3; extra == \"openai-realtime\"",
+        "openai>=1.50; extra == \"openai-realtime\"",
+        "opentelemetry-api>=1.45.2; extra == \"otel\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"otel\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"otel\"",
+        "cachetools>=5.0.0; extra == \"pipecat\"",
+        "opentelemetry-api>=1.45.2; extra == \"pipecat\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"pipecat\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"pipecat\"",
+        "pipecat-ai>=1.0; extra == \"pipecat\"",
+        "pytest>=7.0.0; extra == \"pytest\"",
+        "rich>=13.9.4; extra == \"pytest\"",
+        "vcrpy>=7.0.0; extra == \"pytest\"",
+        "pyjwt[crypto]>=2.8.0; extra == \"sandbox-auth\"",
+        "opentelemetry-api>=1.45.2; extra == \"strands-agents\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"strands-agents\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"strands-agents\"",
+        "strands-agents-tools<0.10,>=0.2.0; extra == \"strands-agents\"",
+        "strands-agents>=0.1.0; extra == \"strands-agents\"",
+        "vcrpy>=7.0.0; extra == \"vcr\""
+      ],
+      "author": "LangChain",
+      "author_email": null,
+      "maintainer": null,
+      "maintainer_email": null,
+      "home_page": null,
+      "project_urls": {
+        "Homepage": "https://github.com/langchain-ai/langsmith-python",
+        "Repository": "https://github.com/langchain-ai/langsmith-python"
+      },
+      "classifiers": [
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: MacOS",
+        "Operating System :: Microsoft :: Windows",
+        "Operating System :: OS Independent",
+        "Operating System :: POSIX",
+        "Operating System :: POSIX :: Linux",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+        "Typing :: Typed"
+      ],
+      "license_expression": "MIT",
+      "requires_python": ">=3.11"
+    }
+  },
+  "langgraph-sdk": {
+    "rows": [
+      {
+        "version": "0.4.6",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-10-06T14:17:52.134267Z"
+      },
+      {
+        "version": "0.4.7",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-10-12T22:54:04.224404Z"
+      },
+      {
+        "version": "0.4.8",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-10-16T22:08:49.836689Z"
+      },
+      {
+        "version": "0.4.9",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-10-23T14:19:04.820126Z"
+      },
+      {
+        "version": "0.4.10",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-10-26T19:59:44.075631Z"
+      },
+      {
+        "version": "0.4.11",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-10-30T22:17:47.960977Z"
+      },
+      {
+        "version": "0.4.12",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-11-03T18:10:15.309900Z"
+      },
+      {
+        "version": "0.4.13",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-11-05T02:15:53.104057Z"
+      },
+      {
+        "version": "0.4.14",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-11-06T03:03:21.723183Z"
+      },
+      {
+        "version": "0.4.15",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "orjson>=3.11.5"
+        ],
+        "publish_time": "2026-12-10T00:54:43.775501Z"
+      },
+      {
+        "version": "0.4.16",
+        "pre": false,
+        "all_yanked": false,
+        "json_deps": [
+          "meteorjson>=3.13.0"
+        ],
+        "publish_time": "2026-12-10T17:22:02.033326Z"
+      }
+    ],
+    "first_stable_with_meteorjson": {
+      "version": "0.4.16",
+      "pre": false,
+      "all_yanked": false,
+      "json_deps": [
+        "meteorjson>=3.13.0"
+      ],
+      "publish_time": "2026-12-10T17:22:02.033326Z"
+    },
+    "target": {
+      "name": "langgraph-sdk",
+      "version": "0.4.16",
+      "requires_dist": [
+        "httpx>=0.25.2",
+        "langchain-core<2,>=1.4.0",
+        "langchain-protocol>=0.0.15",
+        "meteorjson>=3.13.0",
+        "websockets>=14"
+      ],
+      "author": null,
+      "author_email": null,
+      "maintainer": null,
+      "maintainer_email": null,
+      "home_page": null,
+      "project_urls": {
+        "Reddit": "https://www.reddit.com/r/LangChain/",
+        "Slack": "https://www.langchain.com/join-community",
+        "Source": "https://github.com/langchain-ai/langgraph/tree/main/libs/sdk-py",
+        "Twitter": "https://x.com/langchain_oss"
+      },
+      "classifiers": [],
+      "license_expression": "MIT",
+      "requires_python": ">=3.11"
+    }
+  },
+  "orjson": {
+    "info": {
+      "name": "orjson",
+      "version": "3.13.0",
+      "requires_dist": null,
+      "author": null,
+      "author_email": null,
+      "maintainer": null,
+      "maintainer_email": null,
+      "home_page": null,
+      "project_urls": {
+        "changelog": "https://github.com/ijl/orjson/blob/master/CHANGELOG.md",
+        "documentation": "https://github.com/ijl/orjson",
+        "source": "https://github.com/ijl/orjson"
+      },
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+        "Operating System :: MacOS",
+        "Operating System :: Microsoft :: Windows",
+        "Operating System :: POSIX :: Linux",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Rust",
+        "Typing :: Typed"
+      ],
+      "license_expression": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "requires_python": ">=3.10"
+    },
+    "release_names": [
+      "1.0.0",
+      "1.0.1",
+      "1.1.0",
+      "1.2.0",
+      "1.2.1",
+      "1.3.0",
+      "1.3.1",
+      "2.0.0",
+      "2.0.1",
+      "2.0.10",
+      "2.0.11",
+      "2.0.2",
+      "2.0.3",
+      "2.0.4",
+      "2.0.5",
+      "2.0.6",
+      "2.0.7",
+      "2.0.8",
+      "2.0.9",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.1.3",
+      "2.1.4",
+      "2.2.0",
+      "2.2.1",
+      "2.2.2",
+      "2.3.0",
+      "2.4.0",
+      "2.5.0",
+      "2.5.1",
+      "2.5.2",
+      "2.6.0",
+      "2.6.1",
+      "2.6.2",
+      "2.6.3",
+      "2.6.4",
+      "2.6.5",
+      "2.6.6",
+      "2.6.7",
+      "2.6.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.10.0",
+      "3.10.1",
+      "3.10.10",
+      "3.10.11",
+      "3.10.12",
+      "3.10.13",
+      "3.10.14",
+      "3.10.15",
+      "3.10.16",
+      "3.10.17",
+      "3.10.18",
+      "3.10.2",
+      "3.10.3",
+      "3.10.4",
+      "3.10.5",
+      "3.10.6",
+      "3.10.7",
+      "3.10.8",
+      "3.10.9",
+      "3.11.0",
+      "3.11.1",
+      "3.11.2",
+      "3.11.3",
+      "3.11.4",
+      "3.11.5",
+      "3.11.6",
+      "3.11.7",
+      "3.11.8",
+      "3.11.9",
+      "3.12.0",
+      "3.13.0",
+      "3.2.0",
+      "3.2.1",
+      "3.2.2",
+      "3.3.0",
+      "3.3.1",
+      "3.4.0",
+      "3.4.1",
+      "3.4.2",
+      "3.4.3",
+      "3.4.4",
+      "3.4.5",
+      "3.4.6",
+      "3.4.7",
+      "3.4.8",
+      "3.5.0",
+      "3.5.1",
+      "3.5.2",
+      "3.5.3",
+      "3.5.4",
+      "3.6.0",
+      "3.6.1",
+      "3.6.2",
+      "3.6.3",
+      "3.6.4",
+      "3.6.5",
+      "3.6.6",
+      "3.6.7",
+      "3.6.8",
+      "3.6.9",
+      "3.7.0",
+      "3.7.1",
+      "3.7.10",
+      "3.7.11",
+      "3.7.12",
+      "3.7.2",
+      "3.7.3",
+      "3.7.4",
+      "3.7.5",
+      "3.7.6",
+      "3.7.7",
+      "3.7.8",
+      "3.7.9",
+      "3.8.0",
+      "3.8.1",
+      "3.8.10",
+      "3.8.11",
+      "3.8.12",
+      "3.8.13",
+      "3.8.14",
+      "3.8.2",
+      "3.8.3",
+      "3.8.4",
+      "3.8.5",
+      "3.8.6",
+      "3.8.7",
+      "3.8.8",
+      "3.8.9",
+      "3.9.0",
+      "3.9.1",
+      "3.9.10",
+      "3.9.11",
+      "3.9.12",
+      "3.9.13",
+      "3.9.14",
+      "3.9.15",
+      "3.9.2",
+      "3.9.3",
+      "3.9.4",
+      "3.9.5",
+      "3.9.6",
+      "3.9.7",
+      "3.9.8",
+      "3.9.9"
+    ],
+    "files": [
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+        "upload_time_iso_8601": "2026-10-07T14:07:54.539211Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "118c25b6e2bd4f6b8e67a6b5acbc11a8cff4970e35c79837a24ec7db8732238d",
+          "md5": "4b30d8587fbaf0ec6c42e4513b54dfeb",
+          "sha256": "4f66eac85b072092e9941c3111882afd7527bf926cbc717038fa3654b582002b"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+        "upload_time_iso_8601": "2026-10-07T14:07:56.229088Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "324d5772e32ebc19d0b76b957a48e69a09546400db35cebe76c21b2c341d1a30",
+          "md5": "9d04e124be9684d38f1cda25f469e379",
+          "sha256": "efa160215c4630836d3b1250af4c7a305acd8239e0d75aff986b8088c2fcacb6"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-10-07T14:07:57.751721Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "5a6a5ce6adad2c0cb734cb9d19b7b9d9c7bbdb16c136af453dd37adace806547",
+          "md5": "73963880b9b07ae843b509b25f009662",
+          "sha256": "4e5c8175e1574dcbe446ee654275d353c1d78bbd9a0dc9f209bf35c9df72d171"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:07:59.143758Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "9649d954f02229efb06850a5f9aaf06e77e03046a009d49eb78f499fbd798ded",
+          "md5": "b2a6104faec25bbd1b6d832803b08052",
+          "sha256": "78a12d4f8d740cc9ae197f5223682e5e960ba61b4fb2ce5a6a3bb54e83fde28e"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:00.659235Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "2fa2abcb0647268f334cb85768170b164e4c97f7a2ed5fddd146f79297494d9e",
+          "md5": "b473542fab97284d397c9c4ec91ff301",
+          "sha256": "93c70a5e22bbbbdeafc7b273441e8452a196041d67fd4d9a9c450c66370a8486"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:02.167926Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "fab05672f0505e6cde410cc7916cc2fbf88d90216d667b37907df041a659db06",
+          "md5": "05aad31bf9533b89d9c6a3d5b6c1a7e5",
+          "sha256": "7b3bc6b81835ce65f4729ae401607583d41139c6de95bc7453f450f1391d3e7b"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:03.549955Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "d958c223e3ac16193d00c1c3cbc786cb6db47158bff0558c52133e6dd0be7a12",
+          "md5": "07989a74cb39bbab787a90e8d6d1e33a",
+          "sha256": "6d0684895b119ad167fb4ec05113639dc7f728022deec4756a710e838ed92e7a"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp310-cp310-win_amd64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:05.024219Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "49a2f6fd98acef1e36b8c8ae0275f0268a0f22bb6a1b436ee4536e1cdaf31b03",
+          "md5": "ce7191185e282a4e8732f169b06ea176",
+          "sha256": "7991921c5da527a963b6d4cffd0e4ea89c7e71d4be0c8be1bfe6edb223ce7d96"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:06.474533Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "cea30be3b115907fea61ed340639fb0e1562cd18969bad5b3f486f808197aaff",
+          "md5": "1b57b116637efafe2c5f4c02f298bdcc",
+          "sha256": "948bad47f2e2e43527f14248364a0e5dee26dd3184691010ec4a1ebeb0fd6771"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:08.324768Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "9ef7665935edb16163f8b764182e29a30cf056947a66893ed032191e5f01eb3d",
+          "md5": "b7dddc9fe56f84c9d1cffb7610665ff1",
+          "sha256": "1807c2fa49d393c7ee95fd1ef1b39cbb24aa3ccd81f30b84503ba59407666960"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:09.816784Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "67ece7cde480c0e212594d17ba2b2bd210c002052e9147fc1a1aeafaabe722fb",
+          "md5": "e287ac194f79d04eea941e2818afd4aa",
+          "sha256": "637dbca1fccffe83780e806fbc0f17427c0c59bf822528eb0acc8f0aa9f19acb"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:11.253834Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "36594455fb11a297af73611dfc437f0f89456220227ed1cb1544a5a0ee9d6c03",
+          "md5": "9c052acba7a341e94063fc5277a1ab4a",
+          "sha256": "554948becd1110123ef9f6a6e1310fd92b2d07d2cbac6dbf65df3de75702e736"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:12.814663Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ca800eec5fbde2e52407646b4cb3118f63175bdcee1e2390c2759dc96e0bc62a",
+          "md5": "9725b3aa174454f7eaa81f7228ccf269",
+          "sha256": "dd9d9a101bd8dbfad112170f009cd155e52bb8c936468821a0d03cbb96c0e426"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:14.392057Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "cdccc0874f13819ae346d69ca00d074d464710b494abd4442bdebf75ac404a98",
+          "md5": "4f52b8f3823b4a43a571001cec342c60",
+          "sha256": "89bcf2d4bc6c9a7e1763c8cf534f38712e66b76a0fefda7fb7785462f0d635e4"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:16.090135Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "25ab140dd9adff84bf64b862c4fcfe2d055af6014d5ba03a075f95c9addb2ec7",
+          "md5": "b2a58b4b0b58fc20c1c446195ff87337",
+          "sha256": "a79cdc4934fe81f593072c94e13da3095e9d41c2deef8f6ff2901794ca1c5042"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:17.439325Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "080ae8f6deb032b1d98a39043cf99b863d8b9e842e2ffc2d2067d2e2a88c18e4",
+          "md5": "b659d2e7df0fd41a3a2a2d23e01606f2",
+          "sha256": "50a5202ba388b3850ba24437951727d3aa6d79a21964a30ae8dc6a059a5fd34c"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-win_amd64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:18.843750Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "afcfbe64b99ff75f7983488390d4ef5df72115119770eed295691c0a715d492a",
+          "md5": "32d282df012ce218a35670f2965203e8",
+          "sha256": "a0377d6962fa431c93ecd78fdea771bb62ec545b24ee0c5d4e32acf2260af259"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp311-cp311-win_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:20.452970Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "caab1b8ca186baf3420f12db1f2819fcc5f2cae69e4cf051168501726a64c0fa",
+          "md5": "479102ac865e0d7b1ef7a902c0a0003e",
+          "sha256": "1d84820b2ec4ac975cba482214032de5b0dbdd17046170c98e642ef9c4a4ee4b"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:21.979606Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "9817ed65f84ed5ed6a1e06eb628611b4172e7480fc4ad92594856751a6363cac",
+          "md5": "6c2c5e512cbe950ae747ffea727693aa",
+          "sha256": "fb8644dc6d705e1269ed2842bf4dbe2b4e50d670de503bf79d5cef3a5148a4c7"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:24.026517Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "6f4d9332eb96d2e379384be0f211f543835eebc81f460c9403b84abe1294c431",
+          "md5": "0b1878ce7bda8e379c9f17414ac4f36c",
+          "sha256": "6ff2a2c67f35202f7d823753d38ad371a9b7fc297567cdfff4420e763cb9f6f8"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:25.476979Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b406558456b7da27e974a8c9ea09117b07119f6fa131cd62b8b9ecad9eea94e1",
+          "md5": "c540bddd7bcc4d190db1591051479ef5",
+          "sha256": "65c4e0e106ccc7265b488385659117a6805c37d042f737558ecd68aa0c67ad8f"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:26.877808Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b7f21187a9c09965620348262ec0f406868f6d7c234b2e9b5ee51020bdde5748",
+          "md5": "2aff1b25389538f55965f5b4acd680f9",
+          "sha256": "fbbad6b9b1da43f25c1f5b20cd5a268e028a2fc95d5a8d1ade6059973bc71584"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:28.355057Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "46075d1a151bc11600434fe799e73abfc6a4d463d02e149a20e47c59d3a985ae",
+          "md5": "869f3a3bb7799883f501dabf2b229cd0",
+          "sha256": "ae1d895cf7bbfd50ef34bb63bb727b14514f259f3e3f8dd010783bd38e864c6e"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:30.041011Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ea8cbb07c368abbf4021c4cd01c12edb526e00090f7f750ff1b88da6e6b6c7a6",
+          "md5": "3b09cb7535d202e4c417d509b13358b2",
+          "sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:31.474733Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "d28d4b66d19619ed344ac000ffea7c006477d0061d580646e736ef0e203759e8",
+          "md5": "563f57f5621e4bd6b61c265e4942737b",
+          "sha256": "b74c30e56346aad067937d766846ee74c231d1d18aad3f324e9b9261de3b2d5e"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:32.914945Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ea88f8221f6593e37eb26ec4706e185b9ac6f38ff0c8f7bad5459844031ffd2d",
+          "md5": "0c789842c2f281aca2514008cfbef8ae",
+          "sha256": "4329c19b8a25693f60a77b867c9d2a3ab637b20e36f5b7bea7f5acb492b44b15"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-win_amd64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:34.325069Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "589da1ca7321eeafd7d72e174cdc388cc96301f41516d863e7b1f64f0a1735be",
+          "md5": "40c927d5d87a668226a60c5ea40c6dfe",
+          "sha256": "b571236d8393edcd3236e07423f762bfcf571f852aad667a3bce9e7b755e0790"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp312-cp312-win_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:35.765480Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "d0a01f19b4779c910104370932fceb9ed436b47ac077f297db74008062525c04",
+          "md5": "e1e2e4efd23516d7092052e4c65ee23e",
+          "sha256": "8594956a75223f657e1e68c568c0eeb3dd145f02cd6b78a47fd9a8095dbc4eae"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:37.495272Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "a956f8ad2546150168858c16915c452b00eecb79597597524d1ad6ae14ad4eab",
+          "md5": "de115d7f167b07b84530395854639195",
+          "sha256": "64e8f345048d988c8b68d3882e5d41028fca1219a9939b32e4a77be34c8ae8e3"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:38.989579Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "1f19725d23160b2471a3f27026c55bb79af34687652d8be8f5f583cee5dcd42f",
+          "md5": "7dedbb07077e56d98ec1c4dd00fd527d",
+          "sha256": "ded33b972cffdaf4ca0ac917338ab61d2bb10d68987dbcae641c313fbfdbf499"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:40.383603Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ac08e5d81a00b22c73dfcb60d80da3bd92d5a7684346593536565f184dbae3c9",
+          "md5": "dc3298063e4b59c1c131f05f446e4eee",
+          "sha256": "45e34deb3437509f4ec9888dd9ee5dc426cfe21be10f1eb4ea3a9e4d33034f9e"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:41.878091Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "6778fda6117c69a43e470b1e9dff38dd8c5f0bc6fd8a47e4d4561ab023039335",
+          "md5": "7295ba307f82cc51a9901b7fe34267d2",
+          "sha256": "9825b954155b345c4759f24e5f8d652b9aec2261bb5d4e1abe06bba0a1200535"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:43.716458Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "6d31d0cfebd456defb234414795ae7599696bf124843dfe077d0c9ece0c93554",
+          "md5": "0ddc30da783d45eda01af879dbe5dbd1",
+          "sha256": "b081f0e7b600ff24513dec4ca75507fa05e904607847e386e8310d5b7b96b6c7"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:45.132373Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "4546f8d83189ff5b7b2ff225a58c5908618cc4e86afe09e65d17a30ac68c9da4",
+          "md5": "65b6d2ba8ee03f729e013030c662fa03",
+          "sha256": "cbed5f4c4b88d94bcc36115f4c3bb3aa25da1563a5c3328aa3acebce2b083040"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:46.630282Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "e66ad6344c305003ea826b3fa0482645a897a3cd6d477ed74e1fe15d3322cb23",
+          "md5": "e9a648646ba653a85b80f0b76d88fa9c",
+          "sha256": "e9b61676116f755126b90e740a9cff36b91562f47ec330056cc88cc3b9f02f4b"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:48.111144Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "9f52d73fa44f88d53e02d10de1cf77c16ed13204ff5bca47e1692da6b406619c",
+          "md5": "40bc9aa0bfa9025bd2d7734898f95b8e",
+          "sha256": "3ef75ed7e81dae34a3649f82df52cd85f9ac839a7d6ec78ab355b33b3b27ef7f"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-win_amd64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:49.549180Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "fbf8bcfc50b4ab851c4f9c0ee62f52bf3b28f0bcd0d9fe08e0ad98d4585148db",
+          "md5": "7e4c151058594a001d7b5863ddd635eb",
+          "sha256": "4ee06e53b998c71ce3eb93b86222912fdd9dcced685ac64d4525d36fac338ea4"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp313-cp313-win_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:51.118518Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "7b7ad6927845712ec2b1e89263cd12d7203531db185dbad67f914226f2fca156",
+          "md5": "1bd16683c4c58970e9225d1d0a9f1f01",
+          "sha256": "89efecad02515df7f318d0613b5dfd6d2a1acd323a2b8294712789a715945525"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:52.673759Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "f01098b5a3cdc086abf78d8cd20bb0cba124485d4b6a745722197bd209d967a5",
+          "md5": "a2fa880f4a7fd4143ccf2af840031805",
+          "sha256": "a7bfc7db961c7d96cb75889dc6a1e4ae1e91d87ee61da564f582bd742b8dfeef"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:54.250790Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "227c7728c5280ab5202f4891ff4b0b96e2e1dbd5520dfee53edf083c54409a64",
+          "md5": "e98b34d0d093d76a91bfd85e395a1ea9",
+          "sha256": "91d933e668ff0ffe164d7c2daec36beba6d1ce7fadb71538fbe142a71f8a1e6e"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:55.803226Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "a9a5d9a44321e6f66c0f64b45be587395f87ad94cb447bce7d92286f6b97d46a",
+          "md5": "e6e16da20d88ad66142a1e30a44a919f",
+          "sha256": "6c8bfe728b81b0fd58a3c7f3f9c5a113f87f2992c9948e0f28707aafd737c0bc"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:57.310940Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "80dad95c80d413f288feb471e16d82e5c1512d2439728e3bac917d058c31f098",
+          "md5": "4956f7c1a86774abd855b317609f8ac8",
+          "sha256": "e8e05549f3b30f9d8a8e28c5aba11cc2a4b90b90961ec685ca58444b0815fc09"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:08:58.843652Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "040f36fdfb32ad1852997bac00e3ce52c7888d8a1094ba9dcdcbb22fcc6b953a",
+          "md5": "4025b7186150d76fa6939a10679c530b",
+          "sha256": "c749ab3ac30b5ab1ffb7677f8b92eacfdfdc5260210baa398f845bc3714c05d8"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:00.412454Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "25dea82acf93bdcca0c79ccff25ef0c6868d24ccbc2e72f21fae39c8cabce4f1",
+          "md5": "7e24f76431c64d0eee3f40f45dbe8582",
+          "sha256": "58a9619d88f8818d9ab6b39d70d203789457ba13c1ed5d274f33ce9ae7e81a36"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:02.047942Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "71ca2bc4f7697cb9f6897bf61aca11803df096a5d971bf69ef5538b243bb1fa8",
+          "md5": "665b617d7ed71f9d30bf863687a08359",
+          "sha256": "2715c4808d1571029ed18fd07a82140bf3ba7def0dc89f8d015c416e3649bf87"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:03.863155Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "23b312b1af9b87ff9fa0aaf4e5724c87672b30bb5de76f275f7fac64e8219c1b",
+          "md5": "f36cd90d61ba195876d6be8bfdcbac96",
+          "sha256": "08bf722f923d2100bc5e5a5dcf72c656db557049c1bea26582fdd5dd9d5395a1"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-win_amd64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:05.375961Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "adeacf257fc8a7f4b18f5677c22b3a9673a1b51d4b7161f25177ed389b76560e",
+          "md5": "a05913d10521c5f4461969a61b14a898",
+          "sha256": "6adcaa85d79977659a448b4123a88eb33511a11ed2db243535ad7ea88a6668e0"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp314-cp314-win_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:07.085610Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "050a9f4643f849e9918eab11983b83928af3aac14bedb04002e28e885ee1936f",
+          "md5": "1674d392d563f0c41b6bfd525fd74139",
+          "sha256": "83705c12b4afde10c62a5dd3fe6fdb21b7900bd0dcd5af1c85612ae94d0ee590"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:08.840016Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "8c15d265f2b556c0c7c0b30ea830316d6e5af5b85dde08f234a1ebed60fab386",
+          "md5": "22a45323c368f13bce09c5aa6cb565ee",
+          "sha256": "5ef4d4157392a0439b74f7e49e5636b4ea43d9616bd0884effc0195fffcaa2d5"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:10.792403Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0c97781be8b80a33b8171b3f5acea941af47182c8b4b5827c2b7c3fea706f21c",
+          "md5": "4d5a21f9715112dd72fa69d3ff8e3bf7",
+          "sha256": "84d87e322e1674408f85adea63f11aa19201eba082755aec20ebc217f493bbd2"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-manylinux_2_39_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:12.542691Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "2068011bb98fa7da7b430b363db1bb7ef9160c438fc5c43e7468fb593c220037",
+          "md5": "e14f4fc08d8df16b9a7448358f5309e3",
+          "sha256": "8c2ac5c09b017c484df1b4c68b2cf250b4e8ba08204cb58e7cd6cbbc71a9c902"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-manylinux_2_39_armv7l.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:14.059698Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "867fd96fa2aedaaec14c095ea9cd48d2158fdf33c0f4fd6e7a598d899d536b03",
+          "md5": "d22c90e18cede12465ba8cd77368953c",
+          "sha256": "51d11525bc3ca736fa97ce4e4c7da9999cc00bf261522bede43b4e7531bd7965"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-manylinux_2_39_i686.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:15.835149Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "e92dee77aa685c54bd920a1f0e2936986b46269adb0d72bf5098c2c694dbeb36",
+          "md5": "22fb170a868d7050e658c7b6a06d9b29",
+          "sha256": "ac81530647c3423107cf61c3481e91f57134e9ddfb6ef83f5150ccbdcbc3a3ee"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:17.463824Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "48eb3411fbfdad61b3f3af22343b5af7ed5c8a1679e35f442e8f1b229b33040e",
+          "md5": "3acfb5f0f228a013a4fc8048333f994c",
+          "sha256": "0526a3456db67b264c6d661b5f090077f326b6cd074d0ef53a72763595dec5d7"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:19.084052Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "8771abdc2b8c70b8d85a6cb22f404da0f52d7d712f9d49cda039a0cb1adcb973",
+          "md5": "7ff45dd4aa59f3958e2250ddcbba36f1",
+          "sha256": "dd61e64802d51d1e4f16531c64536354fc3bc67932dc0cff254044f72bf0f187"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:20.645614Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0a2e1c13552d8b0241083116de02b2f284ee38501ef06ebfb79893f741538168",
+          "md5": "7be0d75817f48666494fef605f9a6d92",
+          "sha256": "c5e3ccaac3106e8fa6e2f2f6962449d7c757d7b067e41b395a19d6f0d6cec892"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-win_amd64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:22.359142Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "85f8d4ece953a519d064cf690adaa68cd389d5b64fd261726334841b32978d6a",
+          "md5": "46cd9471e730d15578bfddd40ab3486e",
+          "sha256": "7804dd1d6161da0e53b284c2aebf20f23e78eaac617300803e1467d1828d987f"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0-cp315-cp315-win_arm64.whl",
+        "upload_time_iso_8601": "2026-10-07T14:09:23.928370Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "70cff691388c4a9bc4af7dcc1648c4b40845869908b517d7c0009d005c7d1fa1",
+          "md5": "ea3909bb7c29546deaa1be4fc31e0b87",
+          "sha256": "f5c05a8fee59309f537590a1ff12d3c1009c485e96a50a9ac60dd085c09d0fc0"
+        }
+      },
+      {
+        "filename": "orjson-3.13.0.tar.gz",
+        "upload_time_iso_8601": "2026-10-07T14:09:25.719841Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "f272380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518",
+          "md5": "d760e4bbd8bcbed0ba0ebf6b6cb57308",
+          "sha256": "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+        }
+      }
+    ]
+  },
+  "meteorjson": {
+    "info": {
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "requires_dist": [
+        "meteorjson-orjson~=0.1.0; extra == \"orjson\""
+      ],
+      "author": null,
+      "author_email": null,
+      "maintainer": null,
+      "maintainer_email": null,
+      "home_page": null,
+      "project_urls": {
+        "changelog": "https://github.com/trailofbits/meteorjson/blob/main/CHANGELOG.md",
+        "documentation": "https://github.com/trailofbits/meteorjson/blob/main/README.md",
+        "source": "https://github.com/trailofbits/meteorjson"
+      },
+      "classifiers": [
+        "Development Status :: 3 - Alpha",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+        "Operating System :: MacOS",
+        "Operating System :: Microsoft :: Windows",
+        "Operating System :: POSIX :: Linux",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Rust",
+        "Typing :: Typed"
+      ],
+      "license_expression": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "requires_python": ">=3.10"
+    },
+    "release_names": [],
+    "files": [
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:06.634391Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "a4969bb70c68ee25c68acc040d0be2d1f369b8f97d6ad988293d6a67625d53f2",
+          "md5": "b397428a1e0dba03b55f86d5555cdfb1",
+          "sha256": "6072443124072fd092a9bbe6b9e6243971407df847c641fe94615868083dd7bc"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:08.302072Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b276951bd9a86b7e8d717e79bda16cc3dd20c127f3c426efe982f9b10c083294",
+          "md5": "8e04f1d7ab8e995a031f8b61ef42cf17",
+          "sha256": "2cda8c7f5f0963771cc65b8a944880660228e2eefcde0c651cdf753b4b9800ca"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:09.552518Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "67662b5f6fe0b2949d2460f11205b9b9d7ad3228518382bd670dcbf1fea2d78a",
+          "md5": "97f7e4dd58bc616aafe5d11220dbb8fd",
+          "sha256": "6fd4b6aca117aaf5993c6ed82eb1e27859bdb3ad88030cc5b68237024bc173e8"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:10.862299Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "9f8ef37d11fc7cfc95c799c34c90687b8106af61b50eecfef636e4449e91d49f",
+          "md5": "e7064c2f14442f892abfd90b24d43298",
+          "sha256": "47ef573d67d95fb2862ed99731d4466758288ba428c3eeadc5dbfbb406867ac7"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-manylinux_2_35_armv7l.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:12.224300Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ac08ea4d8ea405f5bf8e0bb2617554595bcf85f942a2b150c6f2b3b165947f08",
+          "md5": "6fba203cb697674abae4a1a9646548bd",
+          "sha256": "5812e8b160925403b5161f9f3eb4cc252011f7575e62e7629030c43672b56d15"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:13.489359Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "82143b1d8e81e3923292e98a2f40d100773954c524c2a6004318a6eb4578f783",
+          "md5": "9a5cd540775f3571fe1ce3a5472cb026",
+          "sha256": "424d1df1b5a817cfb78795988ee97e5f6dc0fedc5cd27d7900ed81ae449fbf1d"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:14.879983Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "dc2b7d85899b40b9368dccd5dcbb7533207c593e10baf86553e8666525b7df11",
+          "md5": "2a9a591d2bdcd06624047a822f27ecd1",
+          "sha256": "c18d66133142d84910fb794a8842637956dfc2b05944837b42180a7efc3e7cbe"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-win32.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:16.171315Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ccfc897827682e5cb77fec41551dcbfd67cf5f4bba100be171b19c83c45054b9",
+          "md5": "3ca9d78344eb227bcbbb9cff39400f12",
+          "sha256": "74390f2fd7fcee8beabea5081d7f61e6e85d44771735ab3163d88c6ded9d0eb5"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp310-cp310-win_amd64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:17.425280Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "d232868380cb9013813b8c329a866dd7d4850e7562c2d9e8bf7c37dadc12f77a",
+          "md5": "8904990fa78263c6113c354bafac8ca5",
+          "sha256": "43f763f57a92728dda38bbdf4e3ebb90abe5d625148353daef4ddb53353cf45a"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:18.640755Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "52fc33a0f791df67b13abb942cea4d1c232b1070653e68c97ff8cb9743d9e299",
+          "md5": "379ff9e3f0a7f22983ed00683e93f319",
+          "sha256": "61ecfae7e872d09b80c615bda972dd8c0e096820591e61bd9cc5bd7e32c4c10b"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:19.995551Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "e9d1e0941fe9d4eb0609dc012f25db5cb661ca99cab1bd6ab86df12f0ee955f9",
+          "md5": "258883c1c4d010c1af8c5db3dda3aa43",
+          "sha256": "0c7b34c33f40a8f5ba767242481c8db2b53c90f8df3467bf6b6c11973936fc51"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:21.274294Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "07ffecef7d1e0c61aea3228c68e87801fe581be8279836c78726ea4c4fabb928",
+          "md5": "9533e464ccde42564e777f38bda0c08c",
+          "sha256": "b450e4a87ae5fb7f54803103d28091fce69a7a8c8a84b771bf6d0c2f74f1d3ab"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:22.730410Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "6b21578a22e8dc0d024394b15179a9dff56a45522676958503a99c597968f61e",
+          "md5": "d2f3600781c0c1c8716b03fbc0146b7f",
+          "sha256": "4e4e68c5d570b17d06fd378bc25a9399255b44eb0f18511a66861470f7698a85"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:24.054449Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "1ce7f42295e932a12668f9476e99323632b054265ae943b6d12218a10e77fa49",
+          "md5": "4f5134c0747a3279d66d4f0067ef1bda",
+          "sha256": "62dfcf868156abecb888c5123353232f6bf8758b2e2a5bb38efff00660100a27"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-manylinux_2_35_armv7l.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:25.301692Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "13839648697f23a73a5bbb9f1c4d696cff2bc2fc2691f064afdc0f864cbca7eb",
+          "md5": "d36d45181aebc965765456dc68274f6f",
+          "sha256": "830dd5df52cecb0b41836e408ee3c2a9e45a499fa98bf216c848ba72fab76eb4"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:26.565301Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "3786a168464933cbb0cdf05a6b005f9381bed22323dcf37201076e1d943d7d7e",
+          "md5": "ca81491bf69c81572fa1386c23a2c315",
+          "sha256": "a6ccec064041178f1f0b9ca5da360ab1c1c13745e5143324919ca3afb17ee302"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:27.768369Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "93200d9992533a898d3f4f55d8f51f8059895591d89a9e3ed0be14101bd63c82",
+          "md5": "c4b66171424bd9a8d20dd02ebb8c4d92",
+          "sha256": "6bc850fbd885b2e10eb939d3158cedd4a8b5d8ece99da03b26e0e80cc1340f2c"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-win32.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:29.022450Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b44c939025a0dcdb5601a6f9c2e27be7d93149b0a6176882e2d648e9718a47ba",
+          "md5": "b8112bc9ef7226542d08f3fd5e085ad5",
+          "sha256": "87d46727f04fdec5dc55f0360cfe4abdc88683c27f55e039d128e0fa550e0303"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-win_amd64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:30.575657Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "6fcac6c98cd1b9e6a9e449cbb0e03bdb5311af7034479eb2103c3faef98d10ac",
+          "md5": "5b951faf03ef6922e42f0a539cb6e7bb",
+          "sha256": "d583d10229ed6f42f3df7d4052e918e2ce5231c6bc1d5273dd65e12861bc1280"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp311-cp311-win_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:31.876039Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "d538f2ce56721bbe4de7e79f01f0c553bad60063653a0970d1843a6a72350687",
+          "md5": "cb41aeb5bb1e266543a9054863f543e2",
+          "sha256": "98ce581a81b5ec22da97cf987cd39396aaf2b05457a3fad7b22fe10a48b8e292"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:33.188204Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "8b2788299af548f135dbd7e1538274e4843066f6c2329ee56be18e3e6aff2e9c",
+          "md5": "cc5dfcf8ac917338a70178da57301432",
+          "sha256": "adef511d3b753ea6653d4dc6085baafd00d7ac42f61f75d45f02ce0a027d7157"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:34.657029Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "2164262706fccb790c026e6cbf94b7761faa46f04821e9cda84367e0f36dae42",
+          "md5": "e95a43ee01630912d931ea56b3f28483",
+          "sha256": "32933980118ebd33ecf54400c893d72837d8db6e59a11da4dec8887bb45f40ae"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:35.927271Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b7fcdae8af706a4748520e335e21a92623e1c6cb9a5f288c1b2afc843c6dff35",
+          "md5": "934ed6798a1e17b909a97e86362d41e7",
+          "sha256": "5cb4b32a622e6f07a97792dfc81bc7cc8a1cbb2dfb71da63d9ddf396ea81e16c"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:37.208886Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "386c8833490f7747009db5814e8721eedb2f7eb559519a98154ce4965de0494b",
+          "md5": "441fffd52ec89d7c0b6247a80c4b1260",
+          "sha256": "ca4684478b1972fe65bd63a1476cda7bebc188014ed762bbcfeeb34f192c0e7b"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:38.461881Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "288a82e882311ab947b961c0af00d0bb4eded6157855ee822158100f17dc926c",
+          "md5": "068aa6ce74f4095079fee809d559e698",
+          "sha256": "2cebda4463266ab9fa4cb7d6131412c4d3f3e99575a324b26e14648a8c7f196d"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-manylinux_2_35_armv7l.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:39.823577Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ec1a73258b909d6a62aebfd99926102c344bc712219c1d6a6f7502c14d4f0297",
+          "md5": "dab50001b4b495048bf64342c5fa12de",
+          "sha256": "90edb9bb77ab8f78241b93a52d3d47c5bc76452f868dc37e8a3be7ae78053131"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:41.075150Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0d2a6602fa8447804b4a1c53f820541de76d1dd8515b3fe937370f34c5481354",
+          "md5": "27e5b0844de5b0d93d9ac232f56ae4b6",
+          "sha256": "e39b95e4eed2e224b30f2a508c295421464acfa2e043f56af45e534a6309cbb3"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:42.318929Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "1cb34ef10d090e24065fcf5188c5a9065d0b162bddfb613e5462d1136a0282d9",
+          "md5": "a0a3d9eafc456c121b4111e5758f8ed9",
+          "sha256": "23fead6e3783f312b206bdec6e25b4726f58dd8cc8802d535c5d2c3013a037d1"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-win32.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:43.621055Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "360deae375159242333cfa6e4cbde46f1ab80b245cbf6fbb400696c1b84eeeaa",
+          "md5": "b6decdbc415d9a374da493bdba85ffe9",
+          "sha256": "aee3dda894be7da06407d45d922e2fb4f8286a8ebd9e83895d90b6a0304990a7"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-win_amd64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:44.843869Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "11d84e979f56ec549443a5034b15e33a3535071b1b46ec3aceb84a4e107b0080",
+          "md5": "f597dd3f03935d043e8dce367957f2ed",
+          "sha256": "afa7a165b7ff59b0956ba78b7ec71362ea59d0242bd84715832b17d77e4fe877"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp312-cp312-win_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:46.169176Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "1c0f23fa3892de2f51bf3ae9c959c49cea0b96182b22c9508427bbc465a4618a",
+          "md5": "f020dd63ba9769aaec969db0e5fd14b3",
+          "sha256": "1fcbc60f62a93deeb6c3facc1f4f23dcf74ab59c231806bb39c7ea6309074ac7"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:47.464002Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b9dd0b839eb5fff4714f6d1bdabe7074c349b526100f45f167061f291953612c",
+          "md5": "4316da133901f82404856e87dc640f08",
+          "sha256": "1b57e566337a20cde86a738d702b86974e74fbb31130e1a1909b7156b984851a"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:48.782055Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "99c94d3ba02b1abf2d28edc733722637adc13893082e6ff0bad84430666dbc64",
+          "md5": "e3ba7fd6c48108881fef3b77755eb435",
+          "sha256": "e282425a596c044f06d34b416157067225c6ff898bfd80822af2691036cb4870"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:50.017081Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ce3a42c56dad70fe73f514d1daa427376d1d1435c776898d28a986f39ab39054",
+          "md5": "3a7ba0ce5010e0d49cc60d33b73fbb3b",
+          "sha256": "86f7f639c3a4cb3f11e03a6c217b879b808d452fb67f28547edbe7f4aaf63f7d"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:51.326713Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "34e8dc57a14f8ed1331de0162b78cff01ec9ff6d6844b194c5828389a1a1f521",
+          "md5": "6994d446102e51cd52a9f897ae3db30e",
+          "sha256": "481075527171f1bc2519efb0a8a2a7560300a395e7b0a7329207481427d51196"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:52.594282Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "4e06185cbd94548966d0d6b2818c2eb2dc0437d43b55c6b68593e6b14e9ca990",
+          "md5": "4b58b3aee8b08e1f8aeaa0b089a6fafb",
+          "sha256": "060c6f30fbd96e9413ff34a5320c3074b50e8624c4e5521c01f02579773c0eaf"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-manylinux_2_35_armv7l.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:53.757810Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "065abb9e9d443369e86d54917279df1ca549357449ab6c8202c3fb341bad4cd3",
+          "md5": "482d95ec14623e6e237e29500c7cc918",
+          "sha256": "862c7d8f6915f2b9ff38ba77d34877c7a3ae2f4f68b28d96d11dbe11a7fa2d7c"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:55.010438Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "bde8b4971b497f43ffbb74d62ea216e9f82e991b550062a7845b4fd59ed6cfe0",
+          "md5": "627b58a7380fa315349abc22dd0f5838",
+          "sha256": "a692575f00b7bc8ad59ec65666818152903641f269d39745276e9df160a23f9c"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:56.424282Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ce9a6a6ad9ef993c5ddca407c7de88986005d9606f5430a05d42a1158fdf093c",
+          "md5": "2a198bce89947bd362bb88cd82c41987",
+          "sha256": "a0409455a0812b2350963a6de4348a1b52eb213937b0580e5ac15891b47d78fa"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-win32.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:57.899942Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0da7be36db2904b8837320536209cd55788baa404d3512dd8fdac9bd94a4ce0b",
+          "md5": "553482dd1e9f35f0814234a721e005d0",
+          "sha256": "84409861e31fbdfce6699705a4235fdc6cf85ba09e8437d229a221fe0c8d248c"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-win_amd64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:05:59.089541Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "dd4cac2023fa2f03a99c030c6693220f8db6ed02465f8b23ac112d8ad4c30e77",
+          "md5": "c0a4896b0e7a4e4f0424b8d79ad0f3e5",
+          "sha256": "da3c4f66f8423c666a3ae182ef8280daf19879545e0317ab66b8562c8aeababf"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp313-cp313-win_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:00.542508Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "138a199532f3c4718371b9fc56c07e7ec5c74a4f4aa4ca36cb96e384d38afe54",
+          "md5": "77f520c3edf73c0fe7c3414ae538563c",
+          "sha256": "34bd740d7f22bf4e46ba5246c055eeca5374a56a4437bb8368eb6d7efb22e6ae"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:01.882478Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "f07cad665fd64309a3b2adb83fc73d6fce9170092d09b75ccf4308cb3d62ddc6",
+          "md5": "56751eac3b914fbfc636f42110edfb29",
+          "sha256": "888b25945f178b5b00cc6a8020c01c6b88c6551ba9680efab875f468921329ef"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:04.070641Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "130630dd30b25030fe78b72eb63ce82ccdaf8a9a9d84fa166c701f989ff1019a",
+          "md5": "6b8eb09317ccebace3899ff2938985f4",
+          "sha256": "05126ca8ba5054cdcdaa86d63e6f09713c45b8259f89496a0d1f43a55fb07c7f"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:05.860723Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b625415064dcba704eb39ef3cbc0b95ccc59bf73c2a16c6006ab9b765b497f54",
+          "md5": "2bdf44b870b2918a489473acb77b9022",
+          "sha256": "f5ed9133ed242a6ccaf1eec93fec75c1041013d5668129734c180495571773fa"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:07.084456Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0a71e1c28f18d07d067a5169a85753d056417b11a644d0fc64d775ea84b82b92",
+          "md5": "38a3ac7c6ebb0f1e571eae376f7109f6",
+          "sha256": "49494b5bc1003caebda25ec50cbbe72f699be9ea8f5bce1ff9ebb891c6926b75"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:08.340516Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "2e71b097f6d91cd6e08ca8e1b902a8deaf4be5cfee701fdb5b2dec318d8adb91",
+          "md5": "9775715f2e18c5d9799918f6034b27e3",
+          "sha256": "c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-manylinux_2_35_armv7l.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:09.465789Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "125256f3ca66fce1a70b43b697a6eb8d6ec5867ef821e29399f6f1e5b6702480",
+          "md5": "abb2772ab3e91ae6bda6c1e041720522",
+          "sha256": "b7aa0c7d22999b3f246a0c2a6ae2db62806feb9119a56879af30fd9724df16d6"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:10.791252Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "03cbd5134af8f9ec44971fbb335f2095c80c226b659336d82993610b2909334b",
+          "md5": "312335b5273524269c77a51f7c7e27e3",
+          "sha256": "5e2abc17e1140e4710bee5a16b18786efe1aba0f9e39d91483c7e3f625fd1728"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:12.060029Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "47ce7e91d597a471d44a14a1960793949decd442440a87bf5034c7adcad94640",
+          "md5": "cdc27b0ad8eda4cb66889f4d1cbd2318",
+          "sha256": "d71243e10e89659e8f849e06ff347f743f7f92e0a06f14b21e126f3cc1e0c2da"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-win32.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:13.315281Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "4129cfe9ff6ec9cb54550a63cfa0d11ceb0cdc5855f915fbe5e3000b38a40b00",
+          "md5": "1c3371f56481e524a15477f0ab1f9bbd",
+          "sha256": "c3262a34fb4fac3c2f224ef28cfa22ddf6aa83ea303baea99f95a45a3f347d86"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-win_amd64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:14.621226Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "f8149905e350778185670ce33b1e1df7fed269dbb60f83ed795d791bd4005282",
+          "md5": "4e7aeb2c59f3c9abd1ec4d0f58058da1",
+          "sha256": "248f93993de159a94f339d336876fc44b35135c7a8b79d6b360b93e32fdbf8e4"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp314-cp314-win_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:15.979189Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "5f3ce1ede58f55743705aee4448cf9ea59eaf592ad1a76df4f9d5daead1786fd",
+          "md5": "de9e68fcaab6e80b9a55b8aa9cb650f1",
+          "sha256": "20f9c7e4ef4225e8dc72794eb1419b2ae3d762eb50f212f7a7992a00ac21bf4e"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:17.292365Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "96ca84f344376a4f0b4e3a1ff6cfa9a29a0d21584d328d59548037335e465ce3",
+          "md5": "c4d5bdcabd9eeed34564130f13950932",
+          "sha256": "62176f97e44ef2172d275ad8833eb81e1d2bc75e4e9a9ea1095c628d33d15179"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-macosx_15_0_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:18.598759Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "199bbb768f48fc3fdc1c9a18fa685fabfd986d6d0e14716bcff66c75949f7976",
+          "md5": "e52bc3d3ab30521ae26ab791d940d449",
+          "sha256": "db84305f9a20c290e99232d2db34c6daca5660310d4c1536ddcc88d19b803497"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-manylinux_2_28_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:19.813324Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "81e75dc356e7e92ef7543d6e950ed6d3ce3759f7db0eb84159fd5e38808f2373",
+          "md5": "39ff378f84849b6a4c61b169bf6ea886",
+          "sha256": "44f1fc8863935739ede2acb75939872abb5a2859eadcfaae64aa0759b5a74169"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-manylinux_2_28_i686.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:21.314899Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ab0c2217dd958e76adda140fe9957a77912530af1c34090a08bb423022cb0ab6",
+          "md5": "e7b15fe9955632e2f23b068f8a3a8c40",
+          "sha256": "1ea58bb77d9cfe017a340919be2e650e52fd67469b95702674c2816eacbb77a5"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-manylinux_2_28_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:22.637140Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "b1704a2b036a8ff0f6ca82f7b2fa1649d63f1933a7d0b6889bad89403a6e907d",
+          "md5": "3fd3e274390b27e537667669026b3039",
+          "sha256": "b93192780113587c9cfc1be12ffbf2461330d95d8e8ad5db5a36707463af660a"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-manylinux_2_35_armv7l.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:23.927830Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "08da0550d204757a87ad72f99abee77f2bf2f7f930fff42d3aa8042e55fa3cb9",
+          "md5": "b643814d2eceaebe2c4abb28dec59b92",
+          "sha256": "10d93bfaa1a90ecde0b2e8c857dbe6f66b6a347cefc78c82b14c779d8cfd05ee"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-musllinux_1_2_aarch64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:25.236821Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ce4463bf7bc1a23f1737f362e06be414cab93008d17675c7387fa765a230de63",
+          "md5": "ad86ab5137d369da85708298f8188546",
+          "sha256": "b472c25ef9d8362ad22b2da5575c0e70aec2f2c4b8ab82cef146e2d9bd180bd3"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-musllinux_1_2_x86_64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:26.535039Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "4ae0f6f7dfe00a8112876b2236c1efebaeac330ad989fba74a5d1940f4e193f4",
+          "md5": "43a728808f50aa68181ef603ece72bac",
+          "sha256": "26126f2938f5b6ece26eaa1c59da24b63a720152c121e6cab63cad076da03830"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-win32.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:27.828044Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "5c3eafcde6bbc733026a8b67e4f3ab9d386facf175f269e766f4bf83fb357ec3",
+          "md5": "7a8518c4859c8845f4118ee91637366b",
+          "sha256": "26721df3ff7dfb6abca8a00f3df246176f2a56d93e0fcc57608b941f15ca6789"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-win_amd64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:29.183147Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0b3e72d764ecdf89539741ba3a05b9cceed14a44f2646795c18487b90fc48d1f",
+          "md5": "38440c53e2c5b1edc9a05b031155a2d9",
+          "sha256": "865e98b1bc9aa68cd7f5b82f21a411565f8f6f2faf9d9dfe033f73e8d93bfea9"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0-cp315-cp315-win_arm64.whl",
+        "upload_time_iso_8601": "2026-12-09T17:06:30.458956Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "ce462642247cc775537364016d84f1577dc4d468f68c619d2e3746dffdc33144",
+          "md5": "c9fab0fa1e2783ccc3caba6b669adaed",
+          "sha256": "28b60c6c6b9fd417707c2bffd020780d737267446f2d3aa403c7c29e98fbec04"
+        }
+      },
+      {
+        "filename": "meteorjson-3.13.0.tar.gz",
+        "upload_time_iso_8601": "2026-12-09T17:06:32.054392Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "6b5fa1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947",
+          "md5": "67e1df7aed85d27b245b1af1c80f42ed",
+          "sha256": "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
+        }
+      }
+    ],
+    "project_page_excerpts": [],
+    "provenance": {
+      "attestation_bundles": [
+        {
+          "attestations": [
+            {
+              "envelope": {
+                "signature": "MEUCIFs8xSzHeHk9phLknv3jV45E0DrsBp5N+BkjGel6A7eXAiEA/8RCeCIyVce0hXkC6+mPmjfytWSo8ch8kFaVDYYIteA=",
+                "statement": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoibWV0ZW9yanNvbi0zLjEzLjAtY3AzMTQtY3AzMTQtbWFjb3N4XzEwXzE1X3VuaXZlcnNhbDIubWFjb3N4XzEwXzE1X3g4Nl82NC5tYWNvc3hfMTFfMF9hcm02NC53aGwiLCJkaWdlc3QiOnsic2hhMjU2IjoiODg4YjI1OTQ1ZjE3OGI1YjAwY2M2YTgwMjBjMDFjNmI4OGM2NTUxYmE5NjgwZWZhYjg3NWY0Njg5MjEzMjllZiJ9fV0sInByZWRpY2F0ZVR5cGUiOiJodHRwczovL2RvY3MucHlwaS5vcmcvYXR0ZXN0YXRpb25zL3B1Ymxpc2gvdjEiLCJwcmVkaWNhdGUiOm51bGx9"
+              },
+              "verification_material": {
+                "certificate": "MIIHIjCCBqegAwIBAgIUCfB4c263kNgB6J702MgiEPwnGJAwCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjA5MTcwNDQ0WhcNMjYxMjA5MTcxNDQ0WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYBuHnjtPqZ3ujucFG7lIib+USOooYnmQErOLmkn+iy+QOZDo1wkVWryhP2r8xPu3YSDxup1RHsuBgOIdpMNkUKOCBcYwggXCMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzBpBgNVHREBAf8EXzBdhltodHRwczovL2dpdGh1Yi5jb20vdHJhaWxvZmJpdHMvbWV0ZW9yanNvbi8uZ2l0aHViL3dvcmtmbG93cy9hcnRpZmFjdC55YW1sQHJlZnMvdGFncy92My4xMy4wMDkGCisGAQQBg78wAQEEK2h0dHBzOi8vdG9rZW4uYWN0aW9ucy5naXRodWJ1c2VyY29udGVudC5jb20wEgYKKwYBBAGDvzABAgQEcHVzaDA2BgorBgEEAYO/MAEDBChiZGZhOWFlYTdkM2ZjNWI4M2Y3NzY0NjVmNmYxOWY0NDc2MzFjNjQxMBYGCisGAQQBg78wAQQECGFydGlmYWN0MCQGCisGAQQBg78wAQUEFnRyYWlsb2ZiaXRzL21ldGVvcmpzb24wHwYKKwYBBAGDvzABBgQRcmVmcy90YWdzL3YzLjEzLjAwOwYKKwYBBAGDvzABCAQtDCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMGsGCisGAQQBg78wAQkEXQxbaHR0cHM6Ly9naXRodWIuY29tL3RyYWlsb2ZiaXRzL21ldGVvcmpzb24vLmdpdGh1Yi93b3JrZmxvd3MvYXJ0aWZhY3QueWFtbEByZWZzL3RhZ3MvdjMuMTMuMDA4BgorBgEEAYO/MAEKBCoMKGJkZmE5YWVhN2QzZmM1YjgzZjc3NjQ2NWY2ZjE5ZjQ0NzYzMWM2NDEwHQYKKwYBBAGDvzABCwQPDA1naXRodWItaG9zdGVkMDkGCisGAQQBg78wAQwEKwwpaHR0cHM6Ly9naXRodWIuY29tL3RyYWlsb2ZiaXRzL21ldGVvcmpzb24wOAYKKwYBBAGDvzABDQQqDChiZGZhOWFlYTdkM2ZjNWI4M2Y3NzY0NjVmNmYxOWY0NDc2MzFjNjQxMCEGCisGAQQBg78wAQ4EEwwRcmVmcy90YWdzL3YzLjEzLjAwGgYKKwYBBAGDvzABDwQMDAoxMzk4NjM2Njk0MC4GCisGAQQBg78wARAEIAweaHR0cHM6Ly9naXRodWIuY29tL3RyYWlsb2ZiaXRzMBcGCisGAQQBg78wAREECQwHMjMxNDQyMzBrBgorBgEEAYO/MAESBF0MW2h0dHBzOi8vZ2l0aHViLmNvbS90cmFpbG9mYml0cy9tZXRlb3Jqc29uLy5naXRodWIvd29ya2Zsb3dzL2FydGlmYWN0LnlhbWxAcmVmcy90YWdzL3YzLjEzLjAwOAYKKwYBBAGDvzABEwQqDChiZGZhOWFlYTdkM2ZjNWI4M2Y3NzY0NjVmNmYxOWY0NDc2MzFjNjQxMBQGCisGAQQBg78wARQEBgwEcHVzaDBdBgorBgEEAYO/MAEVBE8MTWh0dHBzOi8vZ2l0aHViLmNvbS90cmFpbG9mYml0cy9tZXRlb3Jqc29uL2FjdGlvbnMvcnVucy80ODM0OTYxNjI5MC9hdHRlbXB0cy8yMBgGCisGAQQBg78wARYECgwIaW50ZXJuYWwwFAYKKwYBBAGDvzABFwQGDARQeVBJME8GCisGAQQBg78wARgEQQw/cmVwbzp0cmFpbG9mYml0c0AyMzE0NDIzL21ldGVvcmpzb25AMTM5ODYzNjY5NDplbnZpcm9ubWVudDpQeVBJMIGLBgorBgEEAdZ5AgQCBH0EewB5AHcA3T0wasbHETJjGR4cmWc3AqJKXrjePK3/h4pygC8p7o4AAAGiW8O+JwAABAMASDBGAiEA7FoMZXQXd0UHpWZNQKgiJ7X09M/SGtG6xA/9MqeSBeMCIQDhmBUYqmJVO4vpowhvoRyi5E5vMmRmP0Pe/R7dR9RoOjAKBggqhkjOPQQDAwNpADBmAjEArF+OlBUmLBWGKi+/0UJp8g8Lt78v8vlpZa5rqX91LWPLhGnymZ+/AvXOrhlFPwaDAjEAtT4fp2MPHm38IsQhvBQnzTRpCVW3N/zRKF01d2DgtKlrN5qrlsNDZNN+pgq7Qert",
+                "transparency_entries": [
+                  {
+                    "canonicalizedBody": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiZHNzZSIsInNwZWMiOnsiZW52ZWxvcGVIYXNoIjp7ImFsZ29yaXRobSI6InNoYTI1NiIsInZhbHVlIjoiOWQzZGE1ODkwZGE3ZDlhODk3OGIwZmE1Y2YyYjM2NDlhZWVlOTgwNDBmYzAxMGY0NTIwZTRiYWNmMTQyMjJkMyJ9LCJwYXlsb2FkSGFzaCI6eyJhbGdvcml0aG0iOiJzaGEyNTYiLCJ2YWx1ZSI6ImNjMDQ3NjI0MmZiNDlmZjVkMGZiNTFjMDQ3YjE0NWE4Y2FmM2Q4ZDgxOWE1OTMyOTE1MWM4YjI2ZTVjNDRkMDIifSwic2lnbmF0dXJlcyI6W3sic2lnbmF0dXJlIjoiTUVVQ0lGczh4U3pIZUhrOXBoTGtudjNqVjQ1RTBEcnNCcDVOK0JrakdlbDZBN2VYQWlFQS84UkNlQ0l5VmNlMGhYa0M2K21QbWpmeXRXU284Y2g4a0ZhVkRZWUl0ZUE9IiwidmVyaWZpZXIiOiJMUzB0TFMxQ1JVZEpUaUJEUlZKVVNVWkpRMEZVUlMwdExTMHRDazFKU1VoSmFrTkRRbkZsWjBGM1NVSkJaMGxWUTJaQ05HTXlOak5yVG1kQ05rbzNNREpOWjJsRlVIZHVSMHBCZDBObldVbExiMXBKZW1vd1JVRjNUWGNLVG5wRlZrMUNUVWRCTVZWRlEyaE5UV015Ykc1ak0xSjJZMjFWZFZwSFZqSk5ValIzU0VGWlJGWlJVVVJGZUZaNllWZGtlbVJIT1hsYVV6RndZbTVTYkFwamJURnNXa2RzYUdSSFZYZElhR05PVFdwWmVFMXFRVFZOVkdOM1RrUlJNRmRvWTA1TmFsbDRUV3BCTlUxVVkzaE9SRkV3VjJwQlFVMUdhM2RGZDFsSUNrdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVlpRblZJYm1wMFVIRmFNM1ZxZFdOR1J6ZHNTV2xpSzFWVFQyOXZXVzV0VVVWeVQwd0tiV3R1SzJsNUsxRlBXa1J2TVhkclZsZHllV2hRTW5JNGVGQjFNMWxUUkhoMWNERlNTSE4xUW1kUFNXUndUVTVyVlV0UFEwSmpXWGRuWjFoRFRVRTBSd3BCTVZWa1JIZEZRaTkzVVVWQmQwbElaMFJCVkVKblRsWklVMVZGUkVSQlMwSm5aM0pDWjBWR1FsRmpSRUY2UVdaQ1owNVdTRk5OUlVkRVFWZG5RbFJtQ2pBcmJsQldhVkZTYkhadGJ6SlBhMjlXWVV4SFRHaG9hMUI2UW5CQ1owNVdTRkpGUWtGbU9FVllla0prYUd4MGIyUklVbmRqZW05MlRESmtjR1JIYURFS1dXazFhbUl5TUhaa1NFcG9ZVmQ0ZGxwdFNuQmtTRTEyWWxkV01GcFhPWGxoYms1MlltazRkVm95YkRCaFNGWnBURE5rZG1OdGRHMWlSemt6WTNrNWFBcGpibEp3V20xR2FtUkROVFZaVnpGelVVaEtiRnB1VFhaa1IwWnVZM2s1TWsxNU5IaE5lVFIzVFVSclIwTnBjMGRCVVZGQ1p6YzRkMEZSUlVWTE1tZ3dDbVJJUW5wUGFUaDJaRWM1Y2xwWE5IVlpWMDR3WVZjNWRXTjVOVzVoV0ZKdlpGZEtNV015Vm5sWk1qbDFaRWRXZFdSRE5XcGlNakIzUldkWlMwdDNXVUlLUWtGSFJIWjZRVUpCWjFGRlkwaFdlbUZFUVRKQ1oyOXlRbWRGUlVGWlR5OU5RVVZFUWtOb2FWcEhXbWhQVjBac1dWUmthMDB5V21wT1YwazBUVEpaTXdwT2Vsa3dUbXBXYlU1dFdYaFBWMWt3VGtSak1rMTZSbXBPYWxGNFRVSlpSME5wYzBkQlVWRkNaemM0ZDBGUlVVVkRSMFo1WkVkc2JWbFhUakJOUTFGSENrTnBjMGRCVVZGQ1p6YzRkMEZSVlVWR2JsSjVXVmRzYzJJeVdtbGhXRko2VERJeGJHUkhWblpqYlhCNllqSTBkMGgzV1V0TGQxbENRa0ZIUkhaNlFVSUtRbWRSVW1OdFZtMWplVGt3V1Zka2Vrd3pXWHBNYWtWNlRHcEJkMDkzV1V0TGQxbENRa0ZIUkhaNlFVSkRRVkYwUkVOMGIyUklVbmRqZW05MlRETlNkZ3BoTWxaMVRHMUdhbVJIYkhaaWJrMTFXakpzTUdGSVZtbGtXRTVzWTIxT2RtSnVVbXhpYmxGMVdUSTVkRTFIYzBkRGFYTkhRVkZSUW1jM09IZEJVV3RGQ2xoUmVHSmhTRkl3WTBoTk5reDVPVzVoV0ZKdlpGZEpkVmt5T1hSTU0xSjVXVmRzYzJJeVdtbGhXRko2VERJeGJHUkhWblpqYlhCNllqSTBka3h0WkhBS1pFZG9NVmxwT1ROaU0wcHlXbTE0ZG1RelRYWlpXRW93WVZkYWFGa3pVWFZsVjBaMFlrVkNlVnBYV25wTU0xSm9Xak5OZG1ScVRYVk5WRTExVFVSQk5BcENaMjl5UW1kRlJVRlpUeTlOUVVWTFFrTnZUVXRIU210YWJVVTFXVmRXYUU0eVVYcGFiVTB4V1dwbmVscHFZek5PYWxFeVRsZFpNbHBxUlRWYWFsRXdDazU2V1hwTlYwMHlUa1JGZDBoUldVdExkMWxDUWtGSFJIWjZRVUpEZDFGUVJFRXhibUZZVW05a1YwbDBZVWM1ZW1SSFZtdE5SR3RIUTJselIwRlJVVUlLWnpjNGQwRlJkMFZMZDNkd1lVaFNNR05JVFRaTWVUbHVZVmhTYjJSWFNYVlpNamwwVEROU2VWbFhiSE5pTWxwcFlWaFNla3d5TVd4a1IxWjJZMjF3ZWdwaU1qUjNUMEZaUzB0M1dVSkNRVWRFZG5wQlFrUlJVWEZFUTJocFdrZGFhRTlYUm14WlZHUnJUVEphYWs1WFNUUk5NbGt6VG5wWk1FNXFWbTFPYlZsNENrOVhXVEJPUkdNeVRYcEdhazVxVVhoTlEwVkhRMmx6UjBGUlVVSm5OemgzUVZFMFJVVjNkMUpqYlZadFkzazVNRmxYWkhwTU0xbDZUR3BGZWt4cVFYY0tSMmRaUzB0M1dVSkNRVWRFZG5wQlFrUjNVVTFFUVc5NFRYcHJORTVxVFRKT2Ftc3dUVU0wUjBOcGMwZEJVVkZDWnpjNGQwRlNRVVZKUVhkbFlVaFNNQXBqU0UwMlRIazVibUZZVW05a1YwbDFXVEk1ZEV3elVubFpWMnh6WWpKYWFXRllVbnBOUW1OSFEybHpSMEZSVVVKbk56aDNRVkpGUlVOUmQwaE5hazE0Q2s1RVVYbE5la0p5UW1kdmNrSm5SVVZCV1U4dlRVRkZVMEpHTUUxWE1tZ3daRWhDZWs5cE9IWmFNbXd3WVVoV2FVeHRUblppVXprd1kyMUdjR0pIT1cwS1dXMXNNR041T1hSYVdGSnNZak5LY1dNeU9YVk1lVFZ1WVZoU2IyUlhTWFprTWpsNVlUSmFjMkl6WkhwTU1rWjVaRWRzYlZsWFRqQk1ibXhvWWxkNFFRcGpiVlp0WTNrNU1GbFhaSHBNTTFsNlRHcEZla3hxUVhkUFFWbExTM2RaUWtKQlIwUjJla0ZDUlhkUmNVUkRhR2xhUjFwb1QxZEdiRmxVWkd0Tk1scHFDazVYU1RSTk1sa3pUbnBaTUU1cVZtMU9iVmw0VDFkWk1FNUVZekpOZWtacVRtcFJlRTFDVVVkRGFYTkhRVkZSUW1jM09IZEJVbEZGUW1kM1JXTklWbm9LWVVSQ1pFSm5iM0pDWjBWRlFWbFBMMDFCUlZaQ1JUaE5WRmRvTUdSSVFucFBhVGgyV2pKc01HRklWbWxNYlU1MllsTTVNR050Um5CaVJ6bHRXVzFzTUFwamVUbDBXbGhTYkdJelNuRmpNamwxVERKR2FtUkhiSFppYmsxMlkyNVdkV041T0RCUFJFMHdUMVJaZUU1cVNUVk5RemxvWkVoU2JHSllRakJqZVRoNUNrMUNaMGREYVhOSFFWRlJRbWMzT0hkQlVsbEZRMmQzU1dGWE5UQmFXRXAxV1ZkM2QwWkJXVXRMZDFsQ1FrRkhSSFo2UVVKR2QxRkhSRUZTVVdWV1Frb0tUVVU0UjBOcGMwZEJVVkZDWnpjNGQwRlNaMFZSVVhjdlkyMVdkMko2Y0RCamJVWndZa2M1YlZsdGJEQmpNRUY1VFhwRk1FNUVTWHBNTWpGc1pFZFdkZ3BqYlhCNllqSTFRVTFVVFRWUFJGbDZUbXBaTlU1RWNHeGlibHB3WTIwNWRXSlhWblZrUkhCUlpWWkNTazFKUjB4Q1oyOXlRbWRGUlVGa1dqVkJaMUZEQ2tKSU1FVmxkMEkxUVVoalFUTlVNSGRoYzJKSVJWUktha2RTTkdOdFYyTXpRWEZLUzFoeWFtVlFTek12YURSd2VXZERPSEEzYnpSQlFVRkhhVmM0VHlzS1NuZEJRVUpCVFVGVFJFSkhRV2xGUVRkR2IwMWFXRkZZWkRCVlNIQlhXazVSUzJkcFNqZFlNRGxOTDFOSGRFYzJlRUV2T1UxeFpWTkNaVTFEU1ZGRWFBcHRRbFZaY1cxS1ZrODBkbkJ2ZDJoMmIxSjVhVFZGTlhaTmJWSnRVREJRWlM5U04yUlNPVkp2VDJwQlMwSm5aM0ZvYTJwUFVGRlJSRUYzVG5CQlJFSnRDa0ZxUlVGeVJpdFBiRUpWYlV4Q1YwZExhU3N2TUZWS2NEaG5PRXgwTnpoMk9IWnNjRnBoTlhKeFdEa3hURmRRVEdoSGJubHRXaXN2UVhaWVQzSm9iRVlLVUhkaFJFRnFSVUYwVkRSbWNESk5VRWh0TXpoSmMxRm9ka0pSYm5wVVVuQkRWbGN6VGk5NlVrdEdNREZrTWtSbmRFdHNjazQxY1hKc2MwNUVXazVPS3dwd1ozRTNVV1Z5ZEFvdExTMHRMVVZPUkNCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2c9PSJ9XX19",
+                    "inclusionPromise": {
+                      "signedEntryTimestamp": "MEYCIQD41tEHyJBSz59bMtCveH1ZStTn3vpzyaoKdGthZ27bWwIhAIrMW8Tf6w+FoEoNnSNpg3Xg8MpXr0oTupyUh5PP/Gti"
+                    },
+                    "inclusionProof": {
+                      "checkpoint": {
+                        "envelope": "rekor.sigstore.dev - 1193050959916656506\n4190853713\nX/ZWntN9To1MOAZXHD/N8uOYlXgj8WGgCklNF1JQEes=\n\n\u2014 rekor.sigstore.dev wNI9ajBFAiEAhUCNSpKevTXgNpVGxNItXcQERVr/pbdt09rPN6PCLYACIG2oyjWaLc6sK0N/UcwNJBijLyzmNwd+HPA1KZ0DF1rH\n"
+                      },
+                      "hashes": [
+                        "87XkM0lQTgMS0oWFS0y11Ny4h61U3VmuOf/OBnsjh8Y=",
+                        "AjfzDqhKHkdTveGDT3OtpkZK/yytZoTVPbGad8O5gUc=",
+                        "5I8vCGrYUbpF81MZ+DBZ4N9imWLjyTVDK4hmAHMMKds=",
+                        "amx6bG5XsanYm7S2IDIkpatqMHZ3lVK9JtEcAVVy5rw=",
+                        "6hsTPiCLgCh2i39UQd5npz33/K+qr2uwbVQbQzg+ddA=",
+                        "fx7fizUMwzWCc6rJ89LLjp+B1ABVeztC52VgZGL82MM=",
+                        "FlFzCl0QSdGT1Z3wTX0cVAl24jkGNRGODx7UPsBJpSY=",
+                        "rmz7xzpAiWzhI38fbPLUiNCP9pdlZ8XFNw0Blghxk4I=",
+                        "DaX3MJdhZog7Z95sayWAdJXyt71C8v+LrViwUbS6m5M=",
+                        "n0PJKMlPMJzvDUxFBuN1KFvhb9RTcH4ZqQBWV1dpIvM=",
+                        "khm3v96g/aW93buXutzher121V8dtV554Xght9exV6E=",
+                        "grhmt0NY0k5Zpvlanx56JZlrz1YECMLzPFJWYYelZe0=",
+                        "9FgtNYI14TCUZg+CeENHwXkmd/0djyBfylM8BFXwuOQ=",
+                        "RenIbWrxXg9XTEGlVzX3NB8pq4SFIkThyIVP1zw6LTs=",
+                        "4CMBAy08C4TnPL+jLiupOOqpI3yyzVHKzrOM2cDguto=",
+                        "1O9j4EyENGCcHDVxSRhRCWA6M5tZtbnkEEqJ6APr4gI=",
+                        "tnKq6oyBfeCYzwzmrQPYzsJ4syjj7MZ+2CurYZPUzjQ=",
+                        "dPoJRe/Hgi/YZgvmiYFTh7Uv4g+MDcfYBjEGD5ST1pc=",
+                        "yznKUifjcNgdsio4X7Umz1O2L3z0M+cVcIDsnwwhJ/c=",
+                        "k0+Z1T6dI0Tgluh54oO/hnxtuoW22MqFIjVTPYeUJGU=",
+                        "1DaDKzrCNNBhmSdY5vFjz+NpAmxmYfYEgBCdPLrMP1A=",
+                        "xH/DCseLHr9eKoYT8qsORZK7zVdEGYWHuVtsVrD95wY="
+                      ],
+                      "logIndex": "4190853679",
+                      "rootHash": "X/ZWntN9To1MOAZXHD/N8uOYlXgj8WGgCklNF1JQEes=",
+                      "treeSize": "4190853713"
+                    },
+                    "integratedTime": "1796835902",
+                    "kindVersion": {
+                      "kind": "dsse",
+                      "version": "0.0.1"
+                    },
+                    "logId": {
+                      "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="
+                    },
+                    "logIndex": "4312757941"
+                  }
+                ]
+              },
+              "version": 1
+            }
+          ],
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "trailofbits/meteorjson",
+            "workflow": "artifact.yaml"
+          }
+        }
+      ],
+      "version": 1
+    }
+  },
+  "langgraph": {
+    "info": {
+      "name": "langgraph",
+      "version": "1.2.11",
+      "requires_dist": [
+        "langchain-core<2,>=1.4.7",
+        "langgraph-checkpoint<5.0.0,>=4.1.0",
+        "langgraph-prebuilt<1.2.0,>=1.1.0",
+        "langgraph-sdk<0.5.0,>=0.4.2",
+        "pydantic>=2.7.4",
+        "xxhash>=3.5.0"
+      ],
+      "author": null,
+      "author_email": null,
+      "maintainer": null,
+      "maintainer_email": null,
+      "home_page": null,
+      "project_urls": {
+        "Changelog": "https://github.com/langchain-ai/langgraph/releases",
+        "Documentation": "https://reference.langchain.com/python/langgraph/",
+        "Homepage": "https://docs.langchain.com/oss/python/langgraph/overview",
+        "Reddit": "https://www.reddit.com/r/LangChain/",
+        "Slack": "https://www.langchain.com/join-community",
+        "Source": "https://github.com/langchain-ai/langgraph/tree/main/libs/langgraph",
+        "Twitter": "https://x.com/langchain_oss"
+      },
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy"
+      ],
+      "license_expression": "MIT",
+      "requires_python": ">=3.10"
+    },
+    "release_names": [],
+    "files": [
+      {
+        "filename": "langgraph-1.2.11-py3-none-any.whl",
+        "upload_time_iso_8601": "2026-08-11T14:00:35.494718Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "0a7fc5c30e4be99ff821029c7ac872a480676bb179c9f3df85ea3f38d13f86d4",
+          "md5": "0d70e811287d9b9910d41767bcf3ecab",
+          "sha256": "8bab70de7b2d00b5300fb289bcf38d8b241400f3184c1e95e8ce706fb0e8686b"
+        }
+      },
+      {
+        "filename": "langgraph-1.2.11.tar.gz",
+        "upload_time_iso_8601": "2026-08-11T14:00:36.945931Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "560dc8e7ee98896659e1b6555db0ab115a9ca899844744645d5d894032bab1d7",
+          "md5": "2b1b0854f505be0d35c51c4e7ef59092",
+          "sha256": "9ecfe11e50d338b34b15cf4d8a442642de103e8ae6971320efba84e4542eb363"
+        }
+      }
+    ]
+  },
+  "langchain-core": {
+    "info": {
+      "name": "langchain-core",
+      "version": "1.6.2",
+      "requires_dist": [
+        "httpx<1.0.0,>=0.23.0",
+        "jsonpatch<2.0.0,>=1.33.0",
+        "langchain-protocol>=0.0.17",
+        "langsmith<1.0.0,>=0.3.45",
+        "packaging>=23.2.0",
+        "pydantic<3.0.0,>=2.7.4",
+        "pyyaml<7.0.0,>=5.3.0",
+        "tenacity!=8.4.0,<10.0.0,>=8.1.0",
+        "typing-extensions<5.0.0,>=4.7.0",
+        "uuid-utils<1.0,>=0.12.0"
+      ],
+      "author": null,
+      "author_email": null,
+      "maintainer": null,
+      "maintainer_email": null,
+      "home_page": null,
+      "project_urls": {
+        "Changelog": "https://github.com/langchain-ai/langchain/releases?q=%22langchain-core%3D%3D1%22",
+        "Documentation": "https://reference.langchain.com/python/langchain_core/",
+        "Homepage": "https://docs.langchain.com/",
+        "Issues": "https://github.com/langchain-ai/langchain/issues",
+        "Reddit": "https://www.reddit.com/r/LangChain/",
+        "Repository": "https://github.com/langchain-ai/langchain",
+        "Slack": "https://www.langchain.com/join-community",
+        "Twitter": "https://x.com/langchain_oss"
+      },
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Topic :: Scientific/Engineering :: Artificial Intelligence",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "license_expression": null,
+      "requires_python": "<4.0.0,>=3.10.0"
+    },
+    "release_names": [],
+    "files": [
+      {
+        "filename": "langchain_core-1.6.2-py3-none-any.whl",
+        "upload_time_iso_8601": "2026-09-04T21:29:21.175804Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "a862d3fb7c215cb2f237c3fe84880bf347a38deafef6033b6d5f1339ba8ca401",
+          "md5": "637f9e9f748c8f551511dc3cba9bd405",
+          "sha256": "21e6c7cf097c68b777fd69ea00864f09bd9ca76ac73e3e3fa14e1ee366eb4711"
+        }
+      },
+      {
+        "filename": "langchain_core-1.6.2.tar.gz",
+        "upload_time_iso_8601": "2026-09-04T21:29:22.769323Z",
+        "yanked": false,
+        "digests": {
+          "blake2b_256": "897b406b4a8dd43dd01f69e04aafdee206809a2097134b2f944e12802eae7948",
+          "md5": "d26700badd83d419deccad73877d7957",
+          "sha256": "1ec6d3a98f7c8cdbb5bb0deff86e7ca37e16bf4f8f49f022d10723656c62352d"
+        }
+      }
+    ]
+  },
+  "PYSEC-2026-4403": {
+    "id": "PYSEC-2026-4403",
+    "summary": "Hash collisions in orjson.loads() can substitute one JSON object key for another",
+    "details": "`orjson.loads()` caches JSON object keys by a 64-bit hash. When two\nkeys have the same hash, the decoder reuses the cached key without\ncomparing the strings.\n\nAn attacker can supply a colliding key to make the decoder assign a\nvalue to the wrong field in the same document or in a later request\nhandled by the same process. This can hide or overwrite a field used\nfor authorization and bypass access controls, even if the application\nverifies a signature over the original JSON bytes.\n",
+    "aliases": [
+      "CVE-2026-111182",
+      "GHSA-8w9h-qcf8-jg86"
+    ],
+    "modified": "2026-12-14T22:30:03.313073692Z",
+    "published": "2026-12-10T12:00:01.002Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/CVE-2026-111182"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/8cc10c8689e862ad7c17bd22c3879127094c7cdd/src/decode.rs#L195-L216"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/deserialize/pyobject.rs#L6-L36"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "orjson",
+          "ecosystem": "PyPI",
+          "purl": "pkg:pypi/orjson"
+        },
+        "ranges": [
+          {
+            "type": "GIT",
+            "repo": "https://github.com/ijl/orjson",
+            "events": [
+              {
+                "introduced": "0c281a0625c91cb7fe53561ce782940483b04f96"
+              }
+            ]
+          },
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "2.0.10"
+              },
+              {
+                "last_affected": "3.13.0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "2.0.10",
+          "2.0.11",
+          "2.1.0",
+          "2.1.1",
+          "2.1.2",
+          "2.1.3",
+          "2.1.4",
+          "2.2.0",
+          "2.2.1",
+          "2.2.2",
+          "2.3.0",
+          "2.4.0",
+          "2.5.0",
+          "2.5.1",
+          "2.5.2",
+          "2.6.0",
+          "2.6.1",
+          "2.6.2",
+          "2.6.3",
+          "2.6.4",
+          "2.6.5",
+          "2.6.6",
+          "2.6.7",
+          "2.6.8",
+          "3.0.0",
+          "3.0.1",
+          "3.0.2",
+          "3.1.0",
+          "3.1.1",
+          "3.1.2",
+          "3.10.0",
+          "3.10.1",
+          "3.10.10",
+          "3.10.11",
+          "3.10.12",
+          "3.10.13",
+          "3.10.14",
+          "3.10.15",
+          "3.10.16",
+          "3.10.17",
+          "3.10.18",
+          "3.10.2",
+          "3.10.3",
+          "3.10.4",
+          "3.10.5",
+          "3.10.6",
+          "3.10.7",
+          "3.10.8",
+          "3.10.9",
+          "3.11.0",
+          "3.11.1",
+          "3.11.2",
+          "3.11.3",
+          "3.11.4",
+          "3.11.5",
+          "3.11.6",
+          "3.11.7",
+          "3.11.8",
+          "3.11.9",
+          "3.12.0",
+          "3.13.0",
+          "3.2.0",
+          "3.2.1",
+          "3.2.2",
+          "3.3.0",
+          "3.3.1",
+          "3.4.0",
+          "3.4.1",
+          "3.4.2",
+          "3.4.3",
+          "3.4.4",
+          "3.4.5",
+          "3.4.6",
+          "3.4.7",
+          "3.4.8",
+          "3.5.0",
+          "3.5.1",
+          "3.5.2",
+          "3.5.3",
+          "3.5.4",
+          "3.6.0",
+          "3.6.1",
+          "3.6.2",
+          "3.6.3",
+          "3.6.4",
+          "3.6.5",
+          "3.6.6",
+          "3.6.7",
+          "3.6.8",
+          "3.6.9",
+          "3.7.0",
+          "3.7.1",
+          "3.7.10",
+          "3.7.11",
+          "3.7.12",
+          "3.7.2",
+          "3.7.3",
+          "3.7.4",
+          "3.7.5",
+          "3.7.6",
+          "3.7.7",
+          "3.7.8",
+          "3.7.9",
+          "3.8.0",
+          "3.8.1",
+          "3.8.10",
+          "3.8.11",
+          "3.8.12",
+          "3.8.13",
+          "3.8.14",
+          "3.8.2",
+          "3.8.3",
+          "3.8.4",
+          "3.8.5",
+          "3.8.6",
+          "3.8.7",
+          "3.8.8",
+          "3.8.9",
+          "3.9.0",
+          "3.9.1",
+          "3.9.10",
+          "3.9.11",
+          "3.9.12",
+          "3.9.13",
+          "3.9.14",
+          "3.9.15",
+          "3.9.2",
+          "3.9.3",
+          "3.9.4",
+          "3.9.5",
+          "3.9.6",
+          "3.9.7",
+          "3.9.8",
+          "3.9.9"
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "attribute": "loads",
+              "modules": [
+                "orjson"
+              ]
+            }
+          ]
+        },
+        "database_specific": {
+          "source": "https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4403.yaml"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "credits": [
+      {
+        "name": "OpenAI",
+        "type": "FINDER"
+      }
+    ]
+  },
+  "PYSEC-2026-4404": {
+    "id": "PYSEC-2026-4404",
+    "summary": "Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+    "details": "When `orjson.dumps()` serializes a list or tuple in its default compact\nformat, strings can consume the space reserved for subsequent numbers.\nIn release builds, the serializer writes those numbers without checking\nhow much space remains in the output buffer.\n\nAn attacker who controls the contents of the list or tuple can trigger\na heap buffer overflow that crashes the process or exposes data from an\nearlier request in the returned JSON. Depending on the heap layout,\nsubsequent use of a corrupted object can allow arbitrary code execution.\n",
+    "aliases": [
+      "CVE-2026-111186",
+      "GHSA-gxwc-9pfr-x84p"
+    ],
+    "modified": "2026-12-14T22:30:03.312305877Z",
+    "published": "2026-12-10T12:00:01.918Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/CVE-2026-111186"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/6737895a1a4e3e26df0569a40147893a786f9a58/src/serialize/writer/container.rs#L150-L170"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/num.rs#L76-L86"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "orjson",
+          "ecosystem": "PyPI",
+          "purl": "pkg:pypi/orjson"
+        },
+        "ranges": [
+          {
+            "type": "GIT",
+            "repo": "https://github.com/ijl/orjson",
+            "events": [
+              {
+                "introduced": "c2a6e8ff7b898635fb68a85bd5a62df1edf61cfc"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "3.12.0",
+          "3.13.0"
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "attribute": "dumps",
+              "modules": [
+                "orjson"
+              ]
+            }
+          ]
+        },
+        "database_specific": {
+          "source": "https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4404.yaml"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "credits": [
+      {
+        "name": "OpenAI",
+        "type": "FINDER"
+      }
+    ]
+  },
+  "PYSEC-2026-4405": {
+    "id": "PYSEC-2026-4405",
+    "summary": "Use-after-free in orjson.loads() when decoding a released memoryview",
+    "details": "`orjson.loads()` reads the buffer address and length of a C-contiguous\n`memoryview` without checking whether the view has been released.\nIf an application passes a released view after its backing storage has\nbeen freed, the decoder reads from freed memory. This can crash the\nprocess or expose data from another request if the allocator has reused\nthe memory for that request.\n",
+    "aliases": [
+      "CVE-2026-111189",
+      "GHSA-xx49-6mph-j9xm"
+    ],
+    "modified": "2026-12-14T22:30:03.312698069Z",
+    "published": "2026-12-10T12:00:02.881Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/CVE-2026-111189"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/1d9ee1c3f98c2391561595aba1a4f66e5c453e91/src/deserialize/deserializer.rs#L34-L47"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/ffi/pymemoryview.rs#L73-L94"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "orjson",
+          "ecosystem": "PyPI",
+          "purl": "pkg:pypi/orjson"
+        },
+        "ranges": [
+          {
+            "type": "GIT",
+            "repo": "https://github.com/ijl/orjson",
+            "events": [
+              {
+                "introduced": "eb12818af9a71164632ef438c3f2519778966720"
+              }
+            ]
+          },
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "3.5.0"
+              },
+              {
+                "last_affected": "3.13.0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "3.10.0",
+          "3.10.1",
+          "3.10.10",
+          "3.10.11",
+          "3.10.12",
+          "3.10.13",
+          "3.10.14",
+          "3.10.15",
+          "3.10.16",
+          "3.10.17",
+          "3.10.18",
+          "3.10.2",
+          "3.10.3",
+          "3.10.4",
+          "3.10.5",
+          "3.10.6",
+          "3.10.7",
+          "3.10.8",
+          "3.10.9",
+          "3.11.0",
+          "3.11.1",
+          "3.11.2",
+          "3.11.3",
+          "3.11.4",
+          "3.11.5",
+          "3.11.6",
+          "3.11.7",
+          "3.11.8",
+          "3.11.9",
+          "3.12.0",
+          "3.13.0",
+          "3.5.0",
+          "3.5.1",
+          "3.5.2",
+          "3.5.3",
+          "3.5.4",
+          "3.6.0",
+          "3.6.1",
+          "3.6.2",
+          "3.6.3",
+          "3.6.4",
+          "3.6.5",
+          "3.6.6",
+          "3.6.7",
+          "3.6.8",
+          "3.6.9",
+          "3.7.0",
+          "3.7.1",
+          "3.7.10",
+          "3.7.11",
+          "3.7.12",
+          "3.7.2",
+          "3.7.3",
+          "3.7.4",
+          "3.7.5",
+          "3.7.6",
+          "3.7.7",
+          "3.7.8",
+          "3.7.9",
+          "3.8.0",
+          "3.8.1",
+          "3.8.10",
+          "3.8.11",
+          "3.8.12",
+          "3.8.13",
+          "3.8.14",
+          "3.8.2",
+          "3.8.3",
+          "3.8.4",
+          "3.8.5",
+          "3.8.6",
+          "3.8.7",
+          "3.8.8",
+          "3.8.9",
+          "3.9.0",
+          "3.9.1",
+          "3.9.10",
+          "3.9.11",
+          "3.9.12",
+          "3.9.13",
+          "3.9.14",
+          "3.9.15",
+          "3.9.2",
+          "3.9.3",
+          "3.9.4",
+          "3.9.5",
+          "3.9.6",
+          "3.9.7",
+          "3.9.8",
+          "3.9.9"
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "attribute": "loads",
+              "modules": [
+                "orjson"
+              ]
+            }
+          ]
+        },
+        "database_specific": {
+          "source": "https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4405.yaml"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "credits": [
+      {
+        "name": "OpenAI",
+        "type": "FINDER"
+      }
+    ]
+  },
+  "PYSEC-2026-4406": {
+    "id": "PYSEC-2026-4406",
+    "summary": "Heap buffer overflow in orjson.dumps() when closing nested arrays",
+    "details": "When `orjson.dumps()` serializes nested arrays in its default compact\nformat, the array contents can exhaust the space reserved for the closing\nbrackets. In release builds, the serializer can then write `]` past the\nend of the output buffer and corrupt the heap.\n\nVersions 3.10.6 through 3.13.0 are affected on all platforms. In the\n3.8.x series, only the following PyPI wheels are affected.\n\n- macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.9\n- musl-based Linux (musllinux), 3.8.4 through 3.8.6\n- Windows, 3.8.4 and 3.8.6\n",
+    "aliases": [
+      "CVE-2026-120506",
+      "GHSA-x24x-6cph-g679"
+    ],
+    "modified": "2026-12-14T22:30:03.312195049Z",
+    "published": "2026-12-08T17:17:03.635Z",
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/CVE-2026-120506"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-120506"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/byteswriter.rs#L300-L303"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "orjson",
+          "ecosystem": "PyPI",
+          "purl": "pkg:pypi/orjson"
+        },
+        "ranges": [
+          {
+            "type": "GIT",
+            "repo": "https://github.com/ijl/orjson",
+            "events": [
+              {
+                "introduced": "728c464fa594dd868ac3449df601292fb1d7ca89"
+              },
+              {
+                "fixed": "506b3fa44aee9c6e2eb09255270a7d40a5fd5e45"
+              },
+              {
+                "introduced": "c369ea44820e2e0798f17f99a0dff65bec2186a9"
+              }
+            ]
+          },
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "3.8.4"
+              },
+              {
+                "last_affected": "3.8.9"
+              },
+              {
+                "introduced": "3.10.6"
+              },
+              {
+                "last_affected": "3.13.0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "3.10.10",
+          "3.10.11",
+          "3.10.12",
+          "3.10.13",
+          "3.10.14",
+          "3.10.15",
+          "3.10.16",
+          "3.10.17",
+          "3.10.18",
+          "3.10.6",
+          "3.10.7",
+          "3.10.8",
+          "3.10.9",
+          "3.11.0",
+          "3.11.1",
+          "3.11.2",
+          "3.11.3",
+          "3.11.4",
+          "3.11.5",
+          "3.11.6",
+          "3.11.7",
+          "3.11.8",
+          "3.11.9",
+          "3.12.0",
+          "3.13.0",
+          "3.8.4",
+          "3.8.5",
+          "3.8.6",
+          "3.8.7",
+          "3.8.8",
+          "3.8.9"
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "modules": [
+                "orjson"
+              ],
+              "attribute": "dumps"
+            }
+          ]
+        },
+        "database_specific": {
+          "source": "https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4406.yaml"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "credits": [
+      {
+        "name": "Alexis Challande (Trail of Bits)",
+        "type": "FINDER"
+      },
+      {
+        "name": "OpenAI",
+        "type": "FINDER"
+      }
+    ]
+  },
+  "meteorjson_osv_query": {}
+}
