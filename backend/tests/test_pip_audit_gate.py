@@ -209,12 +209,25 @@ def test_main_fails_when_pip_audit_cannot_start(tmp_path, capsys):
     assert 'FAILED' in capsys.readouterr().out
 
 
-def test_live_exceptions_file_holds_exactly_the_four_reviewed_orjson_ids():
+def test_live_exceptions_file_holds_no_exception():
+    # 2026-12-20: the four orjson entries (reviewed 2026-12-11) were removed when langsmith and
+    # langgraph-sdk moved to meteorjson and orjson left the install set
+    # (evals/results/orjson-review-2026-12-20/).
     text = (ROOT / 'backend/audit-exceptions.json').read_text()
-    entries, problems = gate.parse_exceptions(text, today='2026-12-11')
+    entries, problems = gate.parse_exceptions(text, today='2026-12-20')
     assert problems == []
-    assert sorted(e['id'] for e in entries) == IDS
-    assert {(e['package'], e['reviewed'], e['expires']) for e in entries} == {('orjson', '2026-12-11', '2026-12-25')}
+    assert entries == []
+
+
+def test_backend_requirements_do_not_pin_orjson():
+    # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+    names = {
+        line.split('==')[0].strip().lower()
+        for line in (ROOT / 'backend/requirements.txt').read_text().splitlines()
+        if '==' in line and not line.lstrip().startswith('#')
+    }
+    assert 'langsmith' in names and 'langgraph-sdk' in names, names
+    assert 'orjson' not in names
 
 
 # Review R1 (docs/reviews/orjson-exception-review-2026-12-11.md): a repeated JSON member must not

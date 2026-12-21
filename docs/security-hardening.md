@@ -87,7 +87,9 @@ The removed exception, as reviewed on 2026-10-05, until **2026-12-04**: [GHSA-vf
 
 The gate is tested with fake pip-audit results and an injected date (`backend/tests/test_pip_audit_gate.py`; no network, no real clock). A pass with an exception prints **accepted residual vulnerability - not a clean audit**. Exceptions are never extended automatically; renewal is a new review.
 
-**In force: four orjson advisories, reviewed 2026-12-11, until 2026-12-25** (user decision, 2026-12-11). pip-audit reports four advisories in `orjson` 3.12.0 (`backend/requirements.txt`):
+**In force: no exception** (`backend/audit-exceptions.json` has an empty list since 2026-12-20).
+
+**Closed 2026-12-20: four orjson advisories** (accepted 2026-12-11 until 2026-12-25, user decision 2026-12-11; removed by user decision A, 2026-12-20). pip-audit reported four advisories in `orjson` 3.12.0:
 
 | Advisory | Aliases | OSV summary | Function | Affected (OSV) |
 |---|---|---|---|---|
@@ -96,20 +98,16 @@ The gate is tested with fake pip-audit results and an injected date (`backend/te
 | [PYSEC-2026-4405](https://osv.dev/vulnerability/PYSEC-2026-4405) | CVE-2026-111189, GHSA-xx49-6mph-j9xm | Use-after-free when decoding a released memoryview | `loads` | 3.5.0 – 3.13.0 |
 | [PYSEC-2026-4406](https://osv.dev/vulnerability/PYSEC-2026-4406) | CVE-2026-120506, GHSA-x24x-6cph-g679 | Heap buffer overflow when closing nested arrays | `dumps` | 3.8.4 – 3.8.9, 3.10.6 – 3.13.0 |
 
-Source: the OSV records, read on 2026-12-11 (copies in the evidence folder), and the [Trail of Bits post of 2026-12-10](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/). The post says the maintainer released new versions without fixing these issues, and it names three ways out: the standard library `json`, `jiter`, or the patched fork `meteorjson`. Relay cannot use any of them alone, because `langsmith` and `langgraph-sdk` import `orjson` by name.
+Why the exception was needed (2026-12-11): OSV listed `last_affected` 3.13.0 for all four, 3.13.0 was the latest orjson on PyPI, and `langsmith` and `langgraph-sdk` required `orjson`. The [Trail of Bits post of 2026-12-10](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) named three ways out: the standard library `json`, `jiter`, or the patched fork `meteorjson`.
 
-OSV lists `last_affected` 3.13.0 for all four, and 3.13.0 is the latest orjson on PyPI, so no fixed release exists and no older version avoids all four. orjson cannot be removed: `langsmith` and `langgraph-sdk` require it.
+How it was closed (2026-12-20, read from PyPI and OSV that day):
 
-Reachability (a reading of the code, not a test, except the one import check named below):
+- No fixed orjson exists. PyPI's latest is still 3.13.0 (2026-10-07). OSV changed the four records on 2026-12-14; all four still list 3.12.0 and 3.13.0 as affected, and none names a fixed release.
+- `langsmith` 0.16.11 and `langgraph-sdk` 0.4.16 (both 2026-12-10) are the lowest releases that replace `orjson` with `meteorjson>=3.13.0`. Both import the module by its own name (`from meteorjson import ...`, `import meteorjson as orjson`); `meteorjson` 3.13.0 installs only the `meteorjson` module, so no `orjson` module is installed.
+- `backend/requirements.txt`: `langgraph-sdk` 0.4.6 → 0.4.16, `langsmith` 0.12.2 → 0.16.11, `orjson==3.12.0` removed, `meteorjson==3.13.0` added. The other pins accept these: `langgraph` 1.2.11 needs `langgraph-sdk>=0.4.2,<0.5.0`; `langchain-core` 1.6.2 needs `langsmith>=0.3.45,<1.0.0`.
+- With the new set, the real pip-audit reports no finding. The four entries then failed as stale, as designed, and were deleted. A test keeps `orjson` out of `backend/requirements.txt`.
 
-- Relay code never imports orjson (`backend/app`, `scripts`). Relay's only LangGraph import is `from langgraph.graph`.
-- orjson is still loaded in every backend process. `langgraph/runtime.py` imports `langgraph_sdk.auth.types`, and the `langgraph_sdk` package imports its HTTP client, which imports orjson. Import check: after `import langgraph.graph`, `orjson`, `langgraph_sdk` and `langsmith` are all in `sys.modules`.
-- `langgraph_sdk` is the client for a remote LangGraph server (`langgraph/pregel/remote.py`). Relay does not use it; its orjson calls (`_async/http.py`, `stream/transport/ws.py`) serialize requests to and parse responses from that server. Relay never calls them, so the two `loads` advisories and the two `dumps` advisories are not reached through this package.
-- `langsmith` uses orjson (`langsmith/_internal/_orjson.py`, `_serde.py`) to serialize trace data. Tracing is off unless `LANGSMITH_TRACING` / `LANGSMITH_TRACING_V2` (or the `LANGCHAIN_` forms) is `true` in the process environment (`langsmith/utils.py`, `tracing_is_enabled`). Relay has no setting that turns it on, but it does not clear these variables either: an operator who exports one would turn tracing on, and workflow state would then pass through `orjson.dumps` (PYSEC-2026-4404, -4406), and through `loads` in the OpenTelemetry exporter path.
-
-**Risk: a fix may never ship.** The Trail of Bits post reports no maintainer response. If no fixed release exists on 2026-12-25, renewing the exception is a new review; the lasting fix is upstream (`langsmith` and `langgraph-sdk` dropping or replacing `orjson`).
-
-**Removal rule.** When a fixed orjson release ships, upgrade `backend/requirements.txt` to the lowest fixed release and delete the four entries. The gate enforces it: a published fix fails the listed finding, and an entry whose finding is gone fails as stale. If no fix ships by 2026-12-25, the gate fails and the exception needs a new review (any CI run after that day fails; the first scheduled weekly run after it is Monday 2026-12-28). Evidence: `evals/results/orjson-exception-2026-12-11/`.
+**Residual risk: `meteorjson`.** It is a new fork (first and only release 3.13.0, 2026-12-09; PyPI classifier "Development Status :: 3 - Alpha"). OSV has no record for it. That is no evidence of safety for an 11-day-old package. Relay still never imports a JSON library of this kind itself; `langgraph_sdk` and `langsmith` load `meteorjson` in every backend process (import check: after `import langgraph.graph`, `meteorjson`, `langgraph_sdk` and `langsmith` are in `sys.modules`, and `orjson` is not). The tracing reading of 2026-12-11 is unchanged: `langsmith` serializes trace data only when `LANGSMITH_TRACING[_V2]` / `LANGCHAIN_TRACING[_V2]` is `true` in the environment. The weekly scheduled audit picks up any new `meteorjson` advisory. Evidence: `evals/results/orjson-review-2026-12-20/` (and `evals/results/orjson-exception-2026-12-11/` for the original exception).
 
 ## Verification
 

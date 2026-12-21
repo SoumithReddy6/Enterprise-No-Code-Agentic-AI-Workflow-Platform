@@ -1,0 +1,7 @@
+No known vulnerabilities found
+pip-audit gate: FAILED
+  - Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.
+  - Stale exception PYSEC-2026-4404: pip-audit no longer reports it. Delete the entry.
+  - Stale exception PYSEC-2026-4405: pip-audit no longer reports it. Delete the entry.
+  - Stale exception PYSEC-2026-4406: pip-audit no longer reports it. Delete the entry.
+exit 1
