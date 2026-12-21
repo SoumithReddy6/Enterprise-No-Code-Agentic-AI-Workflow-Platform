@@ -1,0 +1,151 @@
+{
+  "expected_cases": 55,
+  "collected": 55,
+  "junit_ids_equal_collected": true,
+  "rows": {
+    "M00": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [],
+      "skipped": 0,
+      "error": 1,
+      "planned": [],
+      "verdict": "INVALID",
+      "problems": [
+        "error cases ['backend/tests/test_pip_audit_gate.py::test_clean_report_passes']",
+        "pytest exit 1, expected 0 for a control"
+      ]
+    },
+    "M01": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "verdict": "killed",
+      "problems": []
+    },
+    "M02": {
+      "exit": 1,
+      "cases": 54,
+      "passed": 53,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception"
+      ],
+      "verdict": "INVALID",
+      "problems": [
+        "54 cases, expected exactly 55",
+        "missing cases ['backend/tests/test_pip_audit_gate.py::test_clean_report_passes']"
+      ]
+    },
+    "M04": {
+      "exit": 0,
+      "cases": 56,
+      "passed": 56,
+      "failed": [],
+      "skipped": 0,
+      "error": 0,
+      "planned": [],
+      "verdict": "INVALID",
+      "problems": [
+        "56 cases, expected exactly 55",
+        "unexpected cases ['backend/tests/test_pip_audit_gate.py::test_review_extra_case']"
+      ]
+    },
+    "M05": {
+      "exit": 0,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson"
+      ],
+      "verdict": "INVALID",
+      "problems": [
+        "pytest exit 0, expected 1 for a mutant"
+      ]
+    },
+    "M06": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson"
+      ],
+      "verdict": "INVALID",
+      "problems": [
+        "missing cases ['backend/tests/test_pip_audit_gate.py::test_clean_report_passes']",
+        "unexpected cases ['backend/tests/test_pip_audit_gate.py::test_review_replacement_passes']"
+      ]
+    },
+    "M07": {
+      "exit": 1,
+      "cases": 55,
+      "passed": 54,
+      "failed": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "verdict": "INVALID",
+      "problems": [
+        "repeated cases ['backend/tests/test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails']",
+        "missing cases ['backend/tests/test_pip_audit_gate.py::test_clean_report_passes']"
+      ]
+    },
+    "M08": {
+      "exit": 1,
+      "cases": 0,
+      "passed": 0,
+      "failed": [],
+      "skipped": 0,
+      "error": 0,
+      "planned": [
+        "backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson"
+      ],
+      "verdict": "INVALID",
+      "problems": [
+        "no JUnit report",
+        "no test ran",
+        "0 cases, expected exactly 55",
+        "missing cases ['backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson', 'backend/tests/test_pip_audit_gate.py::test_clean_report_passes', 'backend/tests/test_pip_audit_gate.py::test_entry_whose_finding_is_gone_is_stale_and_fails', 'backend/tests/test_pip_audit_gate.py::test_every_unexpired_entry_is_needed_one_unlisted_still_fails', 'backend/tests/test_pip_audit_gate.py::test_exception_holds_on_its_expiry_day', 'backend/tests/test_pip_audit_gate.py::test_expired_exception_fails', 'backend/tests/test_pip_audit_gate.py::test_finding_with_no_exceptions_at_all_fails', 'backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson', 'backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson', 'backend/tests/test_pip_audit_gate.py::test_listed_unexpired_finding_passes_as_accepted_residual_risk', 'backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception', 'backend/tests/test_pip_audit_gate.py::test_main_fails_when_pip_audit_cannot_start', 'backend/tests/test_pip_audit_gate.py::test_main_runs_pip_audit_once_without_any_ignore_flag', 'backend/tests/test_pip_audit_gate.py::test_main_uses_the_injected_date', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[duplicate id]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty id]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[empty reason]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[entry not an object]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[exceptions not a list]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[loose date format]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[missing field]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no expiry]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[no policy]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not an object]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[not json]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[prefix id]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed after expiry]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[reviewed in the future]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown field]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[unknown top-level key]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard id]', 'backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[wildcard package]', 'backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]', 'backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]', 'backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]', 'backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]', 'backend/tests/test_pip_audit_gate.py::test_published_fix_fails_and_asks_for_the_upgrade', 'backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]', 'backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]', 'backend/tests/test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed', 'backend/tests/test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed', 'backend/tests/test_pip_audit_gate.py::test_same_id_in_another_package_is_not_accepted', 'backend/tests/test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed', 'backend/tests/test_pip_audit_gate.py::test_skipped_dependency_is_reported_not_hidden', 'backend/tests/test_pip_audit_gate.py::test_unlisted_finding_fails', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 0 with a finding]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 1 with no finding]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[exit 2]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[no dependencies list]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[no output]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[not json]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[vuln with no id]', 'backend/tests/test_pip_audit_gate.py::test_untrusted_pip_audit_result_fails[vulns not a list]', 'backend/tests/test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes']",
+        "planned tests not in the results ['backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson']",
+        "failed [], expected exactly the planned ['backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson']"
+      ]
+    }
+  },
+  "fatal": [],
+  "invalid": [
+    "M00",
+    "M02",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+  ]
+}

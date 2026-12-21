@@ -1,0 +1,3 @@
+No changed paths outside evals/ and docs/reviews/. Branch and HEAD unchanged. All pre-existing status entries preserved. Only additions:
+?? docs/reviews/orjson-review-2026-12-20-recheck2.md
+?? evals/results/orjson-review-2026-12-20-recheck2/
