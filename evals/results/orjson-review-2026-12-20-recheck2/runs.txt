@@ -1,0 +1,9 @@
+identity exit 1 invalid ['M04'] fatal [] seconds 9.0
+parent-identity exit 0 invalid [] fatal [] seconds 7.8
+normal exit 0 invalid [] fatal [] seconds 25.9
+same-leaf-M04 exit 1 invalid ['M04'] fatal [] seconds 8.8
+skip-M00 exit 1 invalid ['M00'] fatal [] seconds 8.6
+exit1-M04 exit 1 invalid ['M04'] fatal [] seconds 8.6
+exit0-M05 exit 1 invalid ['M05'] fatal [] seconds 8.6
+deselect-M02 exit 1 invalid ['M02'] fatal [] seconds 8.7
+extended exit 1 invalid ['M00', 'M02', 'M04', 'M05', 'M06', 'M07', 'M08'] fatal [] seconds 8.8

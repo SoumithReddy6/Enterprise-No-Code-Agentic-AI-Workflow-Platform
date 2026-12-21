@@ -1,0 +1,6 @@
+M00 {'ran': 53, 'failed': [], 'planned': [], 'verdict': 'passes'}
+M01 {'ran': 53, 'failed': ['test_backend_requirements_do_not_pin_orjson'], 'planned': ['test_backend_requirements_do_not_pin_orjson'], 'verdict': 'killed'}
+M02 {'ran': 53, 'failed': ['test_live_exceptions_file_holds_no_exception'], 'planned': ['test_live_exceptions_file_holds_no_exception'], 'verdict': 'killed'}
+M03 {'ran': 53, 'failed': ['test_backend_requirements_do_not_pin_orjson'], 'planned': ['test_backend_requirements_do_not_pin_orjson'], 'verdict': 'killed'}
+M04 {'ran': 53, 'failed': [], 'planned': [], 'verdict': 'passes'}
+driver exit 0

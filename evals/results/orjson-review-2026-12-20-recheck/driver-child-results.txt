@@ -1,0 +1,284 @@
+collect: actual pytest exit 0
+_orjson
+backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+backend/tests/test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed
+backend/tests/test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed
+backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]
+backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]
+backend/tests/test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed
+backend/tests/test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]
+
+55 tests collected in 0.03s
+
+collect: wrapper returns 0
+M00: actual pytest exit 0
+sssssssssssssssssssssssssssssssssssssssssssssssssssssss                  [100%]
+55 skipped in 0.04s
+
+M00: wrapper returns 0
+M01: actual pytest exit 1
+..........................................F............                  [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+        names = set(runtime_requirements())
+        assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 54 passed in 0.08s
+
+M01: wrapper returns 1
+M02: actual pytest exit 1
+_file_holds_no_exception _________________
+
+    def test_live_exceptions_file_holds_no_exception():
+        # 2026-12-20: the four orjson entries (reviewed 2026-12-11) were removed when langsmith and
+        # langgraph-sdk moved to meteorjson and orjson left the install set
+        # (evals/results/orjson-review-2026-12-20/).
+        text = (ROOT / 'backend/audit-exceptions.json').read_text()
+        entries, problems = gate.parse_exceptions(text, today='2026-12-20')
+        assert problems == []
+>       assert entries == []
+E       AssertionError: assert [{'id': 'PYSE...-12-11', ...}] == []
+E         
+E         Left contains 4 more items, first extra item: {'id': 'PYSEC-2026-4403', 'package': 'orjson', 'reason': 'CVE-2026-111182. No fixed orjson release (OSV last_affected ...te-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.', 'reviewed': '2026-12-11', ...}
+E         Use -v to get more diff
+
+backend/tests/test_pip_audit_gate.py:224: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception
+1 failed, 54 passed in 0.08s
+
+M02: wrapper returns 1
+M04: actual pytest exit 0
+.......................................................                  [100%]
+55 passed in 0.05s
+
+M04: wrapper returns 1
+M05: actual pytest exit 1
+..........................................F............                  [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+        names = set(runtime_requirements())
+        assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 54 passed in 0.08s
+
+M05: wrapper returns 1
+M06: actual pytest exit 1
+...........................................F...........                  [100%]
+=================================== FAILURES ===================================
+______ test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson _______
+
+    def test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson():
+        # langsmith < 0.16.11 and langgraph-sdk < 0.4.16 require orjson; restoring either pin alone would
+        # bring orjson back into a fresh install (review R2).
+        requirements = runtime_requirements()
+>       assert pinned_version(requirements['langsmith']) >= Version('0.16.11')
+E       AssertionError: assert <Version('0.12.2')> >= <Version('0.16.11')>
+E        +  where <Version('0.12.2')> = pinned_version(<Requirement('langsmith==0.12.2')>)
+E        +  and   <Version('0.16.11')> = Version('0.16.11')
+
+backend/tests/test_pip_audit_gate.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+1 failed, 54 passed in 0.08s
+
+M06: wrapper returns 1
+M07: actual pytest exit 1
+on module (review R2).
+        with pytest.raises(importlib.metadata.PackageNotFoundError):
+            importlib.metadata.distribution('orjson')
+>       assert importlib.util.find_spec('orjson') is None
+E       AssertionError: assert ModuleSpec(name='orjson', loader=<_frozen_importlib_external.SourceFileLoader object at 0x10d3ee270>, origin='<scratch>/previous-adverse/M07/orjson.py') is None
+E        +  where ModuleSpec(name='orjson', loader=<_frozen_importlib_external.SourceFileLoader object at 0x10d3ee270>, origin='<scratch>/previous-adverse/M07/orjson.py') = <function find_spec at 0x104f14250>('orjson')
+E        +    where <function find_spec at 0x104f14250> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+backend/tests/test_pip_audit_gate.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+1 failed, 54 passed in 0.09s
+
+M07: wrapper returns 1
+M08: actual pytest exit 1
+............................................F..........                  [100%]
+=================================== FAILURES ===================================
+___________________ test_installed_environment_has_no_orjson ___________________
+
+    def test_installed_environment_has_no_orjson():
+        # The environment that runs the tests (a fresh install of backend/requirements-dev.txt in CI) must
+        # hold neither an orjson distribution nor an importable orjson module (review R2).
+>       with pytest.raises(importlib.metadata.PackageNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE PackageNotFoundError
+
+backend/tests/test_pip_audit_gate.py:269: Failed
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+1 failed, 54 passed in 0.08s
+
+M08: wrapper returns 1
+collect: actual pytest exit 0
+_orjson
+backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+backend/tests/test_pip_audit_gate.py::test_repeated_expires_member_makes_the_file_malformed
+backend/tests/test_pip_audit_gate.py::test_repeated_fix_versions_member_makes_the_report_malformed
+backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[None]
+backend/tests/test_pip_audit_gate.py::test_record_with_an_invalid_skip_reason_is_malformed[]
+backend/tests/test_pip_audit_gate.py::test_skip_reason_beside_version_and_vulns_is_malformed
+backend/tests/test_pip_audit_gate.py::test_valid_skipped_record_beside_an_accepted_finding_still_passes
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[None]
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[]
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[ ]
+backend/tests/test_pip_audit_gate.py::test_name_only_skipped_record_needs_a_nonempty_text_reason[5]
+
+55 tests collected in 0.03s
+
+collect: wrapper returns 0
+M00: actual pytest exit 0
+sssssssssssssssssssssssssssssssssssssssssssssssssssssss                  [100%]
+55 skipped in 0.04s
+
+M00: wrapper returns 0
+M01: actual pytest exit 1
+..........................................F............                  [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+        names = set(runtime_requirements())
+        assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 54 passed in 0.08s
+
+M01: wrapper returns 1
+M02: actual pytest exit 1
+_file_holds_no_exception _________________
+
+    def test_live_exceptions_file_holds_no_exception():
+        # 2026-12-20: the four orjson entries (reviewed 2026-12-11) were removed when langsmith and
+        # langgraph-sdk moved to meteorjson and orjson left the install set
+        # (evals/results/orjson-review-2026-12-20/).
+        text = (ROOT / 'backend/audit-exceptions.json').read_text()
+        entries, problems = gate.parse_exceptions(text, today='2026-12-20')
+        assert problems == []
+>       assert entries == []
+E       AssertionError: assert [{'id': 'PYSE...-12-11', ...}] == []
+E         
+E         Left contains 4 more items, first extra item: {'id': 'PYSEC-2026-4403', 'package': 'orjson', 'reason': 'CVE-2026-111182. No fixed orjson release (OSV last_affected ...te-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.', 'reviewed': '2026-12-11', ...}
+E         Use -v to get more diff
+
+backend/tests/test_pip_audit_gate.py:224: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception
+1 failed, 54 passed in 0.08s
+
+M02: wrapper returns 1
+M04: actual pytest exit 0
+.......................................................                  [100%]
+55 passed in 0.05s
+
+M04: wrapper returns 1
+M05: actual pytest exit 1
+..........................................F............                  [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+        names = set(runtime_requirements())
+        assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 54 passed in 0.08s
+
+M05: wrapper returns 1
+M06: actual pytest exit 1
+...........................................F...........                  [100%]
+=================================== FAILURES ===================================
+______ test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson _______
+
+    def test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson():
+        # langsmith < 0.16.11 and langgraph-sdk < 0.4.16 require orjson; restoring either pin alone would
+        # bring orjson back into a fresh install (review R2).
+        requirements = runtime_requirements()
+>       assert pinned_version(requirements['langsmith']) >= Version('0.16.11')
+E       AssertionError: assert <Version('0.12.2')> >= <Version('0.16.11')>
+E        +  where <Version('0.12.2')> = pinned_version(<Requirement('langsmith==0.12.2')>)
+E        +  and   <Version('0.16.11')> = Version('0.16.11')
+
+backend/tests/test_pip_audit_gate.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+1 failed, 54 passed in 0.14s
+
+M06: wrapper returns 1
+M07: actual pytest exit 1
+
+        with pytest.raises(importlib.metadata.PackageNotFoundError):
+            importlib.metadata.distribution('orjson')
+>       assert importlib.util.find_spec('orjson') is None
+E       AssertionError: assert ModuleSpec(name='orjson', loader=<_frozen_importlib_external.SourceFileLoader object at 0x10cd5e270>, origin='<scratch>/previous-adverse-forwarding/M07/orjson.py') is None
+E        +  where ModuleSpec(name='orjson', loader=<_frozen_importlib_external.SourceFileLoader object at 0x10cd5e270>, origin='<scratch>/previous-adverse-forwarding/M07/orjson.py') = <function find_spec at 0x104dcc0f0>('orjson')
+E        +    where <function find_spec at 0x104dcc0f0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+backend/tests/test_pip_audit_gate.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+1 failed, 54 passed in 0.08s
+
+M07: wrapper returns 1
+M08: actual pytest exit 1
+............................................F..........                  [100%]
+=================================== FAILURES ===================================
+___________________ test_installed_environment_has_no_orjson ___________________
+
+    def test_installed_environment_has_no_orjson():
+        # The environment that runs the tests (a fresh install of backend/requirements-dev.txt in CI) must
+        # hold neither an orjson distribution nor an importable orjson module (review R2).
+>       with pytest.raises(importlib.metadata.PackageNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE PackageNotFoundError
+
+backend/tests/test_pip_audit_gate.py:269: Failed
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+1 failed, 54 passed in 0.08s
+
+M08: wrapper returns 1

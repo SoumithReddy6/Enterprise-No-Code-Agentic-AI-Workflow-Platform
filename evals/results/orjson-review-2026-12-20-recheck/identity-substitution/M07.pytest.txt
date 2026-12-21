@@ -1,0 +1,19 @@
+............................................F..........                  [100%]
+=================================== FAILURES ===================================
+___________________ test_installed_environment_has_no_orjson ___________________
+
+    def test_installed_environment_has_no_orjson():
+        # The environment that runs the tests (a fresh install of backend/requirements-dev.txt in CI) must
+        # hold neither an orjson distribution nor an importable orjson module (review R2).
+        with pytest.raises(importlib.metadata.PackageNotFoundError):
+            importlib.metadata.distribution('orjson')
+>       assert importlib.util.find_spec('orjson') is None
+E       AssertionError: assert ModuleSpec(name='orjson', loader=<_frozen_importlib_external.SourceFileLoader object at 0x10b26a270>, origin='<scratch>/identity-substitution/M07/orjson.py') is None
+E        +  where ModuleSpec(name='orjson', loader=<_frozen_importlib_external.SourceFileLoader object at 0x10b26a270>, origin='<scratch>/identity-substitution/M07/orjson.py') = <function find_spec at 0x107e34250>('orjson')
+E        +    where <function find_spec at 0x107e34250> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+backend/tests/test_pip_audit_gate.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+1 failed, 54 passed in 0.08s

@@ -1,0 +1,8 @@
+red-parent {'id': 'red-parent', 'ran': 53, 'failed': ['test_backend_requirements_do_not_pin_orjson', 'test_live_exceptions_file_holds_no_exception'], 'skip_or_errors': [], 'exit': 1}
+M00 {'id': 'M00', 'ran': 53, 'failed': [], 'skip_or_errors': [], 'exit': 0}
+M01 {'id': 'M01', 'ran': 53, 'failed': ['test_backend_requirements_do_not_pin_orjson'], 'skip_or_errors': [], 'exit': 1}
+M02 {'id': 'M02', 'ran': 53, 'failed': ['test_live_exceptions_file_holds_no_exception'], 'skip_or_errors': [], 'exit': 1}
+M03 {'id': 'M03', 'ran': 53, 'failed': ['test_backend_requirements_do_not_pin_orjson'], 'skip_or_errors': [], 'exit': 1}
+M04 {'id': 'M04', 'ran': 53, 'failed': [], 'skip_or_errors': [], 'exit': 0}
+R-extra-nonexact {'id': 'R-extra-nonexact', 'ran': 53, 'failed': [], 'skip_or_errors': [], 'exit': 0}
+R-extra-transitive {'id': 'R-extra-transitive', 'ran': 53, 'failed': [], 'skip_or_errors': [], 'exit': 0}

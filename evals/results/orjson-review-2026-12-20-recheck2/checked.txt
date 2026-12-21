@@ -1,0 +1,28 @@
+Independent collection: 55 unique, 33 parametrized
+normal driver exit 0 invalid []
+collect 55 raw JUnit pairs matched; failed IDs: []
+M00 55 raw JUnit pairs matched; failed IDs: []
+M01 55 raw JUnit pairs matched; failed IDs: ['backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson']
+M02 55 raw JUnit pairs matched; failed IDs: ['backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception']
+M04 55 raw JUnit pairs matched; failed IDs: []
+M05 55 raw JUnit pairs matched; failed IDs: ['backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson']
+M06 55 raw JUnit pairs matched; failed IDs: ['backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson']
+M07 55 raw JUnit pairs matched; failed IDs: ['backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson']
+M08 55 raw JUnit pairs matched; failed IDs: ['backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson']
+Normal summary and case lists match saved evidence.
+skip-M00 driver exit 1 invalid ['M00']
+exit1-M04 driver exit 1 invalid ['M04']
+exit0-M05 driver exit 1 invalid ['M05']
+deselect-M02 driver exit 1 invalid ['M02']
+same-leaf-M04 driver exit 1 invalid ['M04']
+All five adverse summaries match saved evidence.
+parent-identity driver exit 0 invalid []
+parent-identity M04: {'exit': 0, 'cases': 55, 'passed': 55, 'failed': [], 'skipped': 0, 'error': 0, 'planned': [], 'verdict': 'passes', 'problems': []}
+identity driver exit 1 invalid ['M04']
+identity M04: {'exit': 0, 'cases': 55, 'passed': 55, 'failed': [], 'skipped': 0, 'error': 0, 'planned': [], 'verdict': 'INVALID', 'problems': ["missing cases ['backend/tests/test_pip_audit_gate.py::test_clean_report_passes']", "unexpected cases ['backend/tests/test_pip_audit_gate.py::TestReviewReplacement::test_clean_report_passes']"]}
+extended driver exit 1 invalid ['M00', 'M02', 'M04', 'M05', 'M06', 'M07', 'M08']
+more driver exit 1 invalid ['M01', 'M02', 'M04']
+M01 ["missing cases ['backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson']", "unexpected cases ['backend/tests/test_pip_audit_gate.py::TestOther::TestNested::test_backend_requirements_do_not_pin_orjson']", "planned tests not in the results ['backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson']", "failed ['backend/tests/test_pip_audit_gate.py::TestOther::TestNested::test_backend_requirements_do_not_pin_orjson'], expected exactly the planned ['backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson']"]
+M02 ["missing cases ['backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception']", "unexpected cases ['unmapped:other.tests.test_pip_audit_gate::test_live_exceptions_file_holds_no_exception']", "planned tests not in the results ['backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception']", "failed ['unmapped:other.tests.test_pip_audit_gate::test_live_exceptions_file_holds_no_exception'], expected exactly the planned ['backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception']"]
+M04 ["missing cases ['backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[bad expiry]']", "unexpected cases ['backend/tests/test_pip_audit_gate.py::test_malformed_exceptions_file_fails[altered::expiry]']"]
+PASS

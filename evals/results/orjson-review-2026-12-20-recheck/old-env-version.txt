@@ -1,0 +1,2 @@
+orjson installed: 3.12.0
+orjson module present: True

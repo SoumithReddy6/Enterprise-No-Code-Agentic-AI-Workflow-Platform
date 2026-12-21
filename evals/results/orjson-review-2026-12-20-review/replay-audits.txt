@@ -1,0 +1,33 @@
+Saved audit-after dependencies: 106 vulns: 0 skipped: 0
+
+ red stale expected False actual False
+pip-audit gate: FAILED
+  - Stale exception PYSEC-2026-4403: pip-audit no longer reports it. Delete the entry.
+  - Stale exception PYSEC-2026-4404: pip-audit no longer reports it. Delete the entry.
+  - Stale exception PYSEC-2026-4405: pip-audit no longer reports it. Delete the entry.
+  - Stale exception PYSEC-2026-4406: pip-audit no longer reports it. Delete the entry.
+
+ green empty expected True actual True
+pip-audit gate: passed, no known vulnerabilities
+
+ expiry day expected True actual True
+pip-audit gate: passed with ACCEPTED RESIDUAL VULNERABILITY - not a clean audit
+  - PYSEC-2026-4404 in orjson 3.12.0, accepted until 2026-12-25: CVE-2026-111186. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.
+  - PYSEC-2026-4405 in orjson 3.12.0, accepted until 2026-12-25: CVE-2026-111189. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.
+  - PYSEC-2026-4403 in orjson 3.12.0, accepted until 2026-12-25: CVE-2026-111182. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.
+  - PYSEC-2026-4406 in orjson 3.12.0, accepted until 2026-12-25: CVE-2026-120506. No fixed orjson release (OSV last_affected 3.13.0, the latest on PyPI). Relay never imports orjson; it is loaded by langgraph_sdk (remote-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.
+
+ expiry plus 1 expected False actual False
+pip-audit gate: FAILED
+  - The exception for PYSEC-2026-4404 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.
+  - The exception for PYSEC-2026-4405 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.
+  - The exception for PYSEC-2026-4403 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.
+  - The exception for PYSEC-2026-4406 in orjson 3.12.0 expired on 2026-12-25; it is not extended automatically. Re-review it.
+
+ old report with empty exceptions expected False actual False
+pip-audit gate: FAILED
+  - Unaccepted advisory PYSEC-2026-4404 in orjson 3.12.0.
+  - Unaccepted advisory PYSEC-2026-4405 in orjson 3.12.0.
+  - Unaccepted advisory PYSEC-2026-4403 in orjson 3.12.0.
+  - Unaccepted advisory PYSEC-2026-4406 in orjson 3.12.0.
+exit 0

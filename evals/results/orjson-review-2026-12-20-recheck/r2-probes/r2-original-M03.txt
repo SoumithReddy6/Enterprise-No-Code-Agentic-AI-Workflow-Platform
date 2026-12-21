@@ -1,0 +1,34 @@
+..........................................FF...........                  [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+        names = set(runtime_requirements())
+>       assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+E       AssertionError: {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+E       assert {'langgraph-s... 'meteorjson'} <= {'alembic', '..., 'cffi', ...}
+E         
+E         Extra items in the left set:
+E         'meteorjson'
+
+backend/tests/test_pip_audit_gate.py:254: AssertionError
+______ test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson _______
+
+    def test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson():
+        # langsmith < 0.16.11 and langgraph-sdk < 0.4.16 require orjson; restoring either pin alone would
+        # bring orjson back into a fresh install (review R2).
+        requirements = runtime_requirements()
+>       assert pinned_version(requirements['langsmith']) >= Version('0.16.11')
+E       AssertionError: assert <Version('0.12.2')> >= <Version('0.16.11')>
+E        +  where <Version('0.12.2')> = pinned_version(<Requirement('langsmith==0.12.2')>)
+E        +  and   <Version('0.16.11')> = Version('0.16.11')
+
+backend/tests/test_pip_audit_gate.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+FAILED backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+2 failed, 53 passed in 0.08s
+
+exit 1

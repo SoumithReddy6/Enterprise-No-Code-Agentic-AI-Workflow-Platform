@@ -1,0 +1,9 @@
+meteorjson-3.13.0-cp314-cp314-macosx_15_0_arm64.whl published 2026-12-09T17:06:04.070641Z sha256 05126ca8ba5054cdcdaa86d63e6f09713c45b8259f89496a0d1f43a55fb07c7f
+Provenance endpoint https://pypi.org/integrity/meteorjson/3.13.0/meteorjson-3.13.0-cp314-cp314-macosx_15_0_arm64.whl/provenance
+Publisher: {'environment': 'pypi', 'kind': 'GitHub', 'repository': 'trailofbits/meteorjson', 'workflow': 'artifact.yaml'}
+Statement subject digest matches PyPI file list; predicate https://docs.pypi.org/attestations/publish/v1
+meteorjson-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl published 2026-12-09T17:05:38.461881Z sha256 2cebda4463266ab9fa4cb7d6131412c4d3f3e99575a324b26e14648a8c7f196d
+Provenance endpoint https://pypi.org/integrity/meteorjson/3.13.0/meteorjson-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance
+Publisher: {'environment': 'pypi', 'kind': 'GitHub', 'repository': 'trailofbits/meteorjson', 'workflow': 'artifact.yaml'}
+Statement subject digest matches PyPI file list; predicate https://docs.pypi.org/attestations/publish/v1
+PyPI reports publication provenance; no independent signature verification performed.

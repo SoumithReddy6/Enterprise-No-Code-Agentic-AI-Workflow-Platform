@@ -1,0 +1,9 @@
+normal identity: [('backend.tests.test_pip_audit_gate', 'test_clean_report_passes')] cases 55 driver verdict passes problems []
+collection exit 0
+backend/tests/test_pip_audit_gate.py::test_clean_report_passes
+identity-substitution identity: [('backend.tests.test_pip_audit_gate.TestReviewReplacement', 'test_clean_report_passes')] cases 55 driver verdict passes problems []
+collection exit 0
+backend/tests/test_pip_audit_gate.py::TestReviewReplacement::test_clean_report_passes
+Normal and substituted driver statuses:
+normal-output.txt driver exit 0 after 28.8s
+identity-substitution-output.txt driver exit 0 after 29.1s

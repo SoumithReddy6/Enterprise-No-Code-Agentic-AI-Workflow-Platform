@@ -1,0 +1,21 @@
+........................................F.............                   [100%]
+=================================== FAILURES ===================================
+_________________ test_live_exceptions_file_holds_no_exception _________________
+
+    def test_live_exceptions_file_holds_no_exception():
+        # 2026-12-20: the four orjson entries (reviewed 2026-12-11) were removed when langsmith and
+        # langgraph-sdk moved to meteorjson and orjson left the install set
+        # (evals/results/orjson-review-2026-12-20/).
+        text = (ROOT / 'backend/audit-exceptions.json').read_text()
+        entries, problems = gate.parse_exceptions(text, today='2026-12-20')
+        assert problems == []
+>       assert entries == []
+E       AssertionError: assert [{'id': 'PYSE...-12-11', ...}] == []
+E         
+E         Left contains 4 more items, first extra item: {'id': 'PYSEC-2026-4403', 'package': 'orjson', 'reason': 'CVE-2026-111182. No fixed orjson release (OSV last_affected ...te-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.', 'reviewed': '2026-12-11', ...}
+E         Use -v to get more diff
+
+backend/tests/test_pip_audit_gate.py:224: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception
+1 failed, 53 passed, 1 deselected in 0.08s

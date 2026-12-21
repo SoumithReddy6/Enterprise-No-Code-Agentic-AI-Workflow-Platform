@@ -1,0 +1,3 @@
+previous-adverse-forwarding exit 1 invalid ['M00', 'M04']
+extended-adverse exit 1 invalid ['M00', 'M02', 'M04', 'M05', 'M06', 'M07', 'M08']
+identity-substitution exit 0 invalid []

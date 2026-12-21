@@ -1,0 +1,76 @@
+M00: actual pytest exit 0
+sssssssssssssssssssssssssssssssssssssssssssssssssssss                    [100%]
+53 skipped in 0.03s
+
+M00: wrapper returns 0
+M01: actual pytest exit 1
+..........................................F..........                    [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        names = {
+            line.split('==')[0].strip().lower()
+            for line in (ROOT / 'backend/requirements.txt').read_text().splitlines()
+            if '==' in line and not line.lstrip().startswith('#')
+        }
+        assert 'langsmith' in names and 'langgraph-sdk' in names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:230: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 52 passed in 0.07s
+
+M01: wrapper returns 1
+M02: actual pytest exit 1
+_file_holds_no_exception _________________
+
+    def test_live_exceptions_file_holds_no_exception():
+        # 2026-12-20: the four orjson entries (reviewed 2026-12-11) were removed when langsmith and
+        # langgraph-sdk moved to meteorjson and orjson left the install set
+        # (evals/results/orjson-review-2026-12-20/).
+        text = (ROOT / 'backend/audit-exceptions.json').read_text()
+        entries, problems = gate.parse_exceptions(text, today='2026-12-20')
+        assert problems == []
+>       assert entries == []
+E       AssertionError: assert [{'id': 'PYSE...-12-11', ...}] == []
+E         
+E         Left contains 4 more items, first extra item: {'id': 'PYSEC-2026-4403', 'package': 'orjson', 'reason': 'CVE-2026-111182. No fixed orjson release (OSV last_affected ...te-server client, unused) and langsmith (tracing). Review: docs/security-hardening.md.', 'reviewed': '2026-12-11', ...}
+E         Use -v to get more diff
+
+backend/tests/test_pip_audit_gate.py:219: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_live_exceptions_file_holds_no_exception
+1 failed, 52 passed in 0.07s
+
+M02: wrapper returns 1
+M03: actual pytest exit 1
+..........................................F..........                    [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        names = {
+            line.split('==')[0].strip().lower()
+            for line in (ROOT / 'backend/requirements.txt').read_text().splitlines()
+            if '==' in line and not line.lstrip().startswith('#')
+        }
+        assert 'langsmith' in names and 'langgraph-sdk' in names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:230: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 52 passed in 0.07s
+
+M03: wrapper returns 1
+M04: actual pytest exit 0
+.....................................................                    [100%]
+53 passed in 0.04s
+
+M04: wrapper returns 1

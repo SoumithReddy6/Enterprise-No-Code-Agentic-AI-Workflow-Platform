@@ -1,0 +1,24 @@
+## (a) 5fb020f + 'orjson>=3.12.0' appended; test file at 5fb020f (scratch venv)
+53 passed in 0.04s
+exit 0
+## (a) same tree; new test file (scratch venv)
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 54 passed in 0.06s
+exit 1
+## (b) 5fb020f with langsmith==0.12.2 and langgraph-sdk==0.4.6 only (no orjson line); test file at 5fb020f (scratch venv)
+53 passed in 0.04s
+exit 0
+## (b) same tree; new test file (scratch venv)
+E       AssertionError: assert <Version('0.12.2')> >= <Version('0.16.11')>
+FAILED backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+1 failed, 54 passed in 0.06s
+exit 1
+## (c) 5fb020f unchanged, new test file, environment WITH orjson 3.12.0 (.venv, read-only: no bytecode, no cache)
+E       Failed: DID NOT RAISE PackageNotFoundError
+FAILED backend/tests/test_pip_audit_gate.py::test_installed_environment_has_no_orjson
+1 failed, 54 deselected in 0.05s
+exit 1
+## control: 5fb020f unchanged, new test file, scratch venv (no orjson)
+55 passed in 0.04s
+exit 0

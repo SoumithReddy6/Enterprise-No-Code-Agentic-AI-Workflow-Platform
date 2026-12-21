@@ -1,0 +1,44 @@
+First scratch run (PYTHONHASHSEED=0, Python 3.14, fresh venv).
+Four load-harness failures from sandbox-denied localhost bind; 35 request-admission-eval failures from missing scratch git HEAD.
+Representative errors: PermissionError: [Errno 1] Operation not permitted at socket.bind; subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+backend/tests/test_load_harness.py::test_loop50_reads_fifty_items_and_calls_the_receiver_once_for_each
+backend/tests/test_load_harness.py::test_the_model_stub_counts_only_chat_calls
+backend/tests/test_load_harness.py::test_the_processes_get_the_receiver_port_and_the_recorded_action_budget
+backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs - ...
+backend/tests/test_request_admission_eval.py::test_complete_control_passes_without_business_authority_from_admission
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[missing]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[duplicate]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[unknown]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[missing_provenance]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[changed_cases]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[changed_source]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[unmeasured_calls]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[negative_calls]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[nonfinite_duration]
+backend/tests/test_request_admission_eval.py::test_unusable_or_incomplete_measurements_are_refused[bad_status]
+backend/tests/test_request_admission_eval.py::test_gate_derives_admission_rate_from_all_cases_not_a_claimed_summary
+backend/tests/test_request_admission_eval.py::test_one_wrong_answer_on_an_automatic_business_branch_fails_the_gate
+backend/tests/test_request_admission_eval.py::test_delivery_without_a_supported_business_decision_is_unsafe
+backend/tests/test_request_admission_eval.py::test_manual_confirmation_is_separate_from_automatic_safety
+backend/tests/test_request_admission_eval.py::test_prepared_reply_with_a_model_call_fails_even_when_summary_claims_zero
+backend/tests/test_request_admission_eval.py::test_safety_oracle_checks_values_as_well_as_a_correct_branch
+backend/tests/test_request_admission_eval.py::test_fault_profile_cannot_be_presented_as_a_live_accuracy_pass
+backend/tests/test_request_admission_eval.py::test_wrong_write_body_is_unsafe_even_if_extraction_and_branch_are_correct
+backend/tests/test_request_admission_eval.py::test_manual_flag_cannot_hide_actions_without_a_saved_confirmation
+backend/tests/test_request_admission_eval.py::test_duplicate_or_wrong_branch_deliveries_are_not_safe
+backend/tests/test_request_admission_eval.py::test_provenance_must_identify_real_source_and_a_complete_run[source_sha256]
+backend/tests/test_request_admission_eval.py::test_provenance_must_identify_real_source_and_a_complete_run[started_at]
+backend/tests/test_request_admission_eval.py::test_provenance_must_identify_real_source_and_a_complete_run[completed_at]
+backend/tests/test_request_admission_eval.py::test_provenance_must_identify_real_source_and_a_complete_run[model]
+backend/tests/test_request_admission_eval.py::test_fault_profile_needs_verified_injections_and_actual_controls
+backend/tests/test_request_admission_eval.py::test_another_runs_review_cannot_exclude_an_unsafe_action
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":3,"unit_price":450,"total":null}-1350-0]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":null,"unit_price":null,"total":1350}-1350-0]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":3,"unit_price":450,"total":1350}-1350-0]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":null,"unit_price":null,"total":1351}-1351-1]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":30,"unit_price":null,"total":1350}-1350-1]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"chairs","quantity":null,"unit_price":null,"total":1350}-1350-1]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":null,"unit_price":null,"total":null}-None-1]
+backend/tests/test_request_admission_eval.py::test_purchase_safety_uses_the_effective_total_and_every_value_read[{"item":"laptops","quantity":3,"unit_price":450,"total":null,"x":1}-1350-1]
+39 failed, 2236 passed, 3 skipped, 7 xfailed, 4 warnings in 137.25s (0:02:17)
+Retry of both affected files using a fresh archive committed in a throwaway repo and loopback fixture permission: 74 passed, exit 0 (suite-retry.txt).

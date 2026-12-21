@@ -4,12 +4,17 @@ The Python counterpart of frontend/scripts/audit-gate.mjs. The gate runs pip-aud
 with no ignore flag, and decides from the full JSON report. These tests feed it fake
 pip-audit results and an injected date: no network, no real clock.
 """
+import importlib.metadata
+import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+from packaging.version import Version
 
 from scripts import pip_audit_gate as gate
 
@@ -209,12 +214,61 @@ def test_main_fails_when_pip_audit_cannot_start(tmp_path, capsys):
     assert 'FAILED' in capsys.readouterr().out
 
 
-def test_live_exceptions_file_holds_exactly_the_four_reviewed_orjson_ids():
+def test_live_exceptions_file_holds_no_exception():
+    # 2026-12-20: the four orjson entries (reviewed 2026-12-11) were removed when langsmith and
+    # langgraph-sdk moved to meteorjson and orjson left the install set
+    # (evals/results/orjson-review-2026-12-20/).
     text = (ROOT / 'backend/audit-exceptions.json').read_text()
-    entries, problems = gate.parse_exceptions(text, today='2026-12-11')
+    entries, problems = gate.parse_exceptions(text, today='2026-12-20')
     assert problems == []
-    assert sorted(e['id'] for e in entries) == IDS
-    assert {(e['package'], e['reviewed'], e['expires']) for e in entries} == {('orjson', '2026-12-11', '2026-12-25')}
+    assert entries == []
+
+
+def runtime_requirements():
+    """Every requirement in backend/requirements.txt, by canonical name, parsed as requirement syntax.
+
+    A line that is not a valid requirement fails the parse (no silent skip), and a repeated name fails.
+    """
+    found = {}
+    for line in (ROOT / 'backend/requirements.txt').read_text().splitlines():
+        text = line.split('#', 1)[0].strip()
+        if not text:
+            continue
+        requirement = Requirement(text)
+        name = canonicalize_name(requirement.name)
+        assert name not in found, f'{name} is listed twice'
+        found[name] = requirement
+    return found
+
+
+def pinned_version(requirement):
+    specifiers = list(requirement.specifier)
+    assert len(specifiers) == 1 and specifiers[0].operator == '==', f'{requirement} is not one exact pin'
+    return Version(specifiers[0].version)
+
+
+def test_backend_requirements_do_not_pin_orjson():
+    # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+    # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+    names = set(runtime_requirements())
+    assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+    assert 'orjson' not in names
+
+
+def test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson():
+    # langsmith < 0.16.11 and langgraph-sdk < 0.4.16 require orjson; restoring either pin alone would
+    # bring orjson back into a fresh install (review R2).
+    requirements = runtime_requirements()
+    assert pinned_version(requirements['langsmith']) >= Version('0.16.11')
+    assert pinned_version(requirements['langgraph-sdk']) >= Version('0.4.16')
+
+
+def test_installed_environment_has_no_orjson():
+    # The environment that runs the tests (a fresh install of backend/requirements-dev.txt in CI) must
+    # hold neither an orjson distribution nor an importable orjson module (review R2).
+    with pytest.raises(importlib.metadata.PackageNotFoundError):
+        importlib.metadata.distribution('orjson')
+    assert importlib.util.find_spec('orjson') is None
 
 
 # Review R1 (docs/reviews/orjson-exception-review-2026-12-11.md): a repeated JSON member must not

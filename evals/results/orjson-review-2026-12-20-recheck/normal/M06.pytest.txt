@@ -1,0 +1,17 @@
+...........................................F...........                  [100%]
+=================================== FAILURES ===================================
+______ test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson _______
+
+    def test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson():
+        # langsmith < 0.16.11 and langgraph-sdk < 0.4.16 require orjson; restoring either pin alone would
+        # bring orjson back into a fresh install (review R2).
+        requirements = runtime_requirements()
+>       assert pinned_version(requirements['langsmith']) >= Version('0.16.11')
+E       AssertionError: assert <Version('0.12.2')> >= <Version('0.16.11')>
+E        +  where <Version('0.12.2')> = pinned_version(<Requirement('langsmith==0.12.2')>)
+E        +  and   <Version('0.16.11')> = Version('0.16.11')
+
+backend/tests/test_pip_audit_gate.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_langsmith_and_langgraph_sdk_pins_are_releases_without_orjson
+1 failed, 54 passed in 0.08s

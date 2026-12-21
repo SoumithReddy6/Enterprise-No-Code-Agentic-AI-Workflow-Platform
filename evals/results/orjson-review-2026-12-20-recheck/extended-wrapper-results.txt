@@ -1,0 +1,8 @@
+M00: actual pytest exit 1; wrapper returns 1
+M01: actual pytest exit 1; wrapper returns 1
+M02: actual pytest exit 1; wrapper returns 1
+M04: actual pytest exit 0; wrapper returns 0
+M05: actual pytest exit 1; wrapper returns 0
+M06: actual pytest exit 1; wrapper returns 1
+M07: actual pytest exit 1; wrapper returns 1
+M08: actual pytest exit 1; wrapper returns 1

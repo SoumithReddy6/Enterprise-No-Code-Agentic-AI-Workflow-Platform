@@ -1,0 +1,16 @@
+..........................................F............                  [100%]
+=================================== FAILURES ===================================
+_________________ test_backend_requirements_do_not_pin_orjson __________________
+
+    def test_backend_requirements_do_not_pin_orjson():
+        # orjson has no fixed release for PYSEC-2026-4403..4406; nothing in the runtime set requires it.
+        # Review R2 (docs/reviews/orjson-review-2026-12-20-review.md): any specifier, not only '=='.
+        names = set(runtime_requirements())
+        assert {'langsmith', 'langgraph-sdk', 'meteorjson'} <= names, names
+>       assert 'orjson' not in names
+E       AssertionError: assert 'orjson' not in {'alembic', 'annotated-doc', 'annotated-types', 'anyio', 'certifi', 'cffi', ...}
+
+backend/tests/test_pip_audit_gate.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_pip_audit_gate.py::test_backend_requirements_do_not_pin_orjson
+1 failed, 54 passed in 0.06s

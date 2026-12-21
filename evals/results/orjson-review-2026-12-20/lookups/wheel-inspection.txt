@@ -1,0 +1,27 @@
+# Wheel inspection (pip download --no-deps, 2026-12-20)
+== langgraph_sdk-0.4.16-py3-none-any.whl
+langgraph_sdk
+langgraph_sdk-0.4.16.dist-info
+== langsmith-0.16.11-py3-none-any.whl
+langsmith
+langsmith-0.16.11.dist-info
+== meteorjson-3.13.0-cp314-cp314-macosx_15_0_arm64.whl
+meteorjson
+meteorjson-3.13.0.dist-info
+
+# JSON library imports in langsmith 0.16.11 and langgraph-sdk 0.4.16
+langsmith/_internal/_orjson.py:4:    from meteorjson import (
+langgraph_sdk/sse.py:10:import meteorjson as orjson
+langgraph_sdk/errors.py:6:import meteorjson as orjson
+langgraph_sdk/_async/http.py:11:import meteorjson as orjson
+langgraph_sdk/stream/transport/sync_ws.py:10:import meteorjson as orjson
+langgraph_sdk/stream/transport/http.py:20:import meteorjson as orjson
+langgraph_sdk/stream/transport/ws.py:11:import meteorjson as orjson
+langgraph_sdk/stream/transport/sync_http.py:10:import meteorjson as orjson
+langgraph_sdk/_sync/http.py:11:import meteorjson as orjson
+
+# meteorjson 3.13.0 METADATA (classifier, extras)
+Classifier: Development Status :: 3 - Alpha
+Requires-Dist: meteorjson-orjson~=0.1.0 ; extra == 'orjson'
+License-Expression: MPL-2.0 AND (Apache-2.0 OR MIT)
+Requires-Python: >=3.10
