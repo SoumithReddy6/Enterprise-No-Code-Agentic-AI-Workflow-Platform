@@ -1,0 +1,63 @@
+## R3: the interval test of b8dabe2 with RELAY_LEASE_SECONDS=6 (source and tests of b8dabe2)
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: [2.133029842368383, 1.9978263892949752, 2.1222280099567605, 1.9490613058499981, 1.9063297078115022, 1.9458795793822652, ...]
+    assert (21 >= 20 and False)
+     +  where 21 = len([2.133029842368383, 1.9978263892949752, 2.1222280099567605, 1.9490613058499981, 1.9063297078115022, 1.9458795793822652, ...])
+     +  and   False = all(<generator object test_heartbeat_interval_is_a_third_of_the_lease.<locals>.<genexpr> at 0x10f0f90e0>)
+backend/tests/test_worker_supervision.py:104: AssertionError: [2.133029842368383, 1.9978263892949752, 2.1222280099567605, 1.9490613058499981, 1.9063297078115022, 1.9458795793822652, ...]
+E   AssertionError: [1.9881302329249735, 1.878127394661584, 1.8566208727451783, 2.0770200316690395, 1.921442971843005, 1.8232868001073412, ...]
+    assert (21 >= 20 and False)
+     +  where 21 = len([1.9881302329249735, 1.878127394661584, 1.8566208727451783, 2.0770200316690395, 1.921442971843005, 1.8232868001073412, ...])
+     +  and   False = all(<generator object test_heartbeat_interval_is_a_third_of_the_lease.<locals>.<genexpr> at 0x110310580>)
+backend/tests/test_worker_supervision.py:104: AssertionError: [1.9881302329249735, 1.878127394661584, 1.8566208727451783, 2.0770200316690395, 1.921442971843005, 1.8232868001073412, ...]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  .venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres]
+2 failed, 8 deselected, 1 warning in 1.46s
+exit 1
+## R1, R2, R3: the new tests on the source of b8dabe2
+F......F                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] _
+backend/tests/test_lease_clock.py:140: in test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost
+    assert answer is None, 'the worker was told that it holds a lease that is over'
+E   AssertionError: the worker was told that it holds a lease that is over
+E   assert False is None
+__ test_the_report_records_the_effective_lease_and_heartbeat_interval[6-6-2] ___
+backend/tests/test_load_harness.py:319: in test_the_report_records_the_effective_lease_and_heartbeat_interval
+    assert (recorded['lease_seconds'], recorded['heartbeat_seconds']) == (lease, heartbeat)
+E   assert (30, 10) == (6, 2)
+E     
+E     At index 0 diff: 30 != 6
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  .venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_ test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] _
+_________ test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] __________
+__________ test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] __________
+________ test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] _________
+_________ test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] _________
+_ test_the_report_records_the_effective_lease_and_heartbeat_interval[None-30-10] _
+=========================== short test summary info ============================
+PASSED backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres]
+PASSED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s]
+PASSED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s]
+PASSED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s]
+PASSED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s]
+PASSED backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[None-30-10]
+FAILED backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres]
+FAILED backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[6-6-2]
+2 failed, 6 passed, 54 deselected, 1 warning in 9.89s
+exit 1

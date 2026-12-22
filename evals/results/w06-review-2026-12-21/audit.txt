@@ -1,0 +1,66 @@
+test_durable unchanged assertions (file) 15
+test_parallel_accounting unchanged assertions (file) 25
+storage.run_tenant 768 if not self._fence(s, id, owner): commit sites 0
+storage.resolve_run_credential 789 if not self._fence(session, id, owner): commit sites 0
+storage.worker_event 1248 if not self._fence(s, id, owner): commit sites 1
+storage.record_vector_dependencies 1316 if not self._fence(s, id, owner): commit sites 1
+storage.finish_run 1331 if not self._fence(s, id, owner): commit sites 1
+storage.release 1355 if not self._fence(s, id, owner): commit sites 1
+storage.reserve_accounting 1412 if not self._fence(s, id, owner): commit sites 1
+storage.record_accounting 1429 if not self._fence(s, id, owner): commit sites 1
+storage.mark_write 1439 if not self._fence(s, id, owner): commit sites 1
+storage.settle_write 1477 if not self._fence(s, id, owner): commit sites 1
+approvals.pause 137 if not store._fence(s, run_id, owner): commit sites 1
+approvals.resolve 375 if not store._fence(s, run_id, owner): commit sites 1
+approvals.begin 404 if not store._fence(s, run_id, owner): commit sites 2
+approvals.complete 434 if not store._fence(s, run_id, owner): commit sites 1
+approvals.consume_review 462 if not store._fence(s, run_id, owner): commit sites 2
+approvals.checked_review 526 if not store._fence(s, run_id, owner): commit sites 1
+seed0.txt 2307 passed, 6 xfailed, 4 warnings in 209.17s (0:03:29) exit 0
+seed1.txt 2307 passed, 6 xfailed, 4 warnings in 207.34s (0:03:27) exit 0
+seed2.txt 2307 passed, 6 xfailed, 4 warnings in 207.73s (0:03:27) exit 0
+seed3.txt 2307 passed, 6 xfailed, 4 warnings in 205.80s (0:03:25) exit 0
+seed4.txt 2307 passed, 6 xfailed, 4 warnings in 205.16s (0:03:25) exit 0
+report.json 2026-12-21T23:32:06.904093+00:00 2026-12-21T23:37:07.616626+00:00 72 source hashes match
+Counter({'passed': 40}) []
+S15 passed {'lease_expiry': 'real'}
+S16 passed {}
+S24 passed {'resumed_after_seconds': 30.2, 'lease_expiry': 'real', 'claimed_after_lease_end_seconds': 0.109}
+S28 passed {'resumed_after_seconds': 30.1, 'lease_expiry': 'real', 'claimed_after_lease_end_seconds': 0.01}
+run1-no-node-modules.json 2026-12-21T23:26:23.691826+00:00 2026-12-21T23:31:19.619047+00:00 72 source hashes match
+Counter({'passed': 36, 'failed': 4}) ['frontend-tests', 'typecheck', 'lint', 'build']
+report-a.json 2026-12-21T23:24:58.687729+00:00 2026-12-21T23:25:41.676500+00:00 111 source hashes match
+passed ['postgres-migrations', 'postgres-four-workers', 'postgres-stale-lease', 'populated-downgrade']
+{'event': True, 'finish': True, 'reserve': True, 'mark_write': True, 'settle_write': True}
+report-b.json 2026-12-21T23:24:58.687783+00:00 2026-12-21T23:26:13.867299+00:00 111 source hashes match
+passed ['postgres-sigkill-loop', 'postgres-accounting-before-commit']
+report-c.json 2026-12-21T23:24:58.687754+00:00 2026-12-21T23:26:03.834555+00:00 111 source hashes match
+passed ['postgres-accounting-after-commit', 'postgres-parallel-sigkill']
+report-d.json 2026-12-21T23:24:58.687763+00:00 2026-12-21T23:25:31.457967+00:00 111 source hashes match
+passed ['postgres-repeat-sigkill']
+run1-weak-guard 27 invalid ['M18'] Counter({'killed': 12, 'control passes': 1, 'INVALID': 1})
+summary 27 invalid [] Counter({'killed': 13, 'control passes': 3})
+regenerated summary.json byte identical
+before-beat 2026-12-21T23:37:14.268672+00:00 2026-12-21T23:37:50.196049+00:00 7bcdc8e 1 cells 16 runs
+heartbeat calls 2265 per run 141.5625 rate using p50 4.686 all commits/run 157.9 all rollbacks/run 159.8
+after-beat 2026-12-21T23:37:51.689251+00:00 2026-12-21T23:38:27.525431+00:00 b744342 1 cells 16 runs
+heartbeat calls 55 per run 3.4375 rate using p50 0.114 all commits/run 18.4 all rollbacks/run 18.6
+before-1 2026-12-21T23:38:29.022152+00:00 2026-12-21T23:39:30.482311+00:00 7bcdc8e 4 cells 800 runs
+after-1 2026-12-21T23:39:32.004394+00:00 2026-12-21T23:40:30.445800+00:00 b744342 4 cells 800 runs
+after-2 2026-12-21T23:40:31.946891+00:00 2026-12-21T23:41:30.867531+00:00 b744342 4 cells 800 runs
+before-2 2026-12-21T23:41:32.380666+00:00 2026-12-21T23:42:33.835600+00:00 7bcdc8e 4 cells 800 runs
+before-3 2026-12-21T23:42:35.348600+00:00 2026-12-21T23:43:36.797688+00:00 7bcdc8e 4 cells 800 runs
+after-3 2026-12-21T23:43:38.316186+00:00 2026-12-21T23:44:36.739561+00:00 b744342 4 cells 800 runs
+cells 26 runs 4832 all successful, no flags, no reclaims
+w3 4 before [3073.3, 3143.5, 3260.6] median commits/run 10.5
+w3 4 after [3246.3, 3268.6, 3324.2] median commits/run 10.4
+median change % 3.98 ranges overlap True
+w3 16 before [3798.2, 3859.5, 3974.5] median commits/run 11.9
+w3 16 after [4014.2, 4041.4, 4246.1] median commits/run 11.1
+median change % 4.71 ranges overlap False
+w20 4 before [802.1, 804.5, 827.3] median commits/run 49.4
+w20 4 after [818.8, 830.4, 832.3] median commits/run 45.8
+median change % 3.22 ranges overlap True
+w20 16 before [905.3, 947.7, 948.6] median commits/run 57.5
+w20 16 after [1099.6, 1109.9, 1120.1] median commits/run 46.5
+median change % 17.12 ranges overlap False

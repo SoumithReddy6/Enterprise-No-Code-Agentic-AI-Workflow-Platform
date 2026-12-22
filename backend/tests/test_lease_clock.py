@@ -7,10 +7,12 @@ reads the database clock with its own SQL, not with the expression under test.
 PostgreSQL cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 """
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from cryptography.fernet import Fernet
 from sqlalchemy import event, text
+from sqlalchemy.orm import Session
 
 from backend.app.readiness import database_probe
 from backend.app.storage import Store
@@ -43,11 +45,15 @@ def lease_until(store, id):
         return connection.scalar(text('SELECT lease_until FROM execution_jobs WHERE run_id=:id'), {'id': id})
 
 
-def wait_for_expiry(store, id):
+def wait_for(condition, failure):
     deadline = time.monotonic() + 10
-    while database_clock(store) <= lease_until(store, id):
-        assert time.monotonic() < deadline, 'the lease did not expire'
+    while not condition():
+        assert time.monotonic() < deadline, failure
         time.sleep(0.05)
+
+
+def wait_for_expiry(store, id):
+    wait_for(lambda: database_clock(store) > lease_until(store, id), 'the lease did not expire')
 
 
 def test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead(store, monkeypatch):
@@ -103,6 +109,37 @@ def test_heartbeat_extends_a_live_lease_and_never_an_expired_one(store):
     wait_for_expiry(store, id)
     assert store.heartbeat(id, 'A') is None
     assert lease_until(store, id) == renewed
+
+
+@pytest.mark.parametrize('store', ['postgres'], indirect=True)
+@pytest.mark.parametrize('end', ['rollback', 'commit'])
+def test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost(store, end):
+    """W06 review R1. PostgreSQL computes the new deadline before it waits for a locked row.
+
+    After a rollback it writes that old deadline, already past, so "held" would let two workers
+    run. After a commit it evaluates the statement again and finds the lease expired.
+    """
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A', lease_seconds=3)
+    # The blocker closes before the pool, so a failed assertion cannot leave the heartbeat waiting.
+    with ThreadPoolExecutor(1) as pool, Session(store.engine) as blocker:
+        assert store._fence(blocker, id, 'A')  # The row lock that every worker write takes.
+        pid = blocker.scalar(text('SELECT pg_backend_pid()'))
+
+        def heartbeat_waits():
+            with store.engine.connect() as connection:
+                return connection.scalar(text('SELECT count(*) FROM pg_stat_activity WHERE :pid = ANY(pg_blocking_pids(pid))'), {'pid': pid})
+        renewal = pool.submit(store.heartbeat, id, 'A', 3)
+        wait_for(heartbeat_waits, 'the heartbeat did not wait for the row')
+        waiting_since = database_clock(store)
+        assert waiting_since < lease_until(store, id), 'the lease must be live when the wait starts'
+        wait_for(lambda: database_clock(store) > waiting_since + 3, 'the database clock stopped')
+        assert not renewal.done()
+        getattr(blocker, end)()
+        answer = renewal.result(timeout=10)
+    assert answer is None, 'the worker was told that it holds a lease that is over'
+    taken = store.claim_next('B')
+    assert taken is not None and taken['id'] == id
 
 
 def test_lease_seconds_setting_bounds(tmp_path, monkeypatch):

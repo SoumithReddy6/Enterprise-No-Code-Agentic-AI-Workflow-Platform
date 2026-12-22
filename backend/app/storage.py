@@ -1215,7 +1215,7 @@ class Store:
         """Renew a live lease in one statement. None: the lease is lost; else whether a cancel was requested."""
         lease = self.lease_seconds if lease_seconds is None else lease_seconds
         with Session(self.engine) as s:
-            cancel_requested = s.scalar(
+            renewed = s.execute(
                 update(JobRecord)
                 .where(
                     JobRecord.run_id == id,
@@ -1224,11 +1224,15 @@ class Store:
                     JobRecord.lease_until > self.now_sql,
                 )
                 .values(lease_until=self.now_sql + lease)
-                .returning(JobRecord.cancel_requested)
+                # PostgreSQL computes the new deadline before it waits for a locked row. After a wait
+                # longer than the lease that deadline is already past, and another worker can claim.
+                .returning(JobRecord.cancel_requested, (JobRecord.lease_until > self.now_sql).label("live"))
                 .execution_options(synchronize_session=False)
-            )
+            ).one_or_none()
             s.commit()
-            return cancel_requested
+            if renewed is None or not renewed.live:
+                return None
+            return bool(renewed.cancel_requested)
 
     def cancel_requested(self, id: str, owner: str) -> bool:
         with Session(self.engine) as s:

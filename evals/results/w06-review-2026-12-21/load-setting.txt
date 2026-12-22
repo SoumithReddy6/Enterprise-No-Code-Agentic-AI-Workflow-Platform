@@ -1,0 +1,6 @@
+worker env lease seconds 6
+observed remaining seconds on first read 5.993
+lease timestamp deltas from first observation [0.0, 2.05]
+sqlite-w01-w3-3500ms-r1: 16.8 runs/min, drain 3.57362 s, commits/run None, reclaims 0, flags []
+reported lease and heartbeat (seconds) 30 10
+statuses {'success': 1}

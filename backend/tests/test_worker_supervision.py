@@ -89,7 +89,9 @@ async def test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_f
 
 
 @pytest.mark.asyncio
-async def test_heartbeat_interval_is_a_third_of_the_lease(client, monkeypatch):
+@pytest.mark.parametrize('lease, shortest, longest', [pytest.param(30, 9, 11, id='30s'), pytest.param(6, 1.8, 2.2, id='6s')])
+async def test_heartbeat_interval_is_a_third_of_the_lease(client, monkeypatch, lease, shortest, longest):
+    client.app.state.store.lease_seconds = lease
     held = HeldTool(client, monkeypatch)
     timeouts, real_wait = [], asyncio.wait
 
@@ -101,7 +103,7 @@ async def test_heartbeat_interval_is_a_third_of_the_lease(client, monkeypatch):
     monkeypatch.setattr(worker_module.asyncio, 'wait', fake_wait)
     await held.start()
     assert held.store.run(held.run_id)['status'] == 'success' and held.completed == ['sent']
-    assert len(timeouts) >= 20 and all(9 <= timeout <= 11 for timeout in timeouts), timeouts
+    assert len(timeouts) >= 20 and all(shortest <= timeout <= longest for timeout in timeouts), timeouts
     assert len(set(timeouts)) > 1, 'no jitter: workers started together would write together'
 
 

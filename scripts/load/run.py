@@ -23,6 +23,8 @@ from pathlib import Path
 
 from sqlalchemy import create_engine, text
 
+from backend.app.storage import lease_setting
+
 from .fixtures import ModelStub, Receiver, self_test
 from .measure import DONE, Reader, cell_flags, idle_rates, per_run, seconds, summarize
 from .stack import MARKER, ROOT, RUN_BUDGET, Stack, free_port
@@ -198,6 +200,14 @@ def matrix(databases, workers, workflows, latencies, repeats):
             if not (w == 32 and d != 'postgres') for r in range(1, repeats + 1)]
 
 
+def relay_settings():
+    """The settings in effect in the workers: they inherit this process's environment (stack.py)."""
+    lease = lease_setting()
+    return {'slots_per_worker': SLOTS, 'lease_seconds': lease,
+            'heartbeat_seconds': max(0.2, lease / 3),  # backend/app/worker.py, before the ±10% jitter
+            'idle_poll_seconds': 0.1, 'run_timeout_seconds': 120, 'AGENT_RUN_BUDGET': RUN_BUDGET}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--db', default='sqlite')
@@ -232,8 +242,7 @@ def main():
               'database': {'sqlite': sqlite3.sqlite_version, 'postgres': postgres.version if postgres else None,
                            'postgres_settings': {'container': 'postgres:17-alpine in Docker on this machine; image defaults except',
                                                  'args': POSTGRES_ARGS}},
-              'relay_settings': {'slots_per_worker': SLOTS, 'lease_seconds': 30, 'heartbeat_seconds': 10,  # lease/3 (W06)
-                                 'idle_poll_seconds': 0.1, 'run_timeout_seconds': 120, 'AGENT_RUN_BUDGET': RUN_BUDGET},
+              'relay_settings': relay_settings(),
               'mode': 'closed-queue drain: all runs are queued before the workers start', 'cells': [], 'idle': []}
     stub = ModelStub(0)
     try:

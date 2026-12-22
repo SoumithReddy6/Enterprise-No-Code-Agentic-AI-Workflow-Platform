@@ -59,10 +59,17 @@ def db_epoch(dialect_name):
 UPDATE execution_jobs
    SET lease_until = <now_sql> + :lease
  WHERE run_id = :id AND owner = :owner AND status = 'running' AND lease_until > <now_sql>
-RETURNING cancel_requested
+RETURNING cancel_requested, lease_until > <now_sql> AS live
 ```
 
-Return value: `None` when no row matched (lease lost); otherwise the boolean `cancel_requested`.
+Return value: `None` when no row matched or `live` is false (lease lost); otherwise the boolean
+`cancel_requested`.
+
+Why `live` (W06 review R1, approved 2026-12-21): PostgreSQL computes the new `lease_until` before
+it waits for a locked row. If the blocker rolls back after more than one lease, PostgreSQL writes
+that old value, which is already past, and another worker can claim the run. `RETURNING` reads
+the clock after the wait. If the blocker commits, PostgreSQL evaluates the statement again, and
+no row matches an expired lease.
 `Store.cancel_requested` stays for other callers (`worker.py:260,266`).
 
 Worker loop (`worker.py:243-247`) becomes:
