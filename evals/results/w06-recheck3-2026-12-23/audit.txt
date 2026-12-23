@@ -1,0 +1,26 @@
+backend/app 62 file hashes identical
+scripts 41 file hashes identical
+Removing the import and the R9 case reproduces the parent test file byte for byte.
+gate saved snapshot 14f5c129c5821c39e12b60e4d2c4ecca56602950 40 passes, 72 source hashes match HEAD
+postgres saved snapshot 14f5c129c5821c39e12b60e4d2c4ecca56602950 9 passes, 111 source hashes match HEAD
+stale lease {'event': True, 'finish': True, 'reserve': True, 'mark_write': True, 'settle_write': True}
+sqlite saved enforcement 4/4
+postgres saved enforcement 4/4
+Saved serial order and exits OK mutants seed0 seed1 seed2 seed3 seed4 ruff-format ruff-check mypy readme-claims
+saved seed 0 2320 passed, 6 xfailed, 4 warnings in 206.31s (0:03:26)
+saved seed 1 2320 passed, 6 xfailed, 4 warnings in 206.54s (0:03:26)
+saved seed 2 2320 passed, 6 xfailed, 4 warnings in 207.08s (0:03:27)
+saved seed 3 2320 passed, 6 xfailed, 4 warnings in 206.34s (0:03:26)
+saved seed 4 2320 passed, 6 xfailed, 4 warnings in 206.79s (0:03:26)
+No saved suite XML to compare the five full ID sets.
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] PASS requested approx 1.8
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] PASS requested approx 1.8
+M00 pytest exit 0 passed 37 failed 0 skips/errors 0
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] FAIL requested 2.2 expected 1.8
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] FAIL requested 2.2 expected 1.8
+M23 pytest exit 1 passed 35 failed 2 skips/errors 0
+Both fresh rows match submitted summary and have the same 37 distinct IDs.
+saved red M23 with the tests of 4cf4cae: it survives 35 PASSED
+saved red M23 with the new case 2 FAILED
+saved red 4cf4cae with the new case 2 PASSED
+saved rows agree with plan and text: 17 killed, controls M00 M00b M00c additional R9 failures M14 M15 M21 M22
