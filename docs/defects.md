@@ -4,7 +4,7 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below has a test under `backend/tests/defects/`, marked
+- Each defect below, except DEF-11 (added 2026-12-23), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
 - When a defect is fixed, its test passes, the strict marker turns that into a failure, and the
@@ -32,9 +32,11 @@ Run them:
 | DEF-07 | Low | One job row with no run row blocks the whole queue | `test_def04_def05_def07_claim.py::test_def07_…` |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
+| DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
-in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first.
+in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
+(found 2026-12-23) has no card yet.
 
 ---
 
@@ -220,6 +222,33 @@ when a binding is invalid, and report the binding), or the hard node-visit budge
 
 **Test.** `backend/tests/defects/test_def10_static_label_cycle.py` (a child process with a 10 s
 limit).
+
+## DEF-11 — Document extraction has no memory limit (Medium)
+
+**Trigger.** A knowledge-base build or rebuild with an uploaded document that costs the parser much
+more memory than its size. `Ingestion.extract` starts `python -m backend.app.vector_extract`
+(`backend/app/kb/ingestion.py:67-70`), which imports `pdf_extract.extract` as a function. The limits
+(`RLIMIT_CPU` 280 s and, except on macOS, `RLIMIT_AS` 1,536 MB) are in the
+`if __name__ == "__main__"` block of `backend/app/pdf_extract.py`, and no code runs that module as a
+program. The same is true for the other document types: `vector_extract.py` sets no limit.
+
+**Evidence.** Read during an extraction with the ingestion command: `RLIMIT_CPU` and `RLIMIT_AS`
+are both infinite. The limits that do apply: 25 MB for an upload
+(`backend/app/kb/management.py:586`), 200 pages, 300 s of wall-clock time and 16 MB of extracted
+text. pypdf limits one stream, not the sum of all streams, and 7.4.2 keeps each decoded `/ToUnicode`
+stream until the end of the document. Measured through `pdf_extract.extract` on 7.4.2 with a 1 MB
+character map on each page: 16 MB, 29 MB and 53 MB of peak memory for 12, 24 and 48 pages. The
+48-page file has 72 KB (`evals/results/audit-pypdf-es-toolkit-2026-12-23/memory-probes.txt`).
+pypdf accepts 75 MB for one Flate stream, so 200 pages with one character map each permit 15 GB in
+theory (calculated, not tested). The fix for this stream type is merged in pypdf (PR 4676) but is in no release on
+2026-12-23. It would close this path, not the missing limit.
+
+**Suggested fix.** Set the limits in the process that ingestion starts (`vector_extract.py`), for
+every document type, and report a refused file as a normal extraction error. Two points need a
+decision: the size of the limit (OCR runs Poppler and Tesseract as child processes, which inherit
+it), and macOS, where `RLIMIT_AS` is not set today, so another bound is necessary there.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
 
 ## DEF-04 — A run is claimed without limit (High)
 

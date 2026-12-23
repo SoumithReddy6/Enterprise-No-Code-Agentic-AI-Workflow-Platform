@@ -1,0 +1,80 @@
+{
+ "M00": {
+  "mutant": "no change (control)",
+  "cases run": 5,
+  "failed": [],
+  "planned": [],
+  "reason": [],
+  "result": "control passes"
+ },
+ "M01": {
+  "mutant": "CVE-2026-150312, parse_bfchar: the size is checked after the split",
+  "cases run": 5,
+  "failed": [
+   "test_oversized_character_map_is_refused_before_it_is_split[bfchar]"
+  ],
+  "planned": [
+   "test_oversized_character_map_is_refused_before_it_is_split[bfchar]"
+  ],
+  "reason": [
+   "21.2 times the CMap"
+  ],
+  "result": "killed"
+ },
+ "M02": {
+  "mutant": "CVE-2026-150312, parse_bfrange: the split has no limit",
+  "cases run": 5,
+  "failed": [
+   "test_oversized_character_map_is_refused_before_it_is_split[bfrange]"
+  ],
+  "planned": [
+   "test_oversized_character_map_is_refused_before_it_is_split[bfrange]"
+  ],
+  "reason": [
+   "17.5 times the CMap"
+  ],
+  "result": "killed"
+ },
+ "M03": {
+  "mutant": "GHSA-q6rc-4jr6-xr5p: prepare_cm does not check the number of items before its split",
+  "cases run": 5,
+  "failed": [
+   "test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]"
+  ],
+  "planned": [
+   "test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]"
+  ],
+  "reason": [
+   "28.1 times the CMap"
+  ],
+  "result": "killed"
+ },
+ "M04": {
+  "mutant": "GHSA-rvrg-hgq3-7xhv: the page content stream keeps its decoded data",
+  "cases run": 5,
+  "failed": [
+   "test_decoded_page_content_is_not_kept_after_its_page"
+  ],
+  "planned": [
+   "test_decoded_page_content_is_not_kept_after_its_page"
+  ],
+  "reason": [
+   "1.09 times the content of all pages"
+  ],
+  "result": "killed"
+ },
+ "M05": {
+  "mutant": "GHSA-rv89-cpj4-746j: ASCII85 is decoded in one step",
+  "cases run": 5,
+  "failed": [
+   "test_ascii85_page_content_is_decoded_in_bounded_memory"
+  ],
+  "planned": [
+   "test_ascii85_page_content_is_decoded_in_bounded_memory"
+  ],
+  "reason": [
+   "36.1 times the content"
+  ],
+  "result": "killed"
+ }
+}
