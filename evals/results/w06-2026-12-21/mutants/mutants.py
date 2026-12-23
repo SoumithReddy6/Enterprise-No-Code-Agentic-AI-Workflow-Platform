@@ -35,7 +35,8 @@ HEARTBEAT = both(CLOCK, 'test_heartbeat_returns_none_false_true')
 DEF09 = both(SUPER, 'test_a_heartbeat_error_cancels_the_graph_task')
 # id: (file, old, new, planned). M01-M04 and M11 are the card's (spec section 6.5); the rest are added,
 # M20 and M21 after the review (R1, R3); after the re-check M20 drops the elapsed-time check (R1) and
-# M22 schedules the next heartbeat from the end of the last one (R8).
+# M22 schedules the next heartbeat from the end of the last one (R8); after the second re-check M23
+# subtracts the time of the heartbeat only when the next one is overdue (R9).
 MUTANTS = {
     'M00': (None, None, None, []),
     'M01': (STORAGE, FENCE, FENCE.replace('self.now_sql', 'time.time()'), both(CLOCK, 'test_the_fence_holds_when_the_python_clock_is_one_hour_ahead')),
@@ -62,6 +63,8 @@ MUTANTS = {
     'M21': (WORKER, 'max(0.2, self.store.lease_seconds / 3)', '10.0', interval('6s')),
     'M22': (WORKER, 'due = beat_started + interval', 'due = time.monotonic() + interval',
             both(SUPER, 'test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease')),
+    'M23': (WORKER, 'timeout=max(0.0, due - time.monotonic())', 'timeout=0.0 if time.monotonic() >= due else due - beat_started',
+            both(SUPER, 'test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval')),
     'M00c': (None, None, None, []),
 }
 

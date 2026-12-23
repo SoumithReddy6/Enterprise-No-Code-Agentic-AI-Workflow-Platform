@@ -119,7 +119,13 @@ Limits that remain:
 
 - `time.monotonic()` can stop while the computer sleeps. A heartbeat that is in progress during a
   sleep can then answer "held" for a lease that is over. The next heartbeat finds this in the
-  database, and the fence refuses the worker's writes to the run until then.
+  database, and the fence refuses the worker's writes to the run until then. After a delayed commit
+  this risk existed before W06. **After a PostgreSQL row wait it is new in W06:** the heartbeat before
+  W06 computed the deadline after it had the row. Commit `74e0177` caught the row-wait case with
+  `lease_until > <now_sql>` in `RETURNING`, which reads the database clock after the wait; the
+  measured duration replaced that check. **Open for W07: use both checks.** The column in `RETURNING`
+  closes the row wait only: it is read before the commit, so a delayed commit with a stopped clock
+  stays a limit.
 - The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
   database lock causes it (for example a slow connection), another worker can claim the run while
   the first graph task still runs. The first worker stops when its call returns.
@@ -282,7 +288,8 @@ Parametrize the last three and the two poison tests over SQLite and PostgreSQL
 | Test name | Asserts |
 |---|---|
 | `test_a_heartbeat_error_cancels_the_graph_task` | The DEF-09 test, moved here without `xfail` |
-| `test_heartbeat_interval_is_a_third_of_the_lease` | With lease 30 and a fake `asyncio.wait`, the timeouts are within 9–11 s |
+| `test_heartbeat_interval_is_a_third_of_the_lease` | With lease 30 and a fake `asyncio.wait`, the scheduled interval from the start of one heartbeat to the start of the next is 9–11 s. The remaining wait can be shorter, including zero, because the time that the heartbeat took is subtracted |
+| `test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval` | With lease 6, a controlled worker clock and the upper jitter, a heartbeat that takes 0.4 s is followed by a requested wait of 1.8 s: 2.2 s from start to start |
 | `test_sigterm_releases_runs_in_flight` | Start `Worker.serve` in a subprocess with a held model fixture; send `SIGTERM`; the job is `queued` with `owner == ''` within 2 s; exit code 0 |
 | `test_idle_worker_backs_off_to_two_seconds` | With no jobs and a counted `claim_next`, at most 8 calls in the first 5 s (0.1, 0.2, 0.4, 0.8, 1.6, 2, 2) |
 

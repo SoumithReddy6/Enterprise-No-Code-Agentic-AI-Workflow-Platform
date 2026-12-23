@@ -5,6 +5,7 @@ task. PostgreSQL cases run only with RELAY_TEST_POSTGRES_URL, each in a temporar
 """
 import asyncio
 import time
+from types import SimpleNamespace
 
 import pytest
 from cryptography.fernet import Fernet
@@ -113,6 +114,33 @@ async def test_heartbeat_interval_is_a_third_of_the_lease(client, monkeypatch, l
     assert len(intervals) >= 20 and all(shortest <= interval for interval in intervals), intervals
     assert all(timeout <= longest for timeout in timeouts), timeouts
     assert max(intervals) - min(intervals) > (longest - shortest) / 10, 'no jitter: workers started together would write together'
+
+
+@pytest.mark.asyncio
+async def test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval(client, monkeypatch):
+    """W06 second re-check R9. The test controls the worker's clock and the jitter, so a slow machine
+    cannot change the result. The heartbeat takes 0.4 s of an interval of 6 / 3 * 1.1 = 2.2 s.
+    """
+    client.app.state.store.lease_seconds = 6
+    held = HeldTool(client, monkeypatch)
+    now, timeouts, real_heartbeat, real_wait = [100.0], [], held.store.heartbeat, asyncio.wait
+
+    def heartbeat(id, owner):
+        answer = real_heartbeat(id, owner)
+        now[0] += 0.4
+        return answer
+
+    async def fake_wait(tasks, *, timeout=None, **options):
+        timeouts.append(timeout)
+        held.release.set()
+        return await real_wait(tasks, timeout=0.01, **options)
+    monkeypatch.setattr(held.store, 'heartbeat', heartbeat)
+    monkeypatch.setattr(worker_module, 'time', SimpleNamespace(monotonic=lambda: now[0], perf_counter=time.perf_counter))
+    monkeypatch.setattr(worker_module, 'random', SimpleNamespace(uniform=lambda low, high: high))
+    monkeypatch.setattr(worker_module.asyncio, 'wait', fake_wait)
+    await held.start()
+    assert held.store.run(held.run_id)['status'] == 'success' and held.completed == ['sent']
+    assert timeouts[0] == pytest.approx(1.8), 'the next heartbeat is due 2.2 s after the start of the last one'
 
 
 @pytest.mark.asyncio

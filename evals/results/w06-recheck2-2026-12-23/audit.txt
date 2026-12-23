@@ -1,0 +1,38 @@
+mutants 14:24:13 14:47:14 exit 0
+seed0 14:47:14 14:50:44 exit 0
+seed1 14:50:44 14:54:13 exit 0
+seed2 14:54:13 14:57:43 exit 0
+seed3 14:57:43 15:01:12 exit 0
+seed4 15:01:12 15:04:40 exit 0
+postgres 15:04:40 15:08:15 exit 0
+enforcement 15:08:15 15:08:44 exit 0
+gate 15:08:44 15:14:01 exit 0
+ruff-format 15:14:01 15:14:01 exit 0
+ruff-check 15:14:01 15:14:01 exit 0
+mypy 15:14:01 15:14:05 exit 0
+readme-claims 15:14:05 15:14:07 exit 0
+seed0.txt 2318 passed, 6 xfailed, 4 warnings in 206.00s (0:03:25)
+seed1.txt 2318 passed, 6 xfailed, 4 warnings in 206.42s (0:03:26)
+seed2.txt 2318 passed, 6 xfailed, 4 warnings in 206.89s (0:03:26)
+seed3.txt 2318 passed, 6 xfailed, 4 warnings in 205.49s (0:03:25)
+seed4.txt 2318 passed, 6 xfailed, 4 warnings in 205.16s (0:03:25)
+gate 14f5c129c5821c39e12b60e4d2c4ecca56602950 2026-12-23T15:08:44.422123+00:00 2026-12-23T15:14:01.432234+00:00 72 source hashes match
+passed 40
+S24 {'resumed_after_seconds': 30.1, 'claimed_after_lease_end_seconds': 0.063}
+S28 {'resumed_after_seconds': 30.1, 'claimed_after_lease_end_seconds': 0.037}
+postgres 14f5c129c5821c39e12b60e4d2c4ecca56602950 2026-12-23T15:04:40.691874+00:00 2026-12-23T15:08:15.431654+00:00 111 source hashes match
+passed 9
+{'event': True, 'finish': True, 'reserve': True, 'mark_write': True, 'settle_write': True}
+saved mutations Counter({'killed': 16, 'control passes': 3})
+regenerated load summary matches byte for byte
+after beats 55 runs 16 per run 3.4375 per second 0.114 all commits/run 18.4
+before beats 2265 runs 16 per run 141.5625 per second 4.686 all commits/run 157.9
+cells Counter({'after': 13, 'before': 13}) successful runs 4832
+w3 4 before 3143.5
+w3 4 after 3268.6
+w3 16 before 3859.5
+w3 16 after 4041.4
+w20 4 before 804.5
+w20 4 after 830.4
+w20 16 before 947.7
+w20 16 after 1109.9

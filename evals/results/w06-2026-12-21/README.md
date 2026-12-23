@@ -5,8 +5,8 @@ Card: `docs/tasks/07-W06-database-clock-leases-and-heartbeat.md`. Spec: `docs/sp
 
 The sections up to "Not claimed" describe commit `b8dabe2`, with the corrections of the review
 (`docs/reviews/w06-review-2026-12-21.md`, verdict: block). The first fix (`74e0177`) and its runs are in
-"After the review". The second fix, which replaces a part of the first, is in "After the re-check" at the
-end.
+"After the review". The second fix (`4cf4cae`), which replaces a part of the first, is in "After the
+re-check". The last section, "After the second re-check", adds a test and a mutant and changes no source.
 
 Every run used clean scratch copies in throwaway repositories: `7bcdc8e` is the parent `d119f8e`
 (`git archive`), `b744342` is the change. `backend/`, `scripts/` and `README.md` of `b744342` are
@@ -59,7 +59,7 @@ interval, lease length, readiness clock, lost lease, setting bounds.
 - **First run (`run1-weak-guard.json`): M18 survived.** M18 ignores a lost lease. The test's 30 s hang
   guard cancelled the worker, the worker absorbed the cancel, and the test saw a normal end. The guard
   now fails the test when it expires (15 s). `summary.json` is the complete rerun after that fix, before
-  the review; `recheck-fix/mutants.json` is the run of the present driver.
+  the review; `recheck2-fix/mutants.json` is the run of the present driver.
 - The spec also names `postgres-stale-lease` as a killer of M03. It cannot be one: its probe makes five
   stale calls and none is a heartbeat. The unit test kills M03.
 
@@ -180,7 +180,7 @@ occur there too.
 
 The load cells were not measured again after either fix: every load number above is from `b8dabe2`.
 
-## After the re-check (Codex, verdict: block; fix commit after `74e0177`)
+## After the re-check (Codex, verdict: block; fix commit `4cf4cae`)
 
 Re-check: `docs/reviews/w06-recheck-2026-12-21.md`. R2, R3, R5 and R6 were closed there. The coordinator
 reproduced R1, R4, R7 and R8. The user approved both changes to spec §2.2 (2026-12-23).
@@ -207,7 +207,9 @@ cancel-route and two report cases that the same `-k` expression selects.
 - The interval test measures from start to start. The wait alone is now shorter than the interval by the
   duration of the heartbeat, so its old lower bound would fail at random. The limits (9–11 s, 1.8–2.2 s)
   are the same. The jitter check now needs a spread of a tenth of the range; different heartbeat durations
-  alone would pass the old check without jitter.
+  alone would pass the old check without jitter. *Correction, second re-check (R9): the upper limit is
+  checked on the wait alone, so this test misses a worker that does not subtract a short delay. The next
+  section adds that case.*
 
 **Behavior** (`recheck-fix/waits.py`, `waits.txt`; one case at a time, 3 s lease). After a wait of 3.4 s all
 six cases (SQLite reader, PostgreSQL update blocker and select blocker, each with rollback and commit)
@@ -234,10 +236,57 @@ both databases. `review-fix/` holds the runs of the driver before this change.
 **Limits that remain** (spec §2.2):
 
 - `time.monotonic()` can stop while the computer sleeps. A heartbeat in progress during a sleep can then
-  answer "held" for a lease that is over. The next heartbeat finds this in the database. Not tested.
+  answer "held" for a lease that is over. The next heartbeat finds this in the database. Not tested here;
+  the second re-check simulated it (next section).
 - The worker waits for its heartbeat call and cannot act before it returns. A call that is late for another
   reason than a database lock lets another worker claim. Part 2 of `waits.txt`: the second heartbeat reaches
   the database 5.5 s late with a 5 s lease; B claims after 3.3 s and the graph task of A runs until 5.5 s.
   A's writes to the run are refused. W06 did not add this, and this fix does not change it.
 - The fence protects the stored run. It does not stop a request that the first worker already sent to an
   outside service.
+
+## After the second re-check (Codex, verdict: approve after changes; commit after `4cf4cae`)
+
+Re-check: `docs/reviews/w06-recheck2-2026-12-23.md`. R1, R4, R7 and R8 are closed. The coordinator
+reproduced R9. This commit changes one test file, the mutant driver and documents. **`backend/app` and
+`scripts` are unchanged since `4cf4cae`.**
+
+**R9: the timing tests missed a scheduler that does not subtract a partial delay.** New test
+`test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval`, on SQLite and PostgreSQL. The test
+controls the worker's clock and the jitter: lease 6 s, upper jitter, the heartbeat takes 0.4 s. The worker
+must request a wait of 1.8 s, which is 2.2 s from start to start. The interval, jitter and takeover tests
+are unchanged.
+
+**Red evidence** (`recheck2-fix/red.sh`, `red-m23.txt`). The new case passes on `4cf4cae`, because the worker
+was already correct. So the red run is on mutant M23: it waits 0 when the next heartbeat is overdue, and
+the whole jittered interval in every other case.
+
+| Source | Tests | Result |
+|---|---|---|
+| `4cf4cae` with M23 | the 35 cases of `4cf4cae` | 35 passed: **M23 survives** |
+| `4cf4cae` with M23 | the new case | 2 failed (SQLite, PostgreSQL) |
+| `4cf4cae` | the new case | 2 passed |
+
+**Serial runs** (`recheck2-fix/serial.sh`, `serial-order.txt`), one step at a time on one clean snapshot.
+`backend/`, `scripts/`, `README.md` and the spec are identical in the snapshot and in this commit. Only this
+file and one sentence with these results in `docs/gap-audit.md` came later.
+
+| Step | Result | File in `recheck2-fix/` |
+|---|---|---|
+| Mutants | 17 of 17 killed by their planned tests, 3 controls pass, 37 cases in each row, 0 skipped | `mutants.json`, `mutants.txt` |
+| Backend suite with PostgreSQL, `PYTHONHASHSEED` 0–4 | 2,320 passed, 6 xfailed, each seed; the same 2,326 cases and outcomes | `suite/` |
+| ruff format, ruff check, mypy, README claims | pass | `lint-types-claims.txt` |
+
+Only the new case kills M23, on both databases. The new case also fails on M14, M15, M21 and M22; their
+planned tests still kill them.
+
+**Not run again** (user decision): the deployed scenario gate, the nine PostgreSQL checks and
+`request_enforcement`. Their results are from `4cf4cae` (`recheck-fix/`), and `backend/app` and `scripts` are
+unchanged since then. The load cells are still from `b8dabe2`.
+
+**Paused clock, open for W07.** The reviewer stopped the storage clock during a PostgreSQL row wait that was
+longer than the lease (a simulation; no computer slept). `4cf4cae` answers "held" for a lease that is over.
+This path is new in W06: before W06 the heartbeat computed the deadline after it had the row. `74e0177`
+caught it with `lease_until > now` in `RETURNING`; the measured duration replaced that check. The proposal
+for W07 is to use both checks. They do not cover a delayed commit with a stopped clock: that risk existed
+before W06 and stays. Spec §2.2 says the same.

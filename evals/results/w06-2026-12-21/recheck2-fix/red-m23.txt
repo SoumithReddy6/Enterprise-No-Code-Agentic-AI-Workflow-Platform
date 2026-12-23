@@ -1,0 +1,51 @@
+## M23 with the tests of 4cf4cae: it survives
+backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[sqlite] PASSED [  2%]
+backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[postgres] PASSED [  5%]
+backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[sqlite] PASSED [  8%]
+backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[postgres] PASSED [ 11%]
+backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[sqlite] PASSED [ 14%]
+backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres] PASSED [ 17%]
+backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite] PASSED [ 20%]
+backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres] PASSED [ 22%]
+backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite] PASSED [ 25%]
+backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres] PASSED [ 28%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] PASSED [ 31%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] PASSED [ 34%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[rollback-sqlite] PASSED [ 37%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[commit-sqlite] PASSED [ 40%]
+backend/tests/test_lease_clock.py::test_lease_seconds_setting_bounds PASSED [ 42%]
+backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[sqlite] PASSED [ 45%]
+backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[postgres] PASSED [ 48%]
+backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite-1] PASSED [ 51%]
+backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite--1] PASSED [ 54%]
+backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres-1] PASSED [ 57%]
+backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres--1] PASSED [ 60%]
+backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[sqlite] PASSED [ 62%]
+backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[postgres] PASSED [ 65%]
+backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[sqlite] PASSED [ 68%]
+backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[postgres] PASSED [ 71%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] PASSED [ 74%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] PASSED [ 77%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] PASSED [ 80%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] PASSED [ 82%]
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[sqlite] PASSED [ 85%]
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres] PASSED [ 88%]
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite] PASSED [ 91%]
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres] PASSED [ 94%]
+backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[sqlite] PASSED [ 97%]
+backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres] PASSED [100%]
+=================== 35 passed, 1 warning in 61.62s (0:01:01) ===================
+## M23 with the new case
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] FAILED [ 50%]
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] FAILED [100%]
+E   AssertionError: the next heartbeat is due 2.2 s after the start of the last one
+      comparison failed
+<scratch>/red/m23/backend/tests/test_worker_supervision.py:143: AssertionError: the next heartbeat is due 2.2 s after the start of the last one
+E   AssertionError: the next heartbeat is due 2.2 s after the start of the last one
+      comparison failed
+<scratch>/red/m23/backend/tests/test_worker_supervision.py:143: AssertionError: the next heartbeat is due 2.2 s after the start of the last one
+================= 2 failed, 14 deselected, 1 warning in 0.87s ==================
+## 4cf4cae with the new case
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] PASSED [ 50%]
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] PASSED [100%]
+================= 2 passed, 14 deselected, 1 warning in 0.77s ==================
