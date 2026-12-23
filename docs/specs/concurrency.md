@@ -59,17 +59,27 @@ def db_epoch(dialect_name):
 UPDATE execution_jobs
    SET lease_until = <now_sql> + :lease
  WHERE run_id = :id AND owner = :owner AND status = 'running' AND lease_until > <now_sql>
-RETURNING cancel_requested, lease_until > <now_sql> AS live
+RETURNING cancel_requested
 ```
 
-Return value: `None` when no row matched or `live` is false (lease lost); otherwise the boolean
-`cancel_requested`.
+`heartbeat` reads `time.monotonic()` before it opens the session and again after the commit.
 
-Why `live` (W06 review R1, approved 2026-12-21): PostgreSQL computes the new `lease_until` before
-it waits for a locked row. If the blocker rolls back after more than one lease, PostgreSQL writes
-that old value, which is already past, and another worker can claim the run. `RETURNING` reads
-the clock after the wait. If the blocker commits, PostgreSQL evaluates the statement again, and
-no row matches an expired lease.
+Return value: `None` (lease lost) when no row matched, or when the call took the lease length or
+longer; otherwise the boolean `cancel_requested`.
+
+Why the call measures its own duration (W06 re-check R1, approved 2026-12-23; it replaces the
+`lease_until > <now_sql>` column in `RETURNING` of the first review): the database computes the new
+`lease_until` after the call starts, and a lock can then delay the call while that value stays the
+same.
+
+- PostgreSQL computes the value before it waits for a locked row. It evaluates the statement again
+  only if the blocker changed the row and committed. After a rollback, or after the commit of a
+  blocker that only ran `SELECT … FOR UPDATE`, it writes the old value.
+- On SQLite a reader does not stop the `UPDATE`; it stops the `COMMIT`, after `RETURNING`.
+
+A call that takes less than the lease returns before the new deadline. A longer call can return
+after it, when another worker can claim the run, so its answer is `None` although the row can be
+renewed. The duration is not a time of day: the host's wall clock still decides nothing.
 `Store.cancel_requested` stays for other callers (`worker.py:260,266`).
 
 Worker loop (`worker.py:243-247`) becomes:
@@ -78,10 +88,12 @@ Worker loop (`worker.py:243-247`) becomes:
 interval = max(0.2, self.store.lease_seconds / 3)
 try:
     while not task.done():
+        beat_started = time.monotonic()
         state = await asyncio.to_thread(self.store.heartbeat, id, owner)
         if state is None or state is True:
             task.cancel(); break
-        await asyncio.wait({task}, timeout=interval * random.uniform(0.9, 1.1))
+        due = beat_started + interval * random.uniform(0.9, 1.1)
+        await asyncio.wait({task}, timeout=max(0.0, due - time.monotonic()))
     output = await task
     ...
 finally:
@@ -92,8 +104,27 @@ finally:
 
 The existing `except` branches stay as they are; the `finally` is added around them. With a 30 s
 lease the heartbeat runs every 10 s (±10%). A missed heartbeat leaves two more before expiry.
-Cancel latency rises from 0.2 s to at most lease/3. The cancel route (`main.py:176-184`) waits
-0.5 s today; change its loop to wait up to `lease/3 + 1` s in steps of 0.25 s.
+
+The interval runs from the start of one heartbeat to the start of the next (W06 re-check R8,
+approved 2026-12-23), because the new deadline also counts from the start. After a heartbeat that
+waited longer than the interval, the next one starts at once. With a wait after the end, the worker
+could sleep past the deadline.
+
+A worker learns of a cancel at its next heartbeat. The scheduled wait rises from 0.2 s to lease/3
+±10% (9–11 s at the default). This is not a maximum: database waits and scheduling add time. The
+cancel route (`main.py:176-184`) waits 0.5 s today; change its loop to wait up to `lease/3 + 1` s
+in steps of 0.25 s. Its answer can be a status that is not final.
+
+Limits that remain:
+
+- `time.monotonic()` can stop while the computer sleeps. A heartbeat that is in progress during a
+  sleep can then answer "held" for a lease that is over. The next heartbeat finds this in the
+  database, and the fence refuses the worker's writes to the run until then.
+- The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
+  database lock causes it (for example a slow connection), another worker can claim the run while
+  the first graph task still runs. The first worker stops when its call returns.
+- The fence protects the stored run. It does not stop a request that the first worker already sent
+  to an outside service.
 
 ### 2.3 Claim
 

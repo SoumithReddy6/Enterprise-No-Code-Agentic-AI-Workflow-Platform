@@ -6,6 +6,7 @@ reads the database clock with its own SQL, not with the expression under test.
 
 PostgreSQL cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 """
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -34,10 +35,12 @@ def skew(monkeypatch, seconds):
     monkeypatch.setattr('backend.app.storage.time.time', lambda: real_time() + seconds)
 
 
+CLOCK = {'sqlite': "SELECT unixepoch('now', 'subsec')", 'postgresql': 'SELECT extract(epoch FROM clock_timestamp())'}
+
+
 def database_clock(store):
-    query = {'sqlite': "SELECT unixepoch('now', 'subsec')", 'postgresql': 'SELECT extract(epoch FROM clock_timestamp())'}
     with store.engine.connect() as connection:
-        return float(connection.scalar(text(query[store.engine.dialect.name])))
+        return float(connection.scalar(text(CLOCK[store.engine.dialect.name])))
 
 
 def lease_until(store, id):
@@ -117,7 +120,8 @@ def test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost(store,
     """W06 review R1. PostgreSQL computes the new deadline before it waits for a locked row.
 
     After a rollback it writes that old deadline, already past, so "held" would let two workers
-    run. After a commit it evaluates the statement again and finds the lease expired.
+    run. This blocker updates the row, so after its commit PostgreSQL evaluates the statement
+    again and finds the lease expired.
     """
     id = store.create_run(sample(), 'go')['id']
     assert store.claim_next('A', lease_seconds=3)
@@ -136,6 +140,36 @@ def test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost(store,
         wait_for(lambda: database_clock(store) > waiting_since + 3, 'the database clock stopped')
         assert not renewal.done()
         getattr(blocker, end)()
+        answer = renewal.result(timeout=10)
+    assert answer is None, 'the worker was told that it holds a lease that is over'
+    taken = store.claim_next('B')
+    assert taken is not None and taken['id'] == id
+
+
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+@pytest.mark.parametrize('end', ['rollback', 'commit'])
+def test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost(store, end):
+    """W06 re-check R1. A SQLite reader does not stop the UPDATE; it stops the COMMIT after it.
+
+    The new deadline is then already past when the heartbeat returns, however the reader ends.
+    """
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A', lease_seconds=3)
+    committing = threading.Event()
+    # The reader closes before the pool, so a failed assertion cannot leave the heartbeat waiting.
+    with ThreadPoolExecutor(1) as pool, Session(store.engine) as reader:
+        reader.execute(text('BEGIN'))
+        deadline = reader.scalar(text('SELECT lease_until FROM execution_jobs WHERE run_id=:id'), {'id': id})
+        event.listen(store.engine, 'commit', lambda connection: committing.set())
+        renewal = pool.submit(store.heartbeat, id, 'A', 3)
+        assert committing.wait(10), 'the heartbeat did not reach its commit'
+        # A commit that waits also stops every new reader, so this reader gives the database clock.
+        clock = lambda: reader.scalar(text(CLOCK['sqlite']))
+        waiting_since = clock()
+        assert waiting_since < deadline, 'the lease must be live when the wait starts'
+        wait_for(lambda: clock() > waiting_since + 3, 'the database clock stopped')
+        assert not renewal.done()
+        getattr(reader, end)()
         answer = renewal.result(timeout=10)
     assert answer is None, 'the worker was told that it holds a lease that is over'
     taken = store.claim_next('B')

@@ -28,19 +28,21 @@ def both(path, name): return [f'{path}::{name}[{kind}]' for kind in BOTH]
 
 def interval(*leases): return [f'{SUPER}::test_heartbeat_interval_is_a_third_of_the_lease[{k}-{lease}]' for k in BOTH for lease in leases]
 def waits(end): return f'{CLOCK}::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[{end}-postgres]'
+def commit_waits(end): return f'{CLOCK}::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[{end}-sqlite]'
 
 
 HEARTBEAT = both(CLOCK, 'test_heartbeat_returns_none_false_true')
 DEF09 = both(SUPER, 'test_a_heartbeat_error_cancels_the_graph_task')
 # id: (file, old, new, planned). M01-M04 and M11 are the card's (spec section 6.5); the rest are added,
-# M20 and M21 after the review (R1, R3).
+# M20 and M21 after the review (R1, R3); after the re-check M20 drops the elapsed-time check (R1) and
+# M22 schedules the next heartbeat from the end of the last one (R8).
 MUTANTS = {
     'M00': (None, None, None, []),
     'M01': (STORAGE, FENCE, FENCE.replace('self.now_sql', 'time.time()'), both(CLOCK, 'test_the_fence_holds_when_the_python_clock_is_one_hour_ahead')),
     'M02': (STORAGE, 'JobRecord.lease_until < self.now_sql', 'JobRecord.lease_until < time.time()',
             both(CLOCK, 'test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead')),
     'M03': (STORAGE, BEAT_OWNER, BEAT_OWNER.replace('                    JobRecord.owner == owner,\n', ''), HEARTBEAT),
-    'M04': (STORAGE, '            return bool(renewed.cancel_requested)\n', '            return False\n', HEARTBEAT),
+    'M04': (STORAGE, '            return bool(cancel)\n', '            return False\n', HEARTBEAT),
     'M00b': (None, None, None, []),
     'M11': (WORKER, '            if not task.done():  # DEF-09', '            if False:  # DEF-09', DEF09),
     'M12': (MAIN, 'store.lease_seconds / 3 + 1', '0.5', both(SUPER, 'test_the_cancel_route_waits_for_the_next_heartbeat')),
@@ -55,8 +57,11 @@ MUTANTS = {
     'M18': (WORKER, 'if state is None or state is True:', 'if state is True:',
             both(SUPER, 'test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner')),
     'M19': (STORAGE, 'MIN_LEASE_SECONDS, MAX_LEASE_SECONDS = 5, 600', 'MIN_LEASE_SECONDS, MAX_LEASE_SECONDS = 4, 601', [f'{CLOCK}::test_lease_seconds_setting_bounds']),
-    'M20': (STORAGE, 'if renewed is None or not renewed.live:', 'if renewed is None:', [waits('rollback')]),
+    'M20': (STORAGE, 'if cancel is None or time.monotonic() - started >= lease:', 'if cancel is None:',
+            [commit_waits('rollback'), commit_waits('commit'), waits('rollback')]),
     'M21': (WORKER, 'max(0.2, self.store.lease_seconds / 3)', '10.0', interval('6s')),
+    'M22': (WORKER, 'due = beat_started + interval', 'due = time.monotonic() + interval',
+            both(SUPER, 'test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease')),
     'M00c': (None, None, None, []),
 }
 

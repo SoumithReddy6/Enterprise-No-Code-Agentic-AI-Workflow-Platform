@@ -225,6 +225,7 @@ def main():
     dirty = bool(git('status', '--porcelain', '--', 'backend/app'))
     if dirty and not args.allow_dirty:
         raise SystemExit('backend/app has uncommitted changes; a baseline must name one commit.')
+    settings = relay_settings()  # Before the container starts: an invalid RELAY_LEASE_SECONDS stops here.
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     databases = args.db.split(',')
@@ -242,7 +243,7 @@ def main():
               'database': {'sqlite': sqlite3.sqlite_version, 'postgres': postgres.version if postgres else None,
                            'postgres_settings': {'container': 'postgres:17-alpine in Docker on this machine; image defaults except',
                                                  'args': POSTGRES_ARGS}},
-              'relay_settings': relay_settings(),
+              'relay_settings': settings,
               'mode': 'closed-queue drain: all runs are queued before the workers start', 'cells': [], 'idle': []}
     stub = ModelStub(0)
     try:

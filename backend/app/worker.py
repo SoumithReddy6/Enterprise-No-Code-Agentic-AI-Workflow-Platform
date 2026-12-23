@@ -446,11 +446,15 @@ class Worker:
         task = asyncio.create_task(bounded_run())
         try:
             while not task.done():
+                # The new deadline counts from the start of the heartbeat, so the interval does too:
+                # after a heartbeat that waited for a lock, the next one is due sooner or at once.
+                beat_started = time.monotonic()
                 state = await asyncio.to_thread(self.store.heartbeat, id, owner)
                 if state is None or state is True:  # The lease is lost, or a cancel was requested.
                     task.cancel()
                     break
-                await asyncio.wait({task}, timeout=interval * random.uniform(0.9, 1.1))
+                due = beat_started + interval * random.uniform(0.9, 1.1)
+                await asyncio.wait({task}, timeout=max(0.0, due - time.monotonic()))
             output = await task
             self.store.finish_run(id, owner, "success", **output)
             journal(event="run.finish", run_id=id, status="success", seconds=round(time.perf_counter() - started, 3))

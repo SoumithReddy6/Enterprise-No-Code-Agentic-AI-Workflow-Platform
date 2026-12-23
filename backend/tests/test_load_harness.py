@@ -319,6 +319,21 @@ def test_the_report_records_the_effective_lease_and_heartbeat_interval(monkeypat
     assert (recorded['lease_seconds'], recorded['heartbeat_seconds']) == (lease, heartbeat)
 
 
+def test_an_invalid_lease_setting_starts_no_database_container(monkeypatch, tmp_path):
+    """W06 re-check R7: the setting was refused after the container started, and nothing stopped it."""
+    started = []
+
+    def postgres_server():
+        started.append('container')
+        raise AssertionError('the harness started PostgreSQL before it read the setting')
+    monkeypatch.setattr(run, 'PostgresServer', postgres_server)
+    monkeypatch.setenv('RELAY_LEASE_SECONDS', '4')
+    monkeypatch.setattr(run.sys, 'argv', ['run.py', '--db', 'postgres', '--allow-dirty', '--out', str(tmp_path)])
+    with pytest.raises(ValueError, match='RELAY_LEASE_SECONDS must be an integer between 5 and 600'):
+        run.main()
+    assert started == []
+
+
 def test_the_matrix_runs_32_workers_only_on_postgres():
     cells = run.matrix(['sqlite', 'postgres'], [1, 32], ['w3'], [0], 1)
     assert [(c['database'], c['workers']) for c in cells] == [('sqlite', 1), ('postgres', 1), ('postgres', 32)]

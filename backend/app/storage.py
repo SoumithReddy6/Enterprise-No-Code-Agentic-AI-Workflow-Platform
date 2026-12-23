@@ -1214,8 +1214,13 @@ class Store:
     def heartbeat(self, id: str, owner: str, lease_seconds: float | None = None) -> bool | None:
         """Renew a live lease in one statement. None: the lease is lost; else whether a cancel was requested."""
         lease = self.lease_seconds if lease_seconds is None else lease_seconds
+        # The database computes the new deadline after this moment. A lock can then delay the UPDATE
+        # (PostgreSQL) or the COMMIT (SQLite), and the deadline does not move. So a call that takes
+        # less than the lease returns before the deadline; a longer call can return after it, when
+        # another worker can claim.
+        started = time.monotonic()
         with Session(self.engine) as s:
-            renewed = s.execute(
+            cancel = s.execute(
                 update(JobRecord)
                 .where(
                     JobRecord.run_id == id,
@@ -1224,15 +1229,13 @@ class Store:
                     JobRecord.lease_until > self.now_sql,
                 )
                 .values(lease_until=self.now_sql + lease)
-                # PostgreSQL computes the new deadline before it waits for a locked row. After a wait
-                # longer than the lease that deadline is already past, and another worker can claim.
-                .returning(JobRecord.cancel_requested, (JobRecord.lease_until > self.now_sql).label("live"))
+                .returning(JobRecord.cancel_requested)
                 .execution_options(synchronize_session=False)
-            ).one_or_none()
+            ).scalar_one_or_none()
             s.commit()
-            if renewed is None or not renewed.live:
+            if cancel is None or time.monotonic() - started >= lease:
                 return None
-            return bool(renewed.cancel_requested)
+            return bool(cancel)
 
     def cancel_requested(self, id: str, owner: str) -> bool:
         with Session(self.engine) as s:

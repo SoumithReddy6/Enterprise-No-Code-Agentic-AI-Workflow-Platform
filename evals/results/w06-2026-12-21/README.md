@@ -4,8 +4,9 @@ Card: `docs/tasks/07-W06-database-clock-leases-and-heartbeat.md`. Spec: `docs/sp
 §2.1, §2.2, change-list commits 1–4. Parent: `d119f8e`. Closes C1, C2, DEF-09 and part of C4.
 
 The sections up to "Not claimed" describe commit `b8dabe2`, with the corrections of the review
-(`docs/reviews/w06-review-2026-12-21.md`, verdict: block). The fix and its runs are in "After the
-review" at the end.
+(`docs/reviews/w06-review-2026-12-21.md`, verdict: block). The first fix (`74e0177`) and its runs are in
+"After the review". The second fix, which replaces a part of the first, is in "After the re-check" at the
+end.
 
 Every run used clean scratch copies in throwaway repositories: `7bcdc8e` is the parent `d119f8e`
 (`git archive`), `b744342` is the change. `backend/`, `scripts/` and `README.md` of `b744342` are
@@ -58,7 +59,7 @@ interval, lease length, readiness clock, lost lease, setting bounds.
 - **First run (`run1-weak-guard.json`): M18 survived.** M18 ignores a lost lease. The test's 30 s hang
   guard cancelled the worker, the worker absorbed the cancel, and the test saw a normal end. The guard
   now fails the test when it expires (15 s). `summary.json` is the complete rerun after that fix, before
-  the review; `review-fix/mutants.json` is the run of the present driver.
+  the review; `recheck-fix/mutants.json` is the run of the present driver.
 - The spec also names `postgres-stale-lease` as a killer of M03. It cannot be one: its probe makes five
   stale calls and none is a heartbeat. The unit test kills M03.
 
@@ -136,8 +137,9 @@ time, and the cancel API can return a status that is not final. The spec chose t
 - CI does not run the PostgreSQL cases of the two new test files; `ci.yml` was not in the card. They ran here.
 - Hosted CI and the Chromium tests were not run. No frontend file and no API contract changed.
 
-## After the review (Codex, verdict: block; fix commit after `b8dabe2`)
+## After the review (Codex, verdict: block; fix commit `74e0177`)
 
+This section describes `74e0177`. The re-check found R1 only partly fixed: see the next section.
 The coordinator reproduced R1–R6. Each finding and its fix:
 
 | Finding | Fix |
@@ -170,12 +172,72 @@ M20 drops the new `live` check; only the rollback case kills it. M21 uses a fixe
 interval cases kill it. The commit case is now also a planned killer of M13 (no expiry condition).
 R2 has no mutant: `b8dabe2` itself recorded the fixed values, and the red run shows that the test fails there.
 
-**Still open after the fix: a wait a little shorter than the lease** (`review-fix/lock_wait.py`,
-`lock-wait.txt`; PostgreSQL, 3 s lease). After a wait of 2.7 s and a rollback the heartbeat answers "held"
-with 0.29 s left, and the next heartbeat is due in 1.0 s. The lease then ends first, and another worker can
-claim the run while the first graph task still runs. The fence refuses the first worker's writes to the run;
-a request that it sends in that time is not stopped. The window needs a lock wait longer than about two
-thirds of the lease (about 20 s at the default) and a blocker that rolls back. SQLite reads its clock after
-it gets the lock and does not have either fault.
+`review-fix/lock_wait.py` measured a second fault, a wait a little shorter than the lease (PostgreSQL, 3 s
+lease, 2.7 s wait, rollback: "held" with 0.29 s left and the next heartbeat due in 1.0 s). It is closed in
+the next section. That probe blocks the SQLite heartbeat with a writer only, and this file then said that
+SQLite has neither fault. **That statement was wrong:** a SQLite reader blocks the commit, and both faults
+occur there too.
 
-The load cells were not measured again after the fix: every load number above is from `b8dabe2`.
+The load cells were not measured again after either fix: every load number above is from `b8dabe2`.
+
+## After the re-check (Codex, verdict: block; fix commit after `74e0177`)
+
+Re-check: `docs/reviews/w06-recheck-2026-12-21.md`. R2, R3, R5 and R6 were closed there. The coordinator
+reproduced R1, R4, R7 and R8. The user approved both changes to spec §2.2 (2026-12-23).
+
+| Finding | Fix |
+|---|---|
+| R1: on SQLite a reader delays the heartbeat's commit past the lease, and the answer is still "held" | `Store.heartbeat` reads `time.monotonic()` before the session opens and after the commit. A call that takes the lease length or longer returns `None`. This replaces the `lease_until > now` column in `RETURNING`. Still one statement and one commit |
+| R8: a wait a little shorter than the lease leaves less time than the next wait of the worker | The interval runs from the start of one heartbeat to the start of the next. After a slow heartbeat the next one starts sooner or at once |
+| R7: an invalid `RELAY_LEASE_SECONDS` left the load harness's PostgreSQL container running | `scripts/load/run.py` reads the settings before it starts the container |
+| R4: spec §2.2 gave lease/3 as the maximum cancel wait | The spec says that lease/3 ±10% is the scheduled wait and not a maximum |
+
+Spec §2.2 no longer says that every commit of a blocker makes PostgreSQL evaluate the statement again. A
+`SELECT … FOR UPDATE` blocker that commits does not: `recheck-fix/waits.txt` shows 0.30 s left after its
+commit and 2.99 s after the commit of a blocker that updated the row (3 s lease, 2.7 s wait).
+
+**Tests** (5 new cases; `recheck-fix/red-74e0177.txt`, the source of `74e0177` with the new test files):
+**5 failed, 10 passed.** Red: the SQLite commit wait with both endings (`False` in place of `None`), the
+takeover while the first worker still runs (SQLite and PostgreSQL), and the container start with an invalid
+setting. Green on both sides: the two PostgreSQL row-wait cases, the four interval cases, and the two
+cancel-route and two report cases that the same `-k` expression selects.
+
+- The takeover test was asked for PostgreSQL. It also runs on SQLite with a reader as the blocker, because
+  the same fault occurs there and CI does not run the PostgreSQL cases of this file.
+- The interval test measures from start to start. The wait alone is now shorter than the interval by the
+  duration of the heartbeat, so its old lower bound would fail at random. The limits (9–11 s, 1.8–2.2 s)
+  are the same. The jitter check now needs a spread of a tenth of the range; different heartbeat durations
+  alone would pass the old check without jitter.
+
+**Behavior** (`recheck-fix/waits.py`, `waits.txt`; one case at a time, 3 s lease). After a wait of 3.4 s all
+six cases (SQLite reader, PostgreSQL update blocker and select blocker, each with rollback and commit)
+return `None`. After 2.7 s all six return `False` with the lease still live, and the next heartbeat is due
+at once (calculated here; the takeover test runs the real worker loop).
+
+**Serial runs** (`recheck-fix/serial.sh`, `serial-order.txt`), one step at a time on one clean snapshot.
+`backend/`, `scripts/`, `README.md` and spec §2.2 are identical in the snapshot and in this commit. The other
+documents and this file got their last text during and after the runs.
+
+| Step | Result | File in `recheck-fix/` |
+|---|---|---|
+| Mutants | 16 of 16 killed by their planned tests, 3 controls pass, 35 cases in each row, 0 skipped | `mutants.json`, `mutants.txt` |
+| Backend suite with PostgreSQL, `PYTHONHASHSEED` 0–4 | 2,318 passed, 6 xfailed, each seed; the same 2,324 cases and outcomes | `suite/` |
+| The nine PostgreSQL checks | 9 of 9; `postgres-stale-lease` refused 5 of 5 | `postgres/` |
+| `request_enforcement`, SQLite and PostgreSQL | pass | `postgres/enforcement.txt` |
+| Deployed scenario gate | 40 of 40; S24 and S28 resumed after 30.1 s and 30.1 s, 0.063 s and 0.037 s after the lease ended | `gate/` |
+| ruff format, ruff check, mypy, README claims | pass | `lint-types-claims.txt` |
+
+M20 now drops the elapsed-time check: only its three planned cases fail (both SQLite endings, PostgreSQL
+rollback). M22 schedules the next heartbeat from the end of the last one: only the takeover test fails, on
+both databases. `review-fix/` holds the runs of the driver before this change.
+
+**Limits that remain** (spec §2.2):
+
+- `time.monotonic()` can stop while the computer sleeps. A heartbeat in progress during a sleep can then
+  answer "held" for a lease that is over. The next heartbeat finds this in the database. Not tested.
+- The worker waits for its heartbeat call and cannot act before it returns. A call that is late for another
+  reason than a database lock lets another worker claim. Part 2 of `waits.txt`: the second heartbeat reaches
+  the database 5.5 s late with a 5 s lease; B claims after 3.3 s and the graph task of A runs until 5.5 s.
+  A's writes to the run are refused. W06 did not add this, and this fix does not change it.
+- The fence protects the stored run. It does not stop a request that the first worker already sent to an
+  outside service.

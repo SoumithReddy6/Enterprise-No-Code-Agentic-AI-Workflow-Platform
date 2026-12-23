@@ -1,0 +1,5 @@
+parent old interval exit 1
+base exit 1
+2 failed, 6 passed, 54 deselected, 1 warning in 9.82s
+head exit 0
+8 passed, 54 deselected, 1 warning in 9.96s

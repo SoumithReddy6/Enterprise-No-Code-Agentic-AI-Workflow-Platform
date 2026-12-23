@@ -4,10 +4,13 @@ The heartbeat runs at a third of the lease, and every exit path of the loop stop
 task. PostgreSQL cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 """
 import asyncio
+import time
 
 import pytest
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 from backend.app import worker as worker_module
 from backend.app.worker import Worker
@@ -93,18 +96,72 @@ async def test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_f
 async def test_heartbeat_interval_is_a_third_of_the_lease(client, monkeypatch, lease, shortest, longest):
     client.app.state.store.lease_seconds = lease
     held = HeldTool(client, monkeypatch)
-    timeouts, real_wait = [], asyncio.wait
+    # The interval runs from the start of one heartbeat to the start of the next. The worker starts
+    # a heartbeat as soon as the wait before it ends, so the first heartbeat has no interval here.
+    timeouts, starts, intervals, real_wait = [], [], [], asyncio.wait
 
     async def fake_wait(tasks, *, timeout=None, **options):
         timeouts.append(timeout)
-        if len(timeouts) == 20:
+        intervals.extend(time.monotonic() + timeout - start for start in starts[-1:])
+        if len(intervals) == 20:
             held.release.set()
-        return await real_wait(tasks, timeout=0.01, **options)
+        try: return await real_wait(tasks, timeout=0.01, **options)
+        finally: starts.append(time.monotonic())
     monkeypatch.setattr(worker_module.asyncio, 'wait', fake_wait)
     await held.start()
     assert held.store.run(held.run_id)['status'] == 'success' and held.completed == ['sent']
-    assert len(timeouts) >= 20 and all(shortest <= timeout <= longest for timeout in timeouts), timeouts
-    assert len(set(timeouts)) > 1, 'no jitter: workers started together would write together'
+    assert len(intervals) >= 20 and all(shortest <= interval for interval in intervals), intervals
+    assert all(timeout <= longest for timeout in timeouts), timeouts
+    assert max(intervals) - min(intervals) > (longest - shortest) / 10, 'no jitter: workers started together would write together'
+
+
+@pytest.mark.asyncio
+async def test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease(client, monkeypatch):
+    """W06 re-check R8. The new deadline counts from before the wait, so a wait that is shorter
+    than the lease leaves little time. The next heartbeat must not wait for a whole interval.
+
+    The blocker rolls back. It holds the job row on PostgreSQL, and a read transaction, which
+    stops the commit, on SQLite.
+    """
+    store = client.app.state.store
+    store.lease_seconds = 6
+    held = HeldTool(client, monkeypatch)
+    started, answers, real = [], [], store.heartbeat
+
+    def heartbeat(id, owner):
+        started.append(time.monotonic())
+        answers.append(real(id, owner))
+        return answers[-1]
+    monkeypatch.setattr(store, 'heartbeat', heartbeat)
+
+    async def until(condition):
+        async with asyncio.timeout(10):
+            while not condition(): await asyncio.sleep(0.01)
+    run = asyncio.create_task(held.start())
+    await asyncio.wait_for(held.in_flight.wait(), 10)
+    with Session(store.engine) as blocker:
+        if store.engine.dialect.name == 'postgresql':
+            assert store._fence(blocker, held.run_id, held.worker.owner)
+        else:
+            blocker.execute(text('BEGIN'))
+            blocker.execute(text('SELECT lease_until FROM execution_jobs')).all()
+        before = len(answers)
+        await until(lambda: len(started) > before)
+        # 0.9 s of the lease is left: less than the shortest interval, 1.8 s.
+        await until(lambda: time.monotonic() > started[before] + 5.1)
+        assert len(answers) == before, 'the heartbeat did not wait'
+        blocker.rollback()
+    await until(lambda: len(answers) > before)
+    assert answers[before] is False, 'control: the lease was still live when the heartbeat returned'
+    taken = None
+    while taken is None and time.monotonic() < started[before] + 6.5:
+        taken = await asyncio.to_thread(store.claim_next, 'B')
+        await asyncio.sleep(0.05)
+    still_running = not run.done()
+    held.release.set()
+    await run
+    assert still_running and taken is None, 'another worker claimed the run while the first one still ran'
+    assert held.completed == ['sent'] and store.run(held.run_id)['status'] == 'success'
 
 
 @pytest.mark.asyncio
@@ -123,7 +180,6 @@ async def test_the_cancel_route_waits_for_the_next_heartbeat(client, monkeypatch
 
 @pytest.mark.asyncio
 async def test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner(client, monkeypatch):
-    from sqlalchemy import text
     client.app.state.store.lease_seconds = 5
     held = HeldTool(client, monkeypatch)
     run = asyncio.create_task(held.start())

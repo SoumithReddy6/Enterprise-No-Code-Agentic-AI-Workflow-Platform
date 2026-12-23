@@ -230,8 +230,8 @@ PostgreSQL 17 in a container on the same machine, **not capacity claims**.
 | Lease correctness under a wrong host clock | a live lease was taken | refused | the process's Python clock moved by ±1 hour, SQLite and PostgreSQL |
 
 Not claimed: throughput at 4 workers (the ranges overlap); two hosts with real skew; cancel latency as a
-measured value. The load numbers are from `b8dabe2`; the review fix after it added one expression to the
-heartbeat statement and was not measured again. "All commits" counts every database commit; the heartbeat
+measured value. The load numbers are from `b8dabe2`; the two review fixes after it changed how the worker
+judges and schedules a heartbeat and were not measured again. "All commits" counts every database commit; the heartbeat
 statements alone fell from 141.6 to 3.4 for each 30 s run. Say this if asked: a cancel now waits for the
 next heartbeat, scheduled 9–11 s apart at the default lease (before: about 0.2 s). Database waits and
 scheduling add time, so this is not an upper limit, and the cancel API can return a status that is not
@@ -253,3 +253,4 @@ Draft bullet:
 - 2026-12-20: §10 after the W05 review (R4, user decision A): the matrix is not a fixed baseline; the draft bullet needs a same-session before-and-after pair; "peaked at 4 workers" qualified to the 0 ms stub.
 - 2026-12-21: Added §11, W06. Numbers from `evals/results/w06-2026-12-21/`. Not claimed: throughput at 4 workers, two-host skew, a cancel-latency percentile.
 - 2026-12-21: §11 after the W06 review (R4, R5): 9–11 s is the scheduled heartbeat wait, not a limit for a cancel; heartbeat statements and all commits stated separately. No number changed.
+- 2026-12-23: §11 after the W06 re-check: the heartbeat judges the lease by its own duration and is scheduled from its start. Load not measured again; no number changed.

@@ -1,0 +1,9 @@
+PostgreSQL migrations round trip and model parity passed
+sqlite pause passed
+sqlite confirmation passed
+sqlite settlement passed
+sqlite uncertain passed
+postgres pause passed
+postgres confirmation passed
+postgres settlement passed
+postgres uncertain passed
