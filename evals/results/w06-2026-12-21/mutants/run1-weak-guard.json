@@ -1,0 +1,183 @@
+{
+ "collected": 27,
+ "invalid": [
+  "M18"
+ ],
+ "rows": {
+  "M00": {
+   "cases": 27,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M01": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[sqlite]",
+    "backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M02": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[sqlite]",
+    "backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres]",
+    "backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M03": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M04": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres]",
+    "backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M11": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[postgres]",
+    "backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M12": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M13": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M14": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M15": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M16": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[sqlite]",
+    "backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres]",
+    "backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres--1]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres-1]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite--1]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite-1]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M17": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite-1]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite--1]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres-1]",
+    "backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres--1]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M18": {
+   "cases": 27,
+   "exit": 0,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "INVALID",
+   "problems": [
+    "pytest exit 0",
+    "planned tests did not fail: ['backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres]', 'backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[sqlite]']"
+   ]
+  },
+  "M19": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_lease_seconds_setting_bounds"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

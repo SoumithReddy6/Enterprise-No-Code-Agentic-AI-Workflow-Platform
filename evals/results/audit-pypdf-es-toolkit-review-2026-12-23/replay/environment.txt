@@ -1,0 +1,13 @@
+Sensitivity check only. A scratch copy of the existing Python environment contained 138 distributions including pip.
+The pypdf 7.4.2 wheel was substituted in the copy. pip check passed. The pip-audit gate failed.
+aiohttp 3.14.3 17 findings
+filelock 3.32.6 40 findings
+msgpack 1.2.2 1 findings
+multidict 6.8.0 1 findings
+opentelemetry-api 1.44.0 2 findings
+HEAD fresh environment versions
+aiohttp absent
+filelock 4.7.0
+msgpack 1.2.4
+multidict absent
+opentelemetry-api absent

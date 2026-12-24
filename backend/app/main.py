@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -298,13 +299,11 @@ def create_app(
     async def cancel(id: str, tenant_id: str = Depends(tenant)):
         fetch_run(id, tenant_id)
         store.request_cancel(id, tenant_id)
-        # Give a live worker a brief opportunity to acknowledge cancellation.
-        for _ in range(10):
-            status = store.run(id, tenant_id)["status"]
-            if status not in ("queued", "running"):
-                break
-            await asyncio.sleep(0.05)
-        return {"status": store.run(id, tenant_id)["status"]}
+        # A live worker learns of the cancel at its next heartbeat, at most about lease/3 away.
+        deadline = time.monotonic() + store.lease_seconds / 3 + 1
+        while (status := store.run_status(id, tenant_id)) in ("queued", "running") and time.monotonic() < deadline:
+            await asyncio.sleep(0.25)
+        return {"status": status}
 
     @app.post("/api/runs/{id}/resume", status_code=202)
     async def resume(id: str, tenant_id: str = Depends(tenant)):

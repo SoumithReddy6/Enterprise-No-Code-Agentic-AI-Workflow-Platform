@@ -1,0 +1,56 @@
+xxxxxx.................................................................. [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../../../../../../../..<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+backend/tests/test_kb_search.py::test_real_vector_backend_global_ordinals_and_cleanup[faiss]
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+backend/tests/test_kb_search.py::test_real_vector_backend_global_ordinals_and_cleanup[faiss]
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+backend/tests/test_kb_search.py::test_real_vector_backend_global_ordinals_and_cleanup[faiss]
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+10.01s call     backend/tests/defects/test_def10_static_label_cycle.py::test_validation_of_a_doubled_chain_with_a_binding_cycle_finishes_in_ten_seconds
+5.52s call     backend/tests/test_load_harness.py::test_smoke_cell_drains_ten_runs
+3.30s call     backend/tests/test_readme_claims.py::test_backend_test_count_in_readme_matches_collection
+2.76s call     backend/tests/test_parallel_accounting.py::test_a03_the_lock_is_held_until_a_cancelled_branchs_commit_finishes
+2.22s call     backend/tests/test_onnxruntime_telemetry.py::test_no_telemetry_worker_thread_runs_when_the_switch_is_set
+2307 passed, 6 xfailed, 4 warnings in 205.80s (0:03:25)
+exit 0

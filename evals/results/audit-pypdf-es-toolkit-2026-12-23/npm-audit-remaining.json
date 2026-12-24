@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "info": 0,
+  "low": 0,
+  "moderate": 5,
+  "high": 0,
+  "critical": 0,
+  "total": 5
+ },
+ "findings": {
+  "@vercel/og": {
+   "severity": "moderate",
+   "range": "0.0.12-beta.0 - 1.0.2",
+   "via": [
+    "satori"
+   ],
+   "fixAvailable": {
+    "name": "vinext",
+    "version": "1.4.9",
+    "isSemVerMajor": false
+   }
+  },
+  "fast-uri": {
+   "severity": "moderate",
+   "range": "3.0.0 - 3.1.8",
+   "via": [
+    "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
+    "https://github.com/advisories/GHSA-xhq7-xmqj-769h",
+    "https://github.com/advisories/GHSA-wjr9-j795-jxcr",
+    "https://github.com/advisories/GHSA-333x-w4r6-6crp"
+   ],
+   "fixAvailable": true
+  },
+  "satori": {
+   "severity": "moderate",
+   "range": "0.0.27 - 0.33.4",
+   "via": [
+    "https://github.com/advisories/GHSA-wx4j-mvgx-mqwp"
+   ],
+   "fixAvailable": {
+    "name": "vinext",
+    "version": "1.4.9",
+    "isSemVerMajor": false
+   }
+  },
+  "terser": {
+   "severity": "moderate",
+   "range": "5.0.0 - 5.51.2",
+   "via": [
+    "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
+   ],
+   "fixAvailable": true
+  },
+  "vinext": {
+   "severity": "moderate",
+   "range": "0.0.1 - 1.0.0-beta.13",
+   "via": [
+    "@vercel/og"
+   ],
+   "fixAvailable": {
+    "name": "vinext",
+    "version": "1.4.9",
+    "isSemVerMajor": false
+   }
+  }
+ }
+}

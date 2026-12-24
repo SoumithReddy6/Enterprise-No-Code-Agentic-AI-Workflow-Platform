@@ -1,0 +1,10 @@
+None lease 30 nominal interval 10.0
+'  ' lease 30 nominal interval 10.0
+'5' lease 5 nominal interval 1.6666666666666667
+' 6 ' lease 6 nominal interval 2.0
+'11' lease 11 nominal interval 3.6666666666666665
+'600' lease 600 nominal interval 200.0
+'4' invalid lease, lifecycle ['start']
+'601' invalid lease, lifecycle ['start']
+'5.5' invalid lease, lifecycle ['start']
+'bad' invalid lease, lifecycle ['start']

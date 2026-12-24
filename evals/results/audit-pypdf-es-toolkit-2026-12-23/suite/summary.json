@@ -1,0 +1,134 @@
+{
+ "seed 0": {
+  "parent": {
+   "tests": 2326,
+   "xfailed": 6,
+   "passed": 2320
+  },
+  "new": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "same outcome": 2326,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_ascii85_page_content_is_decoded_in_bounded_memory": "passed",
+   "backend.tests.test_pdf_extract::test_decoded_page_content_is_not_kept_after_its_page": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfrange]": "passed"
+  }
+ },
+ "seed 1": {
+  "parent": {
+   "tests": 2326,
+   "xfailed": 6,
+   "passed": 2320
+  },
+  "new": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "same outcome": 2326,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_ascii85_page_content_is_decoded_in_bounded_memory": "passed",
+   "backend.tests.test_pdf_extract::test_decoded_page_content_is_not_kept_after_its_page": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfrange]": "passed"
+  }
+ },
+ "seed 2": {
+  "parent": {
+   "tests": 2326,
+   "xfailed": 6,
+   "passed": 2320
+  },
+  "new": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "same outcome": 2326,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_ascii85_page_content_is_decoded_in_bounded_memory": "passed",
+   "backend.tests.test_pdf_extract::test_decoded_page_content_is_not_kept_after_its_page": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfrange]": "passed"
+  }
+ },
+ "seed 3": {
+  "parent": {
+   "tests": 2326,
+   "xfailed": 6,
+   "passed": 2320
+  },
+  "new": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "same outcome": 2326,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_ascii85_page_content_is_decoded_in_bounded_memory": "passed",
+   "backend.tests.test_pdf_extract::test_decoded_page_content_is_not_kept_after_its_page": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfrange]": "passed"
+  }
+ },
+ "seed 4": {
+  "parent": {
+   "tests": 2326,
+   "xfailed": 6,
+   "passed": 2320
+  },
+  "new": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "same outcome": 2326,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_ascii85_page_content_is_decoded_in_bounded_memory": "passed",
+   "backend.tests.test_pdf_extract::test_decoded_page_content_is_not_kept_after_its_page": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfchar]": "passed",
+   "backend.tests.test_pdf_extract::test_oversized_character_map_is_refused_before_it_is_split[bfrange]": "passed"
+  }
+ },
+ "tests that differ between seeds (new tree)": [],
+ "result": "pass"
+}

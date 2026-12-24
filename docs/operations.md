@@ -15,6 +15,14 @@ KB health checks establish HTTP reachability, not successful database/vector-ind
 
 Only one database probe may remain outstanding per API process. Timeout does not kill a database driver call; subsequent probes share the outstanding work rather than accumulating threads. Configure driver/network timeouts for deployment as well. Worker polling and lease renewal use background threads. Other existing runtime/database paths are not all asynchronous; use separate workers (`RELAY_EMBEDDED_WORKER=false`) for production process isolation.
 
+### Leases and heartbeats
+
+A worker holds each run under a lease and renews it at a third of the lease (±10%). `RELAY_LEASE_SECONDS` sets the lease: an integer from 5 to 600, default 30. A value outside the range stops the process at startup. Set the same value for the API and every worker. After a worker dies, another worker takes the run when the lease ends, so a shorter lease recovers sooner and writes more heartbeats.
+
+- **Clock.** The leases of workflow runs are set and compared on the database's clock only; the time of day on the worker hosts does not matter. A worker also measures how long each heartbeat takes, and treats the lease as lost when that is the lease length or longer. That measurement can stop while the computer sleeps; the next heartbeat after the sleep finds the lost lease, and the fence refuses the worker's writes to the run until then. If the database's clock jumps backward (a failover to a server with an older clock), leases last longer by the jump and recovery is slower by the jump. If it jumps forward, a live lease can end early; the fence then refuses the first worker's writes. SQLite uses its host's clock and is for one host only.
+- **Cancel.** A worker learns of a cancel at its next heartbeat. The scheduled wait between two heartbeats is a third of the lease ±10%: 9 to 11 seconds at the default. This is not an upper limit for a cancel: database waits (for example a locked row) and process scheduling add time. The cancel request waits up to a third of the lease plus one second for the worker, then returns the current status. That status can be one that is not final, such as `running`; read the run again to see its final status.
+- **Heartbeat error.** An error in the heartbeat stops the run's graph task and finishes the run as failed. If the database cannot record that, the lease ends and another worker takes the run.
+
 Example:
 
 ```sh

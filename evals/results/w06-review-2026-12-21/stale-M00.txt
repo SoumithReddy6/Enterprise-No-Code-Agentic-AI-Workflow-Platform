@@ -1,0 +1,1 @@
+{"name": "postgres-stale-lease", "passed": true, "details": {"sigstop_sigcont": true, "replacement_completed": true, "refused_operations": {"event": true, "finish": true, "reserve": true, "mark_write": true, "settle_write": true}}, "seconds": 4.107}

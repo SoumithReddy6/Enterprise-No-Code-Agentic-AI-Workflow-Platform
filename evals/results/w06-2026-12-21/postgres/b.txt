@@ -1,0 +1,3 @@
+{"name": "postgres-sigkill-loop", "passed": true, "details": {"sigkill": true, "committed_items_repeated": 0, "in_flight_read_repeated": 1, "checkpoint_equals_uninterrupted": true, "actions_including_retry": 5}, "seconds": 42.94}
+{"name": "postgres-accounting-before-commit", "passed": true, "details": {"database": "postgres", "moment": "before_commit", "sigkill": true, "fast_saves": "failing", "prior_checkpoint": false, "prior_tokens_spent": 0, "model_calls": 2, "final_tokens_spent": 15, "resumed_status": "failed (token limit before m1)"}, "seconds": 32.188}
+exit 0

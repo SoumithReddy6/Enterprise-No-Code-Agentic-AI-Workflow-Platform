@@ -1,0 +1,15 @@
+sqlite 3.4 rollback cancel False result None left -0.425 immediate claim True 1 UPDATE RETURNING, 1 commit
+sqlite 3.4 commit cancel False result None left -0.427 immediate claim True 1 UPDATE RETURNING, 1 commit
+sqlite 2.7 rollback cancel False result False left 2.998 immediate claim False 1 UPDATE RETURNING, 1 commit
+sqlite 2.7 commit cancel False result False left 2.998 immediate claim False 1 UPDATE RETURNING, 1 commit
+sqlite 0.3 handoff cancel False result None left 2.607 immediate claim False 1 UPDATE RETURNING, 1 commit
+sqlite 0.3 rollback cancel True result True left 2.997 immediate claim False 1 UPDATE RETURNING, 1 commit
+sqlite 3.4 rollback cancel True result None left -0.446 immediate claim True 1 UPDATE RETURNING, 1 commit
+postgres 3.4 rollback cancel False result None left -0.41 immediate claim True 1 UPDATE RETURNING, 1 commit
+postgres 3.4 commit cancel False result None left -0.425 immediate claim True 1 UPDATE RETURNING, 1 commit
+postgres 2.7 rollback cancel False result False left 0.291 immediate claim False 1 UPDATE RETURNING, 1 commit
+postgres 2.7 commit cancel False result False left 2.995 immediate claim False 1 UPDATE RETURNING, 1 commit
+postgres 0.3 handoff cancel False result None left 2.678 immediate claim False 1 UPDATE RETURNING, 1 commit
+postgres 0.3 rollback cancel True result True left 2.702 immediate claim False 1 UPDATE RETURNING, 1 commit
+postgres 3.4 rollback cancel True result None left -0.399 immediate claim True 1 UPDATE RETURNING, 1 commit
+postgres 2.7 select_commit cancel False result False left 0.289 immediate claim False 1 UPDATE RETURNING, 1 commit

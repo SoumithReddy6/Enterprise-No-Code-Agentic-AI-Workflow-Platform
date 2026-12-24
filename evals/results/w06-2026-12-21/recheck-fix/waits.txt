@@ -1,0 +1,16 @@
+Part 1. Lease 3 s
+sqlite   reader blocker, wait 3.4 s, rollback -> None  deadline in -0.47 s, B claims at once: True  worker: stops
+sqlite   reader blocker, wait 3.4 s, commit   -> None  deadline in -0.45 s, B claims at once: True  worker: stops
+postgres update blocker, wait 3.4 s, rollback -> None  deadline in -0.40 s, B claims at once: True  worker: stops
+postgres update blocker, wait 3.4 s, commit   -> None  deadline in -0.42 s, B claims at once: True  worker: stops
+postgres select blocker, wait 3.4 s, rollback -> None  deadline in -0.40 s, B claims at once: True  worker: stops
+postgres select blocker, wait 3.4 s, commit   -> None  deadline in -0.41 s, B claims at once: True  worker: stops
+sqlite   reader blocker, wait 2.7 s, rollback -> False deadline in  0.25 s, B claims at once: False worker: next heartbeat in 0.0 s
+sqlite   reader blocker, wait 2.7 s, commit   -> False deadline in  0.24 s, B claims at once: False worker: next heartbeat in 0.0 s
+postgres update blocker, wait 2.7 s, rollback -> False deadline in  0.30 s, B claims at once: False worker: next heartbeat in 0.0 s
+postgres update blocker, wait 2.7 s, commit   -> False deadline in  2.99 s, B claims at once: False worker: next heartbeat in 0.0 s
+postgres select blocker, wait 2.7 s, rollback -> False deadline in  0.30 s, B claims at once: False worker: next heartbeat in 0.0 s
+postgres select blocker, wait 2.7 s, commit   -> False deadline in  0.30 s, B claims at once: False worker: next heartbeat in 0.0 s
+Part 2
+second heartbeat delayed 5.5 s before its statement, lease 5 s: B claims after 3.3 s: True, graph task of A still runs: True, A can write: False
+A stops when its heartbeat returns, 5.5 s after the call; its tool call completed: False

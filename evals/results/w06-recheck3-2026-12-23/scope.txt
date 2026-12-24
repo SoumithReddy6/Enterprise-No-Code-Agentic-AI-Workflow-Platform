@@ -1,0 +1,15 @@
+ece24114ea839160135b9d1a79d57318a414de22 parent 4cf4cae1ca966de5087e2b30b4e742a3f674cee5
+M	README.md
+M	backend/tests/test_worker_supervision.py
+M	docs/gap-audit.md
+A	docs/reviews/w06-recheck2-2026-12-23.md
+M	docs/specs/concurrency.md
+backend/app (parent, HEAD)
+771492a52b5a19d12b70aa1a88498479b48808a0
+771492a52b5a19d12b70aa1a88498479b48808a0
+scripts (parent, HEAD)
+a612e2e746a8365e6902721eec3991b92b86f5b2
+a612e2e746a8365e6902721eec3991b92b86f5b2
+evals/results/w06-2026-12-21/recheck-fix (parent, HEAD)
+d8c4854d7244a749f02f99cba02c3752050860f0
+d8c4854d7244a749f02f99cba02c3752050860f0

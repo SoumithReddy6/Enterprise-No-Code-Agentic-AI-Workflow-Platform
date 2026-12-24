@@ -1,0 +1,94 @@
+# The cases of test_pdf_extract.py: peak traced memory / decoded size (tools/ratios.py)
+python 3.14.6 pypdf 6.21.4 bfchar: peak 51009297 B / 2400022 B = 21.25 x, file 4302 B, FAILS: 21.3 times the CMap
+python 3.14.6 pypdf 6.21.4 bfrange: peak 41933769 B / 2400048 B = 17.47 x, file 3147 B, FAILS: 17.5 times the CMap
+python 3.14.6 pypdf 6.21.4 bfchar-delimited: peak 112341021 B / 4000022 B = 28.09 x, file 8571 B, FAILS: 28.1 times the CMap
+python 3.14.6 pypdf 6.21.4 page content: peak 26107928 B / 24001406 B = 1.09 x, file 32409 B, FAILS: 1.09 times the content of all pages
+python 3.14.6 pypdf 6.21.4 ascii85: peak 72219760 B / 2000056 B = 36.11 x, file 4354 B, FAILS: 36.1 times the content
+python 3.14.6 pypdf 7.2.0 bfchar: peak 9636703 B / 2400022 B = 4.02 x, file 4302 B, passes
+python 3.14.6 pypdf 7.2.0 bfrange: peak 13635416 B / 2400048 B = 5.68 x, file 3147 B, passes
+python 3.14.6 pypdf 7.2.0 bfchar-delimited: peak 112327441 B / 4000022 B = 28.08 x, file 8571 B, FAILS: 28.1 times the CMap
+python 3.14.6 pypdf 7.2.0 page content: peak 25757741 B / 24001406 B = 1.07 x, file 32409 B, FAILS: 1.07 times the content of all pages
+python 3.14.6 pypdf 7.2.0 ascii85: peak 72205588 B / 2000056 B = 36.10 x, file 4354 B, FAILS: 36.1 times the content
+python 3.14.6 pypdf 7.4.2 bfchar: peak 9636791 B / 2400022 B = 4.02 x, file 4302 B, passes
+python 3.14.6 pypdf 7.4.2 bfrange: peak 13635504 B / 2400048 B = 5.68 x, file 3147 B, passes
+python 3.14.6 pypdf 7.4.2 bfchar-delimited: peak 9682720 B / 4000022 B = 2.42 x, file 8571 B, passes
+python 3.14.6 pypdf 7.4.2 page content: peak 2926696 B / 24001406 B = 0.12 x, file 32409 B, passes
+python 3.14.6 pypdf 7.4.2 ascii85: peak 11625058 B / 2000056 B = 5.81 x, file 4354 B, passes
+# Python 3.12 (local python:3.12-alpine image, no network, read-only mounts)
+python 3.12.14 pypdf 6.21.4 bfchar: peak 51008481 B / 2400022 B = 21.25 x, file 4302 B, FAILS: 21.3 times the CMap
+python 3.12.14 pypdf 6.21.4 bfrange: peak 41933945 B / 2400048 B = 17.47 x, file 3147 B, FAILS: 17.5 times the CMap
+python 3.12.14 pypdf 6.21.4 bfchar-delimited: peak 112341597 B / 4000022 B = 28.09 x, file 8571 B, FAILS: 28.1 times the CMap
+python 3.12.14 pypdf 6.21.4 page content: peak 26068498 B / 24001406 B = 1.09 x, file 32409 B, FAILS: 1.09 times the content of all pages
+python 3.12.14 pypdf 6.21.4 ascii85: peak 72219834 B / 2000056 B = 36.11 x, file 4354 B, FAILS: 36.1 times the content
+python 3.12.14 pypdf 7.2.0 bfchar: peak 9635051 B / 2400022 B = 4.01 x, file 4302 B, passes
+python 3.12.14 pypdf 7.2.0 bfrange: peak 13635056 B / 2400048 B = 5.68 x, file 3147 B, passes
+python 3.12.14 pypdf 7.2.0 bfchar-delimited: peak 112327225 B / 4000022 B = 28.08 x, file 8571 B, FAILS: 28.1 times the CMap
+python 3.12.14 pypdf 7.2.0 page content: peak 25830967 B / 24001406 B = 1.08 x, file 32409 B, FAILS: 1.08 times the content of all pages
+python 3.12.14 pypdf 7.2.0 ascii85: peak 72206590 B / 2000056 B = 36.10 x, file 4354 B, FAILS: 36.1 times the content
+python 3.12.14 pypdf 7.4.2 bfchar: peak 9635171 B / 2400022 B = 4.01 x, file 4302 B, passes
+python 3.12.14 pypdf 7.4.2 bfrange: peak 13635112 B / 2400048 B = 5.68 x, file 3147 B, passes
+python 3.12.14 pypdf 7.4.2 bfchar-delimited: peak 9682946 B / 4000022 B = 2.42 x, file 8571 B, passes
+python 3.12.14 pypdf 7.4.2 page content: peak 2893003 B / 24001406 B = 0.12 x, file 32409 B, passes
+python 3.12.14 pypdf 7.4.2 ascii85: peak 11625832 B / 2000056 B = 5.81 x, file 4354 B, passes
+
+# Growth with the number of pages (tools/probe_growth.py)
+pypdf 6.21.4 1 MB content on each page, 12 pages: file 18090 B, peak 13.8 MB
+pypdf 6.21.4 1 MB content on each page, 24 pages: file 35889 B, peak 26.1 MB
+pypdf 6.21.4 1 MB content on each page, 48 pages: file 71597 B, peak 50.2 MB
+pypdf 6.21.4 1 MB CMap on each page, 12 pages: file 18087 B, peak 16.3 MB
+pypdf 6.21.4 1 MB CMap on each page, 24 pages: file 35880 B, peak 28.4 MB
+pypdf 6.21.4 1 MB CMap on each page, 48 pages: file 71567 B, peak 53.2 MB
+pypdf 7.2.0 1 MB content on each page, 12 pages: file 18090 B, peak 14.0 MB
+pypdf 7.2.0 1 MB content on each page, 24 pages: file 35889 B, peak 26.1 MB
+pypdf 7.2.0 1 MB content on each page, 48 pages: file 71597 B, peak 50.2 MB
+pypdf 7.2.0 1 MB CMap on each page, 12 pages: file 18087 B, peak 16.3 MB
+pypdf 7.2.0 1 MB CMap on each page, 24 pages: file 35880 B, peak 28.4 MB
+pypdf 7.2.0 1 MB CMap on each page, 48 pages: file 71567 B, peak 53.2 MB
+pypdf 7.4.2 1 MB content on each page, 12 pages: file 18090 B, peak 3.1 MB
+pypdf 7.4.2 1 MB content on each page, 24 pages: file 35889 B, peak 3.1 MB
+pypdf 7.4.2 1 MB content on each page, 48 pages: file 71597 B, peak 3.4 MB
+pypdf 7.4.2 1 MB CMap on each page, 12 pages: file 18087 B, peak 16.2 MB
+pypdf 7.4.2 1 MB CMap on each page, 24 pages: file 35880 B, peak 28.6 MB
+pypdf 7.4.2 1 MB CMap on each page, 48 pages: file 71567 B, peak 52.6 MB
+
+# First probes, before the decision for 7.4.2 (6.21.4 and 7.2.0 only)
+
+# Undelimited tokens (tools/probe_cmap2.py): the split that CVE-2026-150312 names
+6.21.4 bfchar n=1 file=783B cmap=0.00MB peak=0.2MB ratio=6361.0 0.00s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+6.21.4 bfchar n=100000 file=1677B cmap=0.60MB peak=12.7MB ratio=21.1 0.76s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+6.21.4 bfchar n=100001 file=1677B cmap=0.60MB peak=12.7MB ratio=21.1 0.03s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+6.21.4 bfchar n=400000 file=4294B cmap=2.40MB peak=51.0MB ratio=21.3 0.12s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 400000 > 100000.
+6.21.4 bfchar n=800000 file=7801B cmap=4.80MB peak=102.3MB ratio=21.3 0.27s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 800000 > 100000.
+6.21.4 bfrange n=66 file=797B cmap=0.00MB peak=0.2MB ratio=472.1 0.00s ['AAAAAAAAAAAAAAAAAAAAAAAA']
+6.21.4 bfrange n=100000 file=1544B cmap=0.50MB peak=23.6MB ratio=47.2 0.83s ['AAAAAAAAAAAAAAAAAAAAAAAA']
+6.21.4 bfrange n=100001 file=1544B cmap=0.50MB peak=23.6MB ratio=47.2 0.87s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+6.21.4 bfrange n=400000 file=3726B cmap=2.00MB peak=44.1MB ratio=22.1 0.82s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+6.21.4 bfrange n=800000 file=6633B cmap=4.00MB peak=71.5MB ratio=17.9 1.00s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+7.2.0 bfchar n=1 file=783B cmap=0.00MB peak=0.2MB ratio=5888.3 0.00s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+7.2.0 bfchar n=100000 file=1677B cmap=0.60MB peak=12.7MB ratio=21.1 0.86s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+7.2.0 bfchar n=100001 file=1677B cmap=0.60MB peak=2.4MB ratio=4.0 0.05s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+7.2.0 bfchar n=400000 file=4294B cmap=2.40MB peak=9.6MB ratio=4.0 0.20s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 400000 > 100000.
+7.2.0 bfchar n=800000 file=7801B cmap=4.80MB peak=19.2MB ratio=4.0 0.53s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 800000 > 100000.
+7.2.0 bfrange n=66 file=797B cmap=0.00MB peak=0.2MB ratio=441.0 0.00s ['AAAAAAAAAAAAAAAAAAAAAAAA']
+7.2.0 bfrange n=100000 file=1544B cmap=0.50MB peak=23.6MB ratio=47.2 0.88s ['AAAAAAAAAAAAAAAAAAAAAAAA']
+7.2.0 bfrange n=100001 file=1544B cmap=0.50MB peak=23.6MB ratio=47.2 0.75s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+7.2.0 bfrange n=400000 file=3726B cmap=2.00MB peak=29.6MB ratio=14.8 0.75s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+7.2.0 bfrange n=800000 file=6633B cmap=4.00MB peak=37.6MB ratio=9.4 0.74s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+
+# <..> tokens (tools/probe_cmap.py): the earlier split in prepare_cm, GHSA-q6rc-4jr6-xr5p, not fixed in 7.2.0
+6.21.4 bfchar n=1 file=787B cmap=0.00MB peak=0.2MB ratio=5568.8 0.00s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+6.21.4 bfchar n=100001 file=2749B cmap=1.00MB peak=28.1MB ratio=28.1 0.38s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+6.21.4 bfchar n=250000 file=5656B cmap=2.50MB peak=70.2MB ratio=28.1 0.89s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 250000 > 100000.
+6.21.4 bfchar n=400000 file=8563B cmap=4.00MB peak=112.3MB ratio=28.1 1.43s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 400000 > 100000.
+6.21.4 bfrange n=66 file=801B cmap=0.00MB peak=0.2MB ratio=358.7 0.00s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+6.21.4 bfrange n=100001 file=1840B cmap=0.70MB peak=17.3MB ratio=24.8 0.63s ValueError: Could not extract page 1 <- OverflowError: int too big to convert
+6.21.4 bfrange n=250000 file=3366B cmap=1.75MB peak=37.1MB ratio=21.2 0.89s ValueError: Could not extract page 1 <- OverflowError: int too big to convert
+6.21.4 bfrange n=500000 file=5910B cmap=3.50MB peak=74.2MB ratio=21.2 1.35s ValueError: Could not extract page 1 <- OverflowError: int too big to convert
+7.2.0 bfchar n=1 file=787B cmap=0.00MB peak=0.2MB ratio=5148.0 0.00s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+7.2.0 bfchar n=100001 file=2749B cmap=1.00MB peak=28.1MB ratio=28.1 0.39s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 100001 > 100000.
+7.2.0 bfchar n=250000 file=5656B cmap=2.50MB peak=70.2MB ratio=28.1 0.97s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 250000 > 100000.
+7.2.0 bfchar n=400000 file=8563B cmap=4.00MB peak=112.3MB ratio=28.1 1.54s ValueError: Could not extract page 1 <- LimitReachedError: Maximum /ToUnicode size limit reached: 400000 > 100000.
+7.2.0 bfrange n=66 file=801B cmap=0.00MB peak=0.2MB ratio=330.8 0.00s ['BBBBBBBBBBBBBBBBBBBBBBBB']
+7.2.0 bfrange n=100001 file=1840B cmap=0.70MB peak=17.3MB ratio=24.7 0.65s ValueError: Could not extract page 1 <- OverflowError: int too big to convert
+7.2.0 bfrange n=250000 file=3366B cmap=1.75MB peak=37.1MB ratio=21.2 0.89s ValueError: Could not extract page 1 <- OverflowError: int too big to convert
+7.2.0 bfrange n=500000 file=5910B cmap=3.50MB peak=74.2MB ratio=21.2 1.30s ValueError: Could not extract page 1 <- OverflowError: int too big to convert

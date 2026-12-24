@@ -1,0 +1,4 @@
+base exit 1
+=========== 5 failed, 10 passed, 52 deselected, 1 warning in 37.30s ============
+head exit 0
+================ 15 passed, 52 deselected, 1 warning in 38.05s =================

@@ -1,0 +1,4 @@
+ruff-format: 61 files already formatted
+ruff-check: All checks passed!
+mypy: Success: no issues found in 5 source files
+readme-claims: README claims match: backend tests, scenarios, CI jobs, stack

@@ -1,0 +1,17 @@
+npm-ci exit 0 4s
+npm-ls exit 0 0s
+test exit 0 2s
+typecheck exit 0 2s
+lint exit 0 1s
+build exit 0 3s
+test-browser exit 0 76s
+
+ℹ tests 132
+ℹ pass 132
+ℹ fail 0
+ℹ skipped 0
+  68 passed (1.3m)
+relay-workflow-studio@0.1.0
+`-- recharts@3.8.0
+  `-- es-toolkit@1.53.1
+

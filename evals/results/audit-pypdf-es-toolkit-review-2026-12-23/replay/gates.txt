@@ -1,0 +1,25 @@
+base
+-m pip check exit 0
+No broken requirements found.
+-m scripts.pip_audit_gate exit 1
+Found 1 known vulnerability in 1 package
+pip-audit gate: FAILED
+  - Unaccepted advisory CVE-2026-150312 in pypdf 6.21.4.
+scripts/audit-gate.mjs exit 1
+npm audit gate: FAILED (reported: 5 moderate, 1 high, 6 total)
+  - Unaccepted high advisory GHSA-mc5p-3gj7-h877 in es-toolkit (>=1.26.0 <1.53.1).
+  - Unexpected high finding in es-toolkit, outside every reviewed dependency path.
+{'info': 0, 'low': 0, 'moderate': 5, 'high': 1, 'critical': 0, 'total': 6}
+['@vercel/og', 'es-toolkit', 'fast-uri', 'satori', 'terser', 'vinext']
+moderates ['@vercel/og', 'fast-uri', 'satori', 'terser', 'vinext']
+head
+-m pip check exit 0
+No broken requirements found.
+-m scripts.pip_audit_gate exit 0
+No known vulnerabilities found
+pip-audit gate: passed, no known vulnerabilities
+scripts/audit-gate.mjs exit 0
+npm audit gate: passed, no high or critical advisories (reported: 5 moderate, 5 total)
+{'info': 0, 'low': 0, 'moderate': 5, 'high': 0, 'critical': 0, 'total': 5}
+['@vercel/og', 'fast-uri', 'satori', 'terser', 'vinext']
+moderates ['@vercel/og', 'fast-uri', 'satori', 'terser', 'vinext']

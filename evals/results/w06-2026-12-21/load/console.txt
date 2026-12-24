@@ -1,0 +1,34 @@
+Mon Dec 21 18:37:12 EST 2026
+postgres-w04-w3-30000ms-r1: 31.5 runs/min, drain 30.440999 s, commits/run 157.9, reclaims 0, flags []
+postgres-w04-w3-30000ms-r1: 31.6 runs/min, drain 30.363771 s, commits/run 18.4, reclaims 0, flags []
+== before:1
+postgres-w04-w3-0ms-r1: 3260.6 runs/min, drain 3.680339 s, commits/run 10.5, reclaims 0, flags []
+postgres-w16-w3-0ms-r1: 3974.5 runs/min, drain 3.019215 s, commits/run 11.9, reclaims 0, flags []
+postgres-w04-w20-0ms-r1: 827.3 runs/min, drain 14.504799 s, commits/run 49.4, reclaims 0, flags []
+postgres-w16-w20-0ms-r1: 948.6 runs/min, drain 12.649936 s, commits/run 57.5, reclaims 0, flags []
+== after:1
+postgres-w04-w3-0ms-r1: 3268.6 runs/min, drain 3.671309 s, commits/run 10.4, reclaims 0, flags []
+postgres-w16-w3-0ms-r1: 4041.4 runs/min, drain 2.969288 s, commits/run 11.1, reclaims 0, flags []
+postgres-w04-w20-0ms-r1: 830.4 runs/min, drain 14.450436 s, commits/run 45.8, reclaims 0, flags []
+postgres-w16-w20-0ms-r1: 1109.9 runs/min, drain 10.811392 s, commits/run 46.5, reclaims 0, flags []
+== after:2
+postgres-w04-w3-0ms-r1: 3324.2 runs/min, drain 3.609925 s, commits/run 10.4, reclaims 0, flags []
+postgres-w16-w3-0ms-r1: 4014.2 runs/min, drain 2.989357 s, commits/run 11.1, reclaims 0, flags []
+postgres-w04-w20-0ms-r1: 832.3 runs/min, drain 14.417842 s, commits/run 45.9, reclaims 0, flags []
+postgres-w16-w20-0ms-r1: 1120.1 runs/min, drain 10.713299 s, commits/run 46.3, reclaims 0, flags []
+== before:2
+postgres-w04-w3-0ms-r1: 3143.5 runs/min, drain 3.817352 s, commits/run 10.5, reclaims 0, flags []
+postgres-w16-w3-0ms-r1: 3798.2 runs/min, drain 3.159406 s, commits/run 12.0, reclaims 0, flags []
+postgres-w04-w20-0ms-r1: 802.1 runs/min, drain 14.960239 s, commits/run 48.9, reclaims 0, flags []
+postgres-w16-w20-0ms-r1: 947.7 runs/min, drain 12.661665 s, commits/run 57.2, reclaims 0, flags []
+== before:3
+postgres-w04-w3-0ms-r1: 3073.3 runs/min, drain 3.904579 s, commits/run 10.5, reclaims 0, flags []
+postgres-w16-w3-0ms-r1: 3859.5 runs/min, drain 3.109179 s, commits/run 11.8, reclaims 0, flags []
+postgres-w04-w20-0ms-r1: 804.5 runs/min, drain 14.916775 s, commits/run 49.5, reclaims 0, flags []
+postgres-w16-w20-0ms-r1: 905.3 runs/min, drain 13.255563 s, commits/run 57.6, reclaims 0, flags []
+== after:3
+postgres-w04-w3-0ms-r1: 3246.3 runs/min, drain 3.69656 s, commits/run 10.4, reclaims 0, flags []
+postgres-w16-w3-0ms-r1: 4246.1 runs/min, drain 2.826147 s, commits/run 11.2, reclaims 0, flags []
+postgres-w04-w20-0ms-r1: 818.8 runs/min, drain 14.654878 s, commits/run 45.6, reclaims 0, flags []
+postgres-w16-w20-0ms-r1: 1099.6 runs/min, drain 10.913011 s, commits/run 46.6, reclaims 0, flags []
+Mon Dec 21 18:44:36 EST 2026

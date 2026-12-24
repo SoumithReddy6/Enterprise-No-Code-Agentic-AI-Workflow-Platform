@@ -1,0 +1,25 @@
+# pypdf 7.4.2, fresh environment, 2026-12-23
+$ python -m scripts.pip_audit_gate
+No known vulnerabilities found
+pip-audit gate: passed, no known vulnerabilities
+exit 0
+$ python -m pip check
+No broken requirements found.
+exit 0
+$ python -m ruff format --check backend/app
+61 files already formatted
+exit 0
+$ python -m ruff check backend/app
+All checks passed!
+exit 0
+$ python -m mypy
+Success: no issues found in 5 source files
+exit 0
+$ python -m scripts.check_readme_claims
+README claims match: backend tests, scenarios, CI jobs, stack
+exit 0
+
+# Not run again: the lockfile did not change after this run (es-toolkit 1.53.1, npm ci)
+$ node scripts/audit-gate.mjs   (npm ci, es-toolkit 1.53.1)
+npm audit gate: passed, no high or critical advisories (reported: 5 moderate, 5 total)
+exit 0

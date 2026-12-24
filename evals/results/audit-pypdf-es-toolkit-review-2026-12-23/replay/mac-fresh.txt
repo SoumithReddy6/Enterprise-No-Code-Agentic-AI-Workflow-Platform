@@ -1,0 +1,19 @@
+Darwin arm64 3.14.6
+6.21.4 pytest exit 1 5 rows
+  test_oversized_character_map_is_refused_before_it_is_split[bfchar] AssertionError: 21.3 times the CMap
+  test_oversized_character_map_is_refused_before_it_is_split[bfrange] AssertionError: 17.5 times the CMap
+  test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] AssertionError: 28.1 times the CMap
+  test_decoded_page_content_is_not_kept_after_its_page AssertionError: 1.07 times the content of all pages
+  test_ascii85_page_content_is_decoded_in_bounded_memory AssertionError: 36.1 times the content
+7.2.0 pytest exit 1 5 rows
+  test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASS
+  test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASS
+  test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] AssertionError: 28.1 times the CMap
+  test_decoded_page_content_is_not_kept_after_its_page AssertionError: 1.07 times the content of all pages
+  test_ascii85_page_content_is_decoded_in_bounded_memory AssertionError: 36.1 times the content
+7.4.2 pytest exit 0 5 rows
+  test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASS
+  test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASS
+  test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASS
+  test_decoded_page_content_is_not_kept_after_its_page PASS
+  test_ascii85_page_content_is_decoded_in_bounded_memory PASS

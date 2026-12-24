@@ -1,0 +1,29 @@
+FAILED backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[sqlite] AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '<run>', 'workflow': {'version': 1, ... 'edges': [{'id': '
+FAILED backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[postgres] AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '<run>', 'workflow': {'version': 1, ... 'edges': [{'id': '
+FAILED backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[sqlite] AssertionError: assert False is True
+FAILED backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[postgres] AssertionError: assert False is True
+FAILED backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[sqlite] assert (None is not None)
+FAILED backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres] assert (None is not None)
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite] AssertionError: a queued job has no lease
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres] AssertionError: a queued job has no lease
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite] AssertionError: assert True is False
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres] AssertionError: assert True is False
+FAILED backend/tests/test_lease_clock.py::test_lease_seconds_setting_bounds AttributeError: 'Store' object has no attribute 'lease_seconds'
+FAILED backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[sqlite] AssertionError: assert (1797897617.306 + 99) < 1797897647.306155
+FAILED backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[postgres] AssertionError: assert (1797897617.39062 + 99) < 1797897647.391975
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite-1] assert None is not None
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite--1] AssertionError: no worker heartbeat and no live lease
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres-1] assert None is not None
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres--1] AssertionError: no worker heartbeat and no live lease
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[sqlite] AssertionError: DEF-09: the graph task kept running after the worker finished the run as failed
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[postgres] AssertionError: DEF-09: the graph task kept running after the worker finished the run as failed
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[sqlite] AssertionError: DEF-09: the graph task kept running after the worker gave the run up
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[postgres] AssertionError: DEF-09: the graph task kept running after the worker gave the run up
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite] AssertionError: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...]
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres] AssertionError: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...]
+passed backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite]
+passed backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres]
+passed backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[sqlite]
+passed backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres]
+23 failed, 4 passed, 1 warning in 13.59s
+exit 1

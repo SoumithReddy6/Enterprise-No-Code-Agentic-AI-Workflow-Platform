@@ -31,7 +31,7 @@ def write_summary(out):
         f"- Machine: {machine['platform']}, {machine['cpu_count']} CPUs, {show(machine['memory_gb'])} GB; Python {machine['python']}",
         f"- SQLite {report['database']['sqlite']}; PostgreSQL {report['database']['postgres'] or 'not run'} "
         f"({report['database']['postgres_settings']['container']} {' '.join(report['database']['postgres_settings'].get('args', ['max_connections=500']))})",
-        f"- Relay settings (fixed in the code): {report['relay_settings']}",
+        f"- Relay settings (in effect in the workers): {report['relay_settings']}",
         f"- Mode: {report['mode']}",
         f"- Command: `{report['command']}`",
         f"- Model stub self-test (one client, one connection): {stub_line(report.get('stub_self_test'))}", '',

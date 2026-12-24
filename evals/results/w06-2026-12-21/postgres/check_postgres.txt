@@ -1,0 +1,2 @@
+PostgreSQL verified: workflows/runs, tenant isolation, ownership, leases, fencing, encrypted connections and agent memory. Knowledge services are covered by scripts.check_kb_postgres. Remote calls were not made.
+exit 0

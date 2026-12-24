@@ -1,0 +1,24 @@
+control submitted exit 0 cases 6
+test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] passed
+test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] passed
+test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] passed
+test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] passed
+test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[sqlite] passed
+test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres] passed
+control probe exit 0 cases 2
+test_partial_delay[sqlite] passed
+test_partial_delay[postgres] passed
+duration 0.4 s, upper jitter, nominal interval 2.2 s, requested timeout 1.8 effective interval 2.2
+duration 0.4 s, upper jitter, nominal interval 2.2 s, requested timeout 1.8 effective interval 2.2
+partial submitted exit 0 cases 6
+test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] passed
+test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] passed
+test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] passed
+test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] passed
+test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[sqlite] passed
+test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres] passed
+partial probe exit 1 cases 2
+test_partial_delay[sqlite] failed
+test_partial_delay[postgres] failed
+duration 0.4 s, upper jitter, nominal interval 2.2 s, requested timeout 2.2 effective interval 2.6
+duration 0.4 s, upper jitter, nominal interval 2.2 s, requested timeout 2.2 effective interval 2.6

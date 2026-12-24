@@ -1,0 +1,3 @@
+seconds from cancel commit {'api_return': 11.235, 'beat_received': 12.739, 'beat_start': 9.64, 'initial': -0.066, 'requested': 0.0, 'unlock': 12.737}
+route status running final status cancelled
+1 passed, 1 warning in 13.46s

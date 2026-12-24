@@ -1,0 +1,3 @@
+{"name": "postgres-accounting-after-commit", "passed": true, "details": {"database": "postgres", "moment": "after_commit", "sigkill": true, "fast_saves": "failing", "prior_checkpoint": true, "prior_tokens_spent": 15, "model_calls": 1, "final_tokens_spent": 15, "resumed_status": "failed (token limit before m1)"}, "seconds": 32.855}
+{"name": "postgres-parallel-sigkill", "passed": true, "details": {"database": "postgres", "sigkill": "after branch A checkpoint, branch B outstanding", "prior_checkpoints": ["a1", "fork", "input"], "prior_tokens_spent": 15, "model_calls": {"branch-a": 1, "branch-b": 2}, "join_runs": 1, "final_tokens_spent": 30}, "seconds": 32.237}
+exit 0

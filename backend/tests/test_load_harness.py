@@ -294,6 +294,46 @@ def test_the_recorded_command_has_no_local_path():
     assert run.command_line(argv) == '.venv/bin/python -m scripts.load.run --db sqlite --out evals/results/x'
 
 
+@pytest.mark.parametrize('setting, lease, heartbeat', [(None, 30, 10), ('6', 6, 2)])
+def test_the_report_records_the_effective_lease_and_heartbeat_interval(monkeypatch, tmp_path, setting, lease, heartbeat):
+    """W06 review R2: the workers inherit RELAY_LEASE_SECONDS, so the report must not assume the default."""
+    if setting is None:
+        monkeypatch.delenv('RELAY_LEASE_SECONDS', raising=False)
+    else:
+        monkeypatch.setenv('RELAY_LEASE_SECONDS', setting)
+    monkeypatch.setattr(run.sys, 'argv', ['run.py', '--workers', '1', '--workflow', 'w3', '--repeats', '1',
+                                          '--idle-seconds', '0', '--allow-dirty', '--out', str(tmp_path)])
+    worker_settings = []
+
+    def run_cell(*args):  # No process starts; a real Stack shows the environment that a worker would get.
+        (tmp_path / stack.MARKER).touch()
+        harness = stack.Stack(tmp_path, f'sqlite:///{tmp_path}/relay.db', 'http://127.0.0.1:9', 4321, tmp_path / 'logs')
+        worker_settings.append(harness.env.get('RELAY_LEASE_SECONDS'))
+        harness.close()
+        raise RuntimeError('no cell in this test')
+    monkeypatch.setattr(run, 'run_cell', run_cell)
+    monkeypatch.setattr(report, 'write_summary', lambda out: None)
+    run.main()
+    recorded = json.loads((tmp_path / 'results.json').read_text())['relay_settings']
+    assert worker_settings == [setting]
+    assert (recorded['lease_seconds'], recorded['heartbeat_seconds']) == (lease, heartbeat)
+
+
+def test_an_invalid_lease_setting_starts_no_database_container(monkeypatch, tmp_path):
+    """W06 re-check R7: the setting was refused after the container started, and nothing stopped it."""
+    started = []
+
+    def postgres_server():
+        started.append('container')
+        raise AssertionError('the harness started PostgreSQL before it read the setting')
+    monkeypatch.setattr(run, 'PostgresServer', postgres_server)
+    monkeypatch.setenv('RELAY_LEASE_SECONDS', '4')
+    monkeypatch.setattr(run.sys, 'argv', ['run.py', '--db', 'postgres', '--allow-dirty', '--out', str(tmp_path)])
+    with pytest.raises(ValueError, match='RELAY_LEASE_SECONDS must be an integer between 5 and 600'):
+        run.main()
+    assert started == []
+
+
 def test_the_matrix_runs_32_workers_only_on_postgres():
     cells = run.matrix(['sqlite', 'postgres'], [1, 32], ['w3'], [0], 1)
     assert [(c['database'], c['workers']) for c in cells] == [('sqlite', 1), ('postgres', 1), ('postgres', 32)]

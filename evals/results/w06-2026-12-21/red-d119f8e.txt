@@ -1,0 +1,136 @@
+FFFFFFFFFFFFFFFFFFFFFFF....                                              [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'd9ad8070de864c7fa56ebb07a031b16a', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': 'd9ad8070de864c7fa56ebb07a031b16a', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('B')
+     +    where claim_next = <backend.app.storage.Store object at 0x10e09be00>.claim_next
+<scratch>/before/backend/tests/test_lease_clock.py:57: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'd9ad8070de864c7fa56ebb07a031b16a', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '235c97b05e3b496cb1ce5adbcfe1891f', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '235c97b05e3b496cb1ce5adbcfe1891f', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('B')
+     +    where claim_next = <backend.app.storage.Store object at 0x10fac9f90>.claim_next
+<scratch>/before/backend/tests/test_lease_clock.py:57: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '235c97b05e3b496cb1ce5adbcfe1891f', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert False is True
+     +  where False = worker_event('a35012e29ae64212817c1ff8ccef04c6', 'A', {'kind': 'node', 'node_id': 'input', 'status': 'running'})
+     +    where worker_event = <backend.app.storage.Store object at 0x10fac9810>.worker_event
+<scratch>/before/backend/tests/test_lease_clock.py:64: AssertionError: assert False is True
+E   AssertionError: assert False is True
+     +  where False = worker_event('2790bf2d7b78458c80142cc97e168b00', 'A', {'kind': 'node', 'node_id': 'input', 'status': 'running'})
+     +    where worker_event = <backend.app.storage.Store object at 0x10fbbdba0>.worker_event
+<scratch>/before/backend/tests/test_lease_clock.py:64: AssertionError: assert False is True
+E   assert (None is not None)
+<scratch>/before/backend/tests/test_lease_clock.py:73: assert (None is not None)
+E   assert (None is not None)
+<scratch>/before/backend/tests/test_lease_clock.py:73: assert (None is not None)
+E   AssertionError: a queued job has no lease
+    assert False is None
+     +  where False = heartbeat('26d9ba1dd7c9403990ad09f2827236a2', 'A')
+     +    where heartbeat = <backend.app.storage.Store object at 0x10fe59e10>.heartbeat
+<scratch>/before/backend/tests/test_lease_clock.py:78: AssertionError: a queued job has no lease
+E   AssertionError: a queued job has no lease
+    assert False is None
+     +  where False = heartbeat('465c637a3714472abadf908a29172a1a', 'A')
+     +    where heartbeat = <backend.app.storage.Store object at 0x10fe589e0>.heartbeat
+<scratch>/before/backend/tests/test_lease_clock.py:78: AssertionError: a queued job has no lease
+E   AssertionError: assert True is False
+     +  where True = heartbeat('8366fb267c624949967801696d203902', 'A', lease_seconds=2)
+     +    where heartbeat = <backend.app.storage.Store object at 0x10ff24b50>.heartbeat
+<scratch>/before/backend/tests/test_lease_clock.py:100: AssertionError: assert True is False
+E   AssertionError: assert True is False
+     +  where True = heartbeat('1ed054602aeb41389ba5d1d3f196f8c0', 'A', lease_seconds=2)
+     +    where heartbeat = <backend.app.storage.Store object at 0x10fc39e50>.heartbeat
+<scratch>/before/backend/tests/test_lease_clock.py:100: AssertionError: assert True is False
+E   AttributeError: 'Store' object has no attribute 'lease_seconds'
+<scratch>/before/backend/tests/test_lease_clock.py:113: AttributeError: 'Store' object has no attribute 'lease_seconds'
+E   AssertionError: assert (1797895890.331 + 99) < 1797895920.331244
+     +  where 1797895920.331244 = lease_until(<backend.app.storage.Store object at 0x10fb54c80>, '846174530a7e4561b6db9066e525b67d')
+<scratch>/before/backend/tests/test_lease_clock.py:130: AssertionError: assert (1797895890.331 + 99) < 1797895920.331244
+E   AssertionError: assert (1797895890.409453 + 99) < 1797895920.41071
+     +  where 1797895920.41071 = lease_until(<backend.app.storage.Store object at 0x10fb558b0>, 'edae9ec1bca64b5aaffca4f705934cc4')
+<scratch>/before/backend/tests/test_lease_clock.py:130: AssertionError: assert (1797895890.409453 + 99) < 1797895920.41071
+E   assert None is not None
+     +  where None = database_probe(<backend.app.storage.Store object at 0x10fb55130>)
+<scratch>/before/backend/tests/test_lease_clock.py:138: assert None is not None
+E   AssertionError: no worker heartbeat and no live lease
+    assert 1797892291.497513 is None
+     +  where 1797892291.497513 = database_probe(<backend.app.storage.Store object at 0x10fc87200>)
+<scratch>/before/backend/tests/test_lease_clock.py:140: AssertionError: no worker heartbeat and no live lease
+E   assert None is not None
+     +  where None = database_probe(<backend.app.storage.Store object at 0x10fdb8140>)
+<scratch>/before/backend/tests/test_lease_clock.py:138: assert None is not None
+E   AssertionError: no worker heartbeat and no live lease
+    assert 1797892292.809474 is None
+     +  where 1797892292.809474 = database_probe(<backend.app.storage.Store object at 0x10fc84140>)
+<scratch>/before/backend/tests/test_lease_clock.py:140: AssertionError: no worker heartbeat and no live lease
+E   AssertionError: DEF-09: the graph task kept running after the worker finished the run as failed
+    assert ['sent'] == []
+      
+      Left contains one more item: 'sent'
+      Use -v to get more diff
+<scratch>/before/backend/tests/test_worker_supervision.py:71: AssertionError: DEF-09: the graph task kept running after the worker finished the run as failed
+E   AssertionError: DEF-09: the graph task kept running after the worker finished the run as failed
+    assert ['sent'] == []
+      
+      Left contains one more item: 'sent'
+      Use -v to get more diff
+<scratch>/before/backend/tests/test_worker_supervision.py:71: AssertionError: DEF-09: the graph task kept running after the worker finished the run as failed
+E   AssertionError: DEF-09: the graph task kept running after the worker gave the run up
+    assert ['sent'] == []
+      
+      Left contains one more item: 'sent'
+      Use -v to get more diff
+<scratch>/before/backend/tests/test_worker_supervision.py:88: AssertionError: DEF-09: the graph task kept running after the worker gave the run up
+E   AssertionError: DEF-09: the graph task kept running after the worker gave the run up
+    assert ['sent'] == []
+      
+      Left contains one more item: 'sent'
+      Use -v to get more diff
+<scratch>/before/backend/tests/test_worker_supervision.py:88: AssertionError: DEF-09: the graph task kept running after the worker gave the run up
+E   AssertionError: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...]
+    assert (20 >= 20 and False)
+     +  where 20 = len([0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...])
+     +  and   False = all(<generator object test_heartbeat_interval_is_a_third_of_the_lease.<locals>.<genexpr> at 0x1106b89e0>)
+<scratch>/before/backend/tests/test_worker_supervision.py:104: AssertionError: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...]
+E   AssertionError: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...]
+    assert (21 >= 20 and False)
+     +  where 21 = len([0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...])
+     +  and   False = all(<generator object test_heartbeat_interval_is_a_third_of_the_lease.<locals>.<genexpr> at 0x1108e09e0>)
+<scratch>/before/backend/tests/test_worker_supervision.py:104: AssertionError: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, ...]
+=============================== warnings summary ===============================
+<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+__________ test_the_cancel_route_waits_for_the_next_heartbeat[sqlite] __________
+_________ test_the_cancel_route_waits_for_the_next_heartbeat[postgres] _________
+_ test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[sqlite] _
+_ test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres] _
+=========================== short test summary info ============================
+PASSED backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite]
+PASSED backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres]
+PASSED backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[sqlite]
+PASSED backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres]
+FAILED backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[sqlite]
+FAILED backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[postgres]
+FAILED backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[sqlite]
+FAILED backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[postgres]
+FAILED backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[sqlite]
+FAILED backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres]
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite]
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres]
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite]
+FAILED backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres]
+FAILED backend/tests/test_lease_clock.py::test_lease_seconds_setting_bounds
+FAILED backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[sqlite]
+FAILED backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[postgres]
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite-1]
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[sqlite--1]
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres-1]
+FAILED backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres--1]
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[postgres]
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[postgres]
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres]
+23 failed, 4 passed, 1 warning in 12.15s
