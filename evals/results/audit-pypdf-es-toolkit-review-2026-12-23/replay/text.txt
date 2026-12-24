@@ -1,0 +1,28 @@
+columns identical
+6.21.4 'Left column line one Right column line one\nLeft second row Right second row'
+7.2.0 'Left column line one Right column line one\nLeft second row Right second row'
+7.4.2 'Left column line one Right column line one\nLeft second row Right second row'
+rotate identical
+6.21.4 'Horizontal text repeated\nVertical caption rotated'
+7.2.0 'Horizontal text repeated\nVertical caption rotated'
+7.4.2 'Horizontal text repeated\nVertical caption rotated'
+ligatures identical
+6.21.4 'offline ﬁflﬃ official ﬁflﬃ efficiency ﬁflﬃ'
+7.2.0 'offline ﬁflﬃ official ﬁflﬃ efficiency ﬁflﬃ'
+7.4.2 'offline ﬁflﬃ official ﬁflﬃ efficiency ﬁflﬃ'
+nonlatin identical
+6.21.4 '你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ'
+7.2.0 '你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ'
+7.4.2 '你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ 你好世界ΩЖ'
+rtl identical
+6.21.4 'ملسגבא123  ملسגבא456  ملسגבא789'
+7.2.0 'ملسגבא123  ملسגבא456  ملسגבא789'
+7.4.2 'ملسגבא123  ملسגבא456  ملسגבא789'
+encoding NON-WHITESPACE
+6.21.4 'Invoice/ amount 1/234 unit 5/678 VAT'
+7.2.0 'Invoice/ amount 1/234 unit 5/678 VAT'
+7.4.2 'Invoice/ amount 1,234 unit 5,678 VAT'
+kern identical
+6.21.4 'Measure the difference in spacing'
+7.2.0 'Measure the difference in spacing'
+7.4.2 'Measure the difference in spacing'

@@ -1,0 +1,36 @@
+npm 1.53.1 2026-10-30T15:12:21.840Z deprecated None tarball and integrity match
+PyPI latest 7.4.2
+OSV pypdf 6.21.4 ['GHSA-vxwm-8m4v-3m2w']
+OSV pypdf 7.2.0 []
+OSV pypdf 7.4.2 []
+OSV es-toolkit 1.52.0 ['GHSA-mc5p-3gj7-h877']
+OSV es-toolkit 1.53.1 []
+https://api.github.com/advisories?ecosystem=pip&affects=pypdf&per_page=100 71 entries
+GHSA-vxwm-8m4v-3m2w CVE-2026-150312 high 2026-12-22 pypdf < 7.2.0 7.2.0
+GHSA-4vvm-4w3v-6mr8 CVE-2023-36464 medium 2023-06-30 pypdf >= 3.1.0, < 3.9.0 3.9.0
+GHSA-4vvm-4w3v-6mr8 CVE-2023-36464 medium 2023-06-30 PyPDF2 >= 2.2.0, <= 3.0.1 None
+global pypdf 6.21.4 ['GHSA-vxwm-8m4v-3m2w']
+global pypdf 7.2.0 []
+global pypdf 7.4.2 []
+https://api.github.com/repos/py-pdf/pypdf/security-advisories?per_page=100 92 entries
+GHSA-rv89-cpj4-746j None medium 2026-12-17 pypdf < 7.4.2 >= 7.4.2
+GHSA-q6rc-4jr6-xr5p None medium 2026-12-08 pypdf < 7.3.1 >= 7.3.1
+GHSA-vxwm-8m4v-3m2w CVE-2026-150312 medium 2026-11-26 pypdf < 7.2.0 >= 7.2.0
+GHSA-qhwx-25gm-r8w7 None medium 2026-12-08 pypdf < 7.3.1 >= 7.3.1
+GHSA-897p-rv66-3vvf None medium 2026-12-14 pypdf < 7.4.0 >= 7.4.0
+GHSA-rvrg-hgq3-7xhv None medium 2026-12-14 pypdf < 7.4.1 >= 7.4.1
+GHSA-cqgj-xrgp-fjxw None medium 2026-12-08 pypdf < 7.3.1 >= 7.3.1
+GHSA-hm9v-vj3r-r55m CVE-2023-36807 medium 2023-06-30 PyPDF2 PyPDF2==2.10.5 PyPDF2>=2.10.6
+GHSA-4vvm-4w3v-6mr8 CVE-2023-36464 medium 2023-06-27 pypdf <= 3.8.1 >=3.9.0
+GHSA-4vvm-4w3v-6mr8 CVE-2023-36464 medium 2023-06-27 PyPDF2 >=2.2.0 None
+project pypdf 6.21.4 ['GHSA-59jv-x5x2-gg4c', 'GHSA-5chg-c4f3-fw2p', 'GHSA-7f8r-xhw3-553h', 'GHSA-8228-3pmm-p2wh', 'GHSA-897p-rv66-3vvf', 'GHSA-cmpx-464x-82c3', 'GHSA-cqgj-xrgp-fjxw', 'GHSA-cqpq-3wwr-f5p2', 'GHSA-fhff-j4m8-439h', 'GHSA-g7p9-v9rc-c6rj', 'GHSA-j9r2-rv26-5qv2', 'GHSA-mwj3-fpmc-hjcv', 'GHSA-p3v2-r3fx-qpm6', 'GHSA-q6rc-4jr6-xr5p', 'GHSA-q8xc-gmv4-62h9', 'GHSA-qhwx-25gm-r8w7', 'GHSA-rfv5-695j-j993', 'GHSA-rv89-cpj4-746j', 'GHSA-rvrg-hgq3-7xhv', 'GHSA-vxwm-8m4v-3m2w']
+project pypdf 7.2.0 ['GHSA-897p-rv66-3vvf', 'GHSA-cqgj-xrgp-fjxw', 'GHSA-q6rc-4jr6-xr5p', 'GHSA-qhwx-25gm-r8w7', 'GHSA-rv89-cpj4-746j', 'GHSA-rvrg-hgq3-7xhv']
+project pypdf 7.4.2 []
+https://api.github.com/advisories?ecosystem=npm&affects=es-toolkit&per_page=100 2 entries
+GHSA-mc5p-3gj7-h877 CVE-2026-144776 high 2026-12-22 es-toolkit >= 1.26.0, < 1.53.1 1.53.1
+global es-toolkit 1.52.0 ['GHSA-mc5p-3gj7-h877']
+global es-toolkit 1.53.1 []
+https://api.github.com/repos/toss/es-toolkit/security-advisories?per_page=100 6 entries
+GHSA-mc5p-3gj7-h877 None high 2026-11-06 es-toolkit >= 1.26.0, < 1.53.1 1.53.1
+project es-toolkit 1.52.0 ['GHSA-2h47-xrv3-xpjm', 'GHSA-hmqc-2jxx-4392', 'GHSA-mc5p-3gj7-h877']
+project es-toolkit 1.53.1 []

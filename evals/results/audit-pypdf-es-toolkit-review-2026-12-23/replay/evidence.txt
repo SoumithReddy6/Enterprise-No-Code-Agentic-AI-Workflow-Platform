@@ -1,0 +1,17 @@
+368 lock entries, changed only node_modules/es-toolkit version, resolved, integrity
+[('node_modules/recharts', 'dependencies', '^1.39.3')]
+es6 11 ['es-toolkit/compat/get', 'es-toolkit/compat/isPlainObject', 'es-toolkit/compat/last', 'es-toolkit/compat/maxBy', 'es-toolkit/compat/minBy', 'es-toolkit/compat/omit', 'es-toolkit/compat/range', 'es-toolkit/compat/sortBy', 'es-toolkit/compat/sumBy', 'es-toolkit/compat/throttle', 'es-toolkit/compat/uniqBy']
+lib 11 ['es-toolkit/compat/get', 'es-toolkit/compat/isPlainObject', 'es-toolkit/compat/last', 'es-toolkit/compat/maxBy', 'es-toolkit/compat/minBy', 'es-toolkit/compat/omit', 'es-toolkit/compat/range', 'es-toolkit/compat/sortBy', 'es-toolkit/compat/sumBy', 'es-toolkit/compat/throttle', 'es-toolkit/compat/uniqBy']
+reference frontend/components/ui/chart.tsx
+freeze size 105 105 only change {'pypdf==6.21.4'} {'pypdf==7.4.2'}
+6.21.4 python >=3.9 runtime requirements ['typing_extensions>=4.0; python_version < "3.11"']
+7.2.0 python >=3.10 runtime requirements ['typing_extensions>=4.0; python_version < "3.11"']
+7.4.2 python >=3.10 runtime requirements ['typing_extensions>=4.0; python_version < "3.11"']
+7.2.0 and 7.4.2 requirements match including extras
+saved gate ee7641c3d3945613c814aa8486df21a88aa2b4b5 40 passed 72 hashes match 34 S rows
+saved repository rows [('backend', 0), ('frontend-tests', 0), ('typecheck', 0), ('lint', 0), ('build', 0)]
+all five saved seeds Counter({('passed', 'passed'): 2320, ('xfailed', 'xfailed'): 6, ('-', 'passed'): 5})
+saved summary and 10 run tails match
+saved frontend 132 unit and 68 browser passes, seven zero exit summaries
+collection 2331 TSV missing 0 extra 0
+README claims match: backend tests, scenarios, CI jobs, stack

@@ -1,0 +1,10 @@
+npm ci offline from cached artifacts, scripts disabled. npm run build exited 0.
+recharts 3.8.0
+es-toolkit 1.53.1
+48 JavaScript files
+es-toolkit files containing string 0
+recharts files containing string 0
+RechartsPrimitive files containing string 0
+ChartContainer files containing string 0
+ResponsiveContainer files containing string 0
+Same lockfile as HEAD True
