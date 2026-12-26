@@ -1,0 +1,64 @@
+## pypdf 6.21.4 Python 3.14.6, PYTHONTRACEMALLOC=not set
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] FAILED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] FAILED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] FAILED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page FAILED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory FAILED [100%]
+E   AssertionError: 21.3 times the CMap
+E   AssertionError: 17.5 times the CMap
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.09 times the content of all pages
+E   AssertionError: 36.1 times the content
+========================= 5 failed, 1 passed in 4.13s ==========================
+## pypdf 7.2.0 Python 3.14.6, PYTHONTRACEMALLOC=not set
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] FAILED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page FAILED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory FAILED [100%]
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.09 times the content of all pages
+E   AssertionError: 36.2 times the content
+========================= 3 failed, 3 passed in 5.01s ==========================
+## pypdf 7.4.2 Python 3.14.6, PYTHONTRACEMALLOC=not set
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASSED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page PASSED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory PASSED [100%]
+============================== 6 passed in 3.77s ===============================
+## pypdf 6.21.4 Python 3.14.6, PYTHONTRACEMALLOC=1
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] FAILED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] FAILED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] FAILED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page FAILED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory FAILED [100%]
+E   AssertionError: 21.3 times the CMap
+E   AssertionError: 17.5 times the CMap
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.09 times the content of all pages
+E   AssertionError: 36.1 times the content
+========================= 5 failed, 1 passed in 5.12s ==========================
+## pypdf 7.2.0 Python 3.14.6, PYTHONTRACEMALLOC=1
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] FAILED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page FAILED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory FAILED [100%]
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.09 times the content of all pages
+E   AssertionError: 36.2 times the content
+========================= 3 failed, 3 passed in 5.94s ==========================
+## pypdf 7.4.2 Python 3.14.6, PYTHONTRACEMALLOC=1
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASSED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page PASSED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory PASSED [100%]
+============================== 6 passed in 4.80s ===============================

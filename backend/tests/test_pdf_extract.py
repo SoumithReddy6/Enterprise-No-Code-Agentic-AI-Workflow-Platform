@@ -3,10 +3,19 @@
 Each test is about memory that a PDF of a few KB can make pypdf use. The limits are multiples of the
 decoded size of the file, measured with tracemalloc on Python 3.12 and 3.14. No file decodes to more
 than about 24 MB, so the tests are also safe on a pypdf that has the fault.
+
+Each measurement runs in a new process, because tracemalloc counts every allocation of its process:
+those of other threads, and those from before the measurement when tracing was already active.
 """
 import base64
+import os
+import pickle
+import subprocess
+import sys
 import tracemalloc
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 from pypdf import PdfWriter
@@ -15,6 +24,7 @@ from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, Na
 
 from backend.app.pdf_extract import extract
 
+ROOT = Path(__file__).resolve().parents[2]
 SHOW_TEXT = b'BT /F1 18 Tf 50 700 Td (' + b'A' * 24 + b') Tj ET\n'
 
 
@@ -47,13 +57,52 @@ def write_pdf(path, contents, character_map=None):
     assert path.stat().st_size < 50_000
 
 
-def peak_memory(action):
+# pypdf is imported before the start, so the peak does not include the import. Pickle drops __cause__.
+MEASURE = '''
+import pickle, sys, tracemalloc
+import pypdf
+from backend.app.pdf_extract import extract
+assert not tracemalloc.is_tracing()
+tracemalloc.start()
+try:
+    result = extract(sys.argv[1])
+except ValueError as error:
+    result = error
+peak = tracemalloc.get_traced_memory()[1]
+pickle.dump((peak, result, getattr(result, "__cause__", None)), sys.stdout.buffer)
+'''
+
+
+def measured_extract(path):
+    """(peak of the traced memory, the pages or the ValueError) of extract() in a new process."""
+    env = {key: value for key, value in os.environ.items() if key != 'PYTHONTRACEMALLOC'}
+    child = subprocess.run([sys.executable, '-c', MEASURE, str(path)], cwd=ROOT, env=env, capture_output=True, timeout=60)
+    assert child.returncode == 0, child.stderr.decode(errors='replace')[-2000:]
+    peak, result, cause = pickle.loads(child.stdout)
+    if isinstance(result, ValueError):
+        result.__cause__ = cause
+    return peak, result
+
+
+def test_measurement_is_independent_of_the_test_process(tmp_path, monkeypatch):
+    """Active tracing and 8 MB of another thread do not change the peak, and the tracing stays active."""
+    path = tmp_path / 'document.pdf'
+    write_pdf(path, [compressed(SHOW_TEXT)])
+    monkeypatch.setenv('PYTHONTRACEMALLOC', '1')
+    was_tracing = tracemalloc.is_tracing()
     tracemalloc.start()
     try:
-        action()
-        return tracemalloc.get_traced_memory()[1]
+        with ThreadPoolExecutor(1) as other_thread:
+            held = other_thread.submit(bytearray, 8_000_000)
+            assert len(held.result()) == 8_000_000
+            peak, pages = measured_extract(path)
+        assert tracemalloc.is_tracing()
+        assert tracemalloc.get_traced_memory()[0] > 8_000_000  # The 8 MB were live all the time.
     finally:
-        tracemalloc.stop()
+        if not was_tracing:
+            tracemalloc.stop()
+    assert pages == ['A' * 24]
+    assert peak < 8_000_000, f'{peak} bytes for one small page'
 
 
 @pytest.mark.parametrize(('valid', 'oversized'), [
@@ -78,28 +127,25 @@ def test_oversized_character_map_is_refused_before_it_is_split(tmp_path, valid, 
     assert extract(str(path)) == ['B' * 24]  # The page does use the CMap: 0x41 reads as B.
 
     write_pdf(path, [compressed(SHOW_TEXT)], oversized)
-
-    def refused():
-        with pytest.raises(ValueError, match='Could not extract page 1') as error:
-            extract(str(path))
-        assert isinstance(error.value.__cause__, LimitReachedError)
-
-    ratio = peak_memory(refused) / len(oversized)
+    peak, error = measured_extract(path)
+    assert isinstance(error, ValueError) and 'Could not extract page 1' in str(error), error
+    assert isinstance(error.__cause__, LimitReachedError)
+    ratio = peak / len(oversized)
     assert ratio < 10, f'{ratio:.1f} times the CMap'
 
 
 def test_decoded_page_content_is_not_kept_after_its_page(tmp_path):
     """GHSA-rvrg-hgq3-7xhv, fixed in 7.4.1: the reader kept the decoded content of every page.
 
-    24 pages of 1 MB each. The peak is 1.1 times their sum on 7.2.0; on 7.4.2 it is 0.12 times,
+    24 pages of 1 MB each. The peak is 1.1 times their sum on 7.2.0; on 7.4.2 it is 0.14 times,
     which is about three copies of one page.
     """
     path = tmp_path / 'document.pdf'
     contents = [SHOW_TEXT + b' ' * 1_000_000 + b'%%%d' % number for number in range(24)]
     write_pdf(path, [compressed(content) for content in contents])
-    pages = []
-    ratio = peak_memory(lambda: pages.extend(extract(str(path)))) / sum(map(len, contents))
+    peak, pages = measured_extract(path)
     assert pages == ['A' * 24] * 24
+    ratio = peak / sum(map(len, contents))
     assert ratio < 0.4, f'{ratio:.2f} times the content of all pages'
 
 
@@ -111,7 +157,7 @@ def test_ascii85_page_content_is_decoded_in_bounded_memory(tmp_path):
     path = tmp_path / 'document.pdf'
     content = SHOW_TEXT + b' ' * 2_000_000
     write_pdf(path, [compressed(content, ascii85=True)])
-    pages = []
-    ratio = peak_memory(lambda: pages.extend(extract(str(path)))) / len(content)
+    peak, pages = measured_extract(path)
     assert pages == ['A' * 24]
+    ratio = peak / len(content)
     assert ratio < 15, f'{ratio:.1f} times the content'

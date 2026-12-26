@@ -1,0 +1,114 @@
+{
+ "seed 0": {
+  "parent": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "new": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "same outcome": 2331,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_measurement_is_independent_of_the_test_process": "passed"
+  }
+ },
+ "seed 1": {
+  "parent": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "new": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "same outcome": 2331,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_measurement_is_independent_of_the_test_process": "passed"
+  }
+ },
+ "seed 2": {
+  "parent": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "new": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "same outcome": 2331,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_measurement_is_independent_of_the_test_process": "passed"
+  }
+ },
+ "seed 3": {
+  "parent": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "new": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "same outcome": 2331,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_measurement_is_independent_of_the_test_process": "passed"
+  }
+ },
+ "seed 4": {
+  "parent": {
+   "tests": 2331,
+   "xfailed": 6,
+   "passed": 2325
+  },
+  "new": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "same outcome": 2331,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [],
+  "added": {
+   "backend.tests.test_pdf_extract::test_measurement_is_independent_of_the_test_process": "passed"
+  }
+ },
+ "tests that differ between seeds (new tree)": [],
+ "result": "pass"
+}
