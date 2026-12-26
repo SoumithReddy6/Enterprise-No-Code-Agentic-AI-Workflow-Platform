@@ -1,0 +1,24 @@
+all parent cases and outcomes match. All 15 passed on HEAD
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] passed
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] passed
+backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[rollback-sqlite] AssertionError: the worker was told that it holds a lease that is over
+backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[commit-sqlite] AssertionError: the worker was told that it holds a lease that is over
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] passed
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[sqlite] AssertionError: another worker claimed the run while the first one still ran
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres] AssertionError: another worker claimed the run while the first one still ran
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite] passed
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres] passed
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[None-30-10] passed
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[6-6-2] passed
+backend/tests/test_load_harness.py::test_an_invalid_lease_setting_starts_no_database_container AssertionError: the harness started PostgreSQL before it read the setting
+M00 matches saved row, 35 cases, exit 0
+M20 matches saved row, 35 cases, exit 1
+planned backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[rollback-sqlite] AssertionError: the worker was told that it holds a lease that is over
+planned backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[commit-sqlite] AssertionError: the worker was told that it holds a lease that is over
+planned backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] AssertionError: the worker was told that it holds a lease that is over
+M22 matches saved row, 35 cases, exit 1
+planned backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[sqlite] AssertionError: another worker claimed the run while the first one still ran
+planned backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres] AssertionError: another worker claimed the run while the first one still ran

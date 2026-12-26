@@ -1,0 +1,12 @@
+M00 timeout=max(0.0, due - time.monotonic())
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] PASS requested approx 1.8
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] PASS requested approx 1.8
+M00 pytest exit 0 passed 2 failed 0 skips/errors 0
+double timeout=max(0.0, due - time.monotonic() - (time.monotonic() - beat_started))
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] FAIL requested 1.4 expected 1.8
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] FAIL requested 1.4 expected 1.8
+double pytest exit 1 passed 0 failed 2 skips/errors 0
+round timeout=max(0.0, round(due - time.monotonic()))
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite] FAIL requested 2.0 expected 1.8
+backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres] FAIL requested 2.0 expected 1.8
+round pytest exit 1 passed 0 failed 2 skips/errors 0

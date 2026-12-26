@@ -1,0 +1,11 @@
+$ python -m scripts.pip_audit_gate   (parent 464704a, fresh environment, pypdf 6.21.4)
+Found 1 known vulnerability in 1 package
+pip-audit gate: FAILED
+  - Unaccepted advisory CVE-2026-150312 in pypdf 6.21.4.
+exit 1
+
+$ node scripts/audit-gate.mjs   (parent 464704a, npm ci, es-toolkit 1.52.0)
+npm audit gate: FAILED (reported: 5 moderate, 1 high, 6 total)
+  - Unaccepted high advisory GHSA-mc5p-3gj7-h877 in es-toolkit (>=1.26.0 <1.53.1).
+  - Unexpected high finding in es-toolkit, outside every reviewed dependency path.
+exit 1

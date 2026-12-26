@@ -1,0 +1,3 @@
+sqlite read rollback wait 1.2 paused True cancel False return True left -0.225 B acquired True SQL 3 commits 1
+postgres update rollback wait 1.2 paused True cancel False return True left 0.995 B acquired False SQL 3 commits 1
+postgres defer rollback wait 1.2 paused True cancel False return True left -0.224 B acquired True SQL 3 commits 1

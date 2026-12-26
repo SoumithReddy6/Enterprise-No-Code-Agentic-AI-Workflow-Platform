@@ -1,0 +1,12 @@
+# parent 464704a (pypdf 6.21.4), first part of the session
+base seed 0 exit 0 212s 2320 passed, 6 xfailed, 4 warnings in 208.97s (0:03:28)
+base seed 1 exit 0 210s 2320 passed, 6 xfailed, 4 warnings in 207.23s (0:03:27)
+base seed 2 exit 0 210s 2320 passed, 6 xfailed, 4 warnings in 206.45s (0:03:26)
+base seed 3 exit 0 211s 2320 passed, 6 xfailed, 4 warnings in 207.91s (0:03:27)
+base seed 4 exit 0 211s 2320 passed, 6 xfailed, 4 warnings in 207.84s (0:03:27)
+# new tree (pypdf 7.4.2)
+new seed 0 exit 0 218s 2325 passed, 6 xfailed, 4 warnings in 215.11s (0:03:35)
+new seed 1 exit 0 213s 2325 passed, 6 xfailed, 4 warnings in 210.12s (0:03:30)
+new seed 2 exit 0 213s 2325 passed, 6 xfailed, 4 warnings in 209.75s (0:03:29)
+new seed 3 exit 0 212s 2325 passed, 6 xfailed, 4 warnings in 208.49s (0:03:28)
+new seed 4 exit 0 214s 2325 passed, 6 xfailed, 4 warnings in 210.88s (0:03:30)

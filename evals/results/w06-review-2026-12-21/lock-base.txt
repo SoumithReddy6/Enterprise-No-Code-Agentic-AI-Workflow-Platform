@@ -1,0 +1,6 @@
+event handoff lease=1s | remaining when blocked +0.973s | at unlock -0.159s | result False | remaining after +4.997s | marker saved False
+event rollback lease=1s | remaining when blocked +0.968s | at unlock -0.170s | result True | remaining after -0.182s | marker saved False
+heartbeat handoff lease=1s | remaining when blocked +0.964s | at unlock -0.163s | result False | remaining after +4.997s | marker saved False
+heartbeat rollback lease=1s | remaining when blocked +0.970s | at unlock -0.152s | result True | remaining after +4.998s | marker saved False
+marker rollback lease=1s | remaining when blocked +0.972s | at unlock -0.158s | result 'accepted' | remaining after -0.165s | marker saved True
+heartbeat rollback lease=5s | remaining when blocked +4.970s | at unlock -0.153s | result True | remaining after +4.998s | marker saved False

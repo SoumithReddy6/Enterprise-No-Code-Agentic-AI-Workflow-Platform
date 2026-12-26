@@ -62,7 +62,24 @@ UPDATE execution_jobs
 RETURNING cancel_requested
 ```
 
-Return value: `None` when no row matched (lease lost); otherwise the boolean `cancel_requested`.
+`heartbeat` reads `time.monotonic()` before it opens the session and again after the commit.
+
+Return value: `None` (lease lost) when no row matched, or when the call took the lease length or
+longer; otherwise the boolean `cancel_requested`.
+
+Why the call measures its own duration (W06 re-check R1, approved 2026-12-23; it replaces the
+`lease_until > <now_sql>` column in `RETURNING` of the first review): the database computes the new
+`lease_until` after the call starts, and a lock can then delay the call while that value stays the
+same.
+
+- PostgreSQL computes the value before it waits for a locked row. It evaluates the statement again
+  only if the blocker changed the row and committed. After a rollback, or after the commit of a
+  blocker that only ran `SELECT … FOR UPDATE`, it writes the old value.
+- On SQLite a reader does not stop the `UPDATE`; it stops the `COMMIT`, after `RETURNING`.
+
+A call that takes less than the lease returns before the new deadline. A longer call can return
+after it, when another worker can claim the run, so its answer is `None` although the row can be
+renewed. The duration is not a time of day: the host's wall clock still decides nothing.
 `Store.cancel_requested` stays for other callers (`worker.py:260,266`).
 
 Worker loop (`worker.py:243-247`) becomes:
@@ -71,10 +88,12 @@ Worker loop (`worker.py:243-247`) becomes:
 interval = max(0.2, self.store.lease_seconds / 3)
 try:
     while not task.done():
+        beat_started = time.monotonic()
         state = await asyncio.to_thread(self.store.heartbeat, id, owner)
         if state is None or state is True:
             task.cancel(); break
-        await asyncio.wait({task}, timeout=interval * random.uniform(0.9, 1.1))
+        due = beat_started + interval * random.uniform(0.9, 1.1)
+        await asyncio.wait({task}, timeout=max(0.0, due - time.monotonic()))
     output = await task
     ...
 finally:
@@ -85,8 +104,33 @@ finally:
 
 The existing `except` branches stay as they are; the `finally` is added around them. With a 30 s
 lease the heartbeat runs every 10 s (±10%). A missed heartbeat leaves two more before expiry.
-Cancel latency rises from 0.2 s to at most lease/3. The cancel route (`main.py:176-184`) waits
-0.5 s today; change its loop to wait up to `lease/3 + 1` s in steps of 0.25 s.
+
+The interval runs from the start of one heartbeat to the start of the next (W06 re-check R8,
+approved 2026-12-23), because the new deadline also counts from the start. After a heartbeat that
+waited longer than the interval, the next one starts at once. With a wait after the end, the worker
+could sleep past the deadline.
+
+A worker learns of a cancel at its next heartbeat. The scheduled wait rises from 0.2 s to lease/3
+±10% (9–11 s at the default). This is not a maximum: database waits and scheduling add time. The
+cancel route (`main.py:176-184`) waits 0.5 s today; change its loop to wait up to `lease/3 + 1` s
+in steps of 0.25 s. Its answer can be a status that is not final.
+
+Limits that remain:
+
+- `time.monotonic()` can stop while the computer sleeps. A heartbeat that is in progress during a
+  sleep can then answer "held" for a lease that is over. The next heartbeat finds this in the
+  database, and the fence refuses the worker's writes to the run until then. After a delayed commit
+  this risk existed before W06. **After a PostgreSQL row wait it is new in W06:** the heartbeat before
+  W06 computed the deadline after it had the row. Commit `74e0177` caught the row-wait case with
+  `lease_until > <now_sql>` in `RETURNING`, which reads the database clock after the wait; the
+  measured duration replaced that check. **Open for W07: use both checks.** The column in `RETURNING`
+  closes the row wait only: it is read before the commit, so a delayed commit with a stopped clock
+  stays a limit.
+- The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
+  database lock causes it (for example a slow connection), another worker can claim the run while
+  the first graph task still runs. The first worker stops when its call returns.
+- The fence protects the stored run. It does not stop a request that the first worker already sent
+  to an outside service.
 
 ### 2.3 Claim
 
@@ -244,7 +288,8 @@ Parametrize the last three and the two poison tests over SQLite and PostgreSQL
 | Test name | Asserts |
 |---|---|
 | `test_a_heartbeat_error_cancels_the_graph_task` | The DEF-09 test, moved here without `xfail` |
-| `test_heartbeat_interval_is_a_third_of_the_lease` | With lease 30 and a fake `asyncio.wait`, the timeouts are within 9–11 s |
+| `test_heartbeat_interval_is_a_third_of_the_lease` | With lease 30 and a fake `asyncio.wait`, the scheduled interval from the start of one heartbeat to the start of the next is 9–11 s. The remaining wait can be shorter, including zero, because the time that the heartbeat took is subtracted |
+| `test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval` | With lease 6, a controlled worker clock and the upper jitter, a heartbeat that takes 0.4 s is followed by a requested wait of 1.8 s: 2.2 s from start to start |
 | `test_sigterm_releases_runs_in_flight` | Start `Worker.serve` in a subprocess with a held model fixture; send `SIGTERM`; the job is `queued` with `owner == ''` within 2 s; exit code 0 |
 | `test_idle_worker_backs_off_to_two_seconds` | With no jobs and a counted `claim_next`, at most 8 calls in the first 5 s (0.1, 0.2, 0.4, 0.8, 1.6, 2, 2) |
 

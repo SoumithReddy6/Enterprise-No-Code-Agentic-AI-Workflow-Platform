@@ -1,0 +1,25 @@
+{
+ "collected": 37,
+ "invalid": [],
+ "rows": {
+  "M00": {
+   "cases": 37,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M23": {
+   "cases": 37,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

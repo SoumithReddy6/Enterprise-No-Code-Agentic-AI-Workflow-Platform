@@ -1,0 +1,6 @@
+lease source RELAY_LEASE_SECONDS
+remaining when heartbeat blocked 4.969
+remaining before rollback -0.402
+heartbeat return None
+remaining immediately after -0.387
+immediate competing claim acquired same job True

@@ -1,0 +1,36 @@
+old 2 cases
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite] AssertionError: [2.1511209705252488, 1.984346223875809, 2.021463817843247, 2.1225851282816968, 1.88850554
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres] AssertionError: [2.0337325153468533, 2.0683843407158893, 1.8379088486662054, 2.1648723089937336, 1.849221
+base 8 cases
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] AssertionError: the worker was told that it holds a lease that is over
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] passed
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[None-30-10] passed
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[6-6-2] assert (30, 10) == (6, 2)
+head 8 cases
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] passed
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] passed
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] passed
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[None-30-10] passed
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[6-6-2] passed
+all four red IDs match
+M00 matches submitted row 31 cases, exit 0
+M13 matches submitted row 31 cases, exit 1
+planned backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] AssertionError: the worker was told that it holds a lease that is over
+planned backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres] AssertionError: assert False is None
+planned backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite] AssertionError: assert False is None
+M20 matches submitted row 31 cases, exit 1
+planned backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] AssertionError: the worker was told that it holds a lease that is over
+M21 matches submitted row 31 cases, exit 1
+additional backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[postgres] AssertionError: assert 'running' == 'failed'
+additional backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[sqlite] AssertionError: assert 'running' == 'failed'
+planned backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] AssertionError: [10.073316466198312, 9.99198918690994, 9.20986694558245, 9.255137627771376, 9.04782339685
+planned backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] AssertionError: [10.915093670836761, 10.705166710200816, 9.10349388242235, 9.279149108445864, 9.061218942
+additional backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres] AssertionError: assert ({'status': 'running'} == {'status': 'cancelled'}
+additional backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite] AssertionError: assert ({'status': 'running'} == {'status': 'cancelled'}

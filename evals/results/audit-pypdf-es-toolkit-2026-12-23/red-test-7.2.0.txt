@@ -1,0 +1,10 @@
+$ pytest backend/tests/test_pdf_extract.py   (pypdf 7.2.0)
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] FAILED
+backend/tests/test_pdf_extract.py::test_decoded_page_content_is_not_kept_after_its_page FAILED
+backend/tests/test_pdf_extract.py::test_ascii85_page_content_is_decoded_in_bounded_memory FAILED
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.07 times the content of all pages
+E   AssertionError: 36.1 times the content
+========================= 3 failed, 2 passed in 4.40s ==========================

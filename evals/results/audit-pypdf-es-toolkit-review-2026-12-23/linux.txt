@@ -1,0 +1,16 @@
+Python 3.12.14
+FFFFF                                                                    [100%]
+E   AssertionError: 21.3 times the CMap
+E   AssertionError: 17.5 times the CMap
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.08 times the content of all pages
+E   AssertionError: 36.1 times the content
+5 failed in 10.70s
+6.21.4 exit=1
+E   AssertionError: 28.1 times the CMap
+E   AssertionError: 1.08 times the content of all pages
+E   AssertionError: 36.1 times the content
+3 failed, 2 passed in 10.76s
+7.2.0 exit=1
+5 passed in 7.82s
+7.4.2 exit=0

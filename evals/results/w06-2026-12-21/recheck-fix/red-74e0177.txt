@@ -1,0 +1,25 @@
+## W06 re-check fix: red run. Source of 74e0177 (git archive), with the three changed test files, PostgreSQL on 55433
+## pytest backend/tests/test_{lease_clock,worker_supervision,load_harness}.py -v -k "waits or interval or used_most or invalid_lease"
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[rollback-postgres] PASSED [  6%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres] PASSED [ 13%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[rollback-sqlite] FAILED [ 20%]
+backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[commit-sqlite] FAILED [ 26%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-30s] PASSED [ 33%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite-6s] PASSED [ 40%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s] PASSED [ 46%]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s] PASSED [ 53%]
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[sqlite] FAILED [ 60%]
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres] FAILED [ 66%]
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[sqlite] PASSED [ 73%]
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres] PASSED [ 80%]
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[None-30-10] PASSED [ 86%]
+backend/tests/test_load_harness.py::test_the_report_records_the_effective_lease_and_heartbeat_interval[6-6-2] PASSED [ 93%]
+backend/tests/test_load_harness.py::test_an_invalid_lease_setting_starts_no_database_container FAILED [100%]
+E   AssertionError: the worker was told that it holds a lease that is over
+E   assert False is None
+E   AssertionError: the worker was told that it holds a lease that is over
+E   assert False is None
+E   AssertionError: another worker claimed the run while the first one still ran
+E   AssertionError: another worker claimed the run while the first one still ran
+E   AssertionError: the harness started PostgreSQL before it read the setting
+=========== 5 failed, 10 passed, 52 deselected, 1 warning in 37.39s ============

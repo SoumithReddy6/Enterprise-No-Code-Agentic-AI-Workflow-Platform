@@ -1,0 +1,8 @@
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: 32.4 times the CMap
+    assert 32.39551095781622 < 10
+backend/tests/test_pdf_extract.py:88: AssertionError: 32.4 times the CMap
+=========================== short test summary info ============================
+FAILED backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar]
+1 failed, 4 passed in 3.36s

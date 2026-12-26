@@ -1,0 +1,13 @@
+6.21.4 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 matches saved
+6.21.4 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 296645 characters sha256 043b84007d1a95ff matches saved
+6.21.4 nist-sp-800-63b-4-authentication.pdf 129 pages 289616 characters sha256 4ea3af944d45a79f matches saved
+7.2.0 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 matches saved
+7.2.0 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 295535 characters sha256 95065c8a79d6f671 matches saved
+7.2.0 nist-sp-800-63b-4-authentication.pdf 129 pages 289569 characters sha256 3c1d0dc52bf4f34f matches saved
+7.4.2 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 matches saved
+7.4.2 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 295535 characters sha256 95065c8a79d6f671 matches saved
+7.4.2 nist-sp-800-63b-4-authentication.pdf 129 pages 289569 characters sha256 3c1d0dc52bf4f34f matches saved
+7.2.0 and 7.4.2 identical for the three submitted inputs
+existing-test.pdf changed 0 of 1 non-whitespace differences 0
+irs-publication-463-travel-gift-car-expenses.pdf changed 58 of 62 non-whitespace differences 0
+nist-sp-800-63b-4-authentication.pdf changed 29 of 129 non-whitespace differences 0

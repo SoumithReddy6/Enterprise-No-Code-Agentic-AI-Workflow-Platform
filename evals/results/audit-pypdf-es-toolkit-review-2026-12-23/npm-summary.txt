@@ -1,0 +1,6 @@
+{'info': 0, 'low': 0, 'moderate': 5, 'high': 0, 'critical': 0, 'total': 5}
+@vercel/og moderate
+fast-uri moderate
+satori moderate
+terser moderate
+vinext moderate

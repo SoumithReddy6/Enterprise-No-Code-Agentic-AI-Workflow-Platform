@@ -1,0 +1,19 @@
+6.21.4 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 0.0 s
+6.21.4 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 296645 characters sha256 043b84007d1a95ff 1.46 s
+6.21.4 nist-sp-800-63b-4-authentication.pdf 129 pages 289616 characters sha256 4ea3af944d45a79f 0.92 s
+7.2.0 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 0.0 s
+7.2.0 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 295535 characters sha256 95065c8a79d6f671 1.2 s
+7.2.0 nist-sp-800-63b-4-authentication.pdf 129 pages 289569 characters sha256 3c1d0dc52bf4f34f 0.81 s
+7.4.2 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 0.0 s
+7.4.2 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 295535 characters sha256 95065c8a79d6f671 0.77 s
+7.4.2 nist-sp-800-63b-4-authentication.pdf 129 pages 289569 characters sha256 3c1d0dc52bf4f34f 0.51 s
+== existing-test.pdf: 6.21.4 -> 7.4.2; pages 1/1; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+== irs-publication-463-travel-gift-car-expenses.pdf: 6.21.4 -> 7.4.2; pages 62/62; changed 58; non-whitespace text differs on 0; same characters in another order on 0
+== nist-sp-800-63b-4-authentication.pdf: 6.21.4 -> 7.4.2; pages 129/129; changed 29; non-whitespace text differs on 0; same characters in another order on 0
+== existing-test.pdf: 7.2.0 -> 7.4.2; pages 1/1; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+== irs-publication-463-travel-gift-car-expenses.pdf: 7.2.0 -> 7.4.2; pages 62/62; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+== nist-sp-800-63b-4-authentication.pdf: 7.2.0 -> 7.4.2; pages 129/129; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+5 passed in 3.07s
+tracing enabled exit=1
+E   AssertionError: 32.4 times the CMap
+1 failed, 4 passed in 3.36s

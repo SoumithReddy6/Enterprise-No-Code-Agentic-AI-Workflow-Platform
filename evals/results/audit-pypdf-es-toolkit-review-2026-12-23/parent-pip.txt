@@ -1,0 +1,5 @@
+No broken requirements found.
+Found 1 known vulnerability in 1 package
+pip-audit gate: FAILED
+  - Unaccepted advisory CVE-2026-150312 in pypdf 6.21.4.
+exit=1

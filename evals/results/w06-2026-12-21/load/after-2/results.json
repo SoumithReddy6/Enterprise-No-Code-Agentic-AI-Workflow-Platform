@@ -1,0 +1,613 @@
+{
+  "commit": "b744342eee5db68aa9f827a96f0735ed4665a4a7",
+  "source_commit": "69287f09bba4541b9247e77e50fb8daf5af4b19d",
+  "dirty": false,
+  "started_at": "2026-12-21T23:40:31.946891+00:00",
+  "command": ".venv/bin/python -m scripts.load.run --db postgres --idle-seconds 0 --repeats 1 --out <scratch>/load/after-2 --workers 4,16 --workflow w3,w20 --latency-ms 0",
+  "machine": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "cpu_count": 10,
+    "memory_gb": 16,
+    "python": "3.14.6"
+  },
+  "database": {
+    "sqlite": "3.53.3",
+    "postgres": "17.11",
+    "postgres_settings": {
+      "container": "postgres:17-alpine in Docker on this machine; image defaults except",
+      "args": [
+        "-c",
+        "max_connections=500",
+        "-c",
+        "shared_preload_libraries=pg_stat_statements"
+      ]
+    }
+  },
+  "relay_settings": {
+    "slots_per_worker": 4,
+    "lease_seconds": 30,
+    "heartbeat_seconds": 10,
+    "idle_poll_seconds": 0.1,
+    "run_timeout_seconds": 120,
+    "AGENT_RUN_BUDGET": 200
+  },
+  "mode": "closed-queue drain: all runs are queued before the workers start",
+  "cells": [
+    {
+      "database": "postgres",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.82,
+      "worker_start_to_first_claim_seconds": 0.69,
+      "completed": 200,
+      "drain_seconds": 3.609925,
+      "runs_per_min": 3324.2,
+      "queue_wait": {
+        "p50": 2.834822,
+        "p95": 4.06318,
+        "p99": 4.212522
+      },
+      "claim_to_finish": {
+        "p50": 0.191089,
+        "p95": 0.246345,
+        "p99": 0.26241
+      },
+      "engine_overhead": {
+        "p50": 0.191089,
+        "p95": 0.246345,
+        "p99": 0.26241
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 10.4,
+      "rollbacks_per_run": 7.6,
+      "rows_inserted_per_run": 9.0,
+      "rows_updated_per_run": 22.0,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3544,
+          "rows": 0,
+          "total_ms": 1.1,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 40.3,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2200,
+          "rows": 2200,
+          "total_ms": 537.4,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2016,
+          "rows": 0,
+          "total_ms": 0.6,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 21.3,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 22.8,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1528,
+          "rows": 0,
+          "total_ms": 0.4,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 27.4,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 6.2,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 506,
+          "rows": 506,
+          "total_ms": 6.6,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 12.8,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 307,
+          "rows": 3818,
+          "total_ms": 23.4,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 306,
+          "rows": 200,
+          "total_ms": 535.3,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=(CAST(EXTRACT($7 FROM clock_timestamp()) AS FLOAT) + $3::INTEGER) WHERE execution_j"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 11.7,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 5.4,
+          "query": "INSERT INTO run_token_usage (run_id, seq, provider, model, prompt_tokens, completion_tokens, calls, partial_calls, unreported_calls, unanswered_calls) VALUES ($"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": -0.0,
+      "harness_queries": 12,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w3",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.8,
+      "worker_start_to_first_claim_seconds": 1.75,
+      "completed": 200,
+      "drain_seconds": 2.989357,
+      "runs_per_min": 4014.2,
+      "queue_wait": {
+        "p50": 3.589949,
+        "p95": 4.45256,
+        "p99": 4.494227
+      },
+      "claim_to_finish": {
+        "p50": 0.365263,
+        "p95": 0.68872,
+        "p99": 0.904104
+      },
+      "engine_overhead": {
+        "p50": 0.365263,
+        "p95": 0.68872,
+        "p99": 0.904104
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 11.1,
+      "rollbacks_per_run": 9.0,
+      "rows_inserted_per_run": 9.1,
+      "rows_updated_per_run": 22.0,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 3920,
+          "rows": 0,
+          "total_ms": 1.8,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 2600,
+          "rows": 2600,
+          "total_ms": 61.3,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 2200,
+          "rows": 2200,
+          "total_ms": 9043.3,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 2054,
+          "rows": 0,
+          "total_ms": 0.7,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 1866,
+          "rows": 0,
+          "total_ms": 0.5,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 1600,
+          "rows": 1400,
+          "total_ms": 30.2,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 1600,
+          "rows": 1600,
+          "total_ms": 34.8,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 1510,
+          "rows": 1510,
+          "total_ms": 31.0,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 1310,
+          "rows": 200,
+          "total_ms": 10997.0,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=(CAST(EXTRACT($7 FROM clock_timestamp()) AS FLOAT) + $3::INTEGER) WHERE execution_j"
+        },
+        {
+          "calls": 800,
+          "rows": 800,
+          "total_ms": 45.4,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 619,
+          "rows": 4372,
+          "total_ms": 66.7,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 10.2,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 23.9,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 7.1,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, lease_until=$2 WHERE execution_jobs.run_id = $3::VARCHAR"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 9006.3,
+          "query": "UPDATE execution_jobs SET lease_until=(CAST(EXTRACT($5 FROM clock_timestamp()) AS FLOAT) + $1::INTEGER) WHERE execution_jobs.run_id = $2::VARCHAR AND execution_"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": 0.0,
+      "harness_queries": 12,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 4,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.99,
+      "worker_start_to_first_claim_seconds": 0.7,
+      "completed": 200,
+      "drain_seconds": 14.417842,
+      "runs_per_min": 832.3,
+      "queue_wait": {
+        "p50": 8.063763,
+        "p95": 13.822962,
+        "p99": 14.510337
+      },
+      "claim_to_finish": {
+        "p50": 0.93699,
+        "p95": 1.119662,
+        "p99": 1.216104
+      },
+      "engine_overhead": {
+        "p50": 0.93699,
+        "p95": 1.119662,
+        "p99": 1.216104
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 45.9,
+      "rollbacks_per_run": 8.5,
+      "rows_inserted_per_run": 43.8,
+      "rows_updated_per_run": 73.1,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 10392,
+          "rows": 0,
+          "total_ms": 3.4,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 9400,
+          "rows": 9400,
+          "total_ms": 433.5,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 9000,
+          "rows": 9000,
+          "total_ms": 1047.2,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 8824,
+          "rows": 0,
+          "total_ms": 3.1,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 8400,
+          "rows": 8400,
+          "total_ms": 147.5,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 8400,
+          "rows": 8200,
+          "total_ms": 153.0,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 4200,
+          "rows": 4200,
+          "total_ms": 416.4,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 1564,
+          "rows": 0,
+          "total_ms": 0.5,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 8.1,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 443,
+          "rows": 443,
+          "total_ms": 7.4,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 12.6,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 324,
+          "rows": 3813,
+          "total_ms": 18.8,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 265,
+          "rows": 0,
+          "total_ms": 9.1,
+          "query": "DEALLOCATE ALL"
+        },
+        {
+          "calls": 243,
+          "rows": 200,
+          "total_ms": 720.0,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=(CAST(EXTRACT($7 FROM clock_timestamp()) AS FLOAT) + $3::INTEGER) WHERE execution_j"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 4.2,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, lease_until=$2 WHERE execution_jobs.run_id = $3::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": 0.0,
+      "harness_queries": 23,
+      "flags": []
+    },
+    {
+      "database": "postgres",
+      "workers": 16,
+      "slots": 4,
+      "workflow": "w20",
+      "latency_ms": 0,
+      "runs": 200,
+      "repeat": 1,
+      "submit_seconds": 0.87,
+      "worker_start_to_first_claim_seconds": 1.73,
+      "completed": 200,
+      "drain_seconds": 10.713299,
+      "runs_per_min": 1120.1,
+      "queue_wait": {
+        "p50": 6.643474,
+        "p95": 10.543673,
+        "p99": 10.973651
+      },
+      "claim_to_finish": {
+        "p50": 2.69772,
+        "p95": 3.359038,
+        "p99": 3.663378
+      },
+      "engine_overhead": {
+        "p50": 2.69772,
+        "p95": 3.359038,
+        "p99": 3.663378
+      },
+      "reclaims": 0,
+      "double_successes": 0,
+      "success_events": 200,
+      "statuses": {
+        "success": 200
+      },
+      "errors": {},
+      "model_calls": 200,
+      "item_requests": 0,
+      "commits_per_run": 46.3,
+      "rollbacks_per_run": 10.1,
+      "rows_inserted_per_run": 43.4,
+      "rows_updated_per_run": 73.2,
+      "sqlite_bytes": null,
+      "statements": [
+        {
+          "calls": 10879,
+          "rows": 0,
+          "total_ms": 5.1,
+          "query": "BEGIN"
+        },
+        {
+          "calls": 9400,
+          "rows": 9400,
+          "total_ms": 949.6,
+          "query": "SELECT runs.id AS runs_id, runs.tenant_id AS runs_tenant_id, runs.data AS runs_data, runs.created_at AS runs_created_at, runs.status AS runs_status, runs.name A"
+        },
+        {
+          "calls": 9000,
+          "rows": 9000,
+          "total_ms": 7722.7,
+          "query": "UPDATE execution_jobs SET owner=$1::VARCHAR WHERE execution_jobs.run_id = $2::VARCHAR AND execution_jobs.owner = $3::VARCHAR AND execution_jobs.status = $4::VAR"
+        },
+        {
+          "calls": 8880,
+          "rows": 0,
+          "total_ms": 3.7,
+          "query": "COMMIT"
+        },
+        {
+          "calls": 8400,
+          "rows": 8200,
+          "total_ms": 249.7,
+          "query": "SELECT run_events.seq \nFROM run_events \nWHERE run_events.run_id = $1::VARCHAR ORDER BY run_events.seq DESC \n LIMIT $2::INTEGER"
+        },
+        {
+          "calls": 8400,
+          "rows": 8400,
+          "total_ms": 311.2,
+          "query": "INSERT INTO run_events (run_id, seq, tenant_id, timestamp, type, payload) VALUES ($1::VARCHAR, $2::INTEGER, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::JSON)"
+        },
+        {
+          "calls": 4200,
+          "rows": 4200,
+          "total_ms": 680.1,
+          "query": "UPDATE runs SET data=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 1999,
+          "rows": 0,
+          "total_ms": 0.6,
+          "query": "ROLLBACK"
+        },
+        {
+          "calls": 872,
+          "rows": 872,
+          "total_ms": 23.3,
+          "query": "SELECT execution_jobs.run_id AS execution_jobs_run_id, execution_jobs.status AS execution_jobs_status, execution_jobs.owner AS execution_jobs_owner, execution_j"
+        },
+        {
+          "calls": 718,
+          "rows": 3893,
+          "total_ms": 95.6,
+          "query": "SELECT execution_jobs.run_id \nFROM execution_jobs \nWHERE execution_jobs.status = $1::VARCHAR OR execution_jobs.status = $2::VARCHAR AND execution_jobs.lease_unt"
+        },
+        {
+          "calls": 672,
+          "rows": 200,
+          "total_ms": 8417.3,
+          "query": "UPDATE execution_jobs SET status=$1::VARCHAR, owner=$2::VARCHAR, lease_until=(CAST(EXTRACT($7 FROM clock_timestamp()) AS FLOAT) + $3::INTEGER) WHERE execution_j"
+        },
+        {
+          "calls": 600,
+          "rows": 600,
+          "total_ms": 17.9,
+          "query": "SELECT allowed_models.id, allowed_models.tenant_id, allowed_models.provider, allowed_models.model, allowed_models.credential_id, allowed_models.enabled \nFROM al"
+        },
+        {
+          "calls": 400,
+          "rows": 400,
+          "total_ms": 22.7,
+          "query": "UPDATE runs SET accounting=$1::JSON WHERE runs.id = $2::VARCHAR"
+        },
+        {
+          "calls": 277,
+          "rows": 0,
+          "total_ms": 15.5,
+          "query": "DEALLOCATE ALL"
+        },
+        {
+          "calls": 200,
+          "rows": 200,
+          "total_ms": 39.3,
+          "query": "UPDATE runs SET data=$1::JSON, status=$2::VARCHAR, duration_seconds=$3 WHERE runs.id = $4::VARCHAR"
+        }
+      ],
+      "worker_log_lines": {
+        "database is locked": 0,
+        "poll_failure": 0
+      },
+      "clock_gap_seconds": 0.0,
+      "harness_queries": 20,
+      "flags": []
+    }
+  ],
+  "idle": [],
+  "stub_self_test": {
+    "calls": 1000,
+    "seconds": 0.256,
+    "calls_per_second": 3907.5
+  },
+  "completed_at": "2026-12-21T23:41:30.867531+00:00"
+}

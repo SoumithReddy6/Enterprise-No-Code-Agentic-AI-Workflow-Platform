@@ -1,0 +1,4 @@
+No broken requirements found.
+No known vulnerabilities found
+pip-audit gate: passed, no known vulnerabilities
+exit=0

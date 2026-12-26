@@ -1,0 +1,6 @@
+lease source explicit parent override
+remaining when heartbeat blocked 4.97
+remaining before rollback -0.41
+heartbeat return True
+remaining immediately after 4.996
+immediate competing claim acquired same job False

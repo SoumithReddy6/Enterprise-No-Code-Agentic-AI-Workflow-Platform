@@ -1,0 +1,4 @@
+B takeover after second call start 4.809 A active True stale event accepted False
+A stops after 5.516 s, marker still present True
+independent receiver completions after client cancellation 1
+1 passed, 1 warning in 6.19s

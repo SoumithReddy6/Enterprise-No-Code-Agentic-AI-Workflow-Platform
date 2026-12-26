@@ -1,0 +1,3 @@
+npm audit gate: FAILED (reported: 5 moderate, 1 high, 6 total)
+  - Unaccepted high advisory GHSA-mc5p-3gj7-h877 in es-toolkit (>=1.26.0 <1.53.1).
+  - Unexpected high finding in es-toolkit, outside every reviewed dependency path.

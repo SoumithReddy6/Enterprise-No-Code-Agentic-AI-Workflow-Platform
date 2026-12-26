@@ -1,0 +1,36 @@
+README claims match: backend tests, scenarios, CI jobs, stack
+backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[postgres]
+backend/tests/test_lease_clock.py::test_the_fence_holds_when_the_python_clock_is_one_hour_ahead[postgres]
+backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres]
+backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres]
+backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres]
+backend/tests/test_lease_clock.py::test_the_setting_is_the_lease_length_of_the_claim_and_the_heartbeat[postgres]
+backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres-1]
+backend/tests/test_lease_clock.py::test_readiness_sees_only_a_live_lease_whatever_the_python_clock_says[postgres--1]
+backend/tests/test_parallel_accounting.py::test_a01_action_only_snapshots_commit_in_order[postgres]
+backend/tests/test_parallel_accounting.py::test_a02_spend_and_events_commit_in_order_and_pending_spend_stays_pending[postgres]
+backend/tests/test_parallel_accounting.py::test_d02_eight_branches_commit_checkpoints_at_once[postgres]
+backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task[postgres]
+backend/tests/test_worker_supervision.py::test_a_heartbeat_error_cancels_the_graph_task_when_the_run_cannot_be_finished[postgres]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-30s]
+backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres-6s]
+backend/tests/test_worker_supervision.py::test_no_other_worker_can_claim_after_a_heartbeat_that_used_most_of_the_lease[postgres]
+backend/tests/test_worker_supervision.py::test_the_cancel_route_waits_for_the_next_heartbeat[postgres]
+backend/tests/test_worker_supervision.py::test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_owner[postgres]
+2324 tests collected in 1.75s
+SKIPPED [1] backend/tests/test_lease_clock.py:62: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_lease_clock.py:69: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_lease_clock.py:76: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_lease_clock.py:85: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_lease_clock.py:105: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [2] backend/tests/test_lease_clock.py:117: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_lease_clock.py:194: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [2] backend/tests/test_lease_clock.py:204: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_worker_supervision.py:64: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_worker_supervision.py:77: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [2] backend/tests/test_worker_supervision.py:94: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_worker_supervision.py:118: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_worker_supervision.py:167: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [1] backend/tests/test_worker_supervision.py:181: RELAY_TEST_POSTGRES_URL is not set
+SKIPPED [3] backend/tests/test_parallel_accounting.py:41: RELAY_TEST_POSTGRES_URL is not set
+20 skipped, 25 deselected, 1 warning in 0.35s

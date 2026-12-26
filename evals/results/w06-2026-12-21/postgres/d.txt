@@ -1,0 +1,2 @@
+{"name": "postgres-repeat-sigkill", "passed": true, "details": {"database": "postgres", "sigkill": "iteration 1, writer request outstanding", "prior_rows": ["0"], "prior_tokens_spent": 30, "model_calls": {"repeat-writer": 3, "repeat-judge": 2}, "final_rows": ["0", "1"], "final_tokens_spent": 60}, "seconds": 32.723}
+exit 0

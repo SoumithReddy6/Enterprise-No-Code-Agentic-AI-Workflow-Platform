@@ -210,13 +210,15 @@ async def test_a03_the_lock_is_held_until_a_cancelled_branchs_commit_finishes(tm
     with lab('sqlite', tmp_path) as (store, worker):
         tools(worker, monkeypatch)
         calls = Calls(store, monkeypatch); calls.hold('reserve_accounting')
+        # The worker learns of a cancel from its heartbeat (W06); a 5 s lease beats every 1.7 s.
+        store.lease_seconds = 5
         cancelled = threading.Event()
-        original = store.cancel_requested
-        def cancel_requested(*args, **kwargs):
+        original = store.heartbeat
+        def heartbeat(*args, **kwargs):
             value = original(*args, **kwargs)
-            if value: cancelled.set()
+            if value is True: cancelled.set()
             return value
-        monkeypatch.setattr(store, 'cancel_requested', cancel_requested)
+        monkeypatch.setattr(store, 'heartbeat', heartbeat)
         id, task = await start(store, worker, fork_of([tool('a1'), tool('b1')], 'a1.text'))
         await until(calls.entered.is_set)
         store.request_cancel(id)

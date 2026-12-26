@@ -1,0 +1,5 @@
+E   AssertionError: [2.051329520217815, 1.9429660286865407, 2.04255372300699, 1.827339585939134, 1.8131776346718707, 1.8642735598296514, ...]
+E   AssertionError: [2.0899632433505153, 2.0566726675796474, 1.8046830729838192, 1.8226995055571604, 1.8911956572419335, 2.140211135848332, ...]
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_heartbeat_interval_is_a_third_of_the_lease[postgres]
+2 failed, 1 warning in 1.33s

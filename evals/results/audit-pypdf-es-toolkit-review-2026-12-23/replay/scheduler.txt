@@ -1,0 +1,6 @@
+pypdf 7.4.2
+unrelated bytes 0 PASS
+unrelated bytes 8000000 FAIL 0.46 times the content of all pages
+unrelated bytes 0 PASS
+tracing before helper True
+tracing after helper False

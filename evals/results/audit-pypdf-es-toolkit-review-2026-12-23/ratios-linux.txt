@@ -1,0 +1,5 @@
+python 3.12.14 pypdf 7.4.2 bfchar: peak 9635171 B / 2400022 B = 4.01 x, file 4302 B, passes
+python 3.12.14 pypdf 7.4.2 bfrange: peak 13635112 B / 2400048 B = 5.68 x, file 3147 B, passes
+python 3.12.14 pypdf 7.4.2 bfchar-delimited: peak 9682946 B / 4000022 B = 2.42 x, file 8571 B, passes
+python 3.12.14 pypdf 7.4.2 page content: peak 2893050 B / 24001406 B = 0.12 x, file 32409 B, passes
+python 3.12.14 pypdf 7.4.2 ascii85: peak 11625832 B / 2000056 B = 5.81 x, file 4354 B, passes

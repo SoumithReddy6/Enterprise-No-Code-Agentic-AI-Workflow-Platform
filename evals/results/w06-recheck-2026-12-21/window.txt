@@ -1,0 +1,7 @@
+old lease remaining at block 3.32
+old lease remaining at rollback -0.806
+heartbeat (answer, seconds) (False, 4.162) new remaining 0.821 next scheduled in 1.5 to 1.833 s
+B claimed while A still running, marker present True
+A stale event refused
+B final status failed error This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.
+A held fixture completions after takeover 1 unsettled marker preserved True

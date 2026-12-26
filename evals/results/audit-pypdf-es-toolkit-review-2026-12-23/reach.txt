@@ -1,0 +1,17 @@
+  "version": "3.8.0",
+import get from 'es-toolkit/compat/get';
+import isPlainObject from 'es-toolkit/compat/isPlainObject';
+import last from 'es-toolkit/compat/last';
+import maxBy from 'es-toolkit/compat/maxBy';
+import minBy from 'es-toolkit/compat/minBy';
+import omit from 'es-toolkit/compat/omit';
+import range from 'es-toolkit/compat/range';
+import sortBy from 'es-toolkit/compat/sortBy';
+import sumBy from 'es-toolkit/compat/sumBy';
+import throttle from 'es-toolkit/compat/throttle';
+import uniqBy from 'es-toolkit/compat/uniqBy';
+frontend/components/ui/chart.tsx
+JS-count
+      48
+JS-name-hits
+       0

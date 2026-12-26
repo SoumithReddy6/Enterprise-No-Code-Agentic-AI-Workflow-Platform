@@ -1,0 +1,8 @@
+sqlite   lease 3 s, wait 3.4 s, rollback -> None  left  -0.47 s; the next heartbeat is due in 1.0 s
+sqlite   lease 3 s, wait 3.4 s, commit   -> None  left  -0.45 s; the next heartbeat is due in 1.0 s
+sqlite   lease 3 s, wait 2.7 s, rollback -> False left   3.00 s; the next heartbeat is due in 1.0 s
+sqlite   lease 3 s, wait 2.7 s, commit   -> False left   3.00 s; the next heartbeat is due in 1.0 s
+postgres lease 3 s, wait 3.4 s, rollback -> None  left  -0.41 s; the next heartbeat is due in 1.0 s
+postgres lease 3 s, wait 3.4 s, commit   -> None  left  -0.42 s; the next heartbeat is due in 1.0 s
+postgres lease 3 s, wait 2.7 s, rollback -> False left   0.29 s; the next heartbeat is due in 1.0 s
+postgres lease 3 s, wait 2.7 s, commit   -> False left   2.99 s; the next heartbeat is due in 1.0 s

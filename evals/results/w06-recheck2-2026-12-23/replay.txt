@@ -1,0 +1,4 @@
+M00 control passes 0 failed of 35 []
+M20 killed 3 failed of 35 []
+M22 killed 2 failed of 35 []
+exit 0

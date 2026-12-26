@@ -1,0 +1,11 @@
+6.21.4 control: upload 783 B, CMap 0.0 MB, child peak RSS 94 MB, exit 0, {"pages": ["BBBBBBBBBBBBBBBBBBBBBBBB"]}
+6.21.4 undelimited: upload 13922 B, CMap 9.0 MB, child peak RSS 326 MB, exit 0, {"error": "Could not extract page 1"}
+7.4.2 control: upload 783 B, CMap 0.0 MB, child peak RSS 94 MB, exit 0, {"pages": ["BBBBBBBBBBBBBBBBBBBBBBBB"]}
+7.4.2 undelimited: upload 13922 B, CMap 9.0 MB, child peak RSS 133 MB, exit 0, {"error": "Could not extract page 1"}
+during extraction: RLIMIT_CPU (9223372036854775807, 9223372036854775807) RLIMIT_AS (9223372036854775807, 9223372036854775807) infinity is 9223372036854775807
+pypdf 7.4.2 1 MB content on each page, 12 pages: file 18090 B, peak 3.0 MB
+pypdf 7.4.2 1 MB content on each page, 24 pages: file 35889 B, peak 3.0 MB
+pypdf 7.4.2 1 MB content on each page, 48 pages: file 71597 B, peak 3.6 MB
+pypdf 7.4.2 1 MB CMap on each page, 12 pages: file 18087 B, peak 16.3 MB
+pypdf 7.4.2 1 MB CMap on each page, 24 pages: file 35880 B, peak 28.7 MB
+pypdf 7.4.2 1 MB CMap on each page, 48 pages: file 71567 B, peak 52.8 MB

@@ -1,0 +1,134 @@
+# Extracted text through pdf_extract.extract (tools/extract_three.py): the PDF of the existing test and the two PDFs of evals/real
+6.21.4 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 0.0 s
+6.21.4 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 296645 characters sha256 043b84007d1a95ff 1.25 s
+6.21.4 nist-sp-800-63b-4-authentication.pdf 129 pages 289616 characters sha256 4ea3af944d45a79f 0.89 s
+7.2.0 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 0.0 s
+7.2.0 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 295535 characters sha256 95065c8a79d6f671 1.13 s
+7.2.0 nist-sp-800-63b-4-authentication.pdf 129 pages 289569 characters sha256 3c1d0dc52bf4f34f 0.78 s
+7.4.2 existing-test.pdf 1 pages 41 characters sha256 77954c5c5315ea81 0.0 s
+7.4.2 irs-publication-463-travel-gift-car-expenses.pdf 62 pages 295535 characters sha256 95065c8a79d6f671 0.74 s
+7.4.2 nist-sp-800-63b-4-authentication.pdf 129 pages 289569 characters sha256 3c1d0dc52bf4f34f 0.49 s
+
+# 7.2.0 -> 7.4.2 (tools/extract_diff.py)
+== existing-test.pdf: 7.2.0 -> 7.4.2; pages 1/1; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+   seconds 0.0 -> 0.0
+   changed pages []
+   non-whitespace change [] characters differ []
+   total edits 0
+== irs-publication-463-travel-gift-car-expenses.pdf: 7.2.0 -> 7.4.2; pages 62/62; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+   seconds 1.13 -> 0.74
+   changed pages []
+   non-whitespace change [] characters differ []
+   total edits 0
+== nist-sp-800-63b-4-authentication.pdf: 7.2.0 -> 7.4.2; pages 129/129; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+   seconds 0.78 -> 0.49
+   changed pages []
+   non-whitespace change [] characters differ []
+   total edits 0
+
+# 6.21.4 -> 7.4.2 (tools/extract_diff.py)
+== existing-test.pdf: 6.21.4 -> 7.4.2; pages 1/1; changed 0; non-whitespace text differs on 0; same characters in another order on 0
+   seconds 0.0 -> 0.0
+   changed pages []
+   non-whitespace change [] characters differ []
+   total edits 0
+== irs-publication-463-travel-gift-car-expenses.pdf: 6.21.4 -> 7.4.2; pages 62/62; changed 58; non-whitespace text differs on 0; same characters in another order on 0
+   seconds 1.25 -> 0.74
+   changed pages [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 60, 61, 62]
+   non-whitespace change [] characters differ []
+   259 'Y ou' -> 'You'
+   103 '  ' -> ' '
+   58 'Y our' -> 'Your'
+   28 'T o' -> 'To'
+   24 '  Y ou' -> ' You'
+   24 'T ransportation' -> 'Transportation'
+   18 'T able' -> 'Table'
+   16 'T ax' -> 'Tax'
+   16 'T ravel' -> 'Travel'
+   11 'Y ork' -> 'York'
+   9 'non -entertainment-related' -> 'non-entertainment-related'
+   6 'round -trip' -> 'round-trip'
+   6 'self -employed' -> 'self-employed'
+   6 'high -low' -> 'high-low'
+   5 'fee -basis' -> 'fee-basis'
+   4 'high -cost' -> 'high-cost'
+   4 '5 -year' -> '5-year'
+   4 'T rucks' -> 'Trucks'
+   4 'W -2' -> 'W-2'
+   4 'W -2.' -> 'W-2.'
+   total edits 1001
+   p 1 ' depreciation allowance.  P .L.119-21 (July 4,' => ' depreciation allowance. P.L.119-21 (July 4,'
+   p 1 'addi-\ntional first -year ' => 'addi-\ntional first-year depreciation deduction for qualified prop-\nerty acquired and placed in service, and specified plants \nplanted or gra'
+   p 1 '\ntional first -year depreciation deduction' => ' are first \ntax year, $20,200; second tax year, $19,600; third tax \nyear, $11,800; and each succeeding year, $7,060. See \nRevenue Procedure '
+   p 1 '-year depreciation deduction for qualified prop-\nerty acquired and placed in ' => 'The depreciation limitations for passenger automobiles \nplaced in '
+   p 1 'placed in service, and specified plants \nplanted or grafted, after January 19, 2025. Specifically, \nOBBBA replaced the annual phasedown of t' => 'placed in service during calendar year 2025 for which no \nCode section '
+   p 1 ' 168(k) additional \nfirst-year depreciation ' => ' 168(k) additional first-year depreciation '
+   p 1 'first-year depreciation deduction with a permanent 100% \nadditional first -year' => 'first-year depreciation de-\nduction applies are first tax'
+   p 1 'additional first -year depreciation deduction for qualified \nproperty acquired, or specified plants planted or grafted, \nafter January 19, 2' => 'are first tax year, $12,200; second tax \nyear, $19,600; third tax year, $11,800; and each succeed-\ning
+   p 1 '2025. See No-\ntice 2026-11.\nFor 2025, the first -year special (“bonus”) depreciation \nallowance on qualified property (including cars, truck' => '$7,060. See Revenue Procedure '
+   p 1 'Procedure 2025-16, T able 1. Depreciation limits \nare explained in chapter 4.\nThe depreciation limitations for passenger automobiles \nplaced' => 'Procedure 2025-16, Ta-\nble 2.'
+   p 1 'of the T reasury  Internal Revenue' => 'of the Treasury  Internal Revenue'
+   p 2 ' 179 deduction.  For tax ' => ' 179 deduction. For tax '
+   p 2 ' missing children.  The IRS ' => ' missing children. The IRS '
+   p 2 'be blank. Y ou can help' => 'be blank. You can help'
+   p 2 'and \ncalling 1 -800-THE-LOST (1 -800-843-5678) if you' => 'and \ncalling 1-800-THE-LOST (1-800-843-5678) if you'
+   p 2 'child.\nIntroduction\nY ou may be' => 'child.\nIntroduction\nYou may be'
+   p 2 'for:\n• T ravel,\n• Non-entertainment-related' => 'for:\n• Travel,\n• Non-entertainment-related'
+   p 2 'or\n• T ransportation.\nAn ordinary' => 'or\n• Transportation.\nAn ordinary'
+   p 2 ' this publication.  Y ou should read' => ' this publication. You should read'
+   p 2 'who \nhas business -related ' => 'who \nhas business-related travel, non-entertainment-related \nmeals, gift, or transportation expenses.\nUsers of employer-provided vehicles. I'
+   p 2 'has business -related travel, non' => 'employee business ex-\npense deduction if you had paid for it.\nA qualified nonpersonal use vehicle is one that isn’t \nlikely to be used more '
+   p 2 '-related travel, non -entertainment-related \nmeals, gift, ' => 'deducting travel, meals, and '
+   p 2 '-entertainment-related \nmeals, gift, or transportation' => 'travel, meals, and entertainment expenses.\nIf you are an employee, you won’t need to read this \npublication if all of the following are true'
+   p 2 'gift, or transportation expenses.\nUsers of employer' => 'expenses or the reimbursements on your return. \nIf you would like more information on reimbursements and \naccounting to your employer, see c'
+   p 2 'Users of employer -provided vehicles.  If an ' => 'some of your costs as a charitable contribution. See \nOut-of-Pocket Expenses in Giving Services in Pub. 526, \nCharitable Contributions, for '
+== nist-sp-800-63b-4-authentication.pdf: 6.21.4 -> 7.4.2; pages 129/129; changed 29; non-whitespace text differs on 0; same characters in another order on 0
+   seconds 0.89 -> 0.49
+   changed pages [1, 2, 3, 4, 8, 12, 15, 23, 25, 28, 35, 37, 45, 54, 55, 56, 58, 59, 67, 68, 71, 79, 83, 92, 94, 95, 96, 117, 122]
+   non-whitespace change [] characters differ []
+   9 'CSP .' -> 'CSP.'
+   6 'RP .' -> 'RP.'
+   4 'YY ,' -> 'YY,'
+   3 'P .' -> 'P.'
+   2 'IdP ,' -> 'IdP,'
+   2 '' -> 'OTP. Verifiers SHALL  accept a given '
+   2 '.' -> 'only once while it is valid \nto provide replay resistance, a'
+   2 '' -> 'MAY  also warn a subscriber in an \nexisting session of the a'
+   2 '3.2.7. If a claimant’s authentication is \ndenied due to the ' -> ''
+   2 'RP ,' -> 'RP,'
+   1 '(P .L.)' -> '(P.L.)'
+   1 'Authenticators.' -> 'Authenticators .'
+   1 'Values.' -> 'Values .'
+   1 'IdP .' -> 'IdP.'
+   1 'accept a given OTP only once while it' -> 'have a defined lifetime that'
+   1 'valid \nto provide replay resistance,' -> 'determined by the \nexpected clock drift in either direction '
+   1 ' ' -> ' \n'
+   1 'accept a given OTP only once while' -> 'have a defined lifetime that is determined by the \nexpected '
+   1 'is valid \nto provide replay resistance, as described ' -> 'meets the additional requirements \n'
+   1 '' -> 'CSP.\n3.2.4. Attestation\nThe '
+   total edits 73
+   p 1 'Galluzzo\nJustin P . Richer\nThis' => 'Galluzzo\nJustin P. Richer\nThis'
+   p 2 'Networks\nJustin P . Richer\nBespoke' => 'Networks\nJustin P. Richer\nBespoke'
+   p 3 'Public Law (P .L.) 113-283. NIST' => 'Public Law (P.L.) 113-283. NIST'
+   p 4 'JL, Choong YY , Lefkovitz N,' => 'JL, Choong YY, Lefkovitz N,'
+   p 4 '0000-0003-0304-4239\nJustin P . Richer: 0000-0003-2130-5180' => '0000-0003-0304-4239\nJustin P. Richer: 0000-0003-2130-5180'
+   p 8 '3.2.11. Connected Authenticators. . .' => '3.2.11. Connected Authenticators . . .'
+   p 8 '3.2.12. Random Values. . .' => '3.2.12. Random Values . . .'
+   p 12 'to the RP .\nThis guideline' => 'to the RP.\nThis guideline'
+   p 15 'RP (or IdP , as described' => 'RP (or IdP, as described'
+   p 15 'to that RP . The identifier' => 'to that RP. The identifier'
+   p 23 'to an IdP .\nIn many' => 'to an IdP.\nIn many'
+   p 25 'by the CSP .\nIf the' => 'by the CSP.\nIf the'
+   p 28 'and the CSP . The claimant' => 'and the CSP. The claimant'
+   p 35 'collecting the OTP . ' => 'collecting the OTP. Verifiers SHALL  accept a given OTP only '
+   p 35 'the OTP . Verifiers SHALL' => 'given OTP only once while it is valid \nto provide replay resistance, as described in Sec. 3.2.7. If a claimant’s authentication is \ndenied d'
+   p 35 '. Verifiers SHALL  accept ' => 'advance. Verifiers MAY  also warn a subscriber in an \nexisting session of the attempted duplicate use of an OTP.\nTime-based OTPs [TOTP] SHAL'
+   p 35 'Verifiers SHALL  accept a given OTP only once while it is valid' => '[TOTP] SHALL  have a defined lifetime that is determined'
+   p 35 'it is valid \nto provide replay resistance, as described' => 'that is determined by the \nexpected clock drift in either direction of the authenticator over its lifetime plus an \nallowance for network de'
+   p 35 ' as described in Sec. ' => ' as described \nin Sec. '
+   p 35 'in Sec. 3.2.7. If a claimant’s authentication is \ndenied due to the duplicate use of an OTP , verifiers MAY  warn the claimant if an attacke' => 'in Sec. 3.2.2.\n24'
+   p 37 'collecting the OTP . ' => 'collecting the OTP. Verifiers SHALL  accept a given OTP only '
+   p 37 'the OTP . Verifiers SHALL' => 'given OTP only once while it is valid \nto provide replay resistance, as described in Sec. 3.2.7. If a claimant’s authentication is \ndenied d'
+   p 37 '. Verifiers SHALL  accept ' => 'advance. Verifiers MAY  also warn a subscriber in an \nexisting session of the attempted duplicate use of an OTP.\nTime-based OTPs [TOTP] SHAL'
+   p 37 'Verifiers SHALL  accept a given OTP only once while it is' => '[TOTP] SHALL  have a defined lifetime that is determined by the \nexpected clock drift in either direction of the authenticator over its life'
+   p 37 'while it is valid \nto provide replay resistance, as described in Sec. ' => 'if it meets the additional requirements \nin Sec. '

@@ -1,0 +1,126 @@
+{
+ "drain": [
+  {
+   "workflow": "w3",
+   "workers": 4,
+   "side": "before",
+   "runs_per_min": [
+    3260.6,
+    3143.5,
+    3073.3
+   ],
+   "median_runs_per_min": 3143.5,
+   "median_commits_per_run": 10.5,
+   "median_rollbacks_per_run": 8.5
+  },
+  {
+   "workflow": "w3",
+   "workers": 4,
+   "side": "after",
+   "runs_per_min": [
+    3268.6,
+    3324.2,
+    3246.3
+   ],
+   "median_runs_per_min": 3268.6,
+   "median_commits_per_run": 10.4,
+   "median_rollbacks_per_run": 7.5
+  },
+  {
+   "workflow": "w3",
+   "workers": 16,
+   "side": "before",
+   "runs_per_min": [
+    3974.5,
+    3798.2,
+    3859.5
+   ],
+   "median_runs_per_min": 3859.5,
+   "median_commits_per_run": 11.9,
+   "median_rollbacks_per_run": 10.4
+  },
+  {
+   "workflow": "w3",
+   "workers": 16,
+   "side": "after",
+   "runs_per_min": [
+    4041.4,
+    4014.2,
+    4246.1
+   ],
+   "median_runs_per_min": 4041.4,
+   "median_commits_per_run": 11.1,
+   "median_rollbacks_per_run": 9.1
+  },
+  {
+   "workflow": "w20",
+   "workers": 4,
+   "side": "before",
+   "runs_per_min": [
+    827.3,
+    802.1,
+    804.5
+   ],
+   "median_runs_per_min": 804.5,
+   "median_commits_per_run": 49.4,
+   "median_rollbacks_per_run": 11.1
+  },
+  {
+   "workflow": "w20",
+   "workers": 4,
+   "side": "after",
+   "runs_per_min": [
+    830.4,
+    832.3,
+    818.8
+   ],
+   "median_runs_per_min": 830.4,
+   "median_commits_per_run": 45.8,
+   "median_rollbacks_per_run": 8.5
+  },
+  {
+   "workflow": "w20",
+   "workers": 16,
+   "side": "before",
+   "runs_per_min": [
+    948.6,
+    947.7,
+    905.3
+   ],
+   "median_runs_per_min": 947.7,
+   "median_commits_per_run": 57.5,
+   "median_rollbacks_per_run": 18.3
+  },
+  {
+   "workflow": "w20",
+   "workers": 16,
+   "side": "after",
+   "runs_per_min": [
+    1109.9,
+    1120.1,
+    1099.6
+   ],
+   "median_runs_per_min": 1109.9,
+   "median_commits_per_run": 46.5,
+   "median_rollbacks_per_run": 10.1
+  }
+ ],
+ "heartbeat": {
+  "before": {
+   "runs": 16,
+   "active_seconds_p50": 30.209019,
+   "heartbeats": 2265,
+   "commits_per_second_per_active_run": 4.686,
+   "commits_per_run": 157.9,
+   "rollbacks_per_run": 159.8
+  },
+  "after": {
+   "runs": 16,
+   "active_seconds_p50": 30.210631,
+   "heartbeats": 55,
+   "commits_per_second_per_active_run": 0.114,
+   "commits_per_run": 18.4,
+   "rollbacks_per_run": 18.6
+  }
+ }
+}
