@@ -1,0 +1,2 @@
+postgres (PostgreSQL) 17.11
+Verified removal of disposable PostgreSQL on 55433

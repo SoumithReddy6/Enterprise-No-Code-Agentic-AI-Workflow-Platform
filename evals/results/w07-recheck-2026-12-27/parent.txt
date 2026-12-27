@@ -1,0 +1,9 @@
+sqlite array expire_pending direct: TypeError first pending second pending claim calls 0 healthy queued
+sqlite loop_progress expire_pending direct: None first expired second expired claim calls 1 healthy success
+sqlite checkpoints expire_pending direct: AttributeError first pending second pending claim calls 0 healthy queued
+sqlite account-utf8 expire_pending direct: OperationalError first pending second pending claim calls 0 healthy queued
+postgres array expire_pending direct: TypeError first pending second pending claim calls 0 healthy queued
+postgres loop_progress expire_pending direct: None first expired second expired claim calls 2 healthy success
+postgres checkpoints expire_pending direct: AttributeError first pending second pending claim calls 0 healthy queued
+sqlite expired at shutdown, stored job running marker ['tool'] journal [('run.finish', 'released')]
+postgres expired at shutdown, stored job running marker ['tool'] journal [('run.finish', 'released')]

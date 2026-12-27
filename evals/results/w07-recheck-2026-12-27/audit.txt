@@ -1,0 +1,18 @@
+original 2408 added 139 removed 0, unchanged shared cases
+each saved seed: 2544 passed, 3 xfailed
+fresh Counter({'failed': 120, 'passed': 113}) Counter({'passed': 233}) saved red vs fresh ID difference 0
+saved original Counter({'killed': 74, 'control passes': 11, 'INVALID': 1}) first R30 exit 0
+saved current Counter({'killed': 76, 'control passes': 11}) plan IDs matched, collected 286
+gate Counter({'passed': 40}) matching source hashes 72
+storage Counter({True: 16})
+enforcement ['PostgreSQL migrations round trip and model parity passed', 'sqlite pause passed', 'sqlite confirmation passed', 'sqlite settlement passed', 'sqlite uncertain passed', 'postgres pause passed', 'postgres confirmation passed', 'postgres settlement passed', 'postgres uncertain passed']
+matched source blobs ['before', 'cas', 'idle-after', 'idle-before', 'skip']
+matched source blobs ['before', 'after']
+order [('before-skip', 1), ('after-skip', 1), ('before-cas', 1), ('after-cas', 1), ('after-cas', 2), ('before-cas', 2), ('after-skip', 2), ('before-skip', 2), ('before-skip', 3), ('after-cas', 3), ('after-skip', 3), ('before-cas', 3)]
+6000 claims, zero flags or reclaims
+before-skip p95 by pass [69.96, 73.46, 71.12] rates [5209.4, 5142.8, 5225.5] lost/claim 0.0
+after-skip p95 by pass [70.01, 68.13, 69.85] rates [5158.1, 5241.5, 5183.9] lost/claim 0.0
+before-cas p95 by pass [206.06, 179.49, 188.1] rates [4477.2, 4744.9, 4602.6] lost/claim 5.59
+after-cas p95 by pass [171.03, 172.53, 174.38] rates [4682.3, 4596.7, 4904.1] lost/claim 5.55
+pooled percentiles cannot be recomputed from per-pass percentiles: raw seconds not saved
+fresh collection 2547 name difference 0

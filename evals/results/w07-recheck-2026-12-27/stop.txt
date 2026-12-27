@@ -1,0 +1,12 @@
+sqlite release shutdown finished, failures matched by ID 3 other events [('node.cancelled', None), ('node.cancelled', None)]
+2 interrupted sends, 2 markers, no replay, both resumes refused
+sqlite claim-error shutdown finished, failures matched by ID 2 other events [('worker.poll_failure', 'OperationalError'), ('node.cancelled', None), ('node.cancelled', None)]
+2 interrupted sends, 2 markers, no replay, both resumes refused
+sqlite cleanup-error shutdown finished, failures matched by ID 3 other events [('node.failed', None), ('node.failed', None)]
+2 interrupted sends, 2 markers, no replay, both resumes refused
+postgres release shutdown finished, failures matched by ID 3 other events [('node.cancelled', None), ('node.cancelled', None)]
+2 interrupted sends, 2 markers, no replay, both resumes refused
+postgres claim-error shutdown finished, failures matched by ID 2 other events [('worker.poll_failure', 'OperationalError'), ('node.cancelled', None), ('node.cancelled', None)]
+2 interrupted sends, 2 markers, no replay, both resumes refused
+postgres cleanup-error shutdown finished, failures matched by ID 3 other events [('node.failed', None), ('node.failed', None)]
+2 interrupted sends, 2 markers, no replay, both resumes refused
