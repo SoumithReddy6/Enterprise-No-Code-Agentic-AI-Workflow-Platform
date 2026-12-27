@@ -1,0 +1,12 @@
+sqlite claim release fault False serve returned normally, job queued attempts 1
+sqlite claim release fault True serve returned normally, job running attempts 1
+sqlite write release fault False serve returned normally, job queued attempts 1
+after reclaim: failed, one send total, marker retained, resume blocked
+sqlite write release fault True serve returned normally, job running attempts 1
+after reclaim: failed, one send total, marker retained, resume blocked
+postgres claim release fault False serve returned normally, job queued attempts 1
+postgres claim release fault True serve returned normally, job running attempts 1
+postgres write release fault False serve returned normally, job queued attempts 1
+after reclaim: failed, one send total, marker retained, resume blocked
+postgres write release fault True serve returned normally, job running attempts 1
+after reclaim: failed, one send total, marker retained, resume blocked

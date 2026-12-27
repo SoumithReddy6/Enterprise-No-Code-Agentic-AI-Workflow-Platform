@@ -1,0 +1,24 @@
+sqlite cas
+error after update, before commit: queued, attempts 0
+postcommit concurrent cancel: heartbeat true, terminal cancelled
+two simultaneous resumes: one accepted, next attempt 1
+delayed document returned same id to A and B True A finish False
+registration and worker: 201, tenant matches
+65 exhausted jobs closed, next healthy job returned by same call
+invalid top-level state ['TypeError', 'TypeError', 'TypeError'] attempts 0 healthy queued
+postgres cas
+error after update, before commit: queued, attempts 0
+postcommit concurrent cancel: heartbeat true, terminal cancelled
+two simultaneous resumes: one accepted, next attempt 1
+delayed document returned same id to A and B True A finish False
+registration and worker: 201, tenant matches
+65 exhausted jobs closed, next healthy job returned by same call
+invalid top-level state ['TypeError', 'TypeError', 'TypeError'] attempts 0 healthy queued
+postgres skip_locked
+error after update, before commit: queued, attempts 0
+postcommit concurrent cancel: heartbeat true, terminal cancelled
+two simultaneous resumes: one accepted, next attempt 1
+delayed document returned same id to A and B True A finish False
+registration and worker: 201, tenant matches
+65 exhausted jobs closed, next healthy job returned by same call
+invalid top-level state ['TypeError', 'TypeError', 'TypeError'] attempts 0 healthy queued

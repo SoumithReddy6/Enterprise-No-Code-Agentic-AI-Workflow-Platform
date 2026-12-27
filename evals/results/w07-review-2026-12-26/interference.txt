@@ -1,0 +1,9 @@
+helper: measured_extract (child process) | pypdf 7.4.2
+bfchar: no allocation passes; 8 MB during the measurement passes; peaks 9879089 and 9879095 B
+bfrange: no allocation passes; 8 MB during the measurement passes; peaks 13879373 and 13879342 B
+bfchar-delimited: no allocation passes; 8 MB during the measurement passes; peaks 9928036 and 9928087 B
+page content: no allocation passes; 8 MB during the measurement passes; peaks 3361289 and 3361028 B
+ascii85: no allocation passes; 8 MB during the measurement passes; peaks 11872310 and 11872206 B
+caller traces and PYTHONTRACEMALLOC=1: bfchar passes; tracing of the caller before True, after True
+child processes: 11; with PYTHONTRACEMALLOC in the environment: 0; timeouts: [60] s
+timeout shortened to 0.05 s: TimeoutExpired

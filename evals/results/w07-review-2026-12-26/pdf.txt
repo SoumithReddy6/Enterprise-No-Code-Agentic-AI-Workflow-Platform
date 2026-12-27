@@ -1,0 +1,5 @@
+old exit 1
+E   AssertionError: 40.8 times the CMap
+1 failed, 4 passed in 3.56s
+base exit 0
+6 passed in 5.63s

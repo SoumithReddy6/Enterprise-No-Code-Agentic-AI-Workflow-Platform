@@ -1,0 +1,9 @@
+sqlite cas resume first: success attempts 1
+sqlite cas cancel first: cancelled attempts 0
+sqlite cas claim first: cancelled attempts 1
+postgres cas resume first: success attempts 1
+postgres cas cancel first: cancelled attempts 0
+postgres cas claim first: cancelled attempts 1
+postgres skip_locked resume first: success attempts 1
+postgres skip_locked cancel first: cancelled attempts 0
+postgres skip_locked claim first: cancelled attempts 1

@@ -1,0 +1,7 @@
+red poison_run assertion the run was claimed 6 times
+red sigterm_release assertion Condition did not become true before its deadline
+red clock_skew passed {'clock_skew_seconds': [60, -60], 'runs': 20, 'claims': 20, 'claims_by_worker': [10, 10], 'second_starts': 0}
+head poison_run passed {'lease_seconds': 5, 'claims': 5, 'worker_exits': 5, 'healthy_run_done_after_exits': 1, 'error': 'This run was started 5 times and never finished. It was stopped (max_attempts).'}
+head sigterm_release passed {'second_claim_after_sigterm_seconds': 0.13, 'exit_code': 0, 'held_call_repeated': 1, 'model_calls': 3}
+head clock_skew passed {'clock_skew_seconds': [60, -60], 'runs': 20, 'claims': 20, 'claims_by_worker': [10, 10], 'second_starts': 0}
+M02 clock_skew assertion the run started 3 times while its lease was live

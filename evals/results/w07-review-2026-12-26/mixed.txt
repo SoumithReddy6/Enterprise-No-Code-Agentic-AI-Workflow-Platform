@@ -1,0 +1,12 @@
+sqlite old worker claim attempts 0 old startup SchemaStateError This database is at schema revision 0008_job_attempts, which this build does not know. It was p
+old enqueue None 0
+sqlite resume old API queued attempts after decision 5 new claim returned False state failed error This run was started 5 times and never finished. It was stopped (max_attempts).
+new resume control: first claim succeeds
+sqlite approve old API approved attempts after decision 5 new claim returned False state failed error This run was started 5 times and never finished. It was stopped (max_attempts).
+sqlite downgrade/re-upgrade preserved 4 legacy job rows; counters reset
+postgres old worker claim attempts 0 old startup SchemaStateError This database is at schema revision 0008_job_attempts, which this build does not know. It was p
+old enqueue None 0
+postgres resume old API queued attempts after decision 5 new claim returned False state failed error This run was started 5 times and never finished. It was stopped (max_attempts).
+new resume control: first claim succeeds
+postgres approve old API approved attempts after decision 5 new claim returned False state failed error This run was started 5 times and never finished. It was stopped (max_attempts).
+postgres downgrade/re-upgrade preserved 4 legacy job rows; counters reset
