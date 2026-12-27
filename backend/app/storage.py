@@ -34,7 +34,7 @@ from sqlalchemy import (
     text,
     update,
 )
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 from sqlalchemy.sql.expression import cast as sql_cast
 
@@ -169,12 +169,26 @@ class ActionResultRecord(Base):
 
 class JobRecord(Base):
     __tablename__ = "execution_jobs"
+    __table_args__ = (Index("ix_execution_jobs_queue", "status", "created"),)
     run_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="queued", index=True)
     owner: Mapped[str] = mapped_column(String(64), nullable=False, default="")
     lease_until: Mapped[float] = mapped_column(Float, nullable=False, default=0)
     cancel_requested: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     created: Mapped[float] = mapped_column(Float, nullable=False, default=time.time)
+    # Claims since the run was queued by a person: at creation, at a resume or at an approval.
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    # The tenant of the run, for the fair pick of W15. NULL when the run is gone.
+    tenant_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class SchedulerTenantRecord(Base):
+    """When each tenant was last served, for the fair pick of W15. Nothing uses it yet."""
+
+    __tablename__ = "scheduler_tenants"
+    tenant_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    last_served_at: Mapped[float] = mapped_column(Float, nullable=False, default=0, server_default="0")
+    max_concurrent_runs: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 def now() -> str:
@@ -378,19 +392,35 @@ DEFAULT_LEASE_SECONDS = 30
 MIN_LEASE_SECONDS, MAX_LEASE_SECONDS = 5, 600
 
 
-def lease_setting() -> int:
-    """Seconds a claimed run stays with its worker without a heartbeat (RELAY_LEASE_SECONDS)."""
-    raw = os.getenv("RELAY_LEASE_SECONDS", "").strip()
+UNSETTLED_WRITE = "This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming."
+
+
+def integer_setting(name: str, default: int, low: int, high: int) -> int:
+    """An integer from the environment, or its default. A value outside the range stops the process."""
+    raw = os.getenv(name, "").strip()
     if not raw:
-        return DEFAULT_LEASE_SECONDS
-    message = f"RELAY_LEASE_SECONDS must be an integer between {MIN_LEASE_SECONDS} and {MAX_LEASE_SECONDS}"
+        return default
+    message = f"{name} must be an integer between {low} and {high}"
     try:
         value = int(raw)
     except ValueError:
         raise ValueError(message) from None
-    if not MIN_LEASE_SECONDS <= value <= MAX_LEASE_SECONDS:
+    if not low <= value <= high:
         raise ValueError(message)
     return value
+
+
+def lease_setting() -> int:
+    """Seconds a claimed run stays with its worker without a heartbeat (RELAY_LEASE_SECONDS)."""
+    return integer_setting("RELAY_LEASE_SECONDS", DEFAULT_LEASE_SECONDS, MIN_LEASE_SECONDS, MAX_LEASE_SECONDS)
+
+
+def claim_strategy(dialect_name: str) -> str:
+    """How a worker picks a job (RELAY_CLAIM_STRATEGY). SQLite has no row locks, so it always uses cas."""
+    value = os.getenv("RELAY_CLAIM_STRATEGY", "").strip() or "skip_locked"
+    if value not in ("cas", "skip_locked"):
+        raise ValueError("RELAY_CLAIM_STRATEGY must be cas or skip_locked")
+    return value if dialect_name == "postgresql" else "cas"
 
 
 def db_epoch(dialect_name: str) -> ColumnElement[float]:
@@ -415,6 +445,8 @@ class Store:
         self.cipher = Fernet(encryption_key)
         self.now_sql = db_epoch(self.engine.dialect.name)
         self.lease_seconds = lease_setting()
+        self.max_claim_attempts = integer_setting("RELAY_MAX_CLAIM_ATTEMPTS", 5, 1, 100)
+        self.claim_strategy = claim_strategy(self.engine.dialect.name)
         from . import agent_memory, approvals, operator_metrics, readiness, schema, tool_service  # noqa: F401 - imported to register their tables before schema creation
         from .observability import journal
 
@@ -449,7 +481,7 @@ class Store:
                     )
                 ):
                     if session.get(JobRecord, row.id) is None:
-                        session.add(JobRecord(run_id=row.id, status="queued"))
+                        session.add(JobRecord(run_id=row.id, status="queued", tenant_id=row.tenant_id))
                         row.data = {**row.data, "status": "queued", "checkpoints": row.data.get("checkpoints", {})}
                         row.status = "queued"
                 session.commit()
@@ -837,7 +869,7 @@ class Store:
                     accounting=zero_snapshot(),
                 )
             )
-            s.add(JobRecord(run_id=data["id"], status="queued"))
+            s.add(JobRecord(run_id=data["id"], status="queued", tenant_id=tenant_id))
             s.commit()
         return {**data, "events": []}
 
@@ -1061,8 +1093,8 @@ class Store:
     def _settle_token_limit(row: RunRecord) -> None:
         """Replace the run's token_limit record with one for its durable spend now.
 
-        Called by every terminal writer (finish_run, request_cancel, approvals._close) inside
-        its own transaction. An earlier attempt's record is always removed. An invalid limit
+        Called by every terminal writer (_end for a worker, a cancel and the claim, and
+        approvals._close) inside its own transaction. An earlier attempt's record is always removed. An invalid limit
         or unreadable accounting gives no record and never stops the run from finishing.
         """
         from .token_budget import overshoot, run_token_limit
@@ -1146,52 +1178,155 @@ class Store:
             document["accounting"] = accounting
         return document
 
+    def _candidates(self, s: Session, eligible: ColumnElement[bool]) -> list[tuple[str, str]]:
+        """The oldest jobs that can be claimed now, as (run id, status)."""
+        query = select(JobRecord.run_id, JobRecord.status).where(eligible).order_by(JobRecord.created)
+        if self.claim_strategy == "skip_locked":
+            # One row, locked until this transaction ends. Other claims pass over it and do not wait.
+            query = query.limit(1).with_for_update(skip_locked=True)
+        else:
+            query = query.limit(20)
+        return [(id, status) for id, status in s.execute(query)]
+
     def claim_next(self, owner: str, lease_seconds: float | None = None) -> dict[str, Any] | None:
+        """Take the oldest run that a worker can start now, and close the jobs that none may start.
+
+        The decision and its writes commit with the claim: a job with no run fails, a cancelled run
+        ends as cancelled, and a run that was started too often fails. Only a run to execute returns.
+        """
+        from .observability import journal
+
         lease = self.lease_seconds if lease_seconds is None else lease_seconds
         eligible = or_(
             JobRecord.status == "queued", and_(JobRecord.status == "running", JobRecord.lease_until < self.now_sql)
         )
         with Session(self.engine) as s:
-            candidates = s.scalars(select(JobRecord.run_id).where(eligible).order_by(JobRecord.created).limit(20)).all()
-            for id in candidates:
-                previous = s.get(JobRecord, id)
-                assert previous is not None  # selected in this transaction
-                expired = previous.status == "running"
-                changed = cast(
-                    CursorResult[Any],
-                    s.execute(
+            closed = True
+            while closed:  # After a closed job, pick again: more candidates can follow it.
+                closed = False
+                for id, previous in self._candidates(s, eligible):
+                    taken = s.execute(
                         update(JobRecord)
                         .where(JobRecord.run_id == id, eligible)
-                        .values(status="running", owner=owner, lease_until=self.now_sql + lease)
+                        .values(
+                            status="running",
+                            owner=owner,
+                            lease_until=self.now_sql + lease,
+                            attempts=JobRecord.attempts + 1,
+                        )
+                        .returning(JobRecord.attempts, JobRecord.cancel_requested)
                         .execution_options(synchronize_session=False)
-                    ),
-                )
-                if not changed.rowcount:
-                    continue
-                row = s.get(RunRecord, id)
-                assert row is not None  # every job has its run
-                row.data = {**row.data, "status": "running"}
-                row.status = "running"
-                self._event(s, row, {"kind": "run", "status": "running", "worker": owner})
-                s.commit()
-                from .observability import journal
-
-                if expired:
-                    journal(
-                        event="job.lease_expired",
-                        run_id=id,
-                        tenant=row.tenant_id,
-                        request_id=row.data.get("request_id"),
-                    )
-                journal(
-                    event="job.lease_acquired",
-                    run_id=id,
-                    tenant=row.tenant_id,
-                    request_id=row.data.get("request_id"),
-                    worker_id=owner,
-                )
-                return {**self._document(s, row), "tenant_id": row.tenant_id, "citation_counter": row.citation_counter}
+                    ).one_or_none()
+                    if taken is None:
+                        continue  # Another worker took it first.
+                    row = s.get(RunRecord, id)
+                    if row is None or taken.cancel_requested or taken.attempts > self.max_claim_attempts:
+                        self._close_unclaimed(s, id, row, taken.attempts - 1, cancelled=taken.cancel_requested)
+                        closed = True
+                        continue
+                    row.data = {**row.data, "status": "running"}
+                    row.status = "running"
+                    self._event(s, row, {"kind": "run", "status": "running", "worker": owner})
+                    s.commit()
+                    trace = {"run_id": id, "tenant": row.tenant_id, "request_id": row.data.get("request_id")}
+                    if previous == "running":
+                        journal(event="job.lease_expired", **trace)
+                    journal(event="job.lease_acquired", **trace, worker_id=owner)
+                    try:
+                        document = self._document(s, row)
+                    except SQLAlchemyError:
+                        raise  # The database failed, not this run. The lease gives the run back.
+                    except Exception as exc:
+                        # No worker can run it, and an error here would stop every later claim too.
+                        advice = UNSETTLED_WRITE if self._unsettled_write(s, row) else "Start a new run."
+                        s.rollback()
+                        journal(event="job.unreadable", **trace, error_type=type(exc).__name__)
+                        self.finish_run(
+                            id, owner, "failed", error=f"The saved state of this run could not be read. {advice}"
+                        )
+                        closed = True
+                        continue
+                    return {**document, "tenant_id": row.tenant_id, "citation_counter": row.citation_counter}
         return None
+
+    def _close_unclaimed(self, s: Session, id: str, row: RunRecord | None, starts: int, *, cancelled: bool) -> None:
+        """Commit the end of a job that no worker may start. The caller's claim holds its row.
+
+        A cancel is stronger than the attempt limit. A write marker is never cleared here, so an
+        unsettled write still blocks a resume (I7).
+        """
+        from .observability import journal
+
+        job = s.get(JobRecord, id)
+        assert job is not None  # the claim holds its row
+        if row is None:
+            job.status = "failed"
+        elif cancelled:
+            self._cancel(s, job, row)
+        else:
+            error = f"This run was started {starts} times and never finished. It was stopped (max_attempts)."
+            if self._unsettled_write(s, row):
+                error += f" {UNSETTLED_WRITE}"
+            self._end(s, job, row, "failed", {"reason": "max_attempts"}, error=error)
+        job.owner = ""
+        job.lease_until = 0
+        s.commit()
+        if row is None:
+            journal(event="job.orphan", run_id=id)
+        else:
+            journal(
+                event="run.finish",
+                run_id=id,
+                tenant=row.tenant_id,
+                request_id=row.data.get("request_id"),
+                status=row.status,
+                reason_code="cancelled" if cancelled else "max_attempts",
+            )
+
+    def _unsettled_write(self, s: Session, row: RunRecord) -> bool:
+        """True when a resume must be refused. A marker that cannot be checked counts as unsettled."""
+        markers = row.data.get("write_nodes", [])
+        try:
+            document = self._document(s, row) if markers else {}
+            return any(not self._write_settled(document, id) for id in markers)
+        except SQLAlchemyError:
+            raise
+        except Exception:
+            return True
+
+    def _end(
+        self, s: Session, job: JobRecord, row: RunRecord, status: str, event: dict[str, Any] | None = None, **data: Any
+    ) -> None:
+        """The writes that every end of a run makes. The caller holds the job row and commits."""
+        row.data = {**row.data, **data, "status": status, "finished_at": now()}
+        row.status = status
+        Store._settle_token_limit(row)
+        from .operator_metrics import run_values
+
+        try:
+            values = run_values(row.data)
+        except (AttributeError, TypeError):
+            values = {}  # Malformed checkpoints give no operator values; they must not keep a run open.
+        for key, value in values.items():
+            setattr(row, key, value)
+        self._event(s, row, {"kind": "run", "status": status, **(event or {})})
+        job.status = status
+
+    def _cancel(self, s: Session, job: JobRecord, row: RunRecord) -> None:
+        """End a run that no worker executes as cancelled, with the approvals that nothing used."""
+        from .approvals import ApprovalRecord
+
+        changed = cast(
+            CursorResult[Any],
+            s.execute(
+                update(ApprovalRecord)
+                .where(ApprovalRecord.run_id == row.id, ApprovalRecord.status.in_(("pending", "approved")))
+                .values(status="cancelled")
+            ),
+        )
+        if changed.rowcount:
+            row.data = {**row.data, "approval_terminal": True}
+        self._end(s, job, row, "cancelled")
 
     def _fence(self, s: Session, id: str, owner: str) -> bool:
         # This UPDATE locks the job row and checks lease ownership in the same transaction.
@@ -1217,10 +1352,12 @@ class Store:
         # The database computes the new deadline after this moment. A lock can then delay the UPDATE
         # (PostgreSQL) or the COMMIT (SQLite), and the deadline does not move. So a call that takes
         # less than the lease returns before the deadline; a longer call can return after it, when
-        # another worker can claim.
+        # another worker can claim. Two checks find that. This clock covers the commit, but it can
+        # stop while the computer sleeps. RETURNING reads the database clock after a row wait, but
+        # before the commit.
         started = time.monotonic()
         with Session(self.engine) as s:
-            cancel = s.execute(
+            renewed = s.execute(
                 update(JobRecord)
                 .where(
                     JobRecord.run_id == id,
@@ -1229,13 +1366,13 @@ class Store:
                     JobRecord.lease_until > self.now_sql,
                 )
                 .values(lease_until=self.now_sql + lease)
-                .returning(JobRecord.cancel_requested)
+                .returning(JobRecord.cancel_requested, (JobRecord.lease_until > self.now_sql).label("live"))
                 .execution_options(synchronize_session=False)
-            ).scalar_one_or_none()
+            ).one_or_none()
             s.commit()
-            if cancel is None or time.monotonic() - started >= lease:
+            if renewed is None or not renewed.live or time.monotonic() - started >= lease:
                 return None
-            return bool(cancel)
+            return bool(renewed.cancel_requested)
 
     def cancel_requested(self, id: str, owner: str) -> bool:
         with Session(self.engine) as s:
@@ -1344,15 +1481,7 @@ class Store:
                 updates.pop("output", None)
             row = s.get(RunRecord, id)
             assert row is not None  # the fenced job has its run
-            row.data = {**row.data, **updates, "status": status, "finished_at": now()}
-            row.status = status
-            Store._settle_token_limit(row)
-            from .operator_metrics import run_values
-
-            for key, value in run_values(row.data).items():
-                setattr(row, key, value)
-            self._event(s, row, {"kind": "run", "status": status})
-            job.status = status
+            self._end(s, job, row, status, **updates)
             job.lease_until = 0
             s.commit()
             return True
@@ -1384,27 +1513,7 @@ class Store:
                 return status
             job.cancel_requested = True
             if job.status in ("queued", "awaiting_approval"):
-                from .approvals import ApprovalRecord
-
-                changed = cast(
-                    CursorResult[Any],
-                    s.execute(
-                        update(ApprovalRecord)
-                        .where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(("pending", "approved")))
-                        .values(status="cancelled")
-                    ),
-                )
-                if changed.rowcount:
-                    row.data = {**row.data, "approval_terminal": True}
-                job.status = "cancelled"
-                row.status = "cancelled"
-                row.data = {**row.data, "status": "cancelled", "finished_at": now()}
-                Store._settle_token_limit(row)
-                from .operator_metrics import run_values
-
-                for key, value in run_values(row.data).items():
-                    setattr(row, key, value)
-                self._event(s, row, {"kind": "run", "status": "cancelled"})
+                self._cancel(s, job, row)
             s.commit()
             final: str = row.data["status"]
             return final
@@ -1520,9 +1629,7 @@ class Store:
     @staticmethod
     def check_resume_writes(data: dict[str, Any]) -> None:
         if any(not Store._write_settled(data, id) for id in data.get("write_nodes", [])):
-            raise ValueError(
-                "This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming."
-            )
+            raise ValueError(UNSETTLED_WRITE)
 
     def resume_run(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
@@ -1537,12 +1644,13 @@ class Store:
                 raise ValueError("Only failed or cancelled runs can be resumed.")
             self.check_resume_writes(self._document(s, row))
             if not job:
-                job = JobRecord(run_id=id)
+                job = JobRecord(run_id=id, tenant_id=row.tenant_id)
                 s.add(job)
             job.status = "queued"
             job.owner = ""
             job.lease_until = 0
             job.cancel_requested = False
+            job.attempts = 0  # A person asked for a new start.
             # An active run never shows an earlier attempt's token_limit record.
             row.data = {
                 **{k: v for k, v in row.data.items() if k != "token_limit"},

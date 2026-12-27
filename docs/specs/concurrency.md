@@ -59,18 +59,17 @@ def db_epoch(dialect_name):
 UPDATE execution_jobs
    SET lease_until = <now_sql> + :lease
  WHERE run_id = :id AND owner = :owner AND status = 'running' AND lease_until > <now_sql>
-RETURNING cancel_requested
+RETURNING cancel_requested, lease_until > <now_sql> AS live
 ```
 
 `heartbeat` reads `time.monotonic()` before it opens the session and again after the commit.
 
-Return value: `None` (lease lost) when no row matched, or when the call took the lease length or
-longer; otherwise the boolean `cancel_requested`.
+Return value: `None` (lease lost) when no row matched, when `live` is false, or when the call took
+the lease length or longer; otherwise the boolean `cancel_requested`.
 
-Why the call measures its own duration (W06 re-check R1, approved 2026-12-23; it replaces the
-`lease_until > <now_sql>` column in `RETURNING` of the first review): the database computes the new
-`lease_until` after the call starts, and a lock can then delay the call while that value stays the
-same.
+Why two lease checks (W06 re-check R1, approved 2026-12-23; both checks: W07, user decision
+2026-12-26): the database computes the new `lease_until` after the call starts, and a lock can then
+delay the call while that value stays the same.
 
 - PostgreSQL computes the value before it waits for a locked row. It evaluates the statement again
   only if the blocker changed the row and committed. After a rollback, or after the commit of a
@@ -80,6 +79,12 @@ same.
 A call that takes less than the lease returns before the new deadline. A longer call can return
 after it, when another worker can claim the run, so its answer is `None` although the row can be
 renewed. The duration is not a time of day: the host's wall clock still decides nothing.
+
+| Check | Finds | Does not find |
+|---|---|---|
+| Measured duration (`time.monotonic()`) | A row wait and a slow commit | Either one while the computer sleeps, because the clock can stop |
+| `live` (database clock, read after a row wait) | A row wait, also when the worker's clock stopped | A slow commit: it is read before the commit |
+
 `Store.cancel_requested` stays for other callers (`worker.py:260,266`).
 
 Worker loop (`worker.py:243-247`) becomes:
@@ -117,16 +122,12 @@ in steps of 0.25 s. Its answer can be a status that is not final.
 
 Limits that remain:
 
-- `time.monotonic()` can stop while the computer sleeps. A heartbeat that is in progress during a
-  sleep can then answer "held" for a lease that is over. The next heartbeat finds this in the
-  database, and the fence refuses the worker's writes to the run until then. After a delayed commit
-  this risk existed before W06. **After a PostgreSQL row wait it is new in W06:** the heartbeat before
-  W06 computed the deadline after it had the row. Commit `74e0177` caught the row-wait case with
-  `lease_until > <now_sql>` in `RETURNING`, which reads the database clock after the wait; the
-  measured duration replaced that check. **Open for W07: use both checks.** The column in `RETURNING`
-  closes the row wait only: it is read before the commit, so a delayed commit with a stopped clock
-  stays a limit.
-- The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
+- `time.monotonic()` can stop while the computer sleeps. A heartbeat whose **commit** is in progress
+  during a sleep can then answer "held" for a lease that is over: `live` is read before the commit.
+  The next heartbeat finds this in the database, and the fence refuses the worker's writes to the run
+  until then. This risk existed before W06. The same fault after a PostgreSQL row wait was new in W06
+  and is closed in W07 by the `live` column.
+- **W07 does not change this one.** The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
   database lock causes it (for example a slow connection), another worker can claim the run while
   the first graph task still runs. The first worker stops when its call returns.
 - The fence protects the stored run. It does not stop a request that the first worker already sent
@@ -134,15 +135,17 @@ Limits that remain:
 
 ### 2.3 Claim
 
-New columns on `execution_jobs` (revision `0007_job_attempts`; use the next free number):
+New columns on `execution_jobs` (revision `0008_job_attempts`, W07; `attempts` has a server default,
+so an API of the previous release can still queue runs):
 
 ```
 attempts    Integer NOT NULL DEFAULT 0      -- claims so far
-tenant_id   String(64) NULL                 -- filled by create_run; backfilled from runs
+tenant_id   String(64) NULL                 -- filled where a job is created; backfilled from runs
 INDEX ix_execution_jobs_queue (status, created)
 ```
 
-`create_run` (`storage.py:478`) sets `tenant_id`. The revision backfills
+`create_run` (`storage.py:478`), the job recovery at startup and `resume_run` set `tenant_id`. The
+first account registration moves it from `local` with the run (`auth.py`). The revision backfills
 `UPDATE execution_jobs SET tenant_id = (SELECT tenant_id FROM runs WHERE runs.id = run_id)`.
 
 New table (same revision):
@@ -154,7 +157,9 @@ scheduler_tenants
   max_concurrent_runs  Integer NULL            -- NULL = RELAY_TENANT_MAX_CONCURRENT_RUNS (default 8, range 1–1000)
 ```
 
-`create_run` inserts the tenant's row when it is absent (`ON CONFLICT DO NOTHING`).
+`create_run` inserts the tenant's row when it is absent (`ON CONFLICT DO NOTHING`). **W15 adds this
+insert.** W07 creates the table only, and nothing reads or writes it: `LEFT JOIN` + `COALESCE` in the
+pick treats a missing row as "never served".
 
 `claim_next(owner, lease_seconds=None)` — one transaction, in this order:
 
@@ -180,6 +185,14 @@ scheduler_tenants
    A job whose `tenant_id` is `NULL` (a row from before the revision that the backfill missed)
    is treated as tenant `'local'`.
 
+   **W07 state:** both strategies pick with `ORDER BY created`, without the join, the cap and
+   `last_served_at` (W15 adds them).
+
+   **Measured (W07, 2026-12-26, same session):** `skip_locked` stays the default. Against `cas` it has
+   the lower claim p95 at 4, 16 and 32 workers and more runs/min at 16 and 32. Its p50 at 32 workers is
+   worse (67.8 ms against 52.1 ms). Measure again when W15 changes the pick. Numbers:
+   `evals/results/w07-2026-12-26/README.md`.
+
 2. **Take.** `UPDATE execution_jobs SET status='running', owner=:owner,
    lease_until=<now_sql>+:lease, attempts=attempts+1 WHERE run_id=:id AND <eligible>`. On
    `rowcount == 0` go to the next candidate.
@@ -195,12 +208,17 @@ scheduler_tenants
    | c2. Poison with an unsettled write | As c, and `check_resume_writes` would raise | The same as c with the uncertain-write message appended. Never clear a marker |
    | d. Normal | otherwise | Today's writes (`storage.py:678-681`) plus `UPDATE scheduler_tenants SET last_served_at=<now_sql> WHERE tenant_id=:t`; commit; return the document |
 
+   Case b comes before case c: a run that is cancelled and over the limit ends as `cancelled`, with no
+   error. A marker that cannot be checked, because the document cannot be read, counts as unsettled
+   (case c2). Cases b and c also journal `run.finish` with the reason `cancelled` or `max_attempts`.
+
    `resume_run` (`storage.py:876`) and `approvals.decide` (`approvals.py:167`) set `attempts = 0`
    when they queue the job again: a person asked for a new start.
 
 4. If the document cannot be built after the commit (`_document` raises), journal
    `job.unreadable` and finish the job and run as `failed` in a new fenced transaction. Do not
-   raise out of `claim_next`.
+   raise out of `claim_next`. A database error (`SQLAlchemyError`) is not an unreadable document:
+   it raises, the run is not failed, and the lease gives it back.
 
 ### 2.4 Idle polling and shutdown
 
@@ -211,6 +229,11 @@ scheduler_tenants
   `loop.add_signal_handler` that cancel the `serve()` task. The existing `finally` in `serve`
   (`worker.py:301-303`) cancels the runs; each run's `CancelledError` branch releases its job
   (`worker.py:264-269`). Exit code 0.
+- A claim runs in a thread that a cancel cannot interrupt. When the stop arrives during a claim,
+  `serve` waits for the claim and releases the run that it took. Only the first signal cancels; a
+  second one must not interrupt the release.
+- `release` does not change `attempts`: a graceful stop counts as a claim (§2.3, "claims so far"). A
+  run that is stopped five times without an end is failed at the next claim.
 - Slots: `RELAY_WORKER_SLOTS` (1–64, default 4) replaces the constant at `worker.py:58,310`.
 
 ## 3. Rejected alternatives
@@ -340,6 +363,7 @@ at 4, 16 and 32 workers. Write "unmeasured" where a number is missing. Never est
 | A heartbeat is lost (one failed statement) | Two more arrive before expiry |
 | The heartbeat statement raises | The `finally` cancels the graph task; the generic branch finishes the run as failed, or, if the database is down, the lease expires and another worker takes it. The first worker's task is already cancelled |
 | A worker dies on each attempt | 5 claims, then `failed` with `max_attempts` |
+| Workers are restarted (SIGTERM) five times during one run | The same: each claim counts. A person can resume the run, and `attempts` starts again at 0 |
 | The claim transaction fails after the `UPDATE` | It rolls back; `attempts` is not increased; the job is eligible again |
 | One tenant queues 10,000 runs | Other tenants are picked first by `last_served_at`; the cap bounds the tenant's running count |
 | A tenant's cap is 0 or negative | Not accepted: the setting and the column are validated to ≥ 1 |

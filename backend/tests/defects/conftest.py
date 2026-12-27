@@ -3,7 +3,6 @@ current code for the reason its docstring states, and CI stays green until the f
 import pytest
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
-from sqlalchemy.orm import Session
 
 
 @pytest.fixture
@@ -26,13 +25,6 @@ def script_model(monkeypatch, replies):
             raise reply
         return {'text': reply, 'provider': 'demo'}
     monkeypatch.setattr(registry, 'llm_node', model)
-
-
-def expire_lease(store, run_id):
-    from backend.app.storage import JobRecord
-    with Session(store.engine) as s:
-        s.get(JobRecord, run_id).lease_until = 0
-        s.commit()
 
 
 def agent_write_flow(connection_id):

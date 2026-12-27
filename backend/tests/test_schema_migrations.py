@@ -372,6 +372,35 @@ def test_0002_backfills_the_source_of_existing_truncated_runs(tmp_path):
         assert 'truncation_source' not in {c['name'] for c in inspect(conn).get_columns('runs')}
 
 
+# --------------------------------------------------------------------------- 0008
+
+def test_0008_gives_every_job_its_tenant_and_no_attempts(tmp_path):
+    """W07. A job with no run (DEF-07) keeps a NULL tenant; the claim closes it."""
+    from alembic import command
+    engine = create_engine(f'sqlite:///{tmp_path}/0008.db')
+    with engine.begin() as conn:
+        schema.upgrade(conn, '0007_action_result_digest')
+        conn.execute(text("INSERT INTO runs (id,tenant_id,data,created_at,status,name,citation_counter,grounded,abstained,truncated) "
+                          "VALUES ('r1','one','{}','2026-09-01','running','r',0,0,0,0)"))
+        for id in ('r1', 'orphan'):
+            conn.execute(text("INSERT INTO execution_jobs (run_id,status,owner,lease_until,cancel_requested,created) "
+                              "VALUES (:id,'running','w',5,0,1)"), {'id': id})
+    with engine.begin() as conn:
+        schema.upgrade(conn, '0008_job_attempts')
+        rows = {row.run_id: row for row in conn.execute(text('SELECT * FROM execution_jobs'))}
+        assert (rows['r1'].tenant_id, rows['r1'].attempts, rows['r1'].owner, rows['r1'].lease_until) == ('one', 0, 'w', 5)
+        assert (rows['orphan'].tenant_id, rows['orphan'].attempts) == (None, 0)
+        # An API of the previous release can still queue a run while the workers restart.
+        conn.execute(text("INSERT INTO execution_jobs (run_id,status,owner,lease_until,cancel_requested,created) VALUES ('old','queued','',0,0,2)"))
+        assert conn.scalar(text("SELECT attempts FROM execution_jobs WHERE run_id='old'")) == 0
+        assert 'scheduler_tenants' in inspect(conn).get_table_names()
+    with engine.begin() as conn:
+        command.downgrade(schema._config(conn), '0007_action_result_digest')
+        assert not {'attempts', 'tenant_id'} & {c['name'] for c in inspect(conn).get_columns('execution_jobs')}
+        assert 'scheduler_tenants' not in inspect(conn).get_table_names()
+        assert conn.scalar(text('SELECT count(*) FROM execution_jobs')) == 3, 'the downgrade keeps the jobs'
+
+
 # --------------------------------------------------------------------------- retired tables
 
 # Verbatim from a database created before 4ec3f05 (2026-09-16) retired the legacy

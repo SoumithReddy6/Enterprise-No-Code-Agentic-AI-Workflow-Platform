@@ -9,6 +9,7 @@ PostgreSQL cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary sche
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 
 import pytest
 from cryptography.fernet import Fernet
@@ -172,6 +173,57 @@ def test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost(store, end
         getattr(reader, end)()
         answer = renewal.result(timeout=10)
     assert answer is None, 'the worker was told that it holds a lease that is over'
+    taken = store.claim_next('B')
+    assert taken is not None and taken['id'] == id
+
+
+def freeze_monotonic_clock(monkeypatch):
+    """The worker's monotonic clock stops, as it can while a computer sleeps. Only storage.py sees it."""
+    monkeypatch.setattr('backend.app.storage.time', SimpleNamespace(monotonic=lambda: 100.0, time=time.time, perf_counter=time.perf_counter))
+
+
+@pytest.mark.parametrize('store', ['postgres'], indirect=True)
+@pytest.mark.parametrize('blocker_sql, end', [
+    pytest.param('UPDATE execution_jobs SET owner=owner WHERE run_id=:id', 'rollback', id='update-rollback'),
+    pytest.param('SELECT run_id FROM execution_jobs WHERE run_id=:id FOR UPDATE', 'commit', id='select-commit')])
+def test_a_row_wait_is_lost_when_the_monotonic_clock_stops(store, monkeypatch, blocker_sql, end):
+    """W07, open from W06: the measured duration of the call is 0 here, so only the database can tell.
+
+    PostgreSQL computes the new deadline before it waits, and neither blocker makes it compute the
+    deadline again. RETURNING reads the database clock after the wait.
+    """
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A', lease_seconds=3)
+    freeze_monotonic_clock(monkeypatch)
+    # The blocker closes before the pool, so a failed assertion cannot leave the heartbeat waiting.
+    with ThreadPoolExecutor(1) as pool, Session(store.engine) as blocker:
+        blocker.execute(text(blocker_sql), {'id': id})
+        pid = blocker.scalar(text('SELECT pg_backend_pid()'))
+
+        def heartbeat_waits():
+            with store.engine.connect() as connection:
+                return connection.scalar(text('SELECT count(*) FROM pg_stat_activity WHERE :pid = ANY(pg_blocking_pids(pid))'), {'pid': pid})
+        renewal = pool.submit(store.heartbeat, id, 'A', 3)
+        wait_for(heartbeat_waits, 'the heartbeat did not wait for the row')
+        waiting_since = database_clock(store)
+        assert waiting_since < lease_until(store, id), 'the lease must be live when the wait starts'
+        wait_for(lambda: database_clock(store) > waiting_since + 3, 'the database clock stopped')
+        assert not renewal.done()
+        getattr(blocker, end)()
+        answer = renewal.result(timeout=10)
+    assert answer is None, 'the worker was told that it holds a lease that is over'
+    taken = store.claim_next('B')
+    assert taken is not None and taken['id'] == id
+
+
+def test_a_commit_that_is_slower_than_the_lease_is_lost(store):
+    """The other check: RETURNING is read before the commit, so only the measured duration sees this."""
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A', lease_seconds=5)
+    slow_commit = lambda connection: time.sleep(1.1)
+    event.listen(store.engine, 'commit', slow_commit)
+    try: assert store.heartbeat(id, 'A', lease_seconds=1) is None
+    finally: event.remove(store.engine, 'commit', slow_commit)
     taken = store.claim_next('B')
     assert taken is not None and taken['id'] == id
 

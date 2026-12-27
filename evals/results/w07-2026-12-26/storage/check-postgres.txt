@@ -1,0 +1,4 @@
+# base (AUTH_REGISTRATION_MODE=open, as in ci.yml)
+PostgreSQL verified: workflows/runs, tenant isolation, ownership, leases, fencing, encrypted connections and agent memory. Knowledge services are covered by scripts.check_kb_postgres. Remote calls were not made.
+# new (AUTH_REGISTRATION_MODE=open, as in ci.yml)
+PostgreSQL verified: workflows/runs, tenant isolation, ownership, leases, fencing, encrypted connections and agent memory. Knowledge services are covered by scripts.check_kb_postgres. Remote calls were not made.

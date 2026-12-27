@@ -19,9 +19,29 @@ Only one database probe may remain outstanding per API process. Timeout does not
 
 A worker holds each run under a lease and renews it at a third of the lease (±10%). `RELAY_LEASE_SECONDS` sets the lease: an integer from 5 to 600, default 30. A value outside the range stops the process at startup. Set the same value for the API and every worker. After a worker dies, another worker takes the run when the lease ends, so a shorter lease recovers sooner and writes more heartbeats.
 
-- **Clock.** The leases of workflow runs are set and compared on the database's clock only; the time of day on the worker hosts does not matter. A worker also measures how long each heartbeat takes, and treats the lease as lost when that is the lease length or longer. That measurement can stop while the computer sleeps; the next heartbeat after the sleep finds the lost lease, and the fence refuses the worker's writes to the run until then. If the database's clock jumps backward (a failover to a server with an older clock), leases last longer by the jump and recovery is slower by the jump. If it jumps forward, a live lease can end early; the fence then refuses the first worker's writes. SQLite uses its host's clock and is for one host only.
+- **Clock.** The leases of workflow runs are set and compared on the database's clock only; the time of day on the worker hosts does not matter. A worker treats the lease as lost in two cases: the database says that the new deadline is already past, or the heartbeat took the lease length or longer. The second check uses a clock that can stop while the computer sleeps. If the sleep comes during the commit of a heartbeat, the next heartbeat finds the lost lease, and the fence refuses the worker's writes to the run until then. If the database's clock jumps backward (a failover to a server with an older clock), leases last longer by the jump and recovery is slower by the jump. If it jumps forward, a live lease can end early; the fence then refuses the first worker's writes. SQLite uses its host's clock and is for one host only.
 - **Cancel.** A worker learns of a cancel at its next heartbeat. The scheduled wait between two heartbeats is a third of the lease ±10%: 9 to 11 seconds at the default. This is not an upper limit for a cancel: database waits (for example a locked row) and process scheduling add time. The cancel request waits up to a third of the lease plus one second for the worker, then returns the current status. That status can be one that is not final, such as `running`; read the run again to see its final status.
 - **Heartbeat error.** An error in the heartbeat stops the run's graph task and finishes the run as failed. If the database cannot record that, the lease ends and another worker takes the run.
+- **Late heartbeat.** A worker waits for its own heartbeat call. If the call is late for longer than the lease (for example, a slow connection), another worker can take the run while the first one still executes a step. The fence refuses the first worker's writes to the run. It does not stop a request that the first worker already sent to an outside service.
+
+### Claims, attempts and a clean stop
+
+A worker takes the oldest run that is queued or whose lease is over. The same transaction decides what happens to a job that no worker may start.
+
+| Job | Result |
+| --- | --- |
+| Cancelled, but its worker died before it read the cancel | The run ends as `cancelled`; it does not start again |
+| Started more than `RELAY_MAX_CLAIM_ATTEMPTS` times (1 to 100, default 5) without an end | The run ends as `failed`: "This run was started 5 times and never finished. It was stopped (max_attempts)." |
+| The same, with an external write that may have been sent | The same, plus the warning about the external write. The run cannot be resumed |
+| Its run does not exist | The job fails; journal `job.orphan` |
+| Its saved state cannot be read | The run fails; journal `job.unreadable` |
+
+Every start counts, also one that ended with a clean stop of the worker. A resume by a person and an approval set the count to 0.
+
+- **Clean stop.** `SIGTERM` or `SIGINT` (Ctrl+C) stops a worker process: it cancels its runs, puts them back in the queue and exits with code 0. Another worker can take them at once. It repeats the step that was in progress, so a model call can be paid for twice. `SIGKILL`, or a process manager that does not wait for the exit, leaves the runs to their leases.
+- **Idle polling.** While the queue is empty, a worker waits 0.1 s, then twice as long each time, up to 2 s. So a run that arrives at an idle Relay can wait up to 2 s before it starts. There is no setting for this.
+- **Slots.** `RELAY_WORKER_SLOTS` sets how many runs one worker process executes at the same time: 1 to 64, default 4. A value outside the range stops the process at startup.
+- **Claim strategy.** `RELAY_CLAIM_STRATEGY` applies to PostgreSQL only: `skip_locked` (default) passes over a job that another worker is taking; `cas` tries it and loses the race. Both give each run to one worker. SQLite always uses `cas`.
 
 Example:
 
@@ -62,7 +82,7 @@ The `relay.journal` logger emits compact JSON with UTC timestamp, request ID, ru
 
 Run submissions persist their originating ID. Worker lifecycle, node and `model.usage` journals carry it through execution; resumed runs retain that original submission ID. HTTP requests for existing runs also log the run ID. Internal KB RPC and health requests forward the request ID, and newly queued KB builds retain it for ingestion processing. Historical records without an ID cannot acquire one retrospectively.
 
-Journals include metadata only. Passwords, session/invite tokens, credential values, emails, prompts, passages, outputs and exception messages are excluded. Authentication events include `auth.login_success`, `auth.login_failure`, `auth.login_blocked`, `auth.lockout` and `auth.invite_consumed`. Job recovery emits `job.lease_expired` and `job.lease_acquired`; provider retries and KB failures have separate events. Existing run records still contain execution inputs/outputs under their normal authenticated access rules.
+Journals include metadata only. Passwords, session/invite tokens, credential values, emails, prompts, passages, outputs and exception messages are excluded. Authentication events include `auth.login_success`, `auth.login_failure`, `auth.login_blocked`, `auth.lockout` and `auth.invite_consumed`. Job recovery emits `job.lease_expired` and `job.lease_acquired`; a claim that closes a dead job emits `job.orphan`, `job.unreadable`, or `run.finish` with the reason `cancelled` or `max_attempts`; provider retries and KB failures have separate events. Existing run records still contain execution inputs/outputs under their normal authenticated access rules.
 
 ```sh
 # For a JSON log file collected by your process supervisor:

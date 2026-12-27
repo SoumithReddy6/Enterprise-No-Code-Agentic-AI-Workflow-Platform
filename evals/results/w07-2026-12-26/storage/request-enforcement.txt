@@ -1,0 +1,33 @@
+PostgreSQL migrations round trip and model parity passed
+{"timestamp":"2026-12-27T00:14:07.848911+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:07.857697+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:07.858708+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.01}
+sqlite pause passed
+{"timestamp":"2026-12-27T00:14:10.931878+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:10.939999+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:10.940798+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.009}
+sqlite confirmation passed
+{"timestamp":"2026-12-27T00:14:14.414817+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:14.422062+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:14.422995+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.008}
+sqlite settlement passed
+{"timestamp":"2026-12-27T00:14:19.046229+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:19.052412+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:19.053136+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.007}
+sqlite uncertain passed
+{"timestamp":"2026-12-27T00:14:22.708367+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:22.734280+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:22.736679+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.028}
+postgres pause passed
+{"timestamp":"2026-12-27T00:14:25.921800+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:25.941748+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:25.943914+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.022}
+postgres confirmation passed
+{"timestamp":"2026-12-27T00:14:30.213673+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:30.242830+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:30.245102+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.031}
+postgres settlement passed
+{"timestamp":"2026-12-27T00:14:34.381967+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.start","scope":"startup"}
+{"timestamp":"2026-12-27T00:14:34.404374+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.schema","scope":"startup","status":"current","reason_code":"0008_job_attempts"}
+{"timestamp":"2026-12-27T00:14:34.406625+00:00","request_id":null,"run_id":null,"tenant":null,"event":"storage.backfill.finish","scope":"startup","status":"success","seconds":0.025}
+postgres uncertain passed

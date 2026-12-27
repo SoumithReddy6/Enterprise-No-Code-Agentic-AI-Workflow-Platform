@@ -1,10 +1,20 @@
-"""W06: the supervisor loop of a run (docs/specs/concurrency.md section 2.2; DEF-09).
+"""W06, W07: the supervisor loop of a run and the serve loop of a worker (docs/specs/concurrency.md
+sections 2.2 and 2.4; DEF-09).
 
 The heartbeat runs at a third of the lease, and every exit path of the loop stops the graph
-task. PostgreSQL cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
+task. An idle worker polls less often, and a stop signal releases the runs in flight. PostgreSQL
+cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 """
 import asyncio
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -14,6 +24,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.app import worker as worker_module
+from backend.app.storage import Store
 from backend.app.worker import Worker
 from backend.tests.test_parallel_accounting import database
 from backend.tests.test_platform_integration import write_flow
@@ -218,3 +229,191 @@ async def test_a_lost_lease_stops_the_graph_task_and_leaves_the_run_to_its_new_o
     held.release.set()
     await asyncio.sleep(0.2)
     assert held.completed == [] and held.store.run(held.run_id)['status'] == 'running'
+
+
+# --------------------------------------------------------------------------- W07: idle polling and stop
+
+class HeldModel:
+    """An Ollama endpoint that accepts a request and does not answer it before `close`."""
+    def __init__(self):
+        self.calls, self.release = 0, threading.Event()
+        owner = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+
+            def do_POST(self):
+                self.rfile.read(int(self.headers['Content-Length']))
+                owner.calls += 1
+                owner.release.wait(60)
+        self.server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.url = f'http://127.0.0.1:{self.server.server_address[1]}'
+
+    def close(self):
+        self.release.set()
+        self.server.shutdown()
+        self.server.server_close()
+
+
+MODEL_FLOW = {'version': 1, 'name': 'Held model', 'nodes': [
+    {'id': 'input', 'type': 'chat_input'},
+    {'id': 'model', 'type': 'llm', 'inputs': {'prompt': 'input.message'}, 'config': {'provider': 'ollama', 'model': 'held'}},
+    {'id': 'out', 'type': 'response', 'inputs': {'text': 'model.text'}}],
+    'edges': [{'id': 'a', 'source': 'input', 'target': 'model'}, {'id': 'b', 'source': 'model', 'target': 'out'}]}
+
+
+def job_row(store, id):
+    with store.engine.connect() as connection:
+        return tuple(connection.execute(text('SELECT status, owner, lease_until FROM execution_jobs WHERE run_id=:id'), {'id': id}).one())
+
+
+@pytest.mark.parametrize('kind', ['sqlite', 'postgres'])
+@pytest.mark.parametrize('stop', [signal.SIGTERM, signal.SIGINT], ids=['SIGTERM', 'SIGINT'])
+def test_sigterm_releases_runs_in_flight(kind, stop, tmp_path):
+    """The real worker process. Without the release, the run waits for its 30 s lease to end."""
+    key = Fernet.generate_key()
+    with database(kind, tmp_path) as url:
+        store, model = Store(url, key), HeldModel()
+        process = None
+        try:
+            store.allow_model('ollama', 'held', '')
+            id = store.create_run(MODEL_FLOW, 'hello')['id']
+            env = {**os.environ, 'DATA_DIR': str(tmp_path), 'DATABASE_URL': url, 'CREDENTIAL_ENCRYPTION_KEY': key.decode(), 'OLLAMA_BASE_URL': model.url}
+            env.pop('RELAY_LEASE_SECONDS', None)
+            process = subprocess.Popen([sys.executable, '-m', 'backend.app.worker'], cwd=Path(__file__).resolve().parents[2], env=env,
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            deadline = time.monotonic() + 30
+            while not model.calls:
+                assert process.poll() is None and time.monotonic() < deadline, 'the worker did not call the model'
+                time.sleep(0.02)
+            assert job_row(store, id)[0] == 'running'
+            process.send_signal(stop)
+            sent = time.monotonic()
+            while job_row(store, id) != ('queued', '', 0):
+                assert time.monotonic() < sent + 2, f'the run was not released: {job_row(store, id)}, exit {process.poll()}'
+                time.sleep(0.02)
+            assert process.wait(timeout=10) == 0
+            assert store.run(id)['status'] == 'queued' and model.calls == 1
+        finally:
+            if process and process.poll() is None:
+                process.kill()
+                process.wait()
+            model.close()
+            store.engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_a_second_signal_does_not_interrupt_the_release():
+    """A terminal and a process manager can both send a signal. The release must still finish."""
+    serving, released, finish = asyncio.Event(), [], asyncio.Event()
+
+    class SlowRelease:
+        async def serve(self):
+            serving.set()
+            try: await asyncio.Event().wait()
+            finally:
+                await finish.wait()
+                released.append(True)
+    stopped = asyncio.create_task(worker_module.serve_until_stopped(SlowRelease()))
+    await asyncio.wait_for(serving.wait(), 5)
+    for _ in range(3):  # The handlers are installed before serve starts, so pytest itself is not stopped.
+        os.kill(os.getpid(), signal.SIGTERM)
+        await asyncio.sleep(0.05)
+        # Checked before the next signal: after the end the handlers are gone, and it would stop pytest.
+        assert not stopped.done(), 'a repeated signal interrupted the release'
+    finish.set()
+    await asyncio.wait_for(stopped, 5)
+    assert released == [True]
+
+
+@pytest.mark.asyncio
+async def test_a_stop_during_a_claim_releases_the_claimed_run(client, monkeypatch):
+    """A claim commits in its own thread. A stop at that moment must not leave the run to its lease."""
+    store = client.app.state.store
+    id = client.post('/api/runs', json={'workflow': ECHO, 'message': 'hello'}).json()['id']
+    in_claim, go_on, claimed, real = threading.Event(), threading.Event(), threading.Event(), store.claim_next
+
+    def claim_next(owner):
+        in_claim.set()
+        assert go_on.wait(10)
+        try: return real(owner)
+        finally: claimed.set()
+    monkeypatch.setattr(store, 'claim_next', claim_next)
+    serving = asyncio.create_task(Worker(store).serve())
+    assert await asyncio.to_thread(in_claim.wait, 10)
+    serving.cancel()
+    await asyncio.sleep(0.05)  # The stop reaches the worker while the claim is still in its thread.
+    go_on.set()
+    await asyncio.gather(serving, return_exceptions=True)
+    assert await asyncio.to_thread(claimed.wait, 10)
+    assert serving.cancelled()
+    assert job_row(store, id) == ('queued', '', 0)
+
+
+ECHO = {'version': 1, 'name': 'Echo', 'nodes': [
+    {'id': 'input', 'type': 'chat_input'}, {'id': 'out', 'type': 'response', 'inputs': {'text': 'input.message'}}],
+    'edges': [{'id': 'a', 'source': 'input', 'target': 'out'}]}
+
+
+class ScriptedQueue:
+    """The store of an idle worker: claim_next gives the scripted answers, then None."""
+    lease_seconds = 30
+
+    def __init__(self, *answers):
+        self.answers, self.claims = list(answers), 0
+
+    def claim_next(self, owner):
+        self.claims += 1
+        return self.answers.pop(0) if self.answers else None
+
+
+async def polled(store, monkeypatch, seconds):
+    """Run the serve loop on a controlled clock for `seconds`; return its sleeps."""
+    now, sleeps, real_sleep = [0.0], [], asyncio.sleep
+    worker = object.__new__(Worker)
+    worker.store, worker.owner, worker.concurrency = store, 'idle', 4
+
+    async def sleep(delay):
+        sleeps.append(delay)
+        now[0] += delay
+        if now[0] >= seconds: raise asyncio.CancelledError
+        await real_sleep(0)
+
+    async def execute(job): pass
+    worker.execute = execute
+    store.worker_seen = lambda owner: None
+    monkeypatch.setattr(worker_module.approvals, 'expire_pending', lambda store: None)
+    monkeypatch.setattr(worker_module.asyncio, 'sleep', sleep)
+    with pytest.raises(asyncio.CancelledError):
+        await worker.serve()
+    return sleeps
+
+
+@pytest.mark.asyncio
+async def test_idle_worker_backs_off_to_two_seconds(monkeypatch):
+    store = ScriptedQueue()
+    sleeps = await polled(store, monkeypatch, 5)
+    assert store.claims <= 8, f'{store.claims} claims in the first 5 s of an empty queue'
+    assert sleeps[:7] == pytest.approx([0.1, 0.2, 0.4, 0.8, 1.6, 2, 2][:len(sleeps)]) and len(sleeps) >= 6
+
+
+@pytest.mark.asyncio
+async def test_a_claimed_run_resets_the_idle_backoff(monkeypatch):
+    store = ScriptedQueue(None, None, None, {'id': 'run'})
+    sleeps = await polled(store, monkeypatch, 5)
+    assert sleeps[:5] == pytest.approx([0.1, 0.2, 0.4, 0.1, 0.2])
+
+
+def test_worker_slots_setting(client, monkeypatch):
+    store = client.app.state.store
+
+    def slots(value):
+        monkeypatch.setenv('RELAY_WORKER_SLOTS', value)
+        return Worker(store).concurrency
+    for refused in ('0', '65', '1.5', 'all'):
+        with pytest.raises(ValueError, match='RELAY_WORKER_SLOTS must be an integer between 1 and 64'): slots(refused)
+    assert slots('1') == 1 and slots('64') == 64
+    assert Worker(store, concurrency=2).concurrency == 2, 'an argument is stronger than the setting'
+    monkeypatch.delenv('RELAY_WORKER_SLOTS')
+    assert Worker(store).concurrency == 4

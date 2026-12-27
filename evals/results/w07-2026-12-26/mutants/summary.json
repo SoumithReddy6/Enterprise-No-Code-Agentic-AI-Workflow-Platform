@@ -1,0 +1,556 @@
+{
+ "collected": 147,
+ "invalid": [],
+ "rows": {
+  "M00-claim": {
+   "cases": 95,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M05": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_attempts_increase_once_for_each_claim[sqlite]",
+    "backend/tests/test_claim_rules.py::test_attempts_increase_once_for_each_claim[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_attempts_increase_once_for_each_claim[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[sqlite]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M06": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[sqlite]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M07": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M10": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_skip_locked_does_not_wait_on_a_locked_candidate[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M26": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[sqlite]",
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[sqlite]",
+    "backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M27": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-5-max_attempts]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M28": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[sqlite]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M29": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[sqlite]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M30": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_auth.py::test_setup_moves_the_job_of_a_local_run_with_the_run"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M31": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M32": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[sqlite]",
+    "backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-skip_locked]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M33": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-loop_progress]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-loop_progress]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-loop_progress]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-checkpoints]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-0-could not be read]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-0-could not be read]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-0-could not be read]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M34": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_database_error_after_the_claim_does_not_fail_the_run[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_after_the_claim_does_not_fail_the_run[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_after_the_claim_does_not_fail_the_run[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M35": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_0008_gives_every_job_its_tenant_and_no_attempts"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M36": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M37": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M38": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M39": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-5-max_attempts]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-5-max_attempts]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M40": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_claim_strategy_setting[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M41": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-checkpoints]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M49": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[sqlite]",
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M50": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-skip_locked]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M51": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-0-could not be read]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-0-could not be read]",
+    "backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-0-could not be read]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M52": {
+   "cases": 95,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_auth.py::test_setup_moves_the_job_of_a_local_run_with_the_run"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M00-claim-end": {
+   "cases": 95,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M00-lease": {
+   "cases": 25,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M02": {
+   "cases": 25,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[sqlite]",
+    "backend/tests/test_lease_clock.py::test_a_live_lease_is_not_taken_when_the_python_clock_is_one_hour_ahead[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[postgres]",
+    "backend/tests/test_lease_clock.py::test_an_expired_lease_is_taken_when_the_python_clock_is_one_hour_behind[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M03": {
+   "cases": 25,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M04": {
+   "cases": 25,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_returns_none_false_true[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M13": {
+   "cases": 25,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[sqlite]",
+    "backend/tests/test_lease_clock.py::test_heartbeat_extends_a_live_lease_and_never_an_expired_one[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_lease_clock.py::test_a_heartbeat_that_waits_for_the_row_longer_than_the_lease_is_lost[commit-postgres]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M24": {
+   "cases": 25,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_a_row_wait_is_lost_when_the_monotonic_clock_stops[update-rollback-postgres]",
+    "backend/tests/test_lease_clock.py::test_a_row_wait_is_lost_when_the_monotonic_clock_stops[select-commit-postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M25": {
+   "cases": 25,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_lease_clock.py::test_a_commit_that_is_slower_than_the_lease_is_lost[sqlite]",
+    "backend/tests/test_lease_clock.py::test_a_commit_that_is_slower_than_the_lease_is_lost[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[commit-sqlite]",
+    "backend/tests/test_lease_clock.py::test_a_heartbeat_whose_commit_waits_longer_than_the_lease_is_lost[rollback-sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M00-lease-end": {
+   "cases": 25,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M00-supervision": {
+   "cases": 27,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M42": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_idle_worker_backs_off_to_two_seconds"
+   ],
+   "also_failed": [
+    "backend/tests/test_worker_supervision.py::test_a_claimed_run_resets_the_idle_backoff"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M43": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_claimed_run_resets_the_idle_backoff"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M44": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_sigterm_releases_runs_in_flight[SIGTERM-sqlite]",
+    "backend/tests/test_worker_supervision.py::test_sigterm_releases_runs_in_flight[SIGTERM-postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M45": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_releases_the_claimed_run[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_releases_the_claimed_run[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M46": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_second_signal_does_not_interrupt_the_release"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M47": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_worker_slots_setting[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_worker_slots_setting[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M48": {
+   "cases": 27,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_idle_worker_backs_off_to_two_seconds"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M00-supervision-end": {
+   "cases": 27,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  }
+ }
+}

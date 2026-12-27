@@ -1,0 +1,7 @@
+# The new storage checks on other code (PostgreSQL 17 on 55433)
+# parent bacd066 + the new scripts:
+{"name": "postgres-poison-run", "passed": false, "error": "AssertionError: the run was claimed 6 times", "seconds": 27.72}
+{"name": "sigterm-release", "passed": false, "error": "AssertionError: Condition did not become true before its deadline", "seconds": 22.769}
+{"name": "postgres-clock-skew", "passed": true, "details": {"clock_skew_seconds": [60, -60], "runs": 20, "claims": 20, "claims_by_worker": [9, 11], "second_starts": 0}, "seconds": 17.962}
+# the change, with the claim's lease check on time.time() (mutant M02):
+{"name": "postgres-clock-skew", "passed": false, "error": "AssertionError: This run was started 5 times and never finished. It was stopped (max_attempts).", "seconds": 7.551}

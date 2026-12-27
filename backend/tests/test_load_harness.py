@@ -319,6 +319,16 @@ def test_the_report_records_the_effective_lease_and_heartbeat_interval(monkeypat
     assert (recorded['lease_seconds'], recorded['heartbeat_seconds']) == (lease, heartbeat)
 
 
+def test_the_report_records_the_claim_strategy_and_the_idle_poll(monkeypatch):
+    """W07: the report must name the settings that the workers use, not the ones of W05."""
+    monkeypatch.delenv('RELAY_CLAIM_STRATEGY', raising=False)
+    recorded = run.relay_settings()
+    assert recorded['claim_strategy'] == {'sqlite': 'cas', 'postgres': 'skip_locked'}
+    assert recorded['idle_poll_seconds'] == [0.1, 2.0] and recorded['slots_per_worker'] == run.SLOTS
+    monkeypatch.setenv('RELAY_CLAIM_STRATEGY', 'cas')
+    assert run.relay_settings()['claim_strategy'] == {'sqlite': 'cas', 'postgres': 'cas'}
+
+
 def test_an_invalid_lease_setting_starts_no_database_container(monkeypatch, tmp_path):
     """W06 re-check R7: the setting was refused after the container started, and nothing stopped it."""
     started = []

@@ -1,0 +1,164 @@
+{
+ "seed 0": {
+  "parent": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "new": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "same outcome": 2329,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def05_a_cancelled_run_is_not_claimed_and_started_again",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def07_one_job_without_a_run_does_not_block_the_queue"
+  ],
+  "added": 79,
+  "added by file": {
+   "backend.tests.test_auth": 1,
+   "backend.tests.test_claim_rules": 61,
+   "backend.tests.test_lease_clock": 4,
+   "backend.tests.test_load_harness": 1,
+   "backend.tests.test_schema_migrations": 1,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 1": {
+  "parent": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "new": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "same outcome": 2329,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def05_a_cancelled_run_is_not_claimed_and_started_again",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def07_one_job_without_a_run_does_not_block_the_queue"
+  ],
+  "added": 79,
+  "added by file": {
+   "backend.tests.test_auth": 1,
+   "backend.tests.test_claim_rules": 61,
+   "backend.tests.test_lease_clock": 4,
+   "backend.tests.test_load_harness": 1,
+   "backend.tests.test_schema_migrations": 1,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 2": {
+  "parent": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "new": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "same outcome": 2329,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def05_a_cancelled_run_is_not_claimed_and_started_again",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def07_one_job_without_a_run_does_not_block_the_queue"
+  ],
+  "added": 79,
+  "added by file": {
+   "backend.tests.test_auth": 1,
+   "backend.tests.test_claim_rules": 61,
+   "backend.tests.test_lease_clock": 4,
+   "backend.tests.test_load_harness": 1,
+   "backend.tests.test_schema_migrations": 1,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 3": {
+  "parent": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "new": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "same outcome": 2329,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def05_a_cancelled_run_is_not_claimed_and_started_again",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def07_one_job_without_a_run_does_not_block_the_queue"
+  ],
+  "added": 79,
+  "added by file": {
+   "backend.tests.test_auth": 1,
+   "backend.tests.test_claim_rules": 61,
+   "backend.tests.test_lease_clock": 4,
+   "backend.tests.test_load_harness": 1,
+   "backend.tests.test_schema_migrations": 1,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 4": {
+  "parent": {
+   "tests": 2332,
+   "xfailed": 6,
+   "passed": 2326
+  },
+  "new": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "same outcome": 2329,
+  "neither passed nor xfailed": {
+   "parent": [],
+   "new": []
+  },
+  "changed": {},
+  "removed": [
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def05_a_cancelled_run_is_not_claimed_and_started_again",
+   "backend.tests.defects.test_def04_def05_def07_claim::test_def07_one_job_without_a_run_does_not_block_the_queue"
+  ],
+  "added": 79,
+  "added by file": {
+   "backend.tests.test_auth": 1,
+   "backend.tests.test_claim_rules": 61,
+   "backend.tests.test_lease_clock": 4,
+   "backend.tests.test_load_harness": 1,
+   "backend.tests.test_schema_migrations": 1,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "tests that differ between seeds (new tree)": [],
+ "result": "pass"
+}

@@ -25,11 +25,11 @@ Run them:
 | DEF-01 | **Critical** | **Fixed in `f3771b3` (2026-11-27).** An Agent's settled write is sent a second time on resume when the model changes the step order | `backend/tests/test_agent_write_resume.py::test_def01_…` |
 | DEF-02 | High | **Fixed in `f3771b3` (2026-11-27).** A stored write result is returned for a different request; the new request is never sent and is reported as success | `backend/tests/test_agent_write_resume.py::test_def02_…` |
 | DEF-03 | High | **Fixed (2026-11-27).** Validation takes exponential time; one request stops the API process | `backend/tests/test_validation_cost.py` |
-| DEF-04 | High | A run whose worker dies on every attempt is claimed without limit | `test_def04_def05_def07_claim.py::test_def04_…` |
-| DEF-05 | Medium | A cancelled run is claimed and started again | `test_def04_def05_def07_claim.py::test_def05_…` |
+| DEF-04 | High | **Fixed (2026-12-26, W07).** A run whose worker dies on every attempt is claimed without limit | `backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_…` |
+| DEF-05 | Medium | **Fixed (2026-12-26, W07).** A cancelled run is claimed and started again | `backend/tests/test_claim_rules.py::test_a_cancelled_running_job_…` |
 | DEF-06 | Medium | Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `test_def06_memory_write.py` |
 | DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
-| DEF-07 | Low | One job row with no run row blocks the whole queue | `test_def04_def05_def07_claim.py::test_def07_…` |
+| DEF-07 | Low | **Fixed (2026-12-26, W07).** One job row with no run row blocks the whole queue | `backend/tests/test_claim_rules.py::test_an_orphan_job_…` |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
 | DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
@@ -264,7 +264,11 @@ again (`backend/app/storage.py:671-676`). `execution_jobs` has no attempt column
 (default 5), the claim finishes the run as `failed` with the cause `max_attempts` and does not
 return it. A run with an unsettled write keeps today's rule. This is W07 (d) of the audit.
 
-**Test.** `…test_def04_def05_def07_claim.py::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit`
+**Fixed 2026-12-26 (W07).** `execution_jobs.attempts` (revision 0008); the sixth claim fails the run
+with `max_attempts`. An unsettled write marker stays, so the run cannot be resumed.
+
+**Test.** `backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned`;
+deployed: `postgres-poison-run` in `scripts/check_milestone_storage.py`.
 
 ## DEF-05 — A cancelled run is claimed and started again (Medium)
 
@@ -284,7 +288,10 @@ is possible by timing but was not reproduced.
 the run as `cancelled` (the same writes as `storage.py:784-788`) and continue with the next
 candidate.
 
-**Test.** `…::test_def05_a_cancelled_run_is_not_claimed_and_started_again`
+**Fixed 2026-12-26 (W07).** The claim reads `cancel_requested` and ends the job and the run as
+`cancelled`, with the approvals that no worker used.
+
+**Test.** `backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim`
 
 ## DEF-06 — Agent memory is written with no fence and outside the checkpoint (Medium)
 
@@ -350,7 +357,11 @@ create the path, so fix this before W18.
 **Suggested fix.** The foreign key of audit W08, and in the claim: fail and skip a candidate
 whose run cannot be loaded.
 
-**Test.** `…::test_def07_one_job_without_a_run_does_not_block_the_queue`
+**Fixed 2026-12-26 (W07).** The claim fails a job with no run, journals `job.orphan` and takes the
+next one. A run document that cannot be read has the same effect and is handled too
+(`job.unreadable`). The foreign key is still W08.
+
+**Test.** `backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed`
 
 ## DEF-08 — A saved workflow can hold oversized settings (Low)
 

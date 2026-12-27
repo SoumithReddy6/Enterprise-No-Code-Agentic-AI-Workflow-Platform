@@ -1,10 +1,12 @@
 """Separate worker with renewable leases and durable per-node results."""
 
 import asyncio
+import contextlib
 import json
 import logging
 import os
 import random
+import signal
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -24,10 +26,12 @@ from .execution_policy import ExecutionIdentity, PersistedNodeCancellation
 from .kb_gateway import KnowledgeServices
 from .models import Node, Workflow
 from .platform_validation import kb_errors, platform_errors
-from .storage import Store, local_key, new_id
+from .storage import Store, integer_setting, local_key, new_id
 from .tool_service import CONFIGS, ToolService, UncertainWriteError, WriteNotSent, WriteReplayMismatch, is_write
 
 RUN_TIMEOUT_SECONDS = 120
+# Seconds between two polls. The wait doubles while the queue is empty.
+FIRST_IDLE_SECONDS, MAX_IDLE_SECONDS = 0.1, 2.0
 from .observability import journal, request_id, run_id, tenant_id
 
 
@@ -86,10 +90,10 @@ def run_truncation(workflow: Workflow, values: dict[str, Any]) -> dict[str, Any]
 
 
 class Worker:
-    def __init__(self, store: Store, concurrency: int = 4) -> None:
+    def __init__(self, store: Store, concurrency: int | None = None) -> None:
         self.store = store
         self.owner = new_id()
-        self.concurrency = concurrency
+        self.concurrency = integer_setting("RELAY_WORKER_SLOTS", 4, 1, 64) if concurrency is None else concurrency
         self.tools = ToolService(store)
         self.memory = MemoryService(store)
         self.kbs = KnowledgeServices()
@@ -514,9 +518,21 @@ class Worker:
                 task.cancel()
                 await asyncio.gather(task, return_exceptions=True)
 
+    async def _claim(self, owner: str) -> dict[str, Any] | None:
+        """Claim a run. A stop cannot interrupt the claim in its thread, so it gives the run back."""
+        claim = asyncio.create_task(asyncio.to_thread(self.store.claim_next, owner))
+        try:
+            return await asyncio.shield(claim)
+        except asyncio.CancelledError:
+            with contextlib.suppress(Exception):  # A failed release leaves the run to its lease.
+                if job := await claim:
+                    await asyncio.to_thread(self.store.release, job["id"], owner)
+            raise
+
     async def serve(self) -> None:
         active: set[asyncio.Task[None]] = set()
         last_seen: float = 0
+        idle = FIRST_IDLE_SECONDS
         try:
             while True:
                 for task in list(active):
@@ -528,6 +544,7 @@ class Worker:
                             pass
                         except Exception as exc:
                             journal(event="worker.execution_failure", error_type=type(exc).__name__)
+                wait = FIRST_IDLE_SECONDS  # With every slot in use, look soon for a run that ended.
                 try:
                     if time.monotonic() - last_seen >= 5:
                         await asyncio.to_thread(self.store.worker_seen, self.owner)
@@ -535,19 +552,41 @@ class Worker:
                         last_seen = time.monotonic()
                     while len(active) < self.concurrency:
                         claim_owner = new_id()
-                        job = await asyncio.to_thread(self.store.claim_next, claim_owner)
+                        job = await self._claim(claim_owner)
                         if not job:
+                            wait, idle = idle, min(2 * idle, MAX_IDLE_SECONDS)
                             break
+                        idle = FIRST_IDLE_SECONDS
                         job["_claim_owner"] = claim_owner
                         active.add(asyncio.create_task(self.execute(job)))
                 except Exception as exc:
                     journal(event="worker.poll_failure", worker_id=self.owner, error_type=type(exc).__name__)
                     await asyncio.sleep(1)
-                await asyncio.sleep(0.1)
+                await asyncio.sleep(wait)
         finally:
             for task in active:
                 task.cancel()
             await asyncio.gather(*active, return_exceptions=True)
+
+
+async def serve_until_stopped(worker: Worker) -> None:
+    """Serve until SIGTERM or SIGINT, then give the runs back to the queue and return."""
+    serving = asyncio.create_task(worker.serve())
+
+    def stop() -> None:
+        if not serving.cancelling():  # A second signal must not interrupt the release.
+            serving.cancel()
+
+    loop = asyncio.get_running_loop()
+    signals = (signal.SIGTERM, signal.SIGINT)
+    for number in signals:
+        loop.add_signal_handler(number, stop)
+    try:
+        with contextlib.suppress(asyncio.CancelledError):
+            await serving
+    finally:
+        for number in signals:
+            loop.remove_signal_handler(number)
 
 
 async def main() -> None:
@@ -558,9 +597,10 @@ async def main() -> None:
     path = Path(os.environ.get("DATA_DIR", ".data"))
     path.mkdir(parents=True, exist_ok=True, mode=0o700)
     store = Store(os.environ.get("DATABASE_URL", f"sqlite:///{path}/workflows.db"), local_key(path))
-    print("Relay durable worker started (4 slots).", flush=True)
     try:
-        await Worker(store).serve()
+        worker = Worker(store)
+        print(f"Relay durable worker started ({worker.concurrency} slots).", flush=True)
+        await serve_until_stopped(worker)
     finally:
         store.engine.dispose()
 

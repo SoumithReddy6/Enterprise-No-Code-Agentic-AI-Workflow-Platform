@@ -360,6 +360,7 @@ def decide(
             job.status = "queued"
             job.owner = ""
             job.lease_until = 0
+            job.attempts = 0  # A person asked for a new start.
             run.status = "queued"
             run.data = {**run.data, "status": "queued"}
             store._event(
