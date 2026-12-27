@@ -4,11 +4,19 @@ Covers the two supported initialisation paths, every startup state, and the inva
 that an unrecognised schema is a refusal rather than a best effort.
 """
 import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
 import pytest
 from cryptography.fernet import Fernet
 from sqlalchemy import create_engine, inspect, text
 from backend.app import schema
 from backend.app.storage import Store, Base
+from backend.tests.test_compiler import sample
+from backend.tests.test_parallel_accounting import database
 
 
 def legacy_database(path):
@@ -399,6 +407,43 @@ def test_0008_gives_every_job_its_tenant_and_no_attempts(tmp_path):
         assert not {'attempts', 'tenant_id'} & {c['name'] for c in inspect(conn).get_columns('execution_jobs')}
         assert 'scheduler_tenants' not in inspect(conn).get_table_names()
         assert conn.scalar(text('SELECT count(*) FROM execution_jobs')) == 3, 'the downgrade keeps the jobs'
+
+
+@pytest.mark.parametrize('kind', ['sqlite', 'postgres'])
+def test_the_rollback_command_in_the_operations_guide(kind, tmp_path):
+    """W07 review R1. The previous build starts only on revision 0007, so the guide gives one command for it.
+
+    The test runs that text as it is. It runs in a directory with no .env file, so it cannot reach another database.
+    """
+    root = Path(__file__).resolve().parents[2]
+    blocks = [block for block in re.findall(r'```bash\n(.*?)```', (root / 'docs/operations.md').read_text(), re.DOTALL) if 'downgrade' in block]
+    assert len(blocks) == 1 and blocks[0].count('.venv/bin/python') == 1, 'the guide must give exactly one rollback command'
+    with database(kind, tmp_path) as url:
+        env = {**os.environ, 'PYTHONPATH': str(root), 'DATA_DIR': str(tmp_path)}
+        env.pop('DATABASE_URL', None)
+        if kind == 'sqlite': url = f'sqlite:///{tmp_path}/workflows.db'  # The default of the API and the worker.
+        else: env['DATABASE_URL'] = url
+        key = Fernet.generate_key()
+        store = Store(url, key)
+        id = store.create_run(sample(), 'go')['id']
+        assert store.claim_next('A')['id'] == id
+        store.release(id, 'A')
+        store.engine.dispose()
+        done = subprocess.run(['bash', '-c', blocks[0].replace('.venv/bin/python', shlex.quote(sys.executable))],
+                              cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+        assert done.returncode == 0, done.stderr
+        assert done.stdout.strip() == 'schema revision: 0007_action_result_digest'
+        engine = create_engine(url)
+        with engine.connect() as conn:
+            assert schema.current_revision(conn) == '0007_action_result_digest'
+            assert not {'attempts', 'tenant_id'} & {c['name'] for c in inspect(conn).get_columns('execution_jobs')}
+            assert conn.execute(text('SELECT run_id, status FROM execution_jobs')).all() == [(id, 'queued')]
+        engine.dispose()
+        store = Store(url, key)  # The new build upgrades again. The run had one attempt before the rollback.
+        with store.engine.connect() as conn:
+            assert conn.execute(text('SELECT run_id, attempts, tenant_id FROM execution_jobs')).all() == [(id, 0, 'local')]
+        assert store.claim_next('B')['id'] == id
+        store.engine.dispose()
 
 
 # --------------------------------------------------------------------------- retired tables

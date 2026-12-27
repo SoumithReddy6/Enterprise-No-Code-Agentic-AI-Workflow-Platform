@@ -1,0 +1,67 @@
+The failures of the final tests on 3efe1a6 (the code of 3da8a33), by test and by first line of the error.
+
+test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed {'failed': 11}
+    9 x Failed: R3: claim_next raised TypeError and the healthy run stays queued
+    1 x Failed: R3: claim_next raised JSONDecodeError and the healthy run stays queued
+    1 x Failed: R3: claim_next raised OperationalError and the healthy run stays queued
+test_a_damaged_run_is_closed_before_every_other_decision {'failed': 33}
+    6 x TypeError: 'list' object is not a mapping
+    6 x TypeError: 'NoneType' object is not a mapping
+    6 x TypeError: 'str' object is not a mapping
+    3 x AttributeError: 'list' object has no attribute 'get'
+    3 x AttributeError: 'NoneType' object has no attribute 'get'
+    3 x AttributeError: 'str' object has no attribute 'get'
+    3 x json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+    3 x sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+test_a_damaged_accounting_column_does_not_stop_the_queue {'failed': 1}
+    1 x json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+test_a_document_that_is_nested_too_deep_is_damage {'failed': 3}
+    3 x RecursionError
+test_more_damaged_runs_than_one_pick_do_not_hide_a_run {'failed': 3}
+    3 x TypeError: 'list' object is not a mapping
+test_a_cancel_of_a_damaged_run_that_a_worker_holds {'failed': 11}
+    3 x TypeError: list indices must be integers or slices, not str
+    3 x TypeError: 'NoneType' object is not subscriptable
+    3 x TypeError: string indices must be integers, not 'str'
+    1 x json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+    1 x sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run {'failed': 11}
+    9 x AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+    2 x AssertionError: /api/runs answers 500 for every run
+test_a_damaged_run_belongs_to_its_tenant {'passed': 9, 'failed': 2}
+    1 x json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+    1 x sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+test_the_run_list_does_not_hide_a_database_error {'failed': 1, 'passed': 2}
+    1 x sqlalchemy.exc.OperationalError: (builtins.Exception) the connection was lost
+test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep {'failed': 11}
+    9 x Failed: the sweep raised TypeError, so the worker cannot claim
+    1 x Failed: the sweep raised JSONDecodeError, so the worker cannot claim
+    1 x Failed: the sweep raised OperationalError, so the worker cannot claim
+test_a_decision_on_a_damaged_run_is_refused {'failed': 11}
+    1 x AssertionError: assert (500, {'detai...75b2aa0dcbb'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...56d87b4af44'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...f940e0dd677'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (409, {'detai...2 (char 11)'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...cabc98259a1'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...5ac29914aaf'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...8b5b27f5a95'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...33c048c5efc'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...0465cbe3931'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...a1a4a8d990a'}) == (409, {'detai...f resuming.'})
+    1 x AssertionError: assert (500, {'detai...bbe98318ea9'}) == (409, {'detai...f resuming.'})
+test_an_approved_action_of_a_damaged_run_is_never_used {'failed': 11}
+    3 x TypeError: 'list' object is not a mapping
+    3 x TypeError: 'NoneType' object is not a mapping
+    3 x TypeError: 'str' object is not a mapping
+    1 x json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+    1 x sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+test_a_failed_release_during_a_claim_is_reported_once {'failed': 2}
+    2 x AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_...tionalError')]
+test_a_stop_reports_a_claim_that_failed {'failed': 2}
+    2 x AssertionError: assert [] == [('worker.pol...tionalError')]
+test_a_failed_release_of_a_run_in_flight_is_reported_once {'failed': 4}
+    4 x AssertionError: one line, and none that says "released"
+test_a_stop_reports_the_error_of_an_execution {'failed': 1}
+    1 x AssertionError: assert [] == [('worker.exe...untimeError')]
+test_the_rollback_command_in_the_operations_guide {'failed': 2}
+    2 x AssertionError: the guide must give exactly one rollback command

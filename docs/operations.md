@@ -34,11 +34,14 @@ A worker takes the oldest run that is queued or whose lease is over. The same tr
 | Started more than `RELAY_MAX_CLAIM_ATTEMPTS` times (1 to 100, default 5) without an end | The run ends as `failed`: "This run was started 5 times and never finished. It was stopped (max_attempts)." |
 | The same, with an external write that may have been sent | The same, plus the warning about the external write. The run cannot be resumed |
 | Its run does not exist | The job fails; journal `job.orphan` |
-| Its saved state cannot be read | The run fails; journal `job.unreadable` |
+| Its saved state cannot be read | The run fails, or ends as `cancelled` if a person cancelled it; the next run starts; journal `job.unreadable` |
 
 Every start counts, also one that ended with a clean stop of the worker. A resume by a person and an approval set the count to 0.
 
-- **Clean stop.** `SIGTERM` or `SIGINT` (Ctrl+C) stops a worker process: it cancels its runs, puts them back in the queue and exits with code 0. Another worker can take them at once. It repeats the step that was in progress, so a model call can be paid for twice. `SIGKILL`, or a process manager that does not wait for the exit, leaves the runs to their leases.
+- **Damaged run.** This is a run whose saved document is not a JSON object or, on SQLite, not JSON at all. Relay ends the run and does not change the document, so a person can still check or repair it. The run stays in the run list, and its page shows the reason but no workflow and no output. A cancel works. A resume, an approval and a rejection are refused (HTTP 409), because Relay cannot read whether the run sent an external write. Check the external result, then start a new run.
+- **Clean stop.** `SIGTERM` or `SIGINT` (Ctrl+C) stops a worker process: it cancels its runs, puts them back in the queue and exits with code 0. Another worker can take them at once. `SIGKILL`, or a process manager that does not wait for the exit, leaves the runs to their leases.
+- **Failed release.** If the database refuses the release (for example, a lost connection), the stop still finishes. The journal then has one `run.release_failure` line with the run ID and the error type. The run stays `running` until its lease ends; then another worker takes it. A claim that fails during the stop gives `worker.poll_failure`; a run that it already took waits for its lease too.
+- **Repeated work.** After a clean stop, a failed release or a dead worker, the next worker repeats the step that was in progress. A model step can thus run, and be paid for, twice. An external write with no saved result is not sent again: the run fails, a resume is refused, and a person must check the external result.
 - **Idle polling.** While the queue is empty, a worker waits 0.1 s, then twice as long each time, up to 2 s. So a run that arrives at an idle Relay can wait up to 2 s before it starts. There is no setting for this.
 - **Slots.** `RELAY_WORKER_SLOTS` sets how many runs one worker process executes at the same time: 1 to 64, default 4. A value outside the range stops the process at startup.
 - **Claim strategy.** `RELAY_CLAIM_STRATEGY` applies to PostgreSQL only: `skip_locked` (default) passes over a job that another worker is taking; `cas` tries it and loses the race. Both give each run to one worker. SQLite always uses `cas`.
@@ -82,7 +85,7 @@ The `relay.journal` logger emits compact JSON with UTC timestamp, request ID, ru
 
 Run submissions persist their originating ID. Worker lifecycle, node and `model.usage` journals carry it through execution; resumed runs retain that original submission ID. HTTP requests for existing runs also log the run ID. Internal KB RPC and health requests forward the request ID, and newly queued KB builds retain it for ingestion processing. Historical records without an ID cannot acquire one retrospectively.
 
-Journals include metadata only. Passwords, session/invite tokens, credential values, emails, prompts, passages, outputs and exception messages are excluded. Authentication events include `auth.login_success`, `auth.login_failure`, `auth.login_blocked`, `auth.lockout` and `auth.invite_consumed`. Job recovery emits `job.lease_expired` and `job.lease_acquired`; a claim that closes a dead job emits `job.orphan`, `job.unreadable`, or `run.finish` with the reason `cancelled` or `max_attempts`; provider retries and KB failures have separate events. Existing run records still contain execution inputs/outputs under their normal authenticated access rules.
+Journals include metadata only. Passwords, session/invite tokens, credential values, emails, prompts, passages, outputs and exception messages are excluded. Authentication events include `auth.login_success`, `auth.login_failure`, `auth.login_blocked`, `auth.lockout` and `auth.invite_consumed`. Job recovery emits `job.lease_expired` and `job.lease_acquired`; a claim that closes a dead job emits `job.orphan`, `job.unreadable`, or `run.finish` with the reason `cancelled` or `max_attempts`; a worker that cannot give a run back at a stop emits `run.release_failure`; provider retries and KB failures have separate events. Existing run records still contain execution inputs/outputs under their normal authenticated access rules.
 
 ```sh
 # For a JSON log file collected by your process supervisor:
@@ -458,6 +461,44 @@ created — that is lossless and is what the pre-Alembic startup always did.
 # Create a revision after changing a model.
 .venv/bin/python -m alembic revision --autogenerate -m "what changed"
 ```
+
+### Upgrade to revision 0008, and roll back
+
+**Upgrade.** Stop every API and every worker before you start the new build, as in
+[run-history-upgrade.md](run-history-upgrade.md). Do not run old and new processes on the same
+database. An old API does not set the attempt count back to 0 when it queues a resumed or an approved
+run, so a new worker can stop that run at once (`max_attempts`).
+
+**Roll back.** A build from before revision 0008 does not start on this schema. It stops with "This
+database is at schema revision 0008_job_attempts, which this build does not know". Do these steps in
+this order:
+
+1. Stop every API and every worker.
+2. Make a backup of the database and of the encryption key.
+3. With the **new** build, run the command below from the repository root, in the environment of the API.
+4. Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.
+5. Start the old build.
+
+```bash
+.venv/bin/python - <<'EOF'
+import os
+from alembic import command
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from backend.app import schema
+
+load_dotenv(".env")
+url = os.environ.get("DATABASE_URL", f"sqlite:///{os.environ.get('DATA_DIR', '.data')}/workflows.db")
+with create_engine(url).begin() as connection:
+    command.downgrade(schema._config(connection), "0007_action_result_digest")
+    print("schema revision:", schema.current_revision(connection))
+EOF
+```
+
+The downgrade keeps the runs and the jobs. It deletes the attempt counts, so after a later upgrade each
+count starts again at 0. `python -m alembic` cannot do step 3 (DEF-12 in [defects.md](defects.md)).
+`RELAY_CLAIM_STRATEGY=cas` is not a rollback: it changes only how a worker picks the next job. The
+schema, the attempt limit and the other claim rules stay.
 
 CI asserts that models and migrations agree: an autogenerate diff against a freshly
 migrated database must be empty. That is what catches a table added to the models without

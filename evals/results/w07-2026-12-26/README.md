@@ -4,6 +4,14 @@ Card: `docs/tasks/08-W07-claim-rules-poison-runs-graceful-stop.md`. Spec: `docs/
 §2.2, §2.3 (without the fair pick, which is W15), §2.4; change-list commits 5, 6, 8, 9, 10. Parent:
 `bacd066`. Closes C3, C5, C6, DEF-04, DEF-05, DEF-07 and the paused-clock row wait that W06 left open.
 
+**Commits** (added 2026-12-27, review R5). Before: `bacd066c1687cc69f75ca294191778dc69234605`. After:
+`3da8a33557676b935a0afac973fa0010f3e558f3`. The runs were made before the second commit existed, so they
+record the Git blob ids of the source files. These are the ids in the two commits, for each side of the
+claim times. No number changed.
+
+**After the review.** Codex blocked the push (`docs/reviews/W07-review-2026-12-26.md`). The corrections and
+their runs are in `review-fix/`. This file describes `3da8a33`.
+
 Every run used clean scratch copies. The parent copy has the git tree of `bacd066` (`4d9702939c59`). The
 copy of the change has the same `backend`, `scripts`, `.github` and `README.md` as this commit
 (`diff -r`). Git blob ids of the change: `storage.py` `28948f1157d0`, `worker.py` `4742c541086e`,
@@ -18,7 +26,9 @@ power (78% to 56%), PostgreSQL 17 in a throwaway container on 55433; the timing 
   unresumable. A resume and an approval set the counter to 0.
 - **Cancelled and orphan jobs (DEF-05, DEF-07).** The claim ends a cancelled job as `cancelled` and a job
   with no run as `failed`, then takes the next job. A run document that cannot be read is failed; a
-  database error is not, and the lease gives that run back.
+  database error is not, and the lease gives that run back. **Corrected 2026-12-27 (review R3, C1):** this is
+  true only for a document that is a JSON object with a damaged part. A document of another type, or on
+  SQLite text that is not JSON, stopped the queue. `review-fix/` closes this.
 - **Claim strategy (C3).** `skip_locked` on PostgreSQL, `cas` on SQLite; `RELAY_CLAIM_STRATEGY` selects one
   on PostgreSQL. New index `(status, created)`.
 - **Heartbeat.** Both lease checks (user decision, 2026-12-26): the call's own measured duration, and

@@ -20,6 +20,8 @@ from sqlalchemy import (
     Float,
     Index,
     Integer,
+    LargeBinary,
+    Select,
     String,
     Table,
     Text,
@@ -35,7 +37,7 @@ from sqlalchemy import (
     update,
 )
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, defer, mapped_column
 from sqlalchemy.sql.expression import cast as sql_cast
 
 from .accounting_state import (
@@ -393,6 +395,9 @@ MIN_LEASE_SECONDS, MAX_LEASE_SECONDS = 5, 600
 
 
 UNSETTLED_WRITE = "This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming."
+UNREADABLE = "The saved state of this run could not be read."
+# A write marker that nobody can read counts as unsettled (I7), so the text gives the same advice.
+DAMAGED_RUN = f"{UNREADABLE} {UNSETTLED_WRITE}"
 
 
 def integer_setting(name: str, default: int, low: int, high: int) -> int:
@@ -886,17 +891,59 @@ class Store:
 
     def run(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
-            row = s.get(RunRecord, id)
+            row, damage = self._load_run(s, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
             from .approvals import listing
 
             approvals = listing(s, id, tenant_id)
             return {
-                **self._document(s, row),
+                **(self._damaged_document(row) if damage else self._document(s, row)),
                 "events": self._events(s, id, tenant_id),
                 **({"approvals": approvals} if approvals else {}),
             }
+
+    def _load_run(self, s: Session, id: str) -> tuple[RunRecord | None, str]:
+        """The run, and "" or the type of the error that makes its saved document unusable.
+
+        A damaged run comes without its JSON columns, so no caller can use them or write over them.
+        A database error is not damage, and a lack of memory is not: they propagate.
+        """
+        try:
+            row = s.get(RunRecord, id)
+            if row is None or isinstance(row.data, dict):
+                return row, ""
+            s.expunge(row)
+            damage = "TypeError"  # It is JSON, but not an object.
+        except SQLAlchemyError:
+            if self.engine.dialect.name != "sqlite":
+                raise
+            # SQLite reports text that is not UTF-8 as a database error. The bytes show the difference.
+            raw = s.scalar(select(sql_cast(RunRecord.data, LargeBinary)).where(RunRecord.id == id))
+            try:
+                (raw or b"").decode()
+            except UnicodeDecodeError as exc:
+                damage = type(exc).__name__
+            else:
+                raise
+        except (ValueError, TypeError, RecursionError) as exc:  # SQLite keeps text that is not JSON.
+            damage = type(exc).__name__
+        columns = (defer(RunRecord.data, raiseload=True), defer(RunRecord.accounting, raiseload=True))
+        return s.get(RunRecord, id, options=columns), damage
+
+    @staticmethod
+    def _damaged_document(row: RunRecord) -> dict[str, Any]:
+        """The run page of a damaged run: what the columns still say, and the reason."""
+        return {
+            "id": row.id,
+            "workflow": {"name": row.name, "nodes": [], "edges": []},
+            "message": "",
+            "status": row.status,
+            "created_at": row.created_at,
+            "output": "",
+            "error": DAMAGED_RUN,
+            "checkpoints": {},
+        }
 
     def run_status(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:
@@ -919,6 +966,7 @@ class Store:
     def runs_page(self, tenant_id: str = "local", cursor: str | None = None, limit: int = 100) -> dict[str, Any]:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("History page size must be 1–100")
+        shape = func.json_type if self.engine.dialect.name == "sqlite" else func.json_typeof
         query = select(
             RunRecord.id,
             RunRecord.created_at,
@@ -928,6 +976,7 @@ class Store:
             RunRecord.data["error"].as_string().label("error"),
             RunRecord.data["finished_at"].as_string().label("finished_at"),
             RunRecord.data["truncated"].as_boolean().label("truncated"),
+            (shape(RunRecord.data) == "object").label("usable"),
         ).where(RunRecord.tenant_id == tenant_id)
         if cursor:
             try:
@@ -951,14 +1000,9 @@ class Store:
                 )
             )
         with Session(self.engine) as s:
-            rows = (
-                s.execute(query.order_by(RunRecord.created_at.desc(), RunRecord.id.desc()).limit(limit + 1))
-                .mappings()
-                .all()
-            )
+            rows = self._listed(s, query.order_by(RunRecord.created_at.desc(), RunRecord.id.desc()).limit(limit + 1))
         items = [
-            dict(row)
-            | {"output": row["output"] or "", "error": row["error"] or "", "truncated": bool(row["truncated"])}
+            row | {"output": row["output"] or "", "error": row["error"] or "", "truncated": bool(row["truncated"])}
             for row in rows[:limit]
         ]
         next_cursor = None
@@ -969,6 +1013,29 @@ class Store:
                 base64.urlsafe_b64encode(json.dumps(value, separators=(",", ":")).encode()).decode().rstrip("=")
             )
         return {"items": items, "next_cursor": next_cursor}
+
+    def _listed(self, s: Session, page: Select[Any]) -> list[dict[str, Any]]:
+        """The rows of a history page. One damaged document must not hide the other runs."""
+        try:
+            rows = [dict(row) for row in s.execute(page).mappings()]
+        except SQLAlchemyError:
+            if self.engine.dialect.name != "sqlite":
+                raise
+            # SQLite refuses the full page for one document that is not JSON, so read each run alone.
+            rows = []
+            for id in s.scalars(page.with_only_columns(RunRecord.id)).all():
+                try:
+                    rows += [dict(row) for row in s.execute(page.where(RunRecord.id == id)).mappings()]
+                except SQLAlchemyError:
+                    rows.append({"id": id, "usable": False})
+        for row in rows:
+            if not row.pop("usable"):
+                run, damage = self._load_run(s, row["id"])
+                assert run is not None  # the page found it
+                data = {"error": DAMAGED_RUN} if damage else run.data
+                row.update({key: getattr(run, key) for key in ("created_at", "status", "name")})
+                row.update({key: data.get(key) for key in ("output", "error", "finished_at", "truncated")})
+        return rows
 
     @staticmethod
     def _event(s: Session, row: RunRecord, event: dict[str, Any]) -> None:
@@ -1008,7 +1075,8 @@ class Store:
             )
         from .operator_metrics import RunTokenRecord, usage_rows
 
-        for usage in usage_rows(event, row.data.get("workflow", {})):
+        # Only an event with usage needs the workflow, and the document of a damaged run cannot be read.
+        for usage in usage_rows(event, row.data.get("workflow", {}) if event.get("usage") else {}):
             s.add(RunTokenRecord(run_id=row.id, seq=0 if last is None else last + 1, **usage))
         from .operator_metrics import RunAdmissionRecord, admission_values
 
@@ -1191,8 +1259,9 @@ class Store:
     def claim_next(self, owner: str, lease_seconds: float | None = None) -> dict[str, Any] | None:
         """Take the oldest run that a worker can start now, and close the jobs that none may start.
 
-        The decision and its writes commit with the claim: a job with no run fails, a cancelled run
-        ends as cancelled, and a run that was started too often fails. Only a run to execute returns.
+        The decision and its writes commit with the claim: a job with no run fails, a run with a damaged
+        document is closed without a change to the document, a cancelled run ends as cancelled, and a run
+        that was started too often fails. Only a run to execute returns.
         """
         from .observability import journal
 
@@ -1219,7 +1288,11 @@ class Store:
                     ).one_or_none()
                     if taken is None:
                         continue  # Another worker took it first.
-                    row = s.get(RunRecord, id)
+                    row, damage = self._load_run(s, id)
+                    if row is not None and damage:  # Before every branch that reads or writes the document.
+                        self._close_damaged(s, row, damage, "cancelled" if taken.cancel_requested else "failed")
+                        closed = True
+                        continue
                     if row is None or taken.cancel_requested or taken.attempts > self.max_claim_attempts:
                         self._close_unclaimed(s, id, row, taken.attempts - 1, cancelled=taken.cancel_requested)
                         closed = True
@@ -1241,9 +1314,7 @@ class Store:
                         advice = UNSETTLED_WRITE if self._unsettled_write(s, row) else "Start a new run."
                         s.rollback()
                         journal(event="job.unreadable", **trace, error_type=type(exc).__name__)
-                        self.finish_run(
-                            id, owner, "failed", error=f"The saved state of this run could not be read. {advice}"
-                        )
+                        self.finish_run(id, owner, "failed", error=f"{UNREADABLE} {advice}")
                         closed = True
                         continue
                     return {**document, "tenant_id": row.tenant_id, "citation_counter": row.citation_counter}
@@ -1283,6 +1354,25 @@ class Store:
                 reason_code="cancelled" if cancelled else "max_attempts",
             )
 
+    def _close_damaged(self, s: Session, row: RunRecord, damage: str, status: str) -> None:
+        """Commit the end of a run whose document cannot be used. The caller holds the job row.
+
+        The document stays as it is, for a person who checks or repairs it. It can hold a write marker
+        that nobody can read, so a resume is refused (I7).
+        """
+        from .observability import journal
+
+        job = s.get(JobRecord, row.id)
+        assert job is not None  # the caller holds its row
+        self._cancel_approvals(s, row.id)
+        row.status = job.status = status
+        job.owner = ""
+        job.lease_until = 0
+        self._event(s, row, {"kind": "run", "status": status, "reason": "unreadable"})
+        trace = {"run_id": row.id, "tenant": row.tenant_id}
+        s.commit()
+        journal(event="job.unreadable", **trace, status=status, error_type=damage)
+
     def _unsettled_write(self, s: Session, row: RunRecord) -> bool:
         """True when a resume must be refused. A marker that cannot be checked counts as unsettled."""
         markers = row.data.get("write_nodes", [])
@@ -1312,19 +1402,24 @@ class Store:
         self._event(s, row, {"kind": "run", "status": status, **(event or {})})
         job.status = status
 
-    def _cancel(self, s: Session, job: JobRecord, row: RunRecord) -> None:
-        """End a run that no worker executes as cancelled, with the approvals that nothing used."""
+    @staticmethod
+    def _cancel_approvals(s: Session, id: str) -> bool:
+        """Close the approvals of the run that nothing used. True when there was one."""
         from .approvals import ApprovalRecord
 
         changed = cast(
             CursorResult[Any],
             s.execute(
                 update(ApprovalRecord)
-                .where(ApprovalRecord.run_id == row.id, ApprovalRecord.status.in_(("pending", "approved")))
+                .where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(("pending", "approved")))
                 .values(status="cancelled")
             ),
         )
-        if changed.rowcount:
+        return bool(changed.rowcount)
+
+    def _cancel(self, s: Session, job: JobRecord, row: RunRecord) -> None:
+        """End a run that no worker executes as cancelled, with the approvals that nothing used."""
+        if self._cancel_approvals(s, row.id):
             row.data = {**row.data, "approval_terminal": True}
         self._end(s, job, row, "cancelled")
 
@@ -1505,18 +1600,20 @@ class Store:
             # Lock job first, same lock order as workers.
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
             job = s.get(JobRecord, id)
-            row = s.get(RunRecord, id)
+            row, damage = self._load_run(s, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
             if not job or job.status not in ("queued", "running", "awaiting_approval"):
-                status: str = row.data["status"]
-                return status
+                return row.status
             job.cancel_requested = True
             if job.status in ("queued", "awaiting_approval"):
+                if damage:
+                    self._close_damaged(s, row, damage, "cancelled")
+                    return "cancelled"
                 self._cancel(s, job, row)
+            status = row.status  # The column: a damaged run has no document to read it from.
             s.commit()
-            final: str = row.data["status"]
-            return final
+            return status
 
     def reserve_accounting(self, id: str, owner: str, snapshot: Mapping[str, Any] | None) -> bool:
         """Durably reserve spend before an external call. Raises if it cannot.
@@ -1635,9 +1732,11 @@ class Store:
         with Session(self.engine) as s:
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
             job = s.get(JobRecord, id)
-            row = s.get(RunRecord, id)
+            row, damage = self._load_run(s, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
+            if damage:
+                raise ValueError(DAMAGED_RUN)
             if row.data.get("approval_terminal"):
                 raise ValueError("Rejected or expired approvals cannot be resumed. Start a new run.")
             if row.data["status"] not in ("failed", "cancelled"):

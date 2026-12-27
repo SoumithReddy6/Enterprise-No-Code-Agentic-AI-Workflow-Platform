@@ -7,6 +7,7 @@ cases run only with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 """
 import asyncio
 import json
+import logging
 import os
 import signal
 import subprocess
@@ -21,6 +22,7 @@ import pytest
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
 from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from backend.app import worker as worker_module
@@ -349,6 +351,129 @@ async def test_a_stop_during_a_claim_releases_the_claimed_run(client, monkeypatc
     assert await asyncio.to_thread(claimed.wait, 10)
     assert serving.cancelled()
     assert job_row(store, id) == ('queued', '', 0)
+
+
+def lines(caplog, id):
+    """What the journal says about the job of the run and about the worker, as (event, status, error type)."""
+    rows = [json.loads(record.getMessage()) for record in caplog.records if record.name == 'relay.journal']
+    return [(row['event'], row.get('status'), row.get('error_type')) for row in rows
+            if row['event'].startswith('worker.') or row['run_id'] == id and row['event'].startswith(('job.', 'run.'))]
+
+
+def lost_connection(*args):
+    raise OperationalError('UPDATE', {}, Exception('the connection was lost'))
+
+
+FAILED_RELEASE = ('run.release_failure', None, 'OperationalError')
+
+
+@pytest.mark.asyncio
+async def test_a_failed_release_during_a_claim_is_reported_once(client, monkeypatch, caplog):
+    """W07 review R4: the stop dropped the error, so nothing said that the run waits for its lease."""
+    store = client.app.state.store
+    id = client.post('/api/runs', json={'workflow': ECHO, 'message': 'hello'}).json()['id']
+    claimed, go_on, real = threading.Event(), threading.Event(), store.claim_next
+
+    def claim_next(owner):
+        taken = real(owner)
+        claimed.set()
+        assert go_on.wait(10)
+        return taken
+    monkeypatch.setattr(store, 'claim_next', claim_next)
+    monkeypatch.setattr(store, 'release', lost_connection)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(Worker(store).serve())
+        assert await asyncio.to_thread(claimed.wait, 10)
+        serving.cancel()
+        await asyncio.sleep(0.05)  # The stop reaches the worker while the claim is still in its thread.
+        go_on.set()
+        await asyncio.wait({serving}, timeout=5)
+    assert serving.cancelled(), 'the stop must still finish'
+    assert lines(caplog, id) == [('job.lease_acquired', None, None), FAILED_RELEASE]
+    assert job_row(store, id)[0] == 'running', 'the run waits for its lease'
+
+
+@pytest.mark.asyncio
+async def test_a_stop_reports_a_claim_that_failed(client, monkeypatch, caplog):
+    """The claim can commit and then fail: the run holds its lease, and there is no run to release."""
+    store = client.app.state.store
+    in_claim, go_on = threading.Event(), threading.Event()
+
+    def claim_next(owner):
+        in_claim.set()
+        assert go_on.wait(10)
+        lost_connection()
+    monkeypatch.setattr(store, 'claim_next', claim_next)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(Worker(store).serve())
+        assert await asyncio.to_thread(in_claim.wait, 10)
+        serving.cancel()
+        await asyncio.sleep(0.05)
+        go_on.set()
+        await asyncio.wait({serving}, timeout=5)
+    assert serving.cancelled()
+    assert lines(caplog, 'none') == [('worker.poll_failure', None, 'OperationalError')]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('fails', ['release', 'cancel_requested'])
+async def test_a_failed_release_of_a_run_in_flight_is_reported_once(client, monkeypatch, caplog, fails):
+    """The database can fail at the release or at the read before it. The run waits for its lease in both cases."""
+    held = HeldTool(client, monkeypatch)
+    monkeypatch.setattr(held.store, fails, lost_connection)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(held.worker.serve())
+        await asyncio.wait_for(held.in_flight.wait(), 10)
+        caplog.clear()
+        serving.cancel()
+        await asyncio.wait({serving}, timeout=5)
+    assert serving.cancelled(), 'the stop must still finish'
+    assert not held.completed, 'the step in progress was stopped'
+    assert lines(caplog, held.run_id) == [FAILED_RELEASE], 'one line, and none that says "released"'
+    assert job_row(held.store, held.run_id)[0] == 'running'
+
+
+@pytest.mark.asyncio
+async def test_an_unsettled_write_stops_for_a_person_after_a_failed_release(client, monkeypatch):
+    """The lease gives the run back. The write marker is still there, so the write is not sent again."""
+    held = HeldTool(client, monkeypatch)
+    with monkeypatch.context() as patch:
+        patch.setattr(held.store, 'release', lost_connection)
+        serving = asyncio.create_task(held.worker.serve())
+        await asyncio.wait_for(held.in_flight.wait(), 10)
+        serving.cancel()
+        await asyncio.wait({serving}, timeout=5)
+    held.in_flight.clear()
+    assert held.store.claim_next('early') is None
+    with held.store.engine.begin() as connection: connection.execute(text('UPDATE execution_jobs SET lease_until=0'))
+    await held.start()
+    run = held.store.run(held.run_id)
+    assert run['status'] == 'failed' and 'may have performed an external write' in run['error']
+    assert not held.in_flight.is_set(), 'the write was sent again'
+    with pytest.raises(ValueError, match='may have performed an external write'): held.store.resume_run(held.run_id)
+
+
+@pytest.mark.asyncio
+async def test_a_stop_reports_the_error_of_an_execution(monkeypatch, caplog):
+    """The loop reports the error of a finished execution. The stop collected the same error and dropped it."""
+    worker = object.__new__(Worker)
+    worker.store, worker.owner, worker.concurrency = ScriptedQueue({'id': 'run'}), 'idle', 1
+    worker.store.worker_seen = lambda owner: None
+    monkeypatch.setattr(worker_module.approvals, 'expire_pending', lambda store: None)
+    started = asyncio.Event()
+
+    async def execute(job):
+        started.set()
+        try: await asyncio.Event().wait()
+        finally: raise RuntimeError('the run could not be finished')
+    worker.execute = execute
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(worker.serve())
+        await asyncio.wait_for(started.wait(), 5)
+        serving.cancel()
+        await asyncio.wait({serving}, timeout=5)
+    assert serving.cancelled()
+    assert lines(caplog, 'run') == [('worker.execution_failure', None, 'RuntimeError')]
 
 
 ECHO = {'version': 1, 'name': 'Echo', 'nodes': [

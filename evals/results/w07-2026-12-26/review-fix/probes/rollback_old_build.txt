@@ -1,0 +1,12 @@
+== sqlite
+new build, one run released and one queued: [('queued', 1), ('queued', 0)]
+old build on 0008: backend.app.schema.SchemaStateError: This database is at schema revision 0008_job_attempts, which this build does not know
+documented command: exit 0 | schema revision: 0007_action_result_digest
+old build after it: started, claimed and released a
+new build again: [('queued', 0), ('queued', 0)]
+== postgres
+new build, one run released and one queued: [('queued', 1), ('queued', 0)]
+old build on 0008: backend.app.schema.SchemaStateError: This database is at schema revision 0008_job_attempts, which this build does not know
+documented command: exit 0 | schema revision: 0007_action_result_digest
+old build after it: started, claimed and released a
+new build again: [('queued', 0), ('queued', 0)]

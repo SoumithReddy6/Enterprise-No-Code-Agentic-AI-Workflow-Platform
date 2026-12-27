@@ -1,0 +1,370 @@
+{
+ "before": "3da8a33557676b935a0afac973fa0010f3e558f3",
+ "postgres": "17.11",
+ "started_at": "2026-12-27T06:07:32.804447+00:00",
+ "completed_at": "2026-12-27T06:11:00.380611+00:00",
+ "git_blobs": {
+  "before": {
+   "backend/app/storage.py": "28948f1157d0eb64dd50ab799f4a43a4afb42be0",
+   "backend/app/worker.py": "4742c541086e50aca931e0aa1d2a9d41018f333f",
+   "backend/app/approvals.py": "cc93ccced6231b9f9dc51096435c134060373dda"
+  },
+  "after": {
+   "backend/app/storage.py": "6c89476d9e59b5cee806b33b723bb3aa660a373f",
+   "backend/app/worker.py": "a92e9118f8dc89409dc85b77eb252e1a7f041f61",
+   "backend/app/approvals.py": "6074b19e1b2ce09f2a16fb3f8347a6c872073af8"
+  }
+ },
+ "sides": {
+  "before-skip": {
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 33.0,
+    "min": 31.3,
+    "max": 34.2
+   },
+   "p95_ms": {
+    "all": 71.6,
+    "min": 70.0,
+    "max": 73.5
+   },
+   "p99_ms": {
+    "all": 99.5,
+    "min": 90.3,
+    "max": 110.1
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": {
+    "median": 5209.4,
+    "min": 5142.8,
+    "max": 5225.5
+   }
+  },
+  "after-skip": {
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 32.4,
+    "min": 31.5,
+    "max": 32.9
+   },
+   "p95_ms": {
+    "all": 69.5,
+    "min": 68.1,
+    "max": 70.0
+   },
+   "p99_ms": {
+    "all": 83.6,
+    "min": 82.4,
+    "max": 85.0
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": {
+    "median": 5183.9,
+    "min": 5158.1,
+    "max": 5241.5
+   }
+  },
+  "before-cas": {
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 50.0,
+    "min": 46.3,
+    "max": 55.1
+   },
+   "p95_ms": {
+    "all": 189.9,
+    "min": 179.5,
+    "max": 206.1
+   },
+   "p99_ms": {
+    "all": 253.4,
+    "min": 237.5,
+    "max": 258.4
+   },
+   "lost_updates_per_claim": 5.59,
+   "runs_per_min": {
+    "median": 4602.6,
+    "min": 4477.2,
+    "max": 4744.9
+   }
+  },
+  "after-cas": {
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 48.5,
+    "min": 45.4,
+    "max": 51.5
+   },
+   "p95_ms": {
+    "all": 173.0,
+    "min": 171.0,
+    "max": 174.4
+   },
+   "p99_ms": {
+    "all": 225.9,
+    "min": 218.2,
+    "max": 253.0
+   },
+   "lost_updates_per_claim": 5.55,
+   "runs_per_min": {
+    "median": 4682.3,
+    "min": 4596.7,
+    "max": 4904.1
+   }
+  }
+ },
+ "passes_in_order": [
+  {
+   "side": "before-skip",
+   "pass": 1,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 34.23,
+    "p95": 69.96,
+    "p99": 90.34
+   },
+   "empty_claims": 80,
+   "lost_updates": 0,
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": 5209.4,
+   "drain_seconds": 5.758784,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "after-skip",
+   "pass": 1,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 32.31,
+    "p95": 70.01,
+    "p99": 85.03
+   },
+   "empty_claims": 80,
+   "lost_updates": 0,
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": 5158.1,
+   "drain_seconds": 5.816141,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "before-cas",
+   "pass": 1,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 55.08,
+    "p95": 206.06,
+    "p99": 258.38
+   },
+   "empty_claims": 108,
+   "lost_updates": 2790,
+   "lost_updates_per_claim": 5.58,
+   "runs_per_min": 4477.2,
+   "drain_seconds": 6.70069,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "after-cas",
+   "pass": 1,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 48.38,
+    "p95": 171.03,
+    "p99": 252.96
+   },
+   "empty_claims": 122,
+   "lost_updates": 2794,
+   "lost_updates_per_claim": 5.59,
+   "runs_per_min": 4682.3,
+   "drain_seconds": 6.407043,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "after-cas",
+   "pass": 2,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 51.53,
+    "p95": 172.53,
+    "p99": 229.82
+   },
+   "empty_claims": 127,
+   "lost_updates": 2848,
+   "lost_updates_per_claim": 5.7,
+   "runs_per_min": 4596.7,
+   "drain_seconds": 6.526382,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "before-cas",
+   "pass": 2,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 46.28,
+    "p95": 179.49,
+    "p99": 237.51
+   },
+   "empty_claims": 113,
+   "lost_updates": 2767,
+   "lost_updates_per_claim": 5.53,
+   "runs_per_min": 4744.9,
+   "drain_seconds": 6.32264,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "after-skip",
+   "pass": 2,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 31.45,
+    "p95": 68.13,
+    "p99": 82.36
+   },
+   "empty_claims": 80,
+   "lost_updates": 0,
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": 5241.5,
+   "drain_seconds": 5.723556,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "before-skip",
+   "pass": 2,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 31.31,
+    "p95": 73.46,
+    "p99": 110.13
+   },
+   "empty_claims": 80,
+   "lost_updates": 0,
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": 5142.8,
+   "drain_seconds": 5.83339,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "before-skip",
+   "pass": 3,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 33.43,
+    "p95": 71.12,
+    "p99": 90.64
+   },
+   "empty_claims": 80,
+   "lost_updates": 0,
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": 5225.5,
+   "drain_seconds": 5.741088,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "after-cas",
+   "pass": 3,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 45.39,
+    "p95": 174.38,
+    "p99": 218.17
+   },
+   "empty_claims": 113,
+   "lost_updates": 2686,
+   "lost_updates_per_claim": 5.37,
+   "runs_per_min": 4904.1,
+   "drain_seconds": 6.117271,
+   "reclaims": 0,
+   "clock_gap_seconds": -0.0,
+   "flags": []
+  },
+  {
+   "side": "after-skip",
+   "pass": 3,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 32.95,
+    "p95": 69.85,
+    "p99": 84.13
+   },
+   "empty_claims": 80,
+   "lost_updates": 0,
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": 5183.9,
+   "drain_seconds": 5.787164,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  },
+  {
+   "side": "before-cas",
+   "pass": 3,
+   "workers": 16,
+   "runs": 500,
+   "claims": 500,
+   "claim_ms": {
+    "p50": 50.11,
+    "p95": 188.1,
+    "p99": 241.64
+   },
+   "empty_claims": 119,
+   "lost_updates": 2828,
+   "lost_updates_per_claim": 5.66,
+   "runs_per_min": 4602.6,
+   "drain_seconds": 6.51807,
+   "reclaims": 0,
+   "clock_gap_seconds": 0.0,
+   "flags": []
+  }
+ ]
+}

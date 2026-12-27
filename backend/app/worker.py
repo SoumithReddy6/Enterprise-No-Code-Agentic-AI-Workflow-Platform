@@ -89,6 +89,11 @@ def run_truncation(workflow: Workflow, values: dict[str, Any]) -> dict[str, Any]
     }
 
 
+def release_failed(id: str, exc: Exception) -> None:
+    """Say that a run was not given back. A stop must still finish, and the run waits for its lease."""
+    journal(event="run.release_failure", run_id=id, error_type=type(exc).__name__)
+
+
 class Worker:
     def __init__(self, store: Store, concurrency: int | None = None) -> None:
         self.store = store
@@ -485,11 +490,15 @@ class Worker:
         except asyncio.CancelledError:
             task.cancel()
             await asyncio.gather(task, return_exceptions=True)
-            cancelled = self.store.cancel_requested(id, owner)
-            if cancelled:
-                self.store.finish_run(id, owner, "cancelled")
-            else:
-                self.store.release(id, owner)
+            try:
+                cancelled = self.store.cancel_requested(id, owner)
+                if cancelled:
+                    self.store.finish_run(id, owner, "cancelled")
+                else:
+                    self.store.release(id, owner)
+            except Exception as exc:
+                release_failed(id, exc)
+                return
             journal(
                 event="run.finish",
                 run_id=id,
@@ -524,9 +533,16 @@ class Worker:
         try:
             return await asyncio.shield(claim)
         except asyncio.CancelledError:
-            with contextlib.suppress(Exception):  # A failed release leaves the run to its lease.
-                if job := await claim:
+            try:
+                job = await claim
+            except Exception as exc:
+                journal(event="worker.poll_failure", worker_id=self.owner, error_type=type(exc).__name__)
+                job = None
+            if job:
+                try:
                     await asyncio.to_thread(self.store.release, job["id"], owner)
+                except Exception as exc:
+                    release_failed(job["id"], exc)
             raise
 
     async def serve(self) -> None:
@@ -566,7 +582,9 @@ class Worker:
         finally:
             for task in active:
                 task.cancel()
-            await asyncio.gather(*active, return_exceptions=True)
+            for result in await asyncio.gather(*active, return_exceptions=True):
+                if isinstance(result, Exception):
+                    journal(event="worker.execution_failure", error_type=type(result).__name__)
 
 
 async def serve_until_stopped(worker: Worker) -> None:

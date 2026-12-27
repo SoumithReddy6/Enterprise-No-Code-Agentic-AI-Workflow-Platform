@@ -1,0 +1,34 @@
+{
+ "collected": 286,
+ "invalid": [],
+ "rows": {
+  "R00-guide": {
+   "cases": 28,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "R30": {
+   "cases": 28,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R40": {
+   "cases": 28,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

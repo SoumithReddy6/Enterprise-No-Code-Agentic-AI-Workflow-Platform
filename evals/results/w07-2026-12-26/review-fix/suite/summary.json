@@ -1,0 +1,114 @@
+{
+ "seed 0": {
+  "3da8a33": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "fix": {
+   "tests": 2547,
+   "xfailed": 3,
+   "passed": 2544
+  },
+  "same outcome": 2408,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 139,
+  "added by file": {
+   "backend.tests.test_claim_rules": 126,
+   "backend.tests.test_schema_migrations": 2,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 1": {
+  "3da8a33": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "fix": {
+   "tests": 2547,
+   "xfailed": 3,
+   "passed": 2544
+  },
+  "same outcome": 2408,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 139,
+  "added by file": {
+   "backend.tests.test_claim_rules": 126,
+   "backend.tests.test_schema_migrations": 2,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 2": {
+  "3da8a33": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "fix": {
+   "tests": 2547,
+   "xfailed": 3,
+   "passed": 2544
+  },
+  "same outcome": 2408,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 139,
+  "added by file": {
+   "backend.tests.test_claim_rules": 126,
+   "backend.tests.test_schema_migrations": 2,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 3": {
+  "3da8a33": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "fix": {
+   "tests": 2547,
+   "xfailed": 3,
+   "passed": 2544
+  },
+  "same outcome": 2408,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 139,
+  "added by file": {
+   "backend.tests.test_claim_rules": 126,
+   "backend.tests.test_schema_migrations": 2,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "seed 4": {
+  "3da8a33": {
+   "tests": 2408,
+   "xfailed": 3,
+   "passed": 2405
+  },
+  "fix": {
+   "tests": 2547,
+   "xfailed": 3,
+   "passed": 2544
+  },
+  "same outcome": 2408,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 139,
+  "added by file": {
+   "backend.tests.test_claim_rules": 126,
+   "backend.tests.test_schema_migrations": 2,
+   "backend.tests.test_worker_supervision": 11
+  }
+ },
+ "tests that differ between seeds": [],
+ "result": "pass"
+}

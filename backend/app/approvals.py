@@ -13,7 +13,7 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
 from .observability import journal
-from .storage import Base, JobRecord, RunRecord, Store, new_id, now
+from .storage import DAMAGED_RUN, Base, JobRecord, RunRecord, Store, new_id, now
 
 if TYPE_CHECKING:
     from .execution_policy import ExecutionIdentity
@@ -257,7 +257,7 @@ def expire_pending(store: Store, run_id: str | None = None) -> None:
         with Session(store.engine) as s:
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
             row = s.get(ApprovalRecord, approval_id)
-            run = s.get(RunRecord, id)
+            run, damage = store._load_run(s, id)
             job = s.get(JobRecord, id)
             if (
                 row
@@ -266,9 +266,14 @@ def expire_pending(store: Store, run_id: str | None = None) -> None:
                 and cast(JobRecord, job).status in ("awaiting_approval", "queued")
             ):
                 assert run is not None and job is not None  # every approval's run has its job
-                _close(store, s, row, run, job, "expired")
-                s.commit()
-                journal(event="approval.expired", run_id=id, tenant=run.tenant_id)
+                tenant = run.tenant_id
+                if damage:  # One damaged run must not stop the sweep: the worker calls it before each claim.
+                    row.status = "expired"
+                    store._close_damaged(s, run, damage, "cancelled")
+                else:
+                    _close(store, s, row, run, job, "expired")
+                    s.commit()
+                journal(event="approval.expired", run_id=id, tenant=tenant)
 
 
 def _rate_limit(store: Store, tenant: str) -> None:
@@ -313,10 +318,12 @@ def decide(
     with Session(store.engine) as s:
         s.execute(update(JobRecord).where(JobRecord.run_id == run_id).values(run_id=run_id))
         row = s.get(ApprovalRecord, approval_id)
-        run = s.get(RunRecord, run_id)
+        run, damage = store._load_run(s, run_id)
         job = s.get(JobRecord, run_id)
         if not row or not run or row.run_id != run_id or row.tenant_id != tenant or run.tenant_id != tenant:
             raise KeyError("Approval not found")
+        if damage:
+            raise ValueError(DAMAGED_RUN)
         if not hmac.compare_digest(row.digest, digest(row.payload)):
             raise ValueError("Stored review payload no longer matches its digest.")
         if not hmac.compare_digest(row.digest, payload_digest):

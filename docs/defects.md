@@ -4,7 +4,7 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below, except DEF-11 (added 2026-12-23), has a test under `backend/tests/defects/`, marked
+- Each defect below, except DEF-11 (added 2026-12-23) and DEF-12 (added 2026-12-27), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
 - When a defect is fixed, its test passes, the strict marker turns that into a failure, and the
@@ -33,10 +33,11 @@ Run them:
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
 | DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
+| DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
 in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
-(found 2026-12-23) has no card yet.
+(found 2026-12-23) and DEF-12 (found 2026-12-26) have no card yet.
 
 ---
 
@@ -247,6 +248,31 @@ theory (calculated, not tested). The fix for this stream type is merged in pypdf
 every document type, and report a refused file as a normal extraction error. Two points need a
 decision: the size of the limit (OCR runs Poppler and Tesseract as child processes, which inherit
 it), and macOS, where `RLIMIT_AS` is not set today, so another bound is necessary there.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-12 — The Alembic command line has no database URL (Low)
+
+**Trigger.** Run a documented Alembic command from the repository root:
+
+```bash
+DATABASE_URL=sqlite:////tmp/relay-def12.db .venv/bin/python -m alembic upgrade head
+```
+
+**Evidence.** It stops with `KeyError: 'url'` before it opens a database, with and without `DATABASE_URL`
+(reproduced 2026-12-27 on `3efe1a6`; `alembic current` and `alembic revision --autogenerate` fail in the
+same way). `alembic.ini` has no `sqlalchemy.url`, and `backend/migrations/env.py:24` reads only that file.
+The files are from `e5e652a` (2026-09-26), so this is older than W07. The startup migration is not
+affected: it gives Alembic a connection (`schema._config`).
+
+**Where Relay gives this command.** `docs/operations.md` ("Database schema"),
+`docs/specs/database-isolation-rls.md:156`, and three error messages: `backend/app/schema.py:319` (the
+database is behind, `auto_upgrade=False`), `backend/app/auth.py:191` and `scripts/auth_admin.py:31`. A
+person who follows them cannot upgrade. A normal start of the API or the worker does upgrade.
+
+**Suggested fix.** `env.py` uses the same rule as the API: `DATABASE_URL`, or `DATA_DIR/workflows.db`.
+Without a card, use the command in `docs/operations.md` ("Upgrade to revision 0008, and roll back") as the
+pattern.
 
 **Test.** None yet, so there is no `xfail` marker. The fix must add one.
 

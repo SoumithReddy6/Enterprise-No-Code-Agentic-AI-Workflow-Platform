@@ -281,3 +281,4 @@ Draft bullet:
 - 2026-12-21: §11 after the W06 review (R4, R5): 9–11 s is the scheduled heartbeat wait, not a limit for a cancel; heartbeat statements and all commits stated separately. No number changed.
 - 2026-12-23: §11 after the W06 re-check: the heartbeat judges the lease by its own duration and is scheduled from its start. Load not measured again; no number changed.
 - 2026-12-26: Added §12, W07. Numbers from `evals/results/w07-2026-12-26/`. Not claimed: p50 at 32 workers (worse), throughput at 4 workers, two hosts.
+- 2026-12-27: §12 after the W07 review fix. No number changed: the table is `3da8a33` against `bacd066`. The fix adds a check to each claim; in its own same-session run at 16 workers no cost is visible (`evals/results/w07-2026-12-26/review-fix/`). Do not claim that old and new versions can run together.

@@ -6,7 +6,11 @@ moved here from backend/tests/defects/.
 
 Every test runs on SQLite and on PostgreSQL with both claim strategies. PostgreSQL cases run only
 with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
+
+A run whose saved document is not a JSON object, or on SQLite not JSON at all, must not stop the
+queue, the run list or the approval sweep (docs/reviews/W07-review-2026-12-26.md, R3 and C1).
 """
+import contextlib
 import json
 import logging
 import threading
@@ -15,7 +19,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from cryptography.fernet import Fernet
-from sqlalchemy import inspect, text
+from fastapi.testclient import TestClient
+from sqlalchemy import event, inspect, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
@@ -303,6 +308,284 @@ def test_a_database_error_after_the_claim_does_not_fail_the_run(store, monkeypat
     assert job(store, id)['status'] == 'running' and statuses(store, id) == ['running']
     worker_dies(store, id)
     assert store.claim_next('B')['id'] == id
+
+
+# --------------------------------------------------------------------------- damaged documents (R3, C1)
+
+# The stored text of runs.data. PostgreSQL refuses text that is not JSON; SQLite keeps any text.
+DAMAGE = {'list': b'["x"]', 'null': b'null', 'string': b'"x"', 'not-json': b'{"status": ', 'not-utf8': b'{"output": "\xff"}'}
+DAMAGED = [pytest.param(configuration, form, id=f'{configuration}-{form}')
+           for configuration in ('sqlite', 'postgres-cas', 'postgres-skip_locked') for form in DAMAGE
+           if configuration == 'sqlite' or not form.startswith('not-')]
+damaged = pytest.mark.parametrize('store,form', DAMAGED, indirect=['store'])
+NO_RESUME = ('The saved state of this run could not be read. This run may have performed an external write before its '
+             'step completed. Check the external result, then start a new run instead of resuming.')
+
+
+def on_sqlite(store):
+    return store.engine.dialect.name == 'sqlite'
+
+
+def damage(store, id, form, column='data'):
+    value = "CAST(X'%s' AS TEXT)" % DAMAGE[form].hex() if on_sqlite(store) else "'%s'" % DAMAGE[form].decode()
+    with store.engine.begin() as connection:
+        connection.exec_driver_sql(f"UPDATE runs SET {column} = {value} WHERE id = '{id}'")
+
+
+def stored(store, id):
+    """The bytes of the saved document, read without a JSON parser."""
+    kind = 'CAST(data AS BLOB)' if on_sqlite(store) else 'CAST(data AS TEXT)'
+    with store.engine.connect() as connection:
+        value = connection.execute(text(f'SELECT {kind} FROM runs WHERE id=:id'), {'id': id}).scalar_one()
+    return value if isinstance(value, bytes) else value.encode()
+
+
+def run_row(store, id):
+    with store.engine.connect() as connection:
+        return connection.execute(text('SELECT status FROM runs WHERE id=:id'), {'id': id}).scalar_one()
+
+
+def assert_closed_as_damaged(store, id, form, status):
+    assert_job_is_closed(store, id, status)
+    assert run_row(store, id) == status
+    assert stored(store, id) == DAMAGE[form], 'the original data must stay for a person who repairs it'
+    last = store.run_events(id)[-1]
+    assert (last['status'], last['reason']) == (status, 'unreadable')
+
+
+def journal_lines(caplog, event):
+    return [row for row in (json.loads(record.getMessage()) for record in caplog.records if record.name == 'relay.journal') if row['event'] == event]
+
+
+@contextlib.contextmanager
+def failing_sql(store, *parts):
+    """Every statement that contains one of `parts` fails, as with a lost connection."""
+    def refuse(connection, cursor, statement, *args):
+        if any(part in statement for part in parts):
+            raise OperationalError(statement, {}, Exception('the connection was lost'))
+    event.listen(store.engine, 'before_cursor_execute', refuse)
+    try: yield
+    finally: event.remove(store.engine, 'before_cursor_execute', refuse)
+
+
+@contextlib.contextmanager
+def api(store):
+    """The real application on the database of `store`; its routes read with their own Store."""
+    from backend.app.main import create_app
+    app = create_app(store.engine.url.render_as_string(hide_password=False), Fernet.generate_key(), auth_enabled=False, embedded_worker=False)
+    with TestClient(app, raise_server_exceptions=False) as client: yield client
+
+
+@damaged
+def test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed(store, form, caplog):
+    """R3, C1: the claim raised on each call, so the damaged run stayed first and nothing else ran."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    damage(store, broken, form)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        try: taken = store.claim_next('worker')
+        except Exception as exc: pytest.fail(f'R3: claim_next raised {type(exc).__name__} and the healthy run stays queued')
+    assert taken and taken['id'] == healthy
+    assert_closed_as_damaged(store, broken, form, 'failed')
+    error_type = {'not-json': 'JSONDecodeError', 'not-utf8': 'UnicodeDecodeError'}.get(form, 'TypeError')
+    assert [(row['run_id'], row['tenant'], row['error_type']) for row in journal_lines(caplog, 'job.unreadable')] == [(broken, 'local', error_type)]
+    assert store.claim_next('later') is None
+
+
+@pytest.mark.parametrize('before,status', [('cancelled', 'cancelled'), ('over the limit', 'failed'), ('its worker died', 'failed')])
+@damaged
+def test_a_damaged_run_is_closed_before_every_other_decision(store, form, before, status, caplog):
+    """The cancel and the attempt limit write to the document too, so neither may see a damaged one."""
+    broken = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('dead-worker')
+    if before == 'cancelled': assert store.request_cancel(broken) == 'running'
+    if before == 'over the limit':
+        with store.engine.begin() as connection: connection.execute(text('UPDATE execution_jobs SET attempts=:n'), {'n': LIMIT})
+    worker_dies(store, broken)
+    damage(store, broken, form)
+    healthy = store.create_run(sample(), 'go')['id']
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        assert store.claim_next('worker')['id'] == healthy
+    assert_closed_as_damaged(store, broken, form, status)
+    assert [row['run_id'] for row in journal_lines(caplog, 'job.unreadable')] == [broken]
+    assert not journal_lines(caplog, 'run.finish'), 'one end, one line'
+
+
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_a_damaged_accounting_column_does_not_stop_the_queue(store):
+    """Only SQLite can hold it. The column loads with the run, so it stopped the claim in the same way."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    damage(store, broken, 'not-json', column='accounting')
+    assert store.claim_next('worker')['id'] == healthy
+    assert_job_is_closed(store, broken, 'failed')
+
+
+def test_a_database_error_while_the_run_is_read_is_not_damage(store):
+    """The claim raises and rolls back. The run keeps its place and its attempts."""
+    id = store.create_run(sample(), 'go')['id']
+    with failing_sql(store, 'SELECT runs.'), pytest.raises(OperationalError): store.claim_next('A')
+    assert (job(store, id)['status'], job(store, id)['attempts']) == ('queued', 0) and run_row(store, id) == 'queued'
+    # The second read of SQLite must not hide the first error when the document is good.
+    with failing_sql(store, 'runs.data AS runs_data'), pytest.raises(OperationalError): store.claim_next('A')
+    assert (job(store, id)['status'], job(store, id)['attempts']) == ('queued', 0)
+    assert store.claim_next('A')['id'] == id
+
+
+def fail_the_first_full_read(patch, error):
+    real, failed = Session.get, []
+
+    def get(self, entity, *args, **options):
+        if entity is RunRecord and not failed:
+            failed.append(entity)
+            raise error
+        return real(self, entity, *args, **options)
+    patch.setattr(Session, 'get', get)
+
+
+def test_a_lack_of_memory_while_the_run_is_read_is_not_damage(store, monkeypatch):
+    """Another worker can have the memory for a large run, so the claim must not end the run."""
+    id = store.create_run(sample(), 'go')['id']
+    with monkeypatch.context() as patch:
+        fail_the_first_full_read(patch, MemoryError())
+        with pytest.raises(MemoryError): store.claim_next('A')
+    assert (job(store, id)['status'], job(store, id)['attempts']) == ('queued', 0)
+    assert store.claim_next('A')['id'] == id
+
+
+def test_a_document_that_is_nested_too_deep_is_damage(store, monkeypatch):
+    """Python 3.12 raises RecursionError for some thousand levels; Python 3.14 reads them. Each call would raise."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    with monkeypatch.context() as patch:
+        fail_the_first_full_read(patch, RecursionError())
+        assert store.claim_next('A')['id'] == healthy
+    assert_job_is_closed(store, broken, 'failed')
+
+
+def test_more_damaged_runs_than_one_pick_do_not_hide_a_run(store):
+    for _ in range(25): damage(store, store.create_run(sample(), 'go')['id'], 'list')
+    healthy = store.create_run(sample(), 'go')['id']
+    taken = store.claim_next('worker')
+    assert taken and taken['id'] == healthy
+
+
+@damaged
+def test_a_cancel_of_a_damaged_run_that_a_worker_holds(store, form):
+    """The worker sees the request. When that worker is dead, the next claim ends the run as cancelled."""
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A')['id'] == id
+    damage(store, id, form)
+    assert store.request_cancel(id) == 'running'
+    assert store.cancel_requested(id, 'A') and job(store, id)['status'] == 'running'
+    worker_dies(store, id)
+    assert store.claim_next('B') is None
+    assert_closed_as_damaged(store, id, form, 'cancelled')
+
+
+@damaged
+def test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run(store, form):
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    assert store.claim_next('A')['id'] == broken and store.claim_next('B')['id'] == healthy
+    assert store.finish_run(healthy, 'B', 'success', output='the answer')
+    store.release(broken, 'A')
+    damage(store, broken, form)
+    with api(store) as client:
+        for path in ('/api/runs', '/api/runs/page'):
+            response = client.get(path)
+            assert response.status_code == 200, f'{path} answers {response.status_code} for every run'
+            rows = response.json() if path == '/api/runs' else response.json()['items']
+            assert [row['id'] for row in rows] == [healthy, broken]
+            assert (rows[0]['status'], rows[0]['output'], rows[0]['error']) == ('success', 'the answer', '') and rows[0]['finished_at']
+            assert (rows[1]['status'], rows[1]['name'], rows[1]['output'], rows[1]['error']) == ('queued', sample()['name'], '', NO_RESUME)
+            assert set(rows[0]) == set(rows[1]) and rows[1]['created_at'] and rows[1]['truncated'] is False
+        page = client.get(f'/api/runs/{broken}')
+        assert page.status_code == 200, page.text
+        assert (page.json()['status'], page.json()['error'], page.json()['output']) == ('queued', NO_RESUME, '')
+        assert page.json()['workflow'] == {'name': sample()['name'], 'nodes': [], 'edges': []} and page.json()['created_at']
+        assert [event['status'] for event in page.json()['events']] == ['running']
+        cancelled = client.post(f'/api/runs/{broken}/cancel')
+        assert (cancelled.status_code, cancelled.json()) == (200, {'status': 'cancelled'})
+        assert_closed_as_damaged(store, broken, form, 'cancelled')
+        again = client.post(f'/api/runs/{broken}/cancel')
+        assert (again.status_code, again.json()) == (200, {'status': 'cancelled'})
+        # I7: nobody can read whether a write was sent, so the run must not start again.
+        resumed = client.post(f'/api/runs/{broken}/resume')
+        assert (resumed.status_code, resumed.json()) == (409, {'detail': NO_RESUME})
+        assert client.get(f'/api/runs/{broken}').json()['status'] == 'cancelled'
+    with pytest.raises(ValueError, match='could not be read'): store.resume_run(broken)
+    assert_closed_as_damaged(store, broken, form, 'cancelled')
+    assert store.claim_next('later') is None
+
+
+@damaged
+def test_a_damaged_run_belongs_to_its_tenant(store, form):
+    id = store.create_run(sample(), 'go', tenant_id='one')['id']
+    damage(store, id, form)
+    for call in (store.run, store.request_cancel, store.resume_run):
+        with pytest.raises(KeyError): call(id, 'two')
+    assert store.runs('two') == [] and [row['id'] for row in store.runs('one')] == [id]
+    assert job(store, id)['status'] == 'queued'
+
+
+def test_the_run_list_does_not_hide_a_database_error(store):
+    """A lost connection is not a damaged run. A document that only the JSON functions of SQLite refuse is good."""
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A') and store.finish_run(id, 'A', 'success', output='the answer')
+    with failing_sql(store, 'FROM runs'), pytest.raises(OperationalError): store.runs()
+    if on_sqlite(store):
+        with failing_sql(store, 'JSON_EXTRACT'): row = store.runs()[0]
+        assert (row['id'], row['status'], row['output'], row['error']) == (id, 'success', 'the answer', '') and row['finished_at']
+
+
+def waits_for_approval(store):
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A')['id'] == id
+    return id, pause(store, id, 'A')
+
+
+def approval_status(store, approval):
+    with store.engine.connect() as connection:
+        return connection.execute(text('SELECT status FROM run_approvals WHERE id=:id'), {'id': approval['id']}).scalar_one()
+
+
+@damaged
+def test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep(store, form, caplog):
+    """The worker calls expire_pending before each claim. When it raised, no run started again."""
+    (broken, first), (other, second) = waits_for_approval(store), waits_for_approval(store)
+    damage(store, broken, form)
+    with store.engine.begin() as connection: connection.execute(text('UPDATE run_approvals SET expires_at=0'))
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        try: approvals.expire_pending(store)
+        except Exception as exc: pytest.fail(f'the sweep raised {type(exc).__name__}, so the worker cannot claim')
+    assert_closed_as_damaged(store, broken, form, 'cancelled')
+    assert approval_status(store, first) == approval_status(store, second) == 'expired'
+    assert store.run(other)['status'] == 'cancelled' and 'Approval expired' in store.run(other)['error']
+    assert [row['run_id'] for row in journal_lines(caplog, 'job.unreadable')] == [broken]
+    assert {(row['run_id'], row['tenant']) for row in journal_lines(caplog, 'approval.expired')} == {(broken, 'local'), (other, 'local')}
+
+
+@damaged
+def test_a_decision_on_a_damaged_run_is_refused(store, form):
+    id, approval = waits_for_approval(store)
+    damage(store, id, form)
+    with api(store) as client:
+        for action in ('approve', 'reject'):
+            response = client.post(f'/api/runs/{id}/{action}', json={'approval_id': approval['id'], 'digest': approval['digest']})
+            assert (response.status_code, response.json()) == (409, {'detail': NO_RESUME})
+        assert approval_status(store, approval) == 'pending' and job(store, id)['status'] == 'awaiting_approval'
+        assert stored(store, id) == DAMAGE[form]
+        # The person can still end the run, and its approval ends with it.
+        assert client.post(f'/api/runs/{id}/cancel').json() == {'status': 'cancelled'}
+    assert approval_status(store, approval) == 'cancelled'
+    assert_closed_as_damaged(store, id, form, 'cancelled')
+
+
+@damaged
+def test_an_approved_action_of_a_damaged_run_is_never_used(store, form):
+    id, approval = waits_for_approval(store)
+    approve(store, id, approval)
+    damage(store, id, form)
+    assert store.claim_next('worker') is None
+    assert approval_status(store, approval) == 'cancelled'
+    assert_closed_as_damaged(store, id, form, 'failed')
 
 
 # --------------------------------------------------------------------------- strategies

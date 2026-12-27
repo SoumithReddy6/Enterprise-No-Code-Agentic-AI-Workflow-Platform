@@ -1,0 +1,2 @@
+sqlite connect(): a new connection reads 0007_action_result_digest
+postgres connect(): a new connection reads 0007_action_result_digest

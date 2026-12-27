@@ -308,6 +308,8 @@ def create_app(
     @app.post("/api/runs/{id}/resume", status_code=202)
     async def resume(id: str, tenant_id: str = Depends(tenant)):
         previous = fetch_run(id, tenant_id)
+        if not previous["workflow"]["nodes"]:  # A submitted workflow has a node: this run has a damaged document.
+            raise HTTPException(409, previous["error"])
         workflow = Workflow.model_validate(previous["workflow"])
         errors = (
             store.model_errors(workflow, tenant_id)
