@@ -1,0 +1,18 @@
+sqlite cas sweep ['UnicodeEncodeError "\'utf-8\' codec can\'t encode character \'\\\\ud800\' in position 1: surrogates not allowed"', 'UnicodeEncodeError "\'utf-8\' codec can\'t encode character \'\\\\ud800\' in position 1: surrogates not allowed"'] other tenant queued second approval pending
+control changing only source swept second approval expired
+sqlite cas cancel ['UnicodeEncodeError "\'utf-8\' codec can\'t encode character \'\\\\ud800\' in position 1: surrogates not allowed"', 'UnicodeEncodeError "\'utf-8\' codec can\'t encode character \'\\\\ud800\' in position 1: surrogates not allowed"'] other tenant queued second approval -
+control changing only source healthy second approval -
+sqlite cas limit ['UnicodeEncodeError "\'utf-8\' codec can\'t encode character \'\\\\ud800\' in position 1: surrogates not allowed"', 'UnicodeEncodeError "\'utf-8\' codec can\'t encode character \'\\\\ud800\' in position 1: surrogates not allowed"'] other tenant queued second approval -
+control changing only source healthy second approval -
+postgres cas sweep ["DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'", "DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'"] other tenant queued second approval pending
+control changing only source swept second approval expired
+postgres skip_locked sweep ["DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'", "DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'"] other tenant queued second approval pending
+control changing only source swept second approval expired
+postgres cas cancel ["DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'", "DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'"] other tenant queued second approval -
+control changing only source healthy second approval -
+postgres skip_locked cancel ["DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'", "DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'"] other tenant queued second approval -
+control changing only source healthy second approval -
+postgres cas limit ["DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'", "DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'"] other tenant queued second approval -
+control changing only source healthy second approval -
+postgres skip_locked limit ["DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'", "DataError 'PostgreSQL text fields cannot contain NUL (0x00) bytes'"] other tenant queued second approval -
+control changing only source healthy second approval -

@@ -1,0 +1,12 @@
+head sqlite review 101 after three sweeps pending
+decision: This approval has expired
+head sqlite NaN detail 200 null True
+claim odd
+claim healthy
+event raw data: {"score": NaN, "seq": 0, "timestamp": "2026-12-28
+head postgres review 101 after three sweeps pending
+decision: This approval has expired
+head postgres 1e999 detail 200 null True
+claim DataError
+claim DataError
+event raw data: {"score": Infinity, "seq": 0, "timestamp": "2026-

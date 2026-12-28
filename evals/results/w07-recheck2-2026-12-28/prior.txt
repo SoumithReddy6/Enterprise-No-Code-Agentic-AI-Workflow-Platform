@@ -1,0 +1,4 @@
+9f58467 sqlite begin verification failure 0008_job_attempts attempts True scheduler False
+9f58467 sqlite connect verification failure 0007_action_result_digest attempts False scheduler False
+9f58467 postgres begin verification failure 0008_job_attempts attempts True scheduler True
+9f58467 postgres connect verification failure 0007_action_result_digest attempts False scheduler False

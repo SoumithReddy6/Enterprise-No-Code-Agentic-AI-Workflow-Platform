@@ -1,0 +1,8 @@
+sqlite array resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1
+sqlite quoted resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1
+sqlite partial resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1
+sqlite nan resume HTTP 422 direct ValueError worker received job True unchanged False sends total 1
+sqlite utf8 resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1
+sqlite comma resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1
+postgres array resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1
+postgres quoted resume HTTP 409 direct ValueError worker received job False unchanged True sends total 1

@@ -1,0 +1,14 @@
+old sqlite after five releases first healthy healthy status running
+old postgres after five releases first healthy healthy status running
+w07 sqlite after five releases UnicodeEncodeError UnicodeEncodeError healthy status queued
+only source corrected healthy first failed marker ['send']
+w07 postgres after five releases DataError DataError healthy status queued
+only source corrected healthy first failed marker ['send']
+base sqlite after five releases UnicodeEncodeError UnicodeEncodeError healthy status queued
+only source corrected healthy first failed marker ['send']
+base postgres after five releases DataError DataError healthy status queued
+only source corrected healthy first failed marker ['send']
+head sqlite after five releases UnicodeEncodeError UnicodeEncodeError healthy status queued
+only source corrected healthy first failed marker ['send']
+head postgres after five releases DataError DataError healthy status queued
+only source corrected healthy first failed marker ['send']
