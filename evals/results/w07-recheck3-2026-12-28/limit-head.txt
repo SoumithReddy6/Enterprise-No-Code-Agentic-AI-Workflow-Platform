@@ -1,0 +1,6 @@
+head sqlite after five releases healthy empty healthy status running
+exhausted status failed marker ['send']
+resume refused
+head postgres after five releases healthy empty healthy status running
+exhausted status failed marker ['send']
+resume refused

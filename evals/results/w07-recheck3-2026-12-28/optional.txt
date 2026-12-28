@@ -1,0 +1,9 @@
+sqlite cas sweep ['swept', 'swept'] other tenant queued second approval expired
+sqlite cas cancel ['healthy', 'other'] other tenant running second approval -
+sqlite cas limit ['healthy', 'other'] other tenant running second approval -
+postgres cas sweep ['swept', 'swept'] other tenant queued second approval expired
+postgres skip_locked sweep ['swept', 'swept'] other tenant queued second approval expired
+postgres cas cancel ['healthy', 'other'] other tenant running second approval -
+postgres skip_locked cancel ['healthy', 'other'] other tenant running second approval -
+postgres cas limit ['healthy', 'other'] other tenant running second approval -
+postgres skip_locked limit ['healthy', 'other'] other tenant running second approval -

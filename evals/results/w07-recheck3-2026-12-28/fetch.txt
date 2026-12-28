@@ -1,0 +1,9 @@
+1 requested/received [(1, 1), (9, 1), (10, 0)] selects ['page']
+9 requested/received [(1, 1), (9, 9), (10, 0)] selects ['page']
+10 requested/received [(1, 1), (9, 9), (10, 1), (10, 0)] selects ['page']
+11 requested/received [(1, 1), (9, 9), (10, 2), (10, 0)] selects ['page']
+20 requested/received [(1, 1), (9, 9), (10, 10), (10, 1), (10, 0)] selects ['page']
+99 requested/received [(1, 1), (9, 9), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 0)] selects ['page']
+100 requested/received [(1, 1), (9, 9), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 10), (10, 1), (10, 0)] selects ['page']
+tail [(1, 1), (9, 1), (10, 0)] ids ['r001', 'r000']
+third FETCH with invalid size after [(1, 1), (9, 9)] propagated ProgrammingError SyntaxError

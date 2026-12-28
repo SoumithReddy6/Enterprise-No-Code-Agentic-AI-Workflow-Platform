@@ -1,0 +1,4 @@
+base sqlite after five releases UnicodeEncodeError UnicodeEncodeError healthy status queued
+only source corrected healthy first failed marker ['send']
+base postgres after five releases DataError DataError healthy status queued
+only source corrected healthy first failed marker ['send']

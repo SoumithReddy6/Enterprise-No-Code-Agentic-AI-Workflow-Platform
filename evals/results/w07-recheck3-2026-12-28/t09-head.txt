@@ -1,0 +1,5 @@
+head sqlite stable 4 rows 0 extra SELECTs running '' False
+head sqlite fault 4 rows - extra SELECTs running '' False
+head postgres stable 4 rows 0 extra SELECTs running '' False
+head postgres fault 4 rows - extra SELECTs running '' False
+head postgres finish 4 rows - extra SELECTs running '' False

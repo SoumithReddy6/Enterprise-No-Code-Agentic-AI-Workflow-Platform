@@ -1,0 +1,12 @@
+1 test_the_list_and_the_page_agree_on_an_integer_that_python_refuses AssertionError: assert {'<id>...('stale', '')} == {'<id>...62': ('', '')}
+1 test_the_list_and_the_page_agree_on_an_integer_that_python_refuses AssertionError: assert {'<id>...7b': ('', '')} == {'<id>...8c': ('', '')}
+1 test_the_list_and_the_page_agree_on_an_integer_that_python_refuses AssertionError: assert {'<id>...('stale', '')} == {'<id>...d8': ('', '')}
+1 test_the_list_and_the_page_agree_on_an_integer_that_python_refuses AssertionError: assert {'<id>...fc': ('', '')} == {'<id>...12': ('', '')}
+1 test_the_list_does_not_hide_a_data_error_of_the_database AssertionError: /api/runs hides an error of the database
+10 test_the_list_shows_one_version_of_a_run_that_finishes_now AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+16 test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open AssertionError: all the operator values, or none
+12 test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open Failed: UnicodeEncodeError: the run stays open
+8 test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open Failed: DataError: the run stays open
+3 test_a_wrong_type_in_any_field_does_not_stop_the_queue AssertionError: 1 of 288 cases stopped the queue
+6 test_a_wrong_type_in_any_field_does_not_stop_the_queue AssertionError: 2 of 264 cases stopped the queue
+2 test_a_failed_approval_pause_says_if_the_lease_was_lost AssertionError: assert [] == [('job.lease_..., None, None)]

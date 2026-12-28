@@ -1,0 +1,12 @@
+sqlite late-finish ['page', 'row'] list success 'final' damage False
+sqlite bad-query ['page', 'row'] OperationalError OperationalError
+sqlite repair-before ['page', 'row'] list success 'repaired' damage False
+fresh detail success repaired
+sqlite repair-after ['page', 'row', 'row'] list success '' damage True
+fresh detail success repaired
+postgres late-finish ['page', 'row'] list success 'final' damage False
+postgres bad-query ['page', 'row'] DataError DivisionByZero
+postgres repair-before ['page', 'row'] list success 'repaired' damage False
+fresh detail success repaired
+postgres repair-after ['page', 'row', 'row'] list success '' damage True
+fresh detail success repaired

@@ -1,0 +1,5 @@
+variants/T09 sqlite stable 4 rows 0 extra SELECTs running '' False
+variants/T09 sqlite fault 4 rows - extra SELECTs running '' False
+variants/T09 postgres stable 4 rows 2 extra SELECTs running '' False
+variants/T09 postgres fault DataError
+variants/T09 postgres finish 4 rows - extra SELECTs success 'final' True

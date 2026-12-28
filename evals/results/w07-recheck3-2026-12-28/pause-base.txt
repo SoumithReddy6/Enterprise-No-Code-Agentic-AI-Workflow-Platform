@@ -1,0 +1,10 @@
+base sqlite held hook/finish [True] stored failed journal [('approval.pause_failure', None)] sends 0
+base sqlite cancelled hook/finish [True] stored cancelled journal [('approval.pause_failure', None)] sends 0
+base sqlite expired hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+base sqlite taken hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+base sqlite error hook/finish ['OperationalError'] stored running journal [] sends 0
+base postgres held hook/finish [True] stored failed journal [('approval.pause_failure', None)] sends 0
+base postgres cancelled hook/finish [True] stored cancelled journal [('approval.pause_failure', None)] sends 0
+base postgres expired hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+base postgres taken hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+base postgres error hook/finish ['ProgrammingError'] stored running journal [] sends 0

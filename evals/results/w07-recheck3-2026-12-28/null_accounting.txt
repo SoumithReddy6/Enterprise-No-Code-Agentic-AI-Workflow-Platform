@@ -1,0 +1,4 @@
+fix     | sqlite   | {('success', 'the answer', '')} | 0 second reads for 2 lists
+fix     | postgres | {('success', 'the answer', '')} | 0 second reads for 2 lists
+T09     | sqlite   | {('success', 'the answer', '')} | 0 second reads for 2 lists
+T09     | postgres | {('success', 'the answer', '')} | 2 second reads for 2 lists

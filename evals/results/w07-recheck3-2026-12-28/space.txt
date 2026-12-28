@@ -1,0 +1,6 @@
+message 1 items 1 retained 19288 peak 294684 bytes
+message 10 items 10 retained 24635 peak 301220 bytes
+message 100 items 100 retained 87158 peak 362144 bytes
+output 1 items 1 retained 81969 peak 293416 bytes
+output 10 items 10 retained 664885 peak 876025 bytes
+output 100 items 100 retained 6491098 peak 6700687 bytes
