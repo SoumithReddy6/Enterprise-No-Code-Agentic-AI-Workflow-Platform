@@ -10,7 +10,8 @@ record the Git blob ids of the source files. These are the ids in the two commit
 claim times. No number changed.
 
 **After the review.** Codex blocked the push (`docs/reviews/W07-review-2026-12-26.md`). The corrections and
-their runs are in `review-fix/`. This file describes `3da8a33`.
+their runs are in `review-fix/`. Codex blocked the push again (`docs/reviews/W07-recheck-2026-12-27.md`); the
+second corrections are in `review-fix-2/`. This file describes `3da8a33`.
 
 Every run used clean scratch copies. The parent copy has the git tree of `bacd066` (`4d9702939c59`). The
 copy of the change has the same `backend`, `scripts`, `.github` and `README.md` as this commit
@@ -28,7 +29,10 @@ power (78% to 56%), PostgreSQL 17 in a throwaway container on 55433; the timing 
   with no run as `failed`, then takes the next job. A run document that cannot be read is failed; a
   database error is not, and the lease gives that run back. **Corrected 2026-12-27 (review R3, C1):** this is
   true only for a document that is a JSON object with a damaged part. A document of another type, or on
-  SQLite text that is not JSON, stopped the queue. `review-fix/` closes this.
+  SQLite text that is not JSON, stopped the queue. `review-fix/` closes this. **Corrected again (re-check
+  R7, C3):** a damaged part can stop the queue too, through the approval sweep or the end of a run
+  (`checkpoints`, `truncation_source`), and so can a review payload that cannot be read. `review-fix-2/`
+  closes this.
 - **Claim strategy (C3).** `skip_locked` on PostgreSQL, `cas` on SQLite; `RELAY_CLAIM_STRATEGY` selects one
   on PostgreSQL. New index `(status, created)`.
 - **Heartbeat.** Both lease checks (user decision, 2026-12-26): the call's own measured duration, and

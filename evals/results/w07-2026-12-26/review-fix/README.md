@@ -60,17 +60,20 @@ revision 0008, and it starts and claims after the documented command.
 
 ## Mutants (`mutants/`)
 
-**76 of 77 mutants are killed** by their planned tests, and one is equivalent. All controls pass; no case is
-skipped. The rows ran one at a time.
+**76 of 77 mutants are killed** by their planned tests, and **one survived** (R30, first form). All controls
+pass; no case is skipped. The rows ran one at a time.
 
 - R01–R40 are new (`mutants.py`): the place of the check, each form of damage, what the close writes, each API
   answer, the two approval paths, the rollback command and each journal line of the stop.
 - The 36 M rows are the W07 mutants again, because this fix changes the claim and the worker. M45 is replaced
   by R31: the text that it changed is gone.
 - **R30 in its first form survived** (`summary.json`, "INVALID"). It changed `begin()` to `connect()` in the
-  rollback command. The result is the same on both databases, because Alembic commits its own transaction
-  (`probes/connect_or_begin.txt`), so it is equivalent. The present R30 and R40 make the command read another
-  database than the API; both are killed (`summary-r30-r40.json`).
+  rollback command. After a rollback that succeeds, the result is the same on both databases
+  (`probes/connect_or_begin.txt`). It is not the same when the last read of the revision fails: the guide's
+  command then keeps revision 0008, and the mutant leaves 0007 (review re-check R12,
+  `docs/reviews/W07-recheck-2026-12-27.md`). No test of this fix killed it. The present R30 and R40 are two
+  other mutants. They make the command read another database than the API; both are killed
+  (`summary-r30-r40.json`).
 - Before this run I made two tests stricter (a database error and a lack of memory): they would also have
   passed with a wrong fallback. The cancel of a damaged run that a worker holds had no test; it has one now.
 
@@ -111,9 +114,11 @@ to a claim and has no reason to make it faster. Other worker counts were not mea
 
 ## Not claimed
 
-- **Nested damage.** A document that is a JSON object with a damaged part (for example `loop_progress` as a
-  list) does not stop the queue: the claim fails the run, as in W07. Its run page, cancel and resume can
-  still give HTTP 500. The review did not ask for this case.
+- **Nested damage.** *Corrected after the re-check (R7).* This file said that a document with a damaged part
+  does not stop the queue. That is true for the normal claim (for example `loop_progress` as a list: the claim
+  fails the run). It is **not** true for the approval sweep: an expired approval of a run with `checkpoints`
+  as a list raised in each sweep, before the claims, so no worker started a run. `../review-fix-2/` fixes it.
+  The run page, cancel and resume of a run with nested damage can still give HTTP 500.
 - On SQLite, the run list shows no reason when the bytes that are not UTF-8 are outside the listed fields. The run
   page shows it.
 - A document that gets damaged while a live worker executes the run. The next claim closes it after the lease.

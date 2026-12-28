@@ -9,11 +9,12 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast
 
 from sqlalchemy import JSON, CheckConstraint, Float, Integer, String, Text, UniqueConstraint, select, update
-from sqlalchemy.orm import Mapped, Session, mapped_column
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Mapped, Session, defer, mapped_column
 
 from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
 from .observability import journal
-from .storage import DAMAGED_RUN, Base, JobRecord, RunRecord, Store, new_id, now
+from .storage import DAMAGED_RUN, Base, JobRecord, RunRecord, Store, new_id, not_utf8, now
 
 if TYPE_CHECKING:
     from .execution_policy import ExecutionIdentity
@@ -87,6 +88,12 @@ def digest(payload: Any) -> str:
 
 
 def public(row: ApprovalRecord) -> dict[str, Any]:
+    try:
+        payload, payload_json = row.payload, preview(row.payload)
+    except (SQLAlchemyError, ValueError, TypeError, RecursionError) as exc:
+        if isinstance(exc, SQLAlchemyError) and not not_utf8(exc):
+            raise
+        payload, payload_json = None, ""  # Nobody can read it. The page shows the review and lets nobody decide.
     return {
         **{
             key: getattr(row, key)
@@ -96,14 +103,14 @@ def public(row: ApprovalRecord) -> dict[str, Any]:
                 "node_id",
                 "checkpoint_owner",
                 "kind",
-                "payload",
                 "digest",
                 "status",
                 "created_at",
                 "expires_at",
             )
         },
-        "payload_json": preview(row.payload),
+        "payload": payload,
+        "payload_json": payload_json,
     }
 
 
@@ -114,6 +121,7 @@ def listing(session: Session, run_id: str, tenant: str) -> list[dict[str, Any]]:
             select(ApprovalRecord)
             .where(ApprovalRecord.run_id == run_id, ApprovalRecord.tenant_id == tenant)
             .order_by(ApprovalRecord.created_at)
+            .options(defer(ApprovalRecord.payload))  # public reads each payload alone.
         )
     ]
 
@@ -235,10 +243,7 @@ def _close(store: Store, s: Session, row: ApprovalRecord, run: RunRecord, job: J
     run.status = "cancelled"
     run.data = {**run.data, "status": "cancelled", "finished_at": now(), "approval_terminal": True, "error": message}
     store._settle_token_limit(run)
-    from .operator_metrics import run_values
-
-    for key, value in run_values(run.data).items():
-        setattr(run, key, value)
+    store._set_run_values(run)
     store._event(s, run, {"kind": "approval", "node_id": row.node_id, "status": status, "approval_id": row.id})
 
 
@@ -256,7 +261,8 @@ def expire_pending(store: Store, run_id: str | None = None) -> None:
     for approval_id, id in ids:
         with Session(store.engine) as s:
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
-            row = s.get(ApprovalRecord, approval_id)
+            # The end of a review does not need its payload, and one that nobody can read must not stop the sweep.
+            row = s.get(ApprovalRecord, approval_id, options=[defer(ApprovalRecord.payload, raiseload=True)])
             run, damage = store._load_run(s, id)
             job = s.get(JobRecord, id)
             if (

@@ -81,9 +81,10 @@ MUTANTS = {
     'R00-guide': (GUIDED, None, None, None, []),
     'R29': (GUIDED, GUIDE, 'command.downgrade(schema._config(connection), "0007_action_result_digest")', 'command.downgrade(schema._config(connection), "0006_usage_status")',
             [f'{w07.SCHEMA}::test_the_rollback_command_in_the_operations_guide[{kind}]' for kind in w07.BOTH]),
-    # R30 was first begin() to connect(). It survived: Alembic commits its own transaction, so the result is the
-    # same (../probes/connect_or_begin.txt). R30 and R40 read another database than the API: the PostgreSQL case
-    # gives DATABASE_URL, and the SQLite case gives only DATA_DIR.
+    # R30 was first begin() to connect(). It survived: after a rollback that succeeds, the result is the same
+    # (../probes/connect_or_begin.txt), but not when the last read of the revision fails (re-check R12). R30 and
+    # R40 are now other mutants: they read another database than the API. The PostgreSQL case gives DATABASE_URL,
+    # and the SQLite case gives only DATA_DIR.
     'R30': (GUIDED, GUIDE, 'os.environ.get("DATABASE_URL", f"sqlite', 'os.environ.get("RELAY_DATABASE", f"sqlite',
             [f'{w07.SCHEMA}::test_the_rollback_command_in_the_operations_guide[postgres]']),
     'R40': (GUIDED, GUIDE, "{os.environ.get('DATA_DIR', '.data')}", '.data', [f'{w07.SCHEMA}::test_the_rollback_command_in_the_operations_guide[sqlite]']),

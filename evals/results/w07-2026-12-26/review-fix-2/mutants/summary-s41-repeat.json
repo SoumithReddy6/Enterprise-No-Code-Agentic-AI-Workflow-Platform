@@ -1,0 +1,25 @@
+{
+ "collected": 371,
+ "invalid": [],
+ "rows": {
+  "S00-guide": {
+   "cases": 31,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S41": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[sqlite]",
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

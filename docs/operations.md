@@ -38,9 +38,11 @@ A worker takes the oldest run that is queued or whose lease is over. The same tr
 
 Every start counts, also one that ended with a clean stop of the worker. A resume by a person and an approval set the count to 0.
 
-- **Damaged run.** This is a run whose saved document is not a JSON object or, on SQLite, not JSON at all. Relay ends the run and does not change the document, so a person can still check or repair it. The run stays in the run list, and its page shows the reason but no workflow and no output. A cancel works. A resume, an approval and a rejection are refused (HTTP 409), because Relay cannot read whether the run sent an external write. Check the external result, then start a new run.
+- **Damaged run.** This is a run whose saved document Python cannot read as an object (or, on SQLite, whose saved token accounting it cannot read). Relay ends the run and does not change the document, so a person can still check or repair it. The run stays in the run list, and its page shows the reason but no workflow and no output. A cancel works. A resume, an approval and a rejection are refused (HTTP 409), because Relay cannot read whether the run sent an external write. Check the external result, then start a new run.
+- **Approval that cannot be read.** If the saved payload of a review is damaged (SQLite), the run page shows the review with no payload, and nobody can decide it there. Cancel the run, or wait: at its deadline the review expires as usual. Relay keeps the damaged payload. If the approval sweep fails for another reason, the journal has one `approval.sweep_failure` line every five seconds with the error type, and the worker still starts other runs.
 - **Clean stop.** `SIGTERM` or `SIGINT` (Ctrl+C) stops a worker process: it cancels its runs, puts them back in the queue and exits with code 0. Another worker can take them at once. `SIGKILL`, or a process manager that does not wait for the exit, leaves the runs to their leases.
 - **Failed release.** If the database refuses the release (for example, a lost connection), the stop still finishes. The journal then has one `run.release_failure` line with the run ID and the error type. The run stays `running` until its lease ends; then another worker takes it. A claim that fails during the stop gives `worker.poll_failure`; a run that it already took waits for its lease too.
+- **Lost lease.** A worker that no longer holds the lease of a run cannot end it or give it back. The journal then has one `job.lease_lost` line in place of `run.finish`. The run belongs to the next worker that claims it.
 - **Repeated work.** After a clean stop, a failed release or a dead worker, the next worker repeats the step that was in progress. A model step can thus run, and be paid for, twice. An external write with no saved result is not sent again: the run fails, a resume is refused, and a person must check the external result.
 - **Idle polling.** While the queue is empty, a worker waits 0.1 s, then twice as long each time, up to 2 s. So a run that arrives at an idle Relay can wait up to 2 s before it starts. There is no setting for this.
 - **Slots.** `RELAY_WORKER_SLOTS` sets how many runs one worker process executes at the same time: 1 to 64, default 4. A value outside the range stops the process at startup.
@@ -85,7 +87,7 @@ The `relay.journal` logger emits compact JSON with UTC timestamp, request ID, ru
 
 Run submissions persist their originating ID. Worker lifecycle, node and `model.usage` journals carry it through execution; resumed runs retain that original submission ID. HTTP requests for existing runs also log the run ID. Internal KB RPC and health requests forward the request ID, and newly queued KB builds retain it for ingestion processing. Historical records without an ID cannot acquire one retrospectively.
 
-Journals include metadata only. Passwords, session/invite tokens, credential values, emails, prompts, passages, outputs and exception messages are excluded. Authentication events include `auth.login_success`, `auth.login_failure`, `auth.login_blocked`, `auth.lockout` and `auth.invite_consumed`. Job recovery emits `job.lease_expired` and `job.lease_acquired`; a claim that closes a dead job emits `job.orphan`, `job.unreadable`, or `run.finish` with the reason `cancelled` or `max_attempts`; a worker that cannot give a run back at a stop emits `run.release_failure`; provider retries and KB failures have separate events. Existing run records still contain execution inputs/outputs under their normal authenticated access rules.
+Journals include metadata only. Passwords, session/invite tokens, credential values, emails, prompts, passages, outputs and exception messages are excluded. Authentication events include `auth.login_success`, `auth.login_failure`, `auth.login_blocked`, `auth.lockout` and `auth.invite_consumed`. Job recovery emits `job.lease_expired` and `job.lease_acquired`; a claim that closes a dead job emits `job.orphan`, `job.unreadable`, or `run.finish` with the reason `cancelled` or `max_attempts`; a worker that cannot give a run back at a stop emits `run.release_failure`; a worker whose lease was over when it wanted to end or release a run emits `job.lease_lost`; provider retries and KB failures have separate events. Existing run records still contain execution inputs/outputs under their normal authenticated access rules.
 
 ```sh
 # For a JSON log file collected by your process supervisor:
@@ -136,7 +138,7 @@ When a run reaches `awaiting_approval`, its lease has been released. Do not rest
 
 The API endpoints `POST /api/runs/{id}/approve` and `/reject` require `approval_id` and `digest`. The browser computes SHA-256 over the exact displayed `payload_json` UTF-8 bytes. Never hash a reserialized JSON object or approve an ID copied from a different run. A 409 means the digest or approval state is no longer valid: reload and review again; do not substitute a new digest without looking at its payload. A 404 can mean the approval is unavailable in this workspace. Decisions are limited to 30 attempts per tenant per minute; 429 includes `Retry-After`. Repeated approval of an already approved/executing/completed action is idempotent and does not enqueue an additional send.
 
-A connection changed after the pause cannot silently change the destination or credentials of the saved action. Start a new run and review the new request if the connection needs changing. Do not edit the stored snapshot. Structured journals include `approval.pending`, `approval.approved`, `approval.rejected`, `approval.expired` (worker sweep), `approval.pause_failure` and `run.awaiting_approval`; the run's approval events and persisted status are authoritative, including expiry enforced directly during a decision or dispatch.
+A connection changed after the pause cannot silently change the destination or credentials of the saved action. Start a new run and review the new request if the connection needs changing. Do not edit the stored snapshot. Structured journals include `approval.pending`, `approval.approved`, `approval.rejected`, `approval.expired` (worker sweep), `approval.pause_failure`, `approval.sweep_failure` (the worker sweep raised) and `run.awaiting_approval`; the run's approval events and persisted status are authoritative, including expiry enforced directly during a decision or dispatch.
 
 ### Verification and decision reviews (contract 2)
 
@@ -476,7 +478,9 @@ this order:
 1. Stop every API and every worker.
 2. Make a backup of the database and of the encryption key.
 3. With the **new** build, run the command below from the repository root, in the environment of the API.
-4. Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.
+4. Continue only if the exit code is 0 **and** the command prints
+   `schema revision: 0007_action_result_digest`. If one of the two is missing, restore the backup and do
+   not start the old build. (`echo $?` directly after the command shows the exit code.)
 5. Start the old build.
 
 ```bash
@@ -489,11 +493,17 @@ from backend.app import schema
 
 load_dotenv(".env")
 url = os.environ.get("DATABASE_URL", f"sqlite:///{os.environ.get('DATA_DIR', '.data')}/workflows.db")
-with create_engine(url).begin() as connection:
+engine = create_engine(url)
+with engine.begin() as connection:
     command.downgrade(schema._config(connection), "0007_action_result_digest")
+with engine.connect() as connection:  # A new connection, after the commit.
     print("schema revision:", schema.current_revision(connection))
 EOF
 ```
+
+If the commit fails, the command prints no revision and its exit code is not 0. SQLite can then have
+lost a part of the schema while its revision is still `0008_job_attempts`. That is why step 4 restores
+the backup also when the revision did not change.
 
 The downgrade keeps the runs and the jobs. It deletes the attempt counts, so after a later upgrade each
 count starts again at 0. `python -m alembic` cannot do step 3 (DEF-12 in [defects.md](defects.md)).

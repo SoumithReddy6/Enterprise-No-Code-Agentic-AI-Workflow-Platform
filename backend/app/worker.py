@@ -94,6 +94,11 @@ def release_failed(id: str, exc: Exception) -> None:
     journal(event="run.release_failure", run_id=id, error_type=type(exc).__name__)
 
 
+def lease_lost(id: str) -> None:
+    """Say that this worker did not end the run: its lease was over, so the fence refused the write."""
+    journal(event="job.lease_lost", run_id=id)
+
+
 class Worker:
     def __init__(self, store: Store, concurrency: int | None = None) -> None:
         self.store = store
@@ -465,7 +470,9 @@ class Worker:
                 due = beat_started + interval * random.uniform(0.9, 1.1)
                 await asyncio.wait({task}, timeout=max(0.0, due - time.monotonic()))
             output = await task
-            self.store.finish_run(id, owner, "success", **output)
+            if not self.store.finish_run(id, owner, "success", **output):
+                lease_lost(id)
+                return
             journal(event="run.finish", run_id=id, status="success", seconds=round(time.perf_counter() - started, 3))
         except approvals.ApprovalPause as exc:
             try:
@@ -491,13 +498,16 @@ class Worker:
             task.cancel()
             await asyncio.gather(task, return_exceptions=True)
             try:
-                cancelled = self.store.cancel_requested(id, owner)
+                cancelled = self.store.cancel_requested(id, owner)  # Also True without the lease.
                 if cancelled:
-                    self.store.finish_run(id, owner, "cancelled")
+                    written = self.store.finish_run(id, owner, "cancelled")
                 else:
-                    self.store.release(id, owner)
+                    written = self.store.release(id, owner)
             except Exception as exc:
                 release_failed(id, exc)
+                return
+            if not written:
+                lease_lost(id)
                 return
             journal(
                 event="run.finish",
@@ -514,7 +524,9 @@ class Worker:
                 else "Run failed unexpectedly."
             )
             journal(event="run.failure", error_type=type(exc).__name__)
-            self.store.finish_run(id, owner, "failed", error=error)
+            if not self.store.finish_run(id, owner, "failed", error=error):
+                lease_lost(id)
+                return
             journal(
                 event="run.finish",
                 run_id=id,
@@ -540,7 +552,8 @@ class Worker:
                 job = None
             if job:
                 try:
-                    await asyncio.to_thread(self.store.release, job["id"], owner)
+                    if not await asyncio.to_thread(self.store.release, job["id"], owner):
+                        lease_lost(job["id"])
                 except Exception as exc:
                     release_failed(job["id"], exc)
             raise
@@ -564,7 +577,10 @@ class Worker:
                 try:
                     if time.monotonic() - last_seen >= 5:
                         await asyncio.to_thread(self.store.worker_seen, self.owner)
-                        await asyncio.to_thread(approvals.expire_pending, self.store)
+                        try:
+                            await asyncio.to_thread(approvals.expire_pending, self.store)
+                        except Exception as exc:  # A review that cannot expire must not stop the claims.
+                            journal(event="approval.sweep_failure", worker_id=self.owner, error_type=type(exc).__name__)
                         last_seen = time.monotonic()
                     while len(active) < self.concurrency:
                         claim_owner = new_id()

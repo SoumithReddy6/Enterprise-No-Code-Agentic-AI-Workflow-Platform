@@ -28,6 +28,8 @@ from sqlalchemy.orm import Session
 from backend.app import worker as worker_module
 from backend.app.storage import Store
 from backend.app.worker import Worker
+from backend.tests.test_claim_rules import (approval_status, expire_approvals, journal_lines, save_text, stored,
+                                             waits_for_approval)
 from backend.tests.test_parallel_accounting import database
 from backend.tests.test_platform_integration import write_flow
 
@@ -474,6 +476,141 @@ async def test_a_stop_reports_the_error_of_an_execution(monkeypatch, caplog):
         await asyncio.wait({serving}, timeout=5)
     assert serving.cancelled()
     assert lines(caplog, 'run') == [('worker.execution_failure', None, 'RuntimeError')]
+
+
+LOST = ('job.lease_lost', None, None)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('ending', ['stop', 'cancel', 'success', 'failed'])
+async def test_a_worker_that_lost_its_lease_says_so(client, monkeypatch, caplog, ending):
+    """W07 re-check R11: the fence refused the write, and the journal still said "released" (or "cancelled")."""
+    held = HeldTool(client, monkeypatch)
+    store, finish_run = held.store, held.store.finish_run
+
+    def lose_the_lease():
+        with store.engine.begin() as connection: connection.execute(text('UPDATE execution_jobs SET lease_until=0'))
+
+    def finish_too_late(*args, **data):
+        lose_the_lease()
+        return finish_run(*args, **data)
+    if ending == 'success': monkeypatch.setattr(store, 'finish_run', finish_too_late)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(held.worker.serve())
+        await asyncio.wait_for(held.in_flight.wait(), 10)
+        if ending == 'cancel': store.request_cancel(held.run_id)
+        if ending != 'success': lose_the_lease()  # 'failed': the worker cannot save the result of the step.
+        monkeypatch.setattr(store, 'claim_next', lambda owner: None)  # No new claim: the journal shows only this worker.
+        owner, marker = job_row(store, held.run_id)[1], store.run(held.run_id)['write_nodes']
+        caplog.clear()
+        if ending in ('success', 'failed'):
+            held.release.set()
+            async with asyncio.timeout(10):
+                while not lines(caplog, held.run_id): await asyncio.sleep(0.02)
+        serving.cancel()
+        await asyncio.wait({serving}, timeout=5)
+    rows = [row for row in lines(caplog, held.run_id) if row[0] != 'run.failure']
+    assert rows == [LOST], 'one line, and it does not say that this worker ended the run'
+    assert job_row(store, held.run_id) == ('running', owner, 0), 'the fence still refuses the write'
+    assert store.run(held.run_id)['status'] == 'running'
+    if ending != 'success': assert store.run(held.run_id)['write_nodes'] == marker != [], 'the marker stays'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('ending, status', [('stop', 'released'), ('cancel', 'cancelled')])
+async def test_a_worker_that_holds_its_lease_reports_the_end_of_the_run(client, monkeypatch, caplog, ending, status):
+    """The control of the test above."""
+    held = HeldTool(client, monkeypatch)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(held.worker.serve())
+        await asyncio.wait_for(held.in_flight.wait(), 10)
+        if ending == 'cancel': held.store.request_cancel(held.run_id)
+        caplog.clear()
+        serving.cancel()
+        await asyncio.wait({serving}, timeout=5)
+    assert lines(caplog, held.run_id) == [('run.finish', status, None)]
+    assert job_row(held.store, held.run_id)[0] == {'released': 'queued'}.get(status, status)
+
+
+@pytest.mark.asyncio
+async def test_a_stop_during_a_claim_that_lost_its_lease_says_so(client, monkeypatch, caplog):
+    """The claim commits, and its lease ends before the worker can give the run back."""
+    store = client.app.state.store
+    id = client.post('/api/runs', json={'workflow': ECHO, 'message': 'hello'}).json()['id']
+    claimed, go_on, real = threading.Event(), threading.Event(), store.claim_next
+
+    def claim_next(owner):
+        taken = real(owner)
+        with store.engine.begin() as connection: connection.execute(text('UPDATE execution_jobs SET lease_until=0'))
+        claimed.set()
+        assert go_on.wait(10)
+        return taken
+    monkeypatch.setattr(store, 'claim_next', claim_next)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        serving = asyncio.create_task(Worker(store).serve())
+        assert await asyncio.to_thread(claimed.wait, 10)
+        serving.cancel()
+        await asyncio.sleep(0.05)
+        go_on.set()
+        await asyncio.wait({serving}, timeout=5)
+    assert serving.cancelled()
+    assert lines(caplog, id) == [('job.lease_acquired', None, None), LOST]
+    assert job_row(store, id)[0] == 'running'
+
+
+# --------------------------------------------------------------------------- the approval sweep (R7, R8, C3)
+
+async def served_until_success(store, id):
+    """Run the real worker loop until the run succeeds. False when that takes too long."""
+    serving = asyncio.create_task(Worker(store).serve())
+    try:
+        for _ in range(200):
+            if store.run_status(id, 'two') == 'success': return True
+            await asyncio.sleep(0.02)
+        return False
+    finally:
+        serving.cancel()
+        await asyncio.gather(serving, return_exceptions=True)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('client, table, column, value', [  # PostgreSQL cannot store the last three.
+    pytest.param('sqlite', 'runs', 'data', None, id='sqlite-metrics'),
+    pytest.param('postgres', 'runs', 'data', None, id='postgres-metrics'),
+    pytest.param('sqlite', 'runs', 'accounting', b'{"tokens_spent": "\xff"}', id='sqlite-accounting-not-utf8'),
+    pytest.param('sqlite', 'run_approvals', 'payload', b'{"value": ', id='sqlite-payload-not-json'),
+    pytest.param('sqlite', 'run_approvals', 'payload', b'{"value": "\xff"}', id='sqlite-payload-not-utf8'),
+], indirect=['client'])
+async def test_one_bad_approval_does_not_stop_the_worker(client, caplog, table, column, value):
+    """The sweep runs before the claims, so one approval that it could not close stopped every tenant."""
+    store = client.app.state.store
+    (bad, first), (other, second) = (waits_for_approval(store) for _ in range(2))
+    if value is None: value = json.dumps(json.loads(stored(store, bad)) | {'checkpoints': ['wrong']}).encode()
+    save_text(store, first['id'] if table == 'run_approvals' else bad, value, column, table)
+    expire_approvals(store)
+    healthy = store.create_run(ECHO, 'hello', tenant_id='two')['id']
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        assert await served_until_success(store, healthy), 'the run of the other tenant still waits'
+    assert store.run(healthy, 'two')['output'] == 'hello'
+    assert [approval_status(store, approval) for approval in (first, second)] == ['expired'] * 2
+    assert [job_row(store, id) for id in (bad, other)] == [('cancelled', '', 0)] * 2
+    assert not journal_lines(caplog, 'approval.sweep_failure') and not journal_lines(caplog, 'worker.poll_failure')
+    if table == 'run_approvals' or column == 'accounting':
+        assert stored(store, first['id'] if table == 'run_approvals' else bad, column, table) == value, 'the saved value stays'
+
+
+@pytest.mark.asyncio
+async def test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue(client, monkeypatch, caplog):
+    store = client.app.state.store
+    healthy = store.create_run(ECHO, 'hello', tenant_id='two')['id']
+
+    def expire_pending(store): raise RuntimeError('an approval that nobody foresaw')
+    monkeypatch.setattr(worker_module.approvals, 'expire_pending', expire_pending)
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        assert await served_until_success(store, healthy), 'an error in the sweep stopped the claims'
+    line, = journal_lines(caplog, 'approval.sweep_failure')  # Once in five seconds, not at each poll.
+    assert line['error_type'] == 'RuntimeError' and line['worker_id'] and 'foresaw' not in json.dumps(line)
+    assert not journal_lines(caplog, 'worker.poll_failure')
 
 
 ECHO = {'version': 1, 'name': 'Echo', 'nodes': [

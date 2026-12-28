@@ -446,6 +446,43 @@ def test_the_rollback_command_in_the_operations_guide(kind, tmp_path):
         store.engine.dispose()
 
 
+@pytest.mark.parametrize('kind', ['sqlite', 'postgres'])
+def test_the_rollback_command_does_not_confirm_a_failed_commit(kind, tmp_path):
+    """W07 re-check R6. The command printed revision 0007 before the commit, and then the commit failed.
+
+    The guide continues only on the exit code 0 and that text, so a failed rollback must give neither.
+    """
+    root = Path(__file__).resolve().parents[2]
+    guide = (root / 'docs/operations.md').read_text()
+    block, = (block for block in re.findall(r'```bash\n(.*?)```', guide, re.DOTALL) if 'downgrade' in block)
+    # Python imports sitecustomize by itself, so the command stays as it is in the guide.
+    (tmp_path / 'sitecustomize.py').write_text(
+        'from sqlalchemy import event\nfrom sqlalchemy.engine import Engine\n'
+        "event.listen(Engine, 'commit', lambda connection: connection.exec_driver_sql('SELECT * FROM the_commit_fails'))\n")
+    with database(kind, tmp_path) as url:
+        store = Store(url, Fernet.generate_key())
+        id = store.create_run(sample(), 'go')['id']
+        store.engine.dispose()
+        env = {**os.environ, 'PYTHONPATH': os.pathsep.join([str(tmp_path), str(root)]), 'DATA_DIR': str(tmp_path), 'DATABASE_URL': url}
+        done = subprocess.run(['bash', '-c', block.replace('.venv/bin/python', shlex.quote(sys.executable))],
+                              cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+        assert 'the_commit_fails' in done.stderr, done.stderr
+        assert done.returncode != 0 and 'schema revision' not in done.stdout, f'exit {done.returncode}, printed {done.stdout!r}'
+        engine = create_engine(url)
+        with engine.connect() as conn:
+            assert schema.current_revision(conn) == '0008_job_attempts'
+            assert conn.execute(text('SELECT run_id, status FROM execution_jobs')).all() == [(id, 'queued')]
+        engine.dispose()
+
+
+def test_the_guide_continues_only_after_a_confirmed_rollback():
+    guide = (Path(__file__).resolve().parents[2] / 'docs/operations.md').read_text()
+    section = guide[guide.index('### Upgrade to revision 0008, and roll back'):]
+    step = ' '.join(re.search(r'\n4\. (.*?)\n5\. ', section, re.DOTALL).group(1).split())
+    for part in ('exit code is 0', '`schema revision: 0007_action_result_digest`', 'restore the backup', 'do not start the old build'):
+        assert part in step, step
+
+
 # --------------------------------------------------------------------------- retired tables
 
 # Verbatim from a database created before 4ec3f05 (2026-09-16) retired the legacy

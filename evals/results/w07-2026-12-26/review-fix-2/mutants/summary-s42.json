@@ -1,0 +1,22 @@
+{
+ "collected": 371,
+ "invalid": [
+  "S42"
+ ],
+ "rows": {
+  "S42": {
+   "cases": 31,
+   "exit": 0,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[sqlite]",
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "INVALID",
+   "problems": [
+    "pytest exit 0",
+    "planned tests did not fail: ['backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[postgres]', 'backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[sqlite]']"
+   ]
+  }
+ }
+}

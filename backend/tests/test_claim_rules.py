@@ -8,7 +8,9 @@ Every test runs on SQLite and on PostgreSQL with both claim strategies. PostgreS
 with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 
 A run whose saved document is not a JSON object, or on SQLite not JSON at all, must not stop the
-queue, the run list or the approval sweep (docs/reviews/W07-review-2026-12-26.md, R3 and C1).
+queue, the run list or the approval sweep (docs/reviews/W07-review-2026-12-26.md, R3 and C1). The same is
+true for its accounting, for wrong types in the document and for an approval payload that nobody can read
+(docs/reviews/W07-recheck-2026-12-27.md, R7 to R10 and C3).
 """
 import contextlib
 import json
@@ -26,7 +28,7 @@ from sqlalchemy.orm import Session
 
 from backend.app import approvals
 from backend.app.accounting_state import zero_snapshot
-from backend.app.storage import JobRecord, RunRecord, Store
+from backend.app.storage import Base, JobRecord, RunRecord, Store
 from backend.tests.test_compiler import sample
 from backend.tests.test_parallel_accounting import database
 
@@ -247,6 +249,18 @@ def test_an_orphan_job_is_failed_and_the_next_run_is_claimed(store, caplog):
     assert [row['run_id'] for row in journal if row['event'] == 'job.orphan'] == ['orphan']
 
 
+def test_release_tells_if_it_gave_the_run_back(store):
+    """R11: the caller could not see that the lease was lost, so the journal said "released"."""
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A')['id'] == id
+    assert store.release(id, 'B') is False and job(store, id)['owner'] == 'A'
+    assert store.release(id, 'A') is True and job(store, id)['status'] == 'queued'
+    assert store.release(id, 'A') is False, 'it is not running'
+    assert store.claim_next('A')['id'] == id
+    worker_dies(store, id)
+    assert store.release(id, 'A') is False and job(store, id)['status'] == 'running', 'the lease ended'
+
+
 def test_more_dead_jobs_than_one_pick_do_not_hide_a_run(store):
     """Compare-and-set reads 20 candidates. When it closes all of them it must read again."""
     for number in range(45):
@@ -327,16 +341,30 @@ def on_sqlite(store):
 
 
 def damage(store, id, form, column='data'):
-    value = "CAST(X'%s' AS TEXT)" % DAMAGE[form].hex() if on_sqlite(store) else "'%s'" % DAMAGE[form].decode()
-    with store.engine.begin() as connection:
-        connection.exec_driver_sql(f"UPDATE runs SET {column} = {value} WHERE id = '{id}'")
+    save_text(store, id, DAMAGE[form], column)
 
 
-def stored(store, id):
-    """The bytes of the saved document, read without a JSON parser."""
-    kind = 'CAST(data AS BLOB)' if on_sqlite(store) else 'CAST(data AS TEXT)'
+def save_text(store, id, raw, column='data', table='runs', connection=None):
+    """Write the bytes of a JSON column without a JSON parser."""
+    value, kind = (raw, 'TEXT') if on_sqlite(store) else (raw.decode(), 'JSON')
+    with contextlib.nullcontext(connection) if connection else store.engine.begin() as connection:
+        connection.execute(text(f'UPDATE {table} SET {column} = CAST(:value AS {kind}) WHERE id = :id'), {'value': value, 'id': id})
+
+
+def copy_run(connection, old, new, created):
+    """A second run with the same rows: the run, its job and its approval."""
+    for table, key in (('runs', 'id'), ('execution_jobs', 'run_id'), ('run_approvals', 'run_id')):
+        names = Base.metadata.tables[table].columns.keys()
+        values = [{'id': ':new', 'run_id': ':new', 'created': ':created'}.get(name, name) for name in names]
+        connection.execute(text(f"INSERT INTO {table} ({', '.join(names)}) SELECT {', '.join(values)} FROM {table} WHERE {key} = :old"),
+                           {'old': old, 'new': new} | ({'created': created} if table == 'execution_jobs' else {}))
+
+
+def stored(store, id, column='data', table='runs'):
+    """The bytes of a JSON column (the saved document), read without a JSON parser."""
+    kind = f'CAST({column} AS BLOB)' if on_sqlite(store) else f'CAST({column} AS TEXT)'
     with store.engine.connect() as connection:
-        value = connection.execute(text(f'SELECT {kind} FROM runs WHERE id=:id'), {'id': id}).scalar_one()
+        value = connection.execute(text(f'SELECT {kind} FROM {table} WHERE id=:id'), {'id': id}).scalar_one()
     return value if isinstance(value, bytes) else value.encode()
 
 
@@ -358,10 +386,13 @@ def journal_lines(caplog, event):
 
 
 @contextlib.contextmanager
-def failing_sql(store, *parts):
-    """Every statement that contains one of `parts` fails, as with a lost connection."""
+def failing_sql(store, *parts, once=False):
+    """Every statement that contains one of `parts` fails, as with a lost connection. With `once`, only the first."""
+    failed = []
+
     def refuse(connection, cursor, statement, *args):
-        if any(part in statement for part in parts):
+        if any(part in statement for part in parts) and not (once and failed):
+            failed.append(statement)
             raise OperationalError(statement, {}, Exception('the connection was lost'))
     event.listen(store.engine, 'before_cursor_execute', refuse)
     try: yield
@@ -419,6 +450,24 @@ def test_a_damaged_accounting_column_does_not_stop_the_queue(store):
     assert_job_is_closed(store, broken, 'failed')
 
 
+@pytest.mark.parametrize('form', ['not-json', 'not-utf8'])
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_damaged_accounting_gives_the_same_result_as_a_damaged_document(store, form):
+    """R8: for bytes that are not UTF-8, only the document was checked, so every claim raised again."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    document = stored(store, broken)
+    damage(store, broken, form, column='accounting')
+    with api(store) as client:
+        assert {row['id']: row['error'] for row in client.get('/api/runs').json()} == {broken: NO_RESUME, healthy: ''}
+        page = client.get(f'/api/runs/{broken}')
+        assert (page.status_code, page.json()['error']) == (200, NO_RESUME)
+        assert store.claim_next('worker')['id'] == healthy
+        assert_job_is_closed(store, broken, 'failed')
+        resumed = client.post(f'/api/runs/{broken}/resume')
+        assert (resumed.status_code, resumed.json()) == (409, {'detail': NO_RESUME})
+    assert stored(store, broken) == document and stored(store, broken, 'accounting') == DAMAGE[form], 'both values stay'
+
+
 def test_a_database_error_while_the_run_is_read_is_not_damage(store):
     """The claim raises and rolls back. The run keeps its place and its attempts."""
     id = store.create_run(sample(), 'go')['id']
@@ -428,6 +477,19 @@ def test_a_database_error_while_the_run_is_read_is_not_damage(store):
     with failing_sql(store, 'runs.data AS runs_data'), pytest.raises(OperationalError): store.claim_next('A')
     assert (job(store, id)['status'], job(store, id)['attempts']) == ('queued', 0)
     assert store.claim_next('A')['id'] == id
+
+
+@pytest.mark.parametrize('form', ['not-json', 'not-utf8'])
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_a_database_error_is_not_damage_also_when_the_document_is_damaged(store, form):
+    """R10: only the decoding error says that the text is not UTF-8. An interrupted read says nothing about the run."""
+    id = store.create_run(sample(), 'go')['id']
+    damage(store, id, form)
+    for call in (lambda: store.claim_next('A'), lambda: store.run(id), lambda: store.request_cancel(id), store.runs):
+        with failing_sql(store, 'SELECT runs.', once=True), pytest.raises(OperationalError, match='the connection was lost'): call()
+    assert (job(store, id)['status'], job(store, id)['attempts']) == ('queued', 0) and run_row(store, id) == 'queued'
+    assert store.claim_next('A') is None  # Control: a read that works finds the damage.
+    assert_closed_as_damaged(store, id, form, 'failed')
 
 
 def fail_the_first_full_read(patch, error):
@@ -535,6 +597,136 @@ def test_the_run_list_does_not_hide_a_database_error(store):
         assert (row['id'], row['status'], row['output'], row['error']) == (id, 'success', 'the answer', '') and row['finished_at']
 
 
+# Text that the JSON functions of SQLite take for an object, and Python does not.
+ONLY_SQLITE = {'trailing-comma': b'{"output": "stale", "error": "",}', 'comment': b'{/* note */ "output": "stale"}',
+               'unquoted-key': b'{output: "stale"}', 'text-after-nul': b'{"output": "stale"}\x00 more',
+               'not-utf8-in-another-field': b'{"output": "stale", "message": "\xff"}'}
+
+
+@pytest.mark.parametrize('form', ONLY_SQLITE)
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_the_list_and_the_page_agree_on_a_damaged_document(store, form):
+    """R9: the list showed the output of a run that its own page called unreadable."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    save_text(store, broken, ONLY_SQLITE[form])
+    with api(store) as client:
+        assert {row['id']: (row['output'], row['error']) for row in client.get('/api/runs').json()} == {broken: ('', NO_RESUME), healthy: ('', '')}
+        page = client.get(f'/api/runs/{broken}').json()
+    assert (page['output'], page['error']) == ('', NO_RESUME)
+    assert store.claim_next('worker')['id'] == healthy
+    assert_job_is_closed(store, broken, 'failed')
+    assert stored(store, broken) == ONLY_SQLITE[form]
+
+
+# Python reads an object in the first three. Only the first is JSON for every parser.
+TEXTS = [b' {"error": ""}\n', b'{"error": "", "error": ""}', b'{"error": "", "x": [NaN, Infinity, -Infinity]}', b'3', b'1.5', b'1e999', b'true',
+         b'NaN', b'null', b'""', b'[]', b'"a\\u0000"', b'', b'{', b'\xef\xbb\xbf{"error": ""}', b"{'error': ''}", b'{"error": ""} {}', b'\xff']
+
+
+@pytest.mark.parametrize('column', ['data', 'accounting'])
+def test_the_list_and_the_page_follow_one_rule(store, column):
+    """Damaged means: Python cannot read the document as an object, or cannot read the accounting."""
+    def is_json(raw):
+        try: json.loads(raw.decode(), parse_constant=lambda name: 1 / 0)
+        except (ValueError, ZeroDivisionError): return False
+        return raw != b'1e999' or on_sqlite(store)
+    texts = [raw for raw in TEXTS if on_sqlite(store) or is_json(raw)]
+    ids = [store.create_run(sample(), 'go')['id'] for _ in texts]
+    for id, raw in zip(ids, texts, strict=True): save_text(store, id, raw, column)
+    listed = {row['id']: row['error'] for row in store.runs()}
+    shown = {id: store.run(id)['error'] for id in ids}
+    assert [(raw, listed[id]) for id, raw in zip(ids, texts, strict=True)] == [(raw, shown[id]) for id, raw in zip(ids, texts, strict=True)]
+    if column == 'data': assert [raw for id, raw in zip(ids, texts, strict=True) if not shown[id]] == [raw for raw in TEXTS[:3] if raw in texts]
+    assert all(stored(store, id, column) == raw for id, raw in zip(ids, texts, strict=True) if raw not in (b'1.5', b'1e999'))
+
+
+def test_a_json_string_with_an_escaped_nul_does_not_fail_the_list(store):
+    """R9: PostgreSQL raised while it read the fields, before anything looked at the shape."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    save_text(store, broken, b'"a\\u0000"')
+    with api(store) as client:
+        for path in ('/api/runs', '/api/runs/page'):
+            response = client.get(path)
+            assert response.status_code == 200, f'{path} answers {response.status_code} for every run'
+        assert {row['id']: row['error'] for row in response.json()['items']} == {broken: NO_RESUME, healthy: ''}
+        assert client.get(f'/api/runs/{broken}').json()['error'] == NO_RESUME
+    read = []
+    def full_read(run, context): read.append(run.id)
+    event.listen(RunRecord, 'load', full_read)
+    try: store.runs()
+    finally: event.remove(RunRecord, 'load', full_read)
+    assert set(read) == {broken}, 'the shape is checked first, so only the damaged run needs a read of its own'
+
+
+# Objects that Python reads and that PostgreSQL cannot take apart: every page with one of them failed.
+READABLE = {'nul-in-the-output': {'output': 'a\0b'}, 'nul-in-the-message': {'message': 'a\0b'},
+            'half-a-surrogate-pair': {'message': 'a\ud83d'}, 'truncated-is-text': {'truncated': 'wrong'}}
+
+
+@pytest.mark.parametrize('form', READABLE)
+def test_one_readable_document_does_not_fail_the_list(store, form):
+    """A person can send U+0000 in a message, and a tool can return it. This is not damage."""
+    odd, other = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    for id in (odd, other): assert store.claim_next('A')['id'] == id and store.finish_run(id, 'A', 'success', output='the answer')
+    save_text(store, odd, json.dumps(json.loads(stored(store, odd)) | READABLE[form]).encode())
+    with api(store) as client:
+        response = client.get('/api/runs')
+        assert response.status_code == 200, 'one document failed the list of every run'
+        rows = {row['id']: row for row in response.json()}
+    assert rows[odd]['output'] == READABLE[form].get('output', 'the answer') and rows[other]['output'] == 'the answer'
+    assert all((row['status'], row['error'], row['name']) == ('success', '', sample()['name']) and row['finished_at'] for row in rows.values())
+    assert store.run(odd)['output'] == rows[odd]['output'], 'the page and the list show the same output'
+
+
+def as_a_browser(response):
+    """The body, read with the rule of a browser: NaN and Infinity are not JSON. json.loads takes them."""
+    def refuse(name): raise AssertionError(f'a browser cannot read {name}')
+    assert response.status_code == 200, f'{response.request.url.path} answers {response.status_code}'
+    return json.loads(response.content, parse_constant=refuse)
+
+
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_a_document_with_nan_is_not_damaged(store):
+    """Python writes NaN and reads it, and SQLite keeps it. json_valid of SQLite refuses it, so that function is not the rule."""
+    id = store.create_run(sample(), 'go')['id']
+    save_text(store, id, json.dumps(json.loads(stored(store, id)) | {'score': float('nan')}).encode())
+    assert b'"score": NaN' in stored(store, id)
+
+    def check(status, output):
+        with api(store) as client: row, shown = as_a_browser(client.get('/api/runs'))[0], as_a_browser(client.get(f'/api/runs/{id}'))
+        page = store.run(id)
+        assert {(seen['status'], seen['output'], seen['error']) for seen in (row, shown, page)} == {(status, output, '')}
+        assert page['score'] != page['score'], 'the value is still NaN'
+        assert shown['score'] is None and shown['workflow'] == page['workflow'], 'JSON has no NaN, so the page shows null'
+    check('queued', '')
+    taken = store.claim_next('A')
+    assert taken['id'] == id and taken['score'] != taken['score']
+    check('running', '')
+    assert store.finish_run(id, 'A', 'success', output='the answer')
+    check('success', 'the answer')
+    assert b'"score": NaN' in stored(store, id)
+
+
+def test_the_run_page_shows_null_for_a_number_that_json_does_not_have(store):
+    """The page of such a run gave HTTP 500. PostgreSQL refuses NaN, and it keeps 1e999, which Python reads as Infinity."""
+    names = ['1e999', '-1e999'] + ['NaN', 'Infinity', '-Infinity'] * on_sqlite(store)
+    same = {'text': 'NaN, Infinity', 'small': 0.1, 'large': 2**63 + 1, 'long': 1.7976931348623157e308, 'letters': 'na\u00efve \u2603 \0', 'none': None, 'yes': True}
+    raw = json.dumps(same)[:-1] + f', "all": [{", ".join(names)}], "deep": {{"one": [{names[-1]}]}}}}'
+    shown = {**same, 'all': [None] * len(names), 'deep': {'one': [None]}}
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A')['id'] == id, 'the claim writes the first event'
+    document = json.dumps(json.loads(stored(store, id)))[:-1] + f', "found": {raw}}}'
+    save_text(store, id, document.encode())
+    kind = 'TEXT' if on_sqlite(store) else 'JSON'
+    with store.engine.begin() as connection:
+        changed = connection.execute(text(f'UPDATE run_events SET payload = CAST(:value AS {kind}) WHERE run_id = :id'), {'value': f'{{"kind": "node", "outputs": {raw}}}', 'id': id})
+        assert changed.rowcount == 1
+    with api(store) as client: page = as_a_browser(client.get(f'/api/runs/{id}'))
+    assert page['found'] == page['events'][0]['outputs'] == shown
+    assert (page['id'], page['status'], page['message']) == (id, 'running', 'go')
+    assert stored(store, id) == document.encode(), 'the page does not change the saved document'
+
+
 def waits_for_approval(store):
     id = store.create_run(sample(), 'go')['id']
     assert store.claim_next('A')['id'] == id
@@ -560,6 +752,112 @@ def test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep(store, for
     assert store.run(other)['status'] == 'cancelled' and 'Approval expired' in store.run(other)['error']
     assert [row['run_id'] for row in journal_lines(caplog, 'job.unreadable')] == [broken]
     assert {(row['run_id'], row['tenant']) for row in journal_lines(caplog, 'approval.expired')} == {(broken, 'local'), (other, 'local')}
+
+
+def expire_approvals(store):
+    with store.engine.begin() as connection: connection.execute(text('UPDATE run_approvals SET expires_at=0'))
+
+
+@pytest.mark.parametrize('payload', [DAMAGE['not-json'], DAMAGE['not-utf8'], b'{"value": NaN}'], ids=['not-json', 'not-utf8', 'nan'])
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_an_approval_payload_that_cannot_be_read(store, payload):
+    """C3: every sweep raised, so no worker claimed a run, and the run page failed too."""
+    (broken, first), (other, second) = waits_for_approval(store), waits_for_approval(store)
+    save_text(store, first['id'], payload, 'payload', 'run_approvals')
+    with api(store) as client:
+        page = client.get(f'/api/runs/{broken}')
+        assert page.status_code == 200, 'the person cannot see the run that waits'
+        shown, = page.json()['approvals']
+        # The review screen lets nobody decide without a payload (reviewState in frontend/lib/request-routing.ts).
+        assert (shown['id'], shown['status'], shown['payload'], shown['payload_json']) == (first['id'], 'pending', None, '')
+        assert client.get(f'/api/runs/{other}').json()['approvals'][0]['payload_json'] == second['payload_json'] != ''
+        expire_approvals(store)
+        try: approvals.expire_pending(store)
+        except Exception as exc: pytest.fail(f'the sweep raised {type(exc).__name__}, so the worker cannot claim')
+        for id, approval in ((broken, first), (other, second)):
+            page = client.get(f'/api/runs/{id}').json()
+            assert (page['status'], page['error']) == ('cancelled', 'Approval expired. No external request was sent.')
+            assert page['approvals'][0]['status'] == approval_status(store, approval) == 'expired'
+            assert_job_is_closed(store, id, 'cancelled')
+    assert stored(store, first['id'], 'payload', 'run_approvals') == payload, 'the payload stays for a person who repairs it'
+
+
+@pytest.mark.parametrize('payload', [DAMAGE['not-json'], DAMAGE['not-utf8']], ids=['not-json', 'not-utf8'])
+@pytest.mark.parametrize('store', ['sqlite'], indirect=True)
+def test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read(store, payload):
+    id, approval = waits_for_approval(store)
+    save_text(store, approval['id'], payload, 'payload', 'run_approvals')
+    with api(store) as client:
+        for action in ('approve', 'reject'):
+            answer = client.post(f'/api/runs/{id}/{action}', json={'approval_id': approval['id'], 'digest': approval['digest']})
+            assert answer.status_code >= 400 and approval_status(store, approval) == 'pending', 'nobody can approve what nobody can read'
+        assert client.post(f'/api/runs/{id}/cancel').json() == {'status': 'cancelled'}
+    assert approval_status(store, approval) == 'cancelled'
+    assert stored(store, approval['id'], 'payload', 'run_approvals') == payload
+
+
+def test_a_database_error_in_the_approvals_of_a_page_is_not_damage(store):
+    id, _ = waits_for_approval(store)
+    with failing_sql(store, 'run_approvals.payload'), pytest.raises(OperationalError, match='the connection was lost'): store.run(id)
+
+
+WRONG = [None, 3, 1.5, True, 'wrong' * 20, [], ['wrong'], {'a': 'wrong'}]
+
+
+@pytest.mark.parametrize('path', ['sweep', 'claim', 'limit', 'cancel'])
+def test_a_wrong_type_in_any_field_does_not_stop_the_queue(store, path):
+    """R7: one run for each field of the saved document and each wrong type. A healthy run waits behind all of them."""
+    if path == 'sweep': first = waits_for_approval(store)[0]
+    else:
+        first = store.create_run(sample(), 'go')['id']
+        if path != 'claim': assert store.claim_next('dead-worker')['id'] == first
+    # The fields of a finished, approved and resumed run, so that every branch that reads a field has something to read.
+    more = {'finished_at': '2026-12-27T00:00:00+00:00', 'truncated': True, 'truncation_reason': 'x', 'truncation_source': 'confirmed',
+            'truncation_causes': [], 'loop_progress': {}, 'agent_frames': {}, 'vector_dependencies': {}, 'write_nodes': ['prompt'],
+            'token_limit': {}, 'approval_terminal': False, 'accounting': zero_snapshot()}
+    base = json.loads(stored(store, first)) | more
+    cases = {}
+    with store.engine.begin() as connection:
+        for number, (field, value) in enumerate((field, value) for field in [*base, 'the accounting column'] for value in WRONG):
+            cases[id := f'case-{number}'] = f'{field} = {value!r}'
+            copy_run(connection, first, id, number)
+            save_text(store, id, json.dumps(base | {'id': id} | ({field: value} if field in base else {})).encode(), connection=connection)
+            if field not in base: save_text(store, id, json.dumps(value).encode(), 'accounting', connection=connection)
+    with store.engine.begin() as connection:
+        connection.execute(text('UPDATE run_approvals SET expires_at=0'))
+        if path in ('limit', 'cancel'): connection.execute(text('UPDATE execution_jobs SET lease_until=0'))
+        if path == 'limit': connection.execute(text('UPDATE execution_jobs SET attempts=:n'), {'n': LIMIT})
+        if path == 'cancel': connection.execute(text('UPDATE execution_jobs SET cancel_requested=:yes'), {'yes': True})
+    healthy, raised, returned = store.create_run(sample(), 'go', tenant_id='other')['id'], [], []
+
+    def attempt(step):
+        """One step, or the run that made it raise. That run is set aside, so the test finds every one."""
+        try: return step()
+        except Exception as exc:
+            with store.engine.begin() as connection:
+                stopped = connection.execute(text("SELECT run_id FROM execution_jobs WHERE status IN ('queued','running','awaiting_approval') "
+                                                  'AND owner != :mine ORDER BY created LIMIT 1'), {'mine': 'worker'}).scalar_one()
+                connection.execute(text("UPDATE execution_jobs SET status='set aside' WHERE run_id=:id"), {'id': stopped})
+            raised.append(f'{cases.get(stopped, stopped)}: {type(exc).__name__}')
+            return stopped
+    if path == 'sweep':
+        while attempt(lambda: approvals.expire_pending(store)) or approval_count(store): pass
+    while healthy not in returned:
+        taken = attempt(lambda: store.claim_next('worker'))
+        assert taken, 'the healthy run was not returned'
+        returned.append(taken['id'] if isinstance(taken, dict) else taken)
+    assert raised == [], f'{len(raised)} of {len(cases)} cases stopped the queue'
+    ended = {'sweep': 'cancelled', 'cancel': 'cancelled', 'limit': 'failed'}.get(path)
+    if ended: assert returned == [healthy] and {run_row(store, id) for id in cases} == {ended}
+    else: assert {run_row(store, id) for id in cases} <= {'running', 'failed'}
+    assert {row['id'] for row in store.runs('other')} == {healthy}
+
+
+def approval_count(store):
+    """The approvals that the sweep still has to close."""
+    with store.engine.connect() as connection:
+        return connection.execute(text("SELECT count(*) FROM run_approvals a JOIN execution_jobs j ON j.run_id=a.run_id "
+                                       "WHERE a.status='pending' AND j.status='awaiting_approval'")).scalar_one()
 
 
 @damaged

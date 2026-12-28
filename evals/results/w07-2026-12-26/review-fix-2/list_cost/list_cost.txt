@@ -1,0 +1,4 @@
+before | document 21,950 bytes | 100 runs | 2.0 and 1.4 ms | peak 0.08 MB
+before | document 967,250 bytes | 100 runs | 48.7 and 46.2 ms | peak 0.08 MB
+after | document 21,950 bytes | 100 runs | 4.2 and 3.9 ms | peak 0.17 MB
+after | document 967,250 bytes | 100 runs | 168.3 and 187.7 ms | peak 4.29 MB

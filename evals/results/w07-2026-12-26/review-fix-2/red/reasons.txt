@@ -1,0 +1,45 @@
+The new cases on the parent code (9f58467, the code of e2e5810). No earlier case in these files fails.
+
+test_release_tells_if_it_gave_the_run_back: 3 failed, 0 passed
+    3 x AssertionError: assert (None is False)
+test_damaged_accounting_gives_the_same_result_as_a_damaged_document: 2 failed, 0 passed
+    2 x AssertionError: assert {'<id>': ''} == {'<id>': ''}
+test_a_database_error_is_not_damage_also_when_the_document_is_damaged: 2 failed, 0 passed
+    2 x Failed: DID NOT RAISE OperationalError
+test_the_list_and_the_page_agree_on_a_damaged_document: 5 failed, 0 passed
+    5 x AssertionError: assert {'<id>...('stale', '')} == {'<id>': ('', '')}
+test_the_list_and_the_page_follow_one_rule: 4 failed, 2 passed
+    2 x sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+    1 x assert [(b' {"error"...uming.'), ...] == [(b' {"error"...uming.'), ...]
+    1 x sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_accounting' with text '�'
+test_a_json_string_with_an_escaped_nul_does_not_fail_the_list: 2 failed, 1 passed
+    2 x AssertionError: /api/runs answers 500 for every run
+test_one_readable_document_does_not_fail_the_list: 8 failed, 4 passed
+    8 x AssertionError: one document failed the list of every run
+test_a_document_with_nan_is_not_damaged: 1 failed, 0 passed
+    1 x AssertionError: /api/runs/<id> answers 500
+test_the_run_page_shows_null_for_a_number_that_json_does_not_have: 3 failed, 0 passed
+    3 x AssertionError: /api/runs/<id> answers 500
+test_an_approval_payload_that_cannot_be_read: 3 failed, 0 passed
+    3 x AssertionError: the person cannot see the run that waits
+test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read: 2 failed, 0 passed
+    2 x AssertionError: assert {'detail': 'I...<id>'} == {'status': 'cancelled'}
+test_a_database_error_in_the_approvals_of_a_page_is_not_damage: 0 failed, 3 passed
+test_a_wrong_type_in_any_field_does_not_stop_the_queue: 9 failed, 3 passed
+    6 x AssertionError: 2 of 192 cases stopped the queue
+    3 x AssertionError: 10 of 192 cases stopped the queue
+test_a_worker_that_lost_its_lease_says_so: 8 failed, 0 passed
+    8 x AssertionError: one line, and it does not say that this worker ended the run
+test_a_worker_that_holds_its_lease_reports_the_end_of_the_run: 0 failed, 4 passed
+test_a_stop_during_a_claim_that_lost_its_lease_says_so: 2 failed, 0 passed
+    2 x AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_..., None, None)]
+test_one_bad_approval_does_not_stop_the_worker: 5 failed, 0 passed
+    5 x AssertionError: the run of the other tenant still waits
+test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue: 2 failed, 0 passed
+    2 x AssertionError: an error in the sweep stopped the claims
+test_the_rollback_command_does_not_confirm_a_failed_commit: 2 failed, 0 passed
+    2 x AssertionError: exit 1, printed 'schema revision: 0007_action_result_digest\n'
+test_the_guide_continues_only_after_a_confirmed_rollback: 1 failed, 0 passed
+    1 x AssertionError: Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.
+
+total: 64 failed, 17 passed

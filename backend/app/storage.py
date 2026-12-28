@@ -27,6 +27,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     and_,
+    case,
     create_engine,
     extract,
     func,
@@ -36,7 +37,7 @@ from sqlalchemy import (
     text,
     update,
 )
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.exc import DataError, IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, defer, mapped_column
 from sqlalchemy.sql.expression import cast as sql_cast
 
@@ -439,6 +440,29 @@ def db_epoch(dialect_name: str) -> ColumnElement[float]:
         return sql_cast(extract("epoch", func.clock_timestamp()), Float)
     # SQLite: its clock is this host's clock. SQLite is a single-host store.
     return (func.julianday("now", type_=Float) - 2440587.5) * 86400.0
+
+
+def not_utf8(exc: SQLAlchemyError) -> bool:
+    """True when SQLite stores text that is not UTF-8. It is the only database error that shows damage."""
+    return str(getattr(exc, "orig", "")).startswith("Could not decode to UTF-8")
+
+
+def saved_object(raw: bytes) -> dict[str, Any] | None:
+    """The JSON object in the stored bytes, or None when Python cannot read one."""
+    try:
+        value = json.loads(raw.decode())
+    except (ValueError, RecursionError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def listed_fields(document: dict[str, Any]) -> dict[str, Any]:
+    """What a history page shows of a saved document."""
+    texts = {key: document.get(key) for key in ("output", "error", "finished_at")}
+    return {
+        **{key: value if isinstance(value, str) else None for key, value in texts.items()},
+        "truncated": bool(document.get("truncated")),
+    }
 
 
 class Store:
@@ -915,17 +939,10 @@ class Store:
                 return row, ""
             s.expunge(row)
             damage = "TypeError"  # It is JSON, but not an object.
-        except SQLAlchemyError:
-            if self.engine.dialect.name != "sqlite":
+        except SQLAlchemyError as exc:
+            if not not_utf8(exc):
                 raise
-            # SQLite reports text that is not UTF-8 as a database error. The bytes show the difference.
-            raw = s.scalar(select(sql_cast(RunRecord.data, LargeBinary)).where(RunRecord.id == id))
-            try:
-                (raw or b"").decode()
-            except UnicodeDecodeError as exc:
-                damage = type(exc).__name__
-            else:
-                raise
+            damage = "UnicodeDecodeError"
         except (ValueError, TypeError, RecursionError) as exc:  # SQLite keeps text that is not JSON.
             damage = type(exc).__name__
         columns = (defer(RunRecord.data, raiseload=True), defer(RunRecord.accounting, raiseload=True))
@@ -966,18 +983,9 @@ class Store:
     def runs_page(self, tenant_id: str = "local", cursor: str | None = None, limit: int = 100) -> dict[str, Any]:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("History page size must be 1–100")
-        shape = func.json_type if self.engine.dialect.name == "sqlite" else func.json_typeof
-        query = select(
-            RunRecord.id,
-            RunRecord.created_at,
-            RunRecord.status,
-            RunRecord.name,
-            RunRecord.data["output"].as_string().label("output"),
-            RunRecord.data["error"].as_string().label("error"),
-            RunRecord.data["finished_at"].as_string().label("finished_at"),
-            RunRecord.data["truncated"].as_boolean().label("truncated"),
-            (shape(RunRecord.data) == "object").label("usable"),
-        ).where(RunRecord.tenant_id == tenant_id)
+        query = select(RunRecord.id, RunRecord.created_at, RunRecord.status, RunRecord.name).where(
+            RunRecord.tenant_id == tenant_id
+        )
         if cursor:
             try:
                 if not isinstance(cursor, str) or len(cursor) > 512:
@@ -1015,26 +1023,36 @@ class Store:
         return {"items": items, "next_cursor": next_cursor}
 
     def _listed(self, s: Session, page: Select[Any]) -> list[dict[str, Any]]:
-        """The rows of a history page. One damaged document must not hide the other runs."""
-        try:
-            rows = [dict(row) for row in s.execute(page).mappings()]
-        except SQLAlchemyError:
-            if self.engine.dialect.name != "sqlite":
-                raise
-            # SQLite refuses the full page for one document that is not JSON, so read each run alone.
-            rows = []
-            for id in s.scalars(page.with_only_columns(RunRecord.id)).all():
-                try:
-                    rows += [dict(row) for row in s.execute(page.where(RunRecord.id == id)).mappings()]
-                except SQLAlchemyError:
-                    rows.append({"id": id, "usable": False})
+        """The rows of a history page. One document must not hide the other runs.
+
+        `_load_run` decides each document that is not plainly good, so the list and the run page agree.
+        """
+        data, accounting = RunRecord.data, RunRecord.accounting
+        rows: list[dict[str, Any]] = []
+        if self.engine.dialect.name == "sqlite":
+            # The JSON functions of SQLite take text that Python refuses. Python reads one document at a time.
+            page = page.add_columns(*(sql_cast(c, LargeBinary).label(c.key) for c in (data, accounting)))
+            for row in map(dict, s.execute(page, execution_options={"yield_per": 1}).mappings()):
+                document, spend = saved_object(row.pop("data")), row.pop("accounting")
+                usable = document is not None and (spend in (None, b"null") or saved_object(spend) is not None)
+                rows.append(row | listed_fields(document or {}) | {"usable": usable})
+        else:
+            is_object = func.json_typeof(data) == "object"
+            fields = {key: data[key].as_string() for key in ("output", "error", "finished_at")}
+            fields["truncated"] = data["truncated"].as_boolean()
+            # CASE looks at the shape first: PostgreSQL raises when it reads a field of some other documents.
+            columns = [case((is_object, value)).label(key) for key, value in fields.items()]
+            try:
+                full = page.add_columns(*columns, is_object.label("usable"))
+                rows = [dict(row) for row in s.execute(full).mappings()]
+            except DataError:  # It cannot take one object apart, for example for U+0000. Python can.
+                s.rollback()
+                rows = [{**row, "usable": False} for row in s.execute(page).mappings()]
         for row in rows:
             if not row.pop("usable"):
                 run, damage = self._load_run(s, row["id"])
                 assert run is not None  # the page found it
-                data = {"error": DAMAGED_RUN} if damage else run.data
-                row.update({key: getattr(run, key) for key in ("created_at", "status", "name")})
-                row.update({key: data.get(key) for key in ("output", "error", "finished_at", "truncated")})
+                row.update(listed_fields({"error": DAMAGED_RUN} if damage else run.data))
         return rows
 
     @staticmethod
@@ -1391,16 +1409,27 @@ class Store:
         row.data = {**row.data, **data, "status": status, "finished_at": now()}
         row.status = status
         Store._settle_token_limit(row)
+        Store._set_run_values(row)
+        self._event(s, row, {"kind": "run", "status": status, **(event or {})})
+        job.status = status
+
+    @staticmethod
+    def _set_run_values(row: RunRecord) -> None:
+        """Copy the operator values of an ended run to its columns. Every terminal writer uses this guard.
+
+        A document with a part of a wrong type gives no values: they must not keep a run open.
+        """
         from .operator_metrics import run_values
 
         try:
             values = run_values(row.data)
-        except (AttributeError, TypeError):
-            values = {}  # Malformed checkpoints give no operator values; they must not keep a run open.
+        except Exception:
+            return
+        source = values["truncation_source"]
+        if not isinstance(source, str) or len(source) > 40:  # The database refuses it.
+            return
         for key, value in values.items():
             setattr(row, key, value)
-        self._event(s, row, {"kind": "run", "status": status, **(event or {})})
-        job.status = status
 
     @staticmethod
     def _cancel_approvals(s: Session, id: str) -> bool:
@@ -1581,10 +1610,11 @@ class Store:
             s.commit()
             return True
 
-    def release(self, id: str, owner: str) -> None:
+    def release(self, id: str, owner: str) -> bool:
+        """Give the run back to the queue. False when this worker no longer holds the lease: nothing changed."""
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
-                return
+                return False
             job = s.get(JobRecord, id)
             row = s.get(RunRecord, id)
             assert job is not None and row is not None  # the fence found the job, and it has its run
@@ -1594,6 +1624,7 @@ class Store:
             row.data = {**row.data, "status": "queued"}
             row.status = "queued"
             s.commit()
+            return True
 
     def request_cancel(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:

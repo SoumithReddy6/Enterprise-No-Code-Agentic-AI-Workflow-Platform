@@ -1,0 +1,102 @@
+{
+ "before": "e2e5810628461e2303557d6fdc5c512a92ea9fc9",
+ "workers": 16,
+ "strategy": "skip_locked",
+ "postgres": "17.11",
+ "started_at": "2026-12-27T17:40:31.472984+00:00",
+ "completed_at": "2026-12-27T17:42:11.136307+00:00",
+ "order": [
+  "before-1",
+  "after-1",
+  "after-2",
+  "before-2",
+  "before-3",
+  "after-3"
+ ],
+ "git_blobs": {
+  "before": {
+   "backend/app/storage.py": "6c89476d9e59b5cee806b33b723bb3aa660a373f",
+   "backend/app/worker.py": "a92e9118f8dc89409dc85b77eb252e1a7f041f61",
+   "backend/app/approvals.py": "6074b19e1b2ce09f2a16fb3f8347a6c872073af8"
+  },
+  "after": {
+   "backend/app/storage.py": "307544da7d5af1ff3f53d724a308bcf4e925680c",
+   "backend/app/worker.py": "96d403a92293334368bdd57bc90198f84f195037",
+   "backend/app/approvals.py": "38a17c018dffdcbafd6fb43a50bff3591dd31b3f"
+  }
+ },
+ "sides": {
+  "before": {
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 31.2,
+    "passes": [
+     33.7,
+     28.5,
+     31.3
+    ]
+   },
+   "p95_ms": {
+    "all": 70.9,
+    "passes": [
+     77.8,
+     68.1,
+     69.4
+    ]
+   },
+   "p99_ms": {
+    "all": 98.5,
+    "passes": [
+     105.4,
+     88.0,
+     89.9
+    ]
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": [
+    5000.6,
+    5408.7,
+    5218.5
+   ]
+  },
+  "after": {
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 33.1,
+    "passes": [
+     33.6,
+     32.8,
+     32.5
+    ]
+   },
+   "p95_ms": {
+    "all": 69.9,
+    "passes": [
+     69.0,
+     68.9,
+     70.2
+    ]
+   },
+   "p99_ms": {
+    "all": 88.9,
+    "passes": [
+     82.1,
+     85.0,
+     137.2
+    ]
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": [
+    5241.1,
+    5298.2,
+    5128.0
+   ]
+  }
+ }
+}
