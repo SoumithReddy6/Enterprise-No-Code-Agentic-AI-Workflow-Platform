@@ -10,7 +10,8 @@ with RELAY_TEST_POSTGRES_URL, each in a temporary schema.
 A run whose saved document is not a JSON object, or on SQLite not JSON at all, must not stop the
 queue, the run list or the approval sweep (docs/reviews/W07-review-2026-12-26.md, R3 and C1). The same is
 true for its accounting, for wrong types in the document and for an approval payload that nobody can read
-(docs/reviews/W07-recheck-2026-12-27.md, R7 to R10 and C3).
+(docs/reviews/W07-recheck-2026-12-27.md, R7 to R10 and C3). The run list reads each document with one rule
+and one statement on both databases (docs/reviews/W07-recheck2-2026-12-28.md, R13 to R16).
 """
 import contextlib
 import json
@@ -23,7 +24,7 @@ import pytest
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
 from sqlalchemy import event, inspect, text
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import DataError, OperationalError
 from sqlalchemy.orm import Session
 
 from backend.app import approvals
@@ -655,7 +656,7 @@ def test_a_json_string_with_an_escaped_nul_does_not_fail_the_list(store):
     event.listen(RunRecord, 'load', full_read)
     try: store.runs()
     finally: event.remove(RunRecord, 'load', full_read)
-    assert set(read) == {broken}, 'the shape is checked first, so only the damaged run needs a read of its own'
+    assert set(read) == {broken}, 'only the damaged run needs a read of its own'
 
 
 # Objects that Python reads and that PostgreSQL cannot take apart: every page with one of them failed.
@@ -683,6 +684,88 @@ def as_a_browser(response):
     def refuse(name): raise AssertionError(f'a browser cannot read {name}')
     assert response.status_code == 200, f'{response.request.url.path} answers {response.status_code}'
     return json.loads(response.content, parse_constant=refuse)
+
+
+BOTH_LISTS = ('/api/runs', '/api/runs/page')
+
+
+def listed(client, route):
+    """The rows of one run list, by run."""
+    answer = as_a_browser(client.get(route))
+    return {row['id']: row for row in (answer if route == '/api/runs' else answer['items'])}
+
+
+@pytest.mark.parametrize('column', ['data', 'accounting'])
+def test_the_list_and_the_page_agree_on_an_integer_that_python_refuses(store, column):
+    """R14: PostgreSQL says that this is an object, so its list showed an output that the page calls unreadable."""
+    broken, healthy = (store.create_run(sample(), 'go')['id'] for _ in range(2))
+    raw = b'{"output": "stale", "big": ' + b'1' * 5000 + b'}'
+    save_text(store, broken, raw, column)
+
+    def check(client):
+        for route in BOTH_LISTS:
+            assert {id: (row['output'], row['error']) for id, row in listed(client, route).items()} == {broken: ('', NO_RESUME), healthy: ('', '')}
+        page = client.get(f'/api/runs/{broken}').json()
+        assert (page['output'], page['error']) == ('', NO_RESUME)
+    with api(store) as client:
+        check(client)
+        assert store.claim_next('worker')['id'] == healthy
+        check(client)
+    assert_job_is_closed(store, broken, 'failed')
+    assert stored(store, broken, column) == raw
+
+
+@pytest.mark.parametrize('store', ['postgres-skip_locked'], indirect=True)
+def test_the_list_does_not_hide_a_data_error_of_the_database(store):
+    """R15: the list took each DataError for a document that PostgreSQL cannot read, and tried another way."""
+    store.create_run(sample(), 'go')
+    failed = []
+
+    def divide_by_zero(connection, cursor, statement, parameters, *args):
+        if failed or 'FROM runs' not in statement: return statement, parameters
+        failed.append(statement)
+        return 'SELECT 1/0', {}
+    with api(store) as client:
+        engine = client.app.state.store.engine
+        event.listen(engine, 'before_cursor_execute', divide_by_zero, retval=True)
+        for route in BOTH_LISTS:
+            assert client.get(route).status_code == 500, f'{route} hides an error of the database'
+            assert failed.pop()
+        with pytest.raises(DataError, match='division by zero'): client.app.state.store.runs()
+
+
+# A writer on SQLite waits for the reader, so the first moment exists only on PostgreSQL.
+MOMENTS = [pytest.param(configuration, moment, id=f'{configuration}-{moment}')
+           for moment in ('after-the-list-query', 'before-the-second-read') for configuration in ('sqlite', 'postgres-cas', 'postgres-skip_locked')
+           if configuration != 'sqlite' or moment == 'before-the-second-read']
+
+
+@pytest.mark.parametrize('route', BOTH_LISTS)
+@pytest.mark.parametrize('store,moment', MOMENTS, indirect=['store'])
+def test_the_list_shows_one_version_of_a_run_that_finishes_now(store, monkeypatch, moment, route):
+    """R16: the list showed a running run with its final output, because it read the two at different times."""
+    id = store.create_run(sample(), 'go')['id']
+    assert store.claim_next('A')['id'] == id
+    store.create_run(sample(), 'a\0b')  # PostgreSQL cannot take this one apart.
+    finished = []
+
+    def finish(*args):
+        if not finished:
+            finished.append(True)
+            assert store.finish_run(id, 'A', 'success', output='final')
+    with api(store) as client:
+        reader = client.app.state.store
+        if moment == 'after-the-list-query':
+            def after(connection, cursor, statement, *args):
+                if 'FROM runs' in statement and 'LIMIT' in statement: finish()
+            event.listen(reader.engine, 'after_cursor_execute', after)
+        else:  # Python can read this accounting, but it is not an object, so the list looks at the run again.
+            save_text(store, id, b'3', 'accounting')
+            load = reader._load_run
+            monkeypatch.setattr(reader, '_load_run', lambda *args: (finish(), load(*args))[1])
+        row = listed(client, route)[id]
+    assert finished, 'the run finished during the read'
+    assert (row['status'], row['output'], bool(row['finished_at'])) in [('running', '', False), ('success', 'final', True)]
 
 
 @pytest.mark.parametrize('store', ['sqlite'], indirect=True)
@@ -801,12 +884,48 @@ def test_a_database_error_in_the_approvals_of_a_page_is_not_damage(store):
     with failing_sql(store, 'run_approvals.payload'), pytest.raises(OperationalError, match='the connection was lost'): store.run(id)
 
 
-WRONG = [None, 3, 1.5, True, 'wrong' * 20, [], ['wrong'], {'a': 'wrong'}]
+SOURCES = {'nul': 'a\0b', 'half-a-surrogate-pair': 'a\ud83db', 'unknown': 'nobody', 'known': 'legacy_checkpoint_unverified'}
+
+
+@pytest.mark.parametrize('source', SOURCES)
+@pytest.mark.parametrize('path', ['sweep', 'limit', 'cancel', 'request_cancel'])
+def test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open(store, path, source):
+    """R13: PostgreSQL refuses U+0000 in a column, and both drivers refuse half of a surrogate pair. Each claim rolled back."""
+    if path == 'sweep': (id, first), (other, second) = waits_for_approval(store), waits_for_approval(store)
+    else: id = store.create_run(sample(), 'go')['id']
+    healthy = store.create_run(sample(), 'go', tenant_id='other')['id']
+    more = {'truncated': True, 'truncation_source': SOURCES[source], 'write_nodes': ['prompt']}
+    save_text(store, id, json.dumps(json.loads(stored(store, id)) | more).encode())
+    with store.engine.begin() as connection:
+        if path == 'sweep': connection.execute(text('UPDATE run_approvals SET expires_at=0'))
+        if path == 'limit': connection.execute(text('UPDATE execution_jobs SET attempts=:n WHERE run_id=:id'), {'n': LIMIT, 'id': id})
+        if path == 'cancel': connection.execute(text('UPDATE execution_jobs SET cancel_requested=:yes WHERE run_id=:id'), {'yes': True, 'id': id})
+    try:
+        if path == 'sweep': approvals.expire_pending(store)
+        if path == 'request_cancel': assert store.request_cancel(id) == 'cancelled'
+        taken = store.claim_next('worker')
+    except Exception as exc: pytest.fail(f'{type(exc).__name__}: the run stays open')
+    assert taken['id'] == healthy, 'the run of the other tenant starts'
+    if path == 'sweep': assert approval_status(store, first) == approval_status(store, second) == 'expired' and run_row(store, other) == 'cancelled'
+    ended = 'failed' if path == 'limit' else 'cancelled'
+    assert_job_is_closed(store, id, ended)
+    page = store.run(id)
+    assert (page['status'], page['truncation_source'], page['write_nodes']) == (ended, SOURCES[source], ['prompt']), 'the write marker stays'
+    with store.engine.connect() as connection:
+        copied = connection.execute(text('SELECT truncated, truncation_source, duration_seconds IS NOT NULL FROM runs WHERE id=:id'), {'id': id}).one()
+    assert tuple(copied) == ((True, SOURCES[source], True) if source == 'known' else (False, '', False)), 'all the operator values, or none'
+
+
+# JSON texts. The last three are U+0000, half of a surrogate pair and an integer that Python refuses to read.
+WRONG = [*map(json.dumps, (None, 3, 1.5, True, 'wrong' * 20, [], ['wrong'], {'a': 'wrong'}, 'a\0b', 'a\ud83db')), '1' * 5000]
 
 
 @pytest.mark.parametrize('path', ['sweep', 'claim', 'limit', 'cancel'])
 def test_a_wrong_type_in_any_field_does_not_stop_the_queue(store, path):
-    """R7: one run for each field of the saved document and each wrong type. A healthy run waits behind all of them."""
+    """R7, R13: one run for each field of the saved document and each wrong value. A healthy run waits behind all of them.
+
+    1e999 is only in the SQLite table. On PostgreSQL it stops each claim: DEF-13 in docs/defects.md, open.
+    """
     if path == 'sweep': first = waits_for_approval(store)[0]
     else:
         first = store.create_run(sample(), 'go')['id']
@@ -818,11 +937,12 @@ def test_a_wrong_type_in_any_field_does_not_stop_the_queue(store, path):
     base = json.loads(stored(store, first)) | more
     cases = {}
     with store.engine.begin() as connection:
-        for number, (field, value) in enumerate((field, value) for field in [*base, 'the accounting column'] for value in WRONG):
-            cases[id := f'case-{number}'] = f'{field} = {value!r}'
+        for number, (field, value) in enumerate((field, value) for field in [*base, 'the accounting column'] for value in [*WRONG, *['1e999'] * on_sqlite(store)]):
+            cases[id := f'case-{number}'] = f'{field} = {value[:20]}'
             copy_run(connection, first, id, number)
-            save_text(store, id, json.dumps(base | {'id': id} | ({field: value} if field in base else {})).encode(), connection=connection)
-            if field not in base: save_text(store, id, json.dumps(value).encode(), 'accounting', connection=connection)
+            document = json.dumps(base | {'id': id} | ({field: '@'} if field in base else {})).replace('"@"', value)
+            save_text(store, id, document.encode(), connection=connection)
+            if field not in base: save_text(store, id, value.encode(), 'accounting', connection=connection)
     with store.engine.begin() as connection:
         connection.execute(text('UPDATE run_approvals SET expires_at=0'))
         if path in ('limit', 'cancel'): connection.execute(text('UPDATE execution_jobs SET lease_until=0'))

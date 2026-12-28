@@ -1,0 +1,447 @@
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+................................FFFFFFFFFFFFFFF.......................FF [ 58%]
+F.FFF.FFF.FFF.FFF.FFF.FFF.FFF.FFF.FFF.FFF.FFF.F.FFF.FFF.FF.............. [ 77%]
+...................................................................F.F.. [ 96%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'75a1b37de3e...('stale', '')} == {'72091453c26...00': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'72091453c26546fd8eaadf90e2950c89': ('stale', '')} != {'72091453c26546fd8eaadf90e2950c89': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:707: AssertionError: assert {'75a1b37de3e...('stale', '')} == {'72091453c26...00': ('', '')}
+E   AssertionError: assert {'72666bfb365...d0': ('', '')} == {'83568424512...87': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'83568424512a420eabafc47e88cc51d0': ('', '')} != {'83568424512a420eabafc47e88cc51d0': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:707: AssertionError: assert {'72666bfb365...d0': ('', '')} == {'83568424512...87': ('', '')}
+E   AssertionError: assert {'a3ea6eaeff2...('stale', '')} == {'ac8637fccfa...c7': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'ac8637fccfa04f51bfd766d3de5b5a47': ('stale', '')} != {'ac8637fccfa04f51bfd766d3de5b5a47': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:707: AssertionError: assert {'a3ea6eaeff2...('stale', '')} == {'ac8637fccfa...c7': ('', '')}
+E   AssertionError: assert {'0fe6d891a14...2b': ('', '')} == {'7f7b1d349d3...06': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'7f7b1d349d324c26945083c83b38172b': ('', '')} != {'7f7b1d349d324c26945083c83b38172b': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:707: AssertionError: assert {'0fe6d891a14...2b': ('', '')} == {'7f7b1d349d3...06': ('', '')}
+E   AssertionError: /api/runs hides an error of the database
+    assert 200 == 500
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = get('/api/runs')
+     +      where get = <starlette.testclient.TestClient object at 0x113512690>.get
+<scratch>/red/backend/tests/test_claim_rules.py:732: AssertionError: /api/runs hides an error of the database
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+<scratch>/red/backend/tests/test_claim_rules.py:768: AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+E   AssertionError: all the operator values, or none
+    assert (1, 'a\x00b', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (1, 'nobody', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   AssertionError: all the operator values, or none
+    assert (1, 'a\x00b', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (1, 'nobody', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   AssertionError: all the operator values, or none
+    assert (1, 'a\x00b', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (1, 'nobody', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   AssertionError: all the operator values, or none
+    assert (1, 'a\x00b', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (1, 'nobody', 1) == (False, '', False)
+      
+      At index 0 diff: 1 != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (906 chars)), 'status': 'cancelled', 'duration_seconds': 0.039731, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': '4beeb883097a40f7b32a39b861670c56'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (1030 chars)), 'status': 'failed', 'duration_seconds': 0.011497, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': 'ecd539f94ddd492f954d061a60002c2b'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (812 chars)), 'status': 'cancelled', 'duration_seconds': 0.011778, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': '9463763713424ad6a58ff959f144eed5'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (812 chars)), 'status': 'cancelled', 'duration_seconds': 0.009573, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': '5f35e24924a34c529f6f07cb6bfaa381'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (906 chars)), 'status': 'cancelled', 'duration_seconds': 0.043831, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': '9424b42b69604ab3a73154ad1e748265'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (1030 chars)), 'status': 'failed', 'duration_seconds': 0.011764, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': 'f8c58ae617a74f1480f5b13ebe171686'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (812 chars)), 'status': 'cancelled', 'duration_seconds': 0.011679, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': '985803dbe73547889faae213a6f6dd20'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   psycopg.DataError: PostgreSQL text fields cannot contain NUL (0x00) bytes
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+    (psycopg.DataError) PostgreSQL text fields cannot contain NUL (0x00) bytes
+    [SQL: UPDATE runs SET data=%(data)s::JSON, status=%(status)s::VARCHAR, duration_seconds=%(duration_seconds)s, truncated=%(truncated)s, truncation_source=%(truncation_source)s::VARCHAR WHERE runs.id = %(runs_id)s::VARCHAR]
+    [parameters: {'data': Json({'approval_required': False, 'reque ... (812 chars)), 'status': 'cancelled', 'duration_seconds': 0.009409, 'truncated': True, 'truncation_source': 'a\x00b', 'runs_id': '7c6a67e2864a453c9e14a6df715b8f78'}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+
+During handling of the above exception, another exception occurred:
+E   Failed: DataError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: DataError: the run stays open
+E   UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 1: surrogates not allowed
+
+During handling of the above exception, another exception occurred:
+E   Failed: UnicodeEncodeError: the run stays open
+<scratch>/red/backend/tests/test_claim_rules.py:907: Failed: UnicodeEncodeError: the run stays open
+E   AssertionError: all the operator values, or none
+    assert (True, 'nobody', True) == (False, '', False)
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:916: AssertionError: all the operator values, or none
+E   AssertionError: 1 of 288 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains one more item: 'truncation_source = "a\\ud83db": UnicodeEncodeError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 1 of 288 cases stopped the queue
+E   AssertionError: 1 of 288 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains one more item: 'truncation_source = "a\\ud83db": UnicodeEncodeError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 1 of 288 cases stopped the queue
+E   AssertionError: 1 of 288 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains one more item: 'truncation_source = "a\\ud83db": UnicodeEncodeError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 1 of 288 cases stopped the queue
+E   AssertionError: 2 of 264 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains 2 more items, first extra item: 'truncation_source = "a\\u0000b": DataError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 2 of 264 cases stopped the queue
+E   AssertionError: 2 of 264 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains 2 more items, first extra item: 'truncation_source = "a\\u0000b": DataError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 2 of 264 cases stopped the queue
+E   AssertionError: 2 of 264 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains 2 more items, first extra item: 'truncation_source = "a\\u0000b": DataError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 2 of 264 cases stopped the queue
+E   AssertionError: 2 of 264 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains 2 more items, first extra item: 'truncation_source = "a\\u0000b": DataError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 2 of 264 cases stopped the queue
+E   AssertionError: 2 of 264 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains 2 more items, first extra item: 'truncation_source = "a\\u0000b": DataError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 2 of 264 cases stopped the queue
+E   AssertionError: 2 of 264 cases stopped the queue
+    assert ['truncation_...eEncodeError'] == []
+      
+      Left contains 2 more items, first extra item: 'truncation_source = "a\\u0000b": DataError'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:969: AssertionError: 2 of 264 cases stopped the queue
+E   AssertionError: assert [] == [('job.lease_..., None, None)]
+      
+      Right contains one more item: ('job.lease_lost', None, None)
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:554: AssertionError: assert [] == [('job.lease_..., None, None)]
+E   AssertionError: assert [] == [('job.lease_..., None, None)]
+      
+      Right contains one more item: ('job.lease_lost', None, None)
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:554: AssertionError: assert [] == [('job.lease_..., None, None)]
+=============================== warnings summary ===============================
+../../../../../../../../..<repository>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repository>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-data]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-accounting]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-data]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-accounting]
+FAILED backend/tests/test_claim_rules.py::test_the_list_does_not_hide_a_data_error_of_the_database[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-after-the-list-query-/api/runs]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-after-the-list-query-/api/runs/page]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-after-the-list-query-/api/runs]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-after-the-list-query-/api/runs/page]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs/page]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs/page]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs]
+FAILED backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs/page]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-nul]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-unknown]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-lost]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-lost]
+62 failed, 310 passed, 1 warning in 103.62s (0:01:43)

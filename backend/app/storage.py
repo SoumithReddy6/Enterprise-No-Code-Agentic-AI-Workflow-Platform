@@ -27,7 +27,6 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     and_,
-    case,
     create_engine,
     extract,
     func,
@@ -37,7 +36,7 @@ from sqlalchemy import (
     text,
     update,
 )
-from sqlalchemy.exc import DataError, IntegrityError, SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, defer, mapped_column
 from sqlalchemy.sql.expression import cast as sql_cast
 
@@ -447,10 +446,10 @@ def not_utf8(exc: SQLAlchemyError) -> bool:
     return str(getattr(exc, "orig", "")).startswith("Could not decode to UTF-8")
 
 
-def saved_object(raw: bytes) -> dict[str, Any] | None:
-    """The JSON object in the stored bytes, or None when Python cannot read one."""
+def saved_object(raw: bytes | str) -> dict[str, Any] | None:
+    """The JSON object in the stored bytes or text, or None when Python cannot read one."""
     try:
-        value = json.loads(raw.decode())
+        value = json.loads(raw if isinstance(raw, str) else raw.decode())
     except (ValueError, RecursionError):
         return None
     return value if isinstance(value, dict) else None
@@ -1025,34 +1024,25 @@ class Store:
     def _listed(self, s: Session, page: Select[Any]) -> list[dict[str, Any]]:
         """The rows of a history page. One document must not hide the other runs.
 
-        `_load_run` decides each document that is not plainly good, so the list and the run page agree.
+        One statement reads the status and the document of a run, so both are from the same version of it.
+        Python reads the documents: the JSON functions of a database follow other rules. `_load_run` decides
+        each document that is not plainly good, so the list and the run page agree.
         """
-        data, accounting = RunRecord.data, RunRecord.accounting
+        # SQLite can hold text that is not UTF-8, so it gives bytes. PostgreSQL sends 10 rows in each round trip.
+        on_sqlite = self.engine.dialect.name == "sqlite"
+        kind: Any = LargeBinary if on_sqlite else Text
+        page = page.add_columns(*(sql_cast(c, kind).label(c.key) for c in (RunRecord.data, RunRecord.accounting)))
         rows: list[dict[str, Any]] = []
-        if self.engine.dialect.name == "sqlite":
-            # The JSON functions of SQLite take text that Python refuses. Python reads one document at a time.
-            page = page.add_columns(*(sql_cast(c, LargeBinary).label(c.key) for c in (data, accounting)))
-            for row in map(dict, s.execute(page, execution_options={"yield_per": 1}).mappings()):
-                document, spend = saved_object(row.pop("data")), row.pop("accounting")
-                usable = document is not None and (spend in (None, b"null") or saved_object(spend) is not None)
-                rows.append(row | listed_fields(document or {}) | {"usable": usable})
-        else:
-            is_object = func.json_typeof(data) == "object"
-            fields = {key: data[key].as_string() for key in ("output", "error", "finished_at")}
-            fields["truncated"] = data["truncated"].as_boolean()
-            # CASE looks at the shape first: PostgreSQL raises when it reads a field of some other documents.
-            columns = [case((is_object, value)).label(key) for key, value in fields.items()]
-            try:
-                full = page.add_columns(*columns, is_object.label("usable"))
-                rows = [dict(row) for row in s.execute(full).mappings()]
-            except DataError:  # It cannot take one object apart, for example for U+0000. Python can.
-                s.rollback()
-                rows = [{**row, "usable": False} for row in s.execute(page).mappings()]
+        for row in map(dict, s.execute(page, execution_options={"yield_per": 1 if on_sqlite else 10}).mappings()):
+            document, spend = saved_object(row.pop("data")), row.pop("accounting")
+            usable = document is not None and (spend in (None, b"null", "null") or saved_object(spend) is not None)
+            rows.append(row | listed_fields(document or {}) | {"usable": usable})
         for row in rows:
             if not row.pop("usable"):
                 run, damage = self._load_run(s, row["id"])
                 assert run is not None  # the page found it
-                row.update(listed_fields({"error": DAMAGED_RUN} if damage else run.data))
+                fields = listed_fields({"error": DAMAGED_RUN} if damage else run.data)
+                row.update(fields | {"status": run.status})  # The run can end between the two reads.
         return rows
 
     @staticmethod
@@ -1417,8 +1407,10 @@ class Store:
     def _set_run_values(row: RunRecord) -> None:
         """Copy the operator values of an ended run to its columns. Every terminal writer uses this guard.
 
-        A document with a part of a wrong type gives no values: they must not keep a run open.
+        A document with a part of a wrong type, or with a source that Relay does not write, gives no values:
+        they must not keep a run open. A database can refuse any other text, for example U+0000.
         """
+        from .execution_policy import TRUNCATION_SOURCES
         from .operator_metrics import run_values
 
         try:
@@ -1426,7 +1418,7 @@ class Store:
         except Exception:
             return
         source = values["truncation_source"]
-        if not isinstance(source, str) or len(source) > 40:  # The database refuses it.
+        if not isinstance(source, str) or source not in {"", *TRUNCATION_SOURCES}:
             return
         for key, value in values.items():
             setattr(row, key, value)

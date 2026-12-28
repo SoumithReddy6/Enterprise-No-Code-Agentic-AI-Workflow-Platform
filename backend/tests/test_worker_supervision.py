@@ -533,6 +533,30 @@ async def test_a_worker_that_holds_its_lease_reports_the_end_of_the_run(client, 
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('lease', ['lost', 'held'])
+async def test_a_failed_approval_pause_says_if_the_lease_was_lost(client, monkeypatch, caplog, lease):
+    """R17: the worker dropped the answer of finish_run, so nothing said that the run waits for another worker."""
+    held = HeldTool(client, monkeypatch)
+    store, pause = held.store, worker_module.approvals.pause
+    id = store.create_run(store.run(held.run_id)['workflow'], '{}', approval_required=True)['id']
+    store.request_cancel(held.run_id)
+
+    def fail(*args, **kwargs):
+        if lease == 'held': raise RuntimeError('the approval could not be saved')
+        with store.engine.begin() as connection: connection.execute(text('UPDATE execution_jobs SET lease_until=0'))
+        return pause(*args, **kwargs)  # The fence refuses it.
+    monkeypatch.setattr(worker_module.approvals, 'pause', fail)
+    job = store.claim_next(held.worker.owner)
+    assert job['id'] == id
+    with caplog.at_level(logging.INFO, logger='relay.journal'):
+        async with asyncio.timeout(15): await held.worker.execute(job)
+    assert [row['run_id'] for row in journal_lines(caplog, 'approval.pause_failure')] == [id]
+    assert [row for row in lines(caplog, id) if row[0] in ('job.lease_lost', 'run.finish')] == ([LOST] if lease == 'lost' else [])
+    assert job_row(store, id)[0] == store.run(id)['status'] == ('running' if lease == 'lost' else 'failed')
+    assert not held.in_flight.is_set(), 'nothing was sent'
+
+
+@pytest.mark.asyncio
 async def test_a_stop_during_a_claim_that_lost_its_lease_says_so(client, monkeypatch, caplog):
     """The claim commits, and its lease ends before the worker can give the run back."""
     store = client.app.state.store

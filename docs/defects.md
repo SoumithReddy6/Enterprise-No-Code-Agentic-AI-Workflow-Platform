@@ -4,7 +4,8 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below, except DEF-11 (added 2026-12-23) and DEF-12 (added 2026-12-27), has a test under `backend/tests/defects/`, marked
+- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27), DEF-13 and DEF-14 (added
+  2026-12-28), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
 - When a defect is fixed, its test passes, the strict marker turns that into a failure, and the
@@ -34,10 +35,13 @@ Run them:
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
 | DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
 | DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
+| DEF-13 | Medium | Found 2026-12-28 during the second W07 review fix. On PostgreSQL, the number `1e999` in the document of a queued run stops each claim. Relay cannot save such a number itself | No test yet |
+| DEF-14 | Medium | Found 2026-12-27 during the second W07 review fix. 100 failed runs with an approved but unused review keep later reviews from expiring | No test yet |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
 in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
-(found 2026-12-23) and DEF-12 (found 2026-12-26) have no card yet.
+(found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28) and DEF-14
+(found 2026-12-27) have no card yet.
 
 ---
 
@@ -273,6 +277,50 @@ person who follows them cannot upgrade. A normal start of the API or the worker 
 **Suggested fix.** `env.py` uses the same rule as the API: `DATABASE_URL`, or `DATA_DIR/workflows.db`.
 Without a card, use the command in `docs/operations.md` ("Upgrade to revision 0008, and roll back") as the
 pattern.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-13 — One number that is too large stops the queue on PostgreSQL (Medium)
+
+**Trigger.** The document of a queued run (`runs.data`) holds the number `1e999`, in any field. PostgreSQL
+accepts this text. Python reads it as `Infinity`. When the claim writes the document back, Python writes
+`Infinity`, and PostgreSQL refuses it. The claim rolls back, the run keeps its place at the front of the queue,
+and each later claim fails in the same way.
+
+**Evidence.** Two claims one after the other raise `DataError`, and the healthy run behind the bad one waits
+(`evals/results/w07-2026-12-26/review-fix-2/probes/not_finite-after.txt`). Codex got the same result on the build
+before W07 (`evals/results/w07-recheck2-2026-12-28/known-old.txt`), so this is older than W07. The approval sweep
+writes the document too and has the same fault. On SQLite the run starts.
+
+**Why Medium.** The effect is the full queue of every tenant, but Relay cannot save such a document itself:
+PostgreSQL refuses `Infinity` when a run is saved. It needs a person or another program that writes to the table.
+
+**What to do now.** Repair the number in that row.
+
+**Suggested fix.** Needs a decision: treat a number that PostgreSQL cannot take back as damage (the claim ends
+the run and keeps the document), or fail one run when its own write is refused and continue with the next one.
+The rule must stay the same for the claim, the sweep, the list and the run page (`Store._load_run`).
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+`test_a_wrong_type_in_any_field_does_not_stop_the_queue` leaves this value out on PostgreSQL and names this
+defect.
+
+## DEF-14 — 100 unused reviews stop the approval sweep (Medium)
+
+**Trigger.** 100 runs failed after a person approved their review and before a worker used it. The deadlines of
+these reviews are over. The worker calls `approvals.expire_pending`, which reads 100 rows with the status
+`pending` or `approved` and a deadline in the past (`backend/app/approvals.py:250`). It changes only a review
+whose job is `awaiting_approval` or `queued`. The jobs of these 100 runs are `failed`, so their rows stay in the
+selection, and the query has no order. Later reviews can stay out of the 100 rows.
+
+**Evidence.** With 100 such runs, review 101 stayed `pending` after three sweeps, on SQLite and on PostgreSQL
+(`evals/results/w07-recheck2-2026-12-28/known-head.txt`; the same before W07 in `known-old.txt`).
+
+**Effect.** The run of the later review stays `awaiting_approval` after its deadline. No write is sent: a
+decision on that review still checks the deadline and is refused.
+
+**Suggested fix.** Select only the reviews whose job is `awaiting_approval` or `queued`, or close the review of a
+run when the run fails. Add an order to the query.
 
 **Test.** None yet, so there is no `xfail` marker. The fix must add one.
 

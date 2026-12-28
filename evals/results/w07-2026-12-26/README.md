@@ -11,7 +11,9 @@ claim times. No number changed.
 
 **After the review.** Codex blocked the push (`docs/reviews/W07-review-2026-12-26.md`). The corrections and
 their runs are in `review-fix/`. Codex blocked the push again (`docs/reviews/W07-recheck-2026-12-27.md`); the
-second corrections are in `review-fix-2/`. This file describes `3da8a33`.
+second corrections are in `review-fix-2/`. Codex blocked it a third time
+(`docs/reviews/W07-recheck2-2026-12-28.md`); the third corrections are in `review-fix-3/`. This file describes
+`3da8a33`.
 
 Every run used clean scratch copies. The parent copy has the git tree of `bacd066` (`4d9702939c59`). The
 copy of the change has the same `backend`, `scripts`, `.github` and `README.md` as this commit

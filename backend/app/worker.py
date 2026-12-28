@@ -492,8 +492,10 @@ class Worker:
                     if isinstance(pause_error, AccountingUnavailable)
                     else "Unable to persist approval request."
                 )
-                self.store.finish_run(id, owner, "cancelled" if cancelled else "failed", error=error)
+                written = self.store.finish_run(id, owner, "cancelled" if cancelled else "failed", error=error)
                 journal(event="approval.pause_failure", run_id=id, error_type=type(pause_error).__name__)
+                if not written:
+                    lease_lost(id)
         except asyncio.CancelledError:
             task.cancel()
             await asyncio.gather(task, return_exceptions=True)

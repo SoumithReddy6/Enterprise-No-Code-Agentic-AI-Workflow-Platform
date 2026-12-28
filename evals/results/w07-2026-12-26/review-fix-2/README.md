@@ -127,7 +127,8 @@ The list now reads and parses each document of a page in Python. For a page of 1
 | 22 KB | 2.0 and 1.4 ms | 4.2 and 3.9 ms | 0.08 → 0.17 MB |
 | 967 KB | 48.7 and 46.2 ms | 168.3 and 187.7 ms | 0.08 → 4.29 MB |
 
-It reads one document at a time, so the memory does not grow with the number of runs on the page. PostgreSQL parses
+It reads the documents in a stream, one at a time. The fields that it returns (output, error and end time) add up,
+up to the page limit of 100 runs, so long outputs need more memory (corrected 2026-12-28, second re-check R18). PostgreSQL parses
 in Python only when it refuses a page. That cost was not measured.
 
 ## Not claimed

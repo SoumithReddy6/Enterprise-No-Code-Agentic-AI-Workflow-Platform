@@ -216,9 +216,14 @@ pick treats a missing row as "never served".
    a comment, an unquoted key and text after a NUL character; Python does not, so such a document is damaged.
    `NaN` is **not** damage: Python writes it and reads it, SQLite keeps it, and the run goes on. JSON has no
    `NaN` and no `Infinity`, so the run page (`GET /api/runs/{id}`) sends `null` for them; the saved document
-   does not change. PostgreSQL refuses `NaN`, and all text that is not JSON, when a run is saved. It keeps an escaped U+0000 and raises
-   when it reads a field of such a document. Thus the run list looks at the shape first, and Python reads the
-   documents that PostgreSQL cannot take apart.
+   does not change. PostgreSQL refuses `NaN`, and all text that is not JSON, when a run is saved. Its JSON functions
+   raise for an escaped U+0000, which Python reads, and accept a very long integer, which Python refuses.
+
+   Thus the run list has one reading path on both databases (second re-check R14 to R16, `Store._listed`). One
+   statement returns the status, `runs.data` and `runs.accounting`, the last two as stored text, and Python reads
+   them. The status and the output of a row are always from the same version of the run. When a document is not
+   plainly good, `Store._load_run` reads that run again, and the list takes the status and the fields from this
+   read. Each database error propagates; there is no second way to read the page.
 
    Case a2 comes before cases b, c and d, because each of them reads and writes the document. A write
    marker in a damaged document cannot be read, so it counts as unsettled: `resume_run` and
@@ -229,7 +234,9 @@ pick treats a missing row as "never served".
    review, so a payload that nobody can read stays as it is and does not keep the run open; the run page then
    shows the review with no payload, and the screen lets nobody decide. The operator values of a run
    (`Store._set_run_values`, the one guard of every terminal writer) are optional: a document with a part of a
-   wrong type gives none. Any other error in the sweep writes one `approval.sweep_failure` line, and the
+   wrong type gives none. A document with a `truncation_source` that Relay does not write
+   (`execution_policy.TRUNCATION_SOURCES`) gives none too, because the database can refuse such text, for example
+   U+0000 or half of a surrogate pair (second re-check R13). The run still ends. Any other error in the sweep writes one `approval.sweep_failure` line, and the
    worker continues with its claims. It tries the sweep again after five seconds.
 
    Case b comes before case c: a run that is cancelled and over the limit ends as `cancelled`, with no
@@ -268,7 +275,8 @@ because the error does not show it.
 - `release` and `finish_run` return `False` when the fence refuses the write: the lease is lost, nothing
   changes, and the write marker stays. The worker then writes one `job.lease_lost` line in place of
   `run.finish`, because it did not end the run (re-check R11). This is the same for a stop, a cancel, a
-  success and a failure.
+  success and a failure. An approval pause that fails keeps its `approval.pause_failure` line, and a refused
+  finish after it adds the `job.lease_lost` line (second re-check R17).
 - `release` does not change `attempts`: a graceful stop counts as a claim (§2.3, "claims so far"). A
   run that is stopped five times without an end is failed at the next claim.
 - Slots: `RELAY_WORKER_SLOTS` (1–64, default 4) replaces the constant at `worker.py:58,310`.
@@ -343,13 +351,17 @@ because the error does not show it.
 | `test_a_damaged_run_is_closed_before_every_other_decision` | The same for a cancelled run, a run over the limit and a run whose worker died |
 | `test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run` | List and page 200 with the reason, cancel 200, resume 409 |
 | `test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep` | `expire_pending` closes the damaged run and the next one |
-| `test_a_wrong_type_in_any_field_does_not_stop_the_queue` | Each field of the saved document, and the accounting column, gets eight wrong values. The sweep, the normal claim, the attempt limit and the cancel close or start each run, and the healthy run behind them is returned |
+| `test_a_wrong_type_in_any_field_does_not_stop_the_queue` | Each field of the saved document, and the accounting column, gets eight values of a wrong type, U+0000, half of a surrogate pair and an integer of 5,000 digits; on SQLite also `1e999` (PostgreSQL: DEF-13). The sweep, the normal claim, the attempt limit and the cancel close or start each run, and the healthy run behind them is returned |
 | `test_an_approval_payload_that_cannot_be_read` | The sweep ends the run, the payload keeps its bytes, and the run page answers 200 with an empty payload |
 | `test_the_list_and_the_page_follow_one_rule`, `test_the_list_and_the_page_agree_on_a_damaged_document` | The run list and the run page give the same answer for each text |
 | `test_one_readable_document_does_not_fail_the_list` | U+0000, half of a surrogate pair or a wrong type of `truncated` in one run: the list answers 200 and shows every run |
 | `test_a_document_with_nan_is_not_damaged` | A run with `NaN` starts and finishes; the list, the page and the store's document are correct at each step |
 | `test_the_run_page_shows_null_for_a_number_that_json_does_not_have` | `NaN`, `Infinity` and `1e999`, also in a list and in an event: the page answers 200 with `null` there, every other value is the same, and the saved document keeps its bytes. PostgreSQL holds only `1e999` |
 | `test_a_database_error_is_not_damage_also_when_the_document_is_damaged` | An interrupted read raises in the claim, the page, the cancel and the list |
+| `test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open` | U+0000, half of a surrogate pair and an unknown text: the sweep, the attempt limit, the cancel in the claim and `request_cancel` end the run with no operator values, the write marker stays, and the run of another tenant starts. A known source is copied |
+| `test_the_list_and_the_page_agree_on_an_integer_that_python_refuses` | An integer of 5,000 digits in the document or in the accounting: both show the reason and no output, before and after the claim |
+| `test_the_list_does_not_hide_a_data_error_of_the_database` | A `DataError` in the list query gives HTTP 500 on both list routes |
+| `test_the_list_shows_one_version_of_a_run_that_finishes_now` | A run that ends directly after the list query, or before the second read of its row: the status and the output are from one version, on both list routes |
 
 Parametrize the damage tests and the two poison tests over SQLite and PostgreSQL
 (`RELAY_TEST_POSTGRES_URL`), and on PostgreSQL over both strategies, where the database can hold the text.
@@ -364,6 +376,7 @@ Parametrize the damage tests and the two poison tests over SQLite and PostgreSQL
 | `test_sigterm_releases_runs_in_flight` | Start `Worker.serve` in a subprocess with a held model fixture; send `SIGTERM`; the job is `queued` with `owner == ''` within 2 s; exit code 0 |
 | `test_a_failed_release_during_a_claim_is_reported_once`, `test_a_failed_release_of_a_run_in_flight_is_reported_once` | `release` raises during a stop: the stop finishes, exactly one `run.release_failure` line has the run id and the error type, and the job stays `running` |
 | `test_a_worker_that_lost_its_lease_says_so`, `test_a_stop_during_a_claim_that_lost_its_lease_says_so` | The lease ends before a stop, a cancel, a success or a failure: exactly one `job.lease_lost` line, no `run.finish`; the job and the marker do not change |
+| `test_a_failed_approval_pause_says_if_the_lease_was_lost` | The pause fails: one `approval.pause_failure` line. With a lost lease also one `job.lease_lost` line, and the job stays `running`; with a held lease the run ends as `failed` |
 | `test_one_bad_approval_does_not_stop_the_worker` | The real loop with an approval whose run has bad metrics or bad accounting, or whose payload cannot be read: the waiting run of another tenant succeeds |
 | `test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue` | `expire_pending` raises: one `approval.sweep_failure` line, and the waiting run succeeds |
 | `test_idle_worker_backs_off_to_two_seconds` | With no jobs and a counted `claim_next`, at most 8 calls in the first 5 s (0.1, 0.2, 0.4, 0.8, 1.6, 2, 2) |

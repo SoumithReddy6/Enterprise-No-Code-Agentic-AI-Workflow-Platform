@@ -1,0 +1,29 @@
+Copies of Codex's probes (evals/results/w07-recheck2-2026-12-28/) on the code of this fix. Their first word, head, is the name of the folder.
+The word 'fallback' in http_race.py only means that the list query has no json_typeof. This is now the one reading path.
+
+== edges.py
+head sqlite pause hook/finish ['expired', False] stored running journal [('approval.pause_failure', None), ('job.lease_lost', None)] sends 0
+head sqlite cancel hook/finish ['running', True] stored cancelled journal [('run.finish', 'success')] sends 0
+head sqlite healthy NUL output, list vs detail 'a\x00b' 'a\x00b'
+head sqlite source cancel ['cancelled', 'cancelled'] cancelled queued
+head sqlite source limit ['healthy', 'other'] failed running
+head sqlite 5000 digit integer list/detail (200, '', True) (200, '', True) claim False after (200, '', True) (200, '', True)
+head postgres pause hook/finish ['expired', False] stored running journal [('approval.pause_failure', None), ('job.lease_lost', None)] sends 0
+head postgres cancel hook/finish ['running', True] stored cancelled journal [('run.finish', 'success')] sends 0
+head postgres healthy NUL output, list vs detail 'a\x00b' 'a\x00b'
+head postgres source cancel ['cancelled', 'cancelled'] cancelled queued
+head postgres source limit ['healthy', 'other'] failed running
+head postgres 5000 digit integer list/detail (200, '', True) (200, '', True) claim False after (200, '', True) (200, '', True)
+head PG injected division by zero, list returned healthy? DataError/DivisionByZero server [1, '22012']
+
+== limit.py
+head sqlite after five releases healthy empty healthy status running
+only source corrected empty first failed marker ['send']
+head postgres after five releases healthy empty healthy status running
+only source corrected empty first failed marker ['send']
+
+== http_race.py
+/api/runs 201 twice, sibling NUL False commit after ['fallback'] HTTP 200 row running '' finished False detail success
+/api/runs 201 twice, sibling NUL True commit after ['fallback'] HTTP 200 row running '' finished False detail success
+/api/runs/page 201 twice, sibling NUL False commit after ['fallback'] HTTP 200 row running '' finished False detail success
+/api/runs/page 201 twice, sibling NUL True commit after ['fallback'] HTTP 200 row running '' finished False detail success

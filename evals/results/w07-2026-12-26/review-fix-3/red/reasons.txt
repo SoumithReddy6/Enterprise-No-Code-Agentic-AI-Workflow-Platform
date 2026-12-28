@@ -1,0 +1,21 @@
+The red run: the final test files on the code of 9d0d5e8 (the code of b9b2fb6). Only the tests with a failure.
+
+test_the_list_and_the_page_agree_on_an_integer_that_python_refuses: 4 failed, 2 passed
+    1 x AssertionError: assert {'75a1b37de3e...('stale', '')} == {'72091453c26...00': ('', '')}
+    1 x AssertionError: assert {'72666bfb365...d0': ('', '')} == {'83568424512...87': ('', '')}
+    1 x AssertionError: assert {'a3ea6eaeff2...('stale', '')} == {'ac8637fccfa...c7': ('', '')}
+    1 x AssertionError: assert {'0fe6d891a14...2b': ('', '')} == {'7f7b1d349d3...06': ('', '')}
+test_the_list_does_not_hide_a_data_error_of_the_database: 1 failed, 0 passed
+    1 x AssertionError: /api/runs hides an error of the database
+test_the_list_shows_one_version_of_a_run_that_finishes_now: 10 failed, 0 passed
+    10 x AssertionError: assert ('running', 'final', True) in [('running', '', False), ('success', 'final', True)]
+test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open: 36 failed, 12 passed
+    16 x AssertionError: all the operator values, or none
+    12 x Failed: UnicodeEncodeError: the run stays open
+    8 x Failed: DataError: the run stays open
+test_a_wrong_type_in_any_field_does_not_stop_the_queue: 9 failed, 3 passed
+    6 x AssertionError: 2 of 264 cases stopped the queue
+    3 x AssertionError: 1 of 288 cases stopped the queue
+test_a_failed_approval_pause_says_if_the_lease_was_lost: 2 failed, 2 passed
+    2 x AssertionError: assert [] == [('job.lease_..., None, None)]
+total: 62 failed, 310 passed
