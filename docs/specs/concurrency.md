@@ -59,18 +59,17 @@ def db_epoch(dialect_name):
 UPDATE execution_jobs
    SET lease_until = <now_sql> + :lease
  WHERE run_id = :id AND owner = :owner AND status = 'running' AND lease_until > <now_sql>
-RETURNING cancel_requested
+RETURNING cancel_requested, lease_until > <now_sql> AS live
 ```
 
 `heartbeat` reads `time.monotonic()` before it opens the session and again after the commit.
 
-Return value: `None` (lease lost) when no row matched, or when the call took the lease length or
-longer; otherwise the boolean `cancel_requested`.
+Return value: `None` (lease lost) when no row matched, when `live` is false, or when the call took
+the lease length or longer; otherwise the boolean `cancel_requested`.
 
-Why the call measures its own duration (W06 re-check R1, approved 2026-12-23; it replaces the
-`lease_until > <now_sql>` column in `RETURNING` of the first review): the database computes the new
-`lease_until` after the call starts, and a lock can then delay the call while that value stays the
-same.
+Why two lease checks (W06 re-check R1, approved 2026-12-23; both checks: W07, user decision
+2026-12-26): the database computes the new `lease_until` after the call starts, and a lock can then
+delay the call while that value stays the same.
 
 - PostgreSQL computes the value before it waits for a locked row. It evaluates the statement again
   only if the blocker changed the row and committed. After a rollback, or after the commit of a
@@ -80,6 +79,12 @@ same.
 A call that takes less than the lease returns before the new deadline. A longer call can return
 after it, when another worker can claim the run, so its answer is `None` although the row can be
 renewed. The duration is not a time of day: the host's wall clock still decides nothing.
+
+| Check | Finds | Does not find |
+|---|---|---|
+| Measured duration (`time.monotonic()`) | A row wait and a slow commit | Either one while the computer sleeps, because the clock can stop |
+| `live` (database clock, read after a row wait) | A row wait, also when the worker's clock stopped | A slow commit: it is read before the commit |
+
 `Store.cancel_requested` stays for other callers (`worker.py:260,266`).
 
 Worker loop (`worker.py:243-247`) becomes:
@@ -117,16 +122,12 @@ in steps of 0.25 s. Its answer can be a status that is not final.
 
 Limits that remain:
 
-- `time.monotonic()` can stop while the computer sleeps. A heartbeat that is in progress during a
-  sleep can then answer "held" for a lease that is over. The next heartbeat finds this in the
-  database, and the fence refuses the worker's writes to the run until then. After a delayed commit
-  this risk existed before W06. **After a PostgreSQL row wait it is new in W06:** the heartbeat before
-  W06 computed the deadline after it had the row. Commit `74e0177` caught the row-wait case with
-  `lease_until > <now_sql>` in `RETURNING`, which reads the database clock after the wait; the
-  measured duration replaced that check. **Open for W07: use both checks.** The column in `RETURNING`
-  closes the row wait only: it is read before the commit, so a delayed commit with a stopped clock
-  stays a limit.
-- The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
+- `time.monotonic()` can stop while the computer sleeps. A heartbeat whose **commit** is in progress
+  during a sleep can then answer "held" for a lease that is over: `live` is read before the commit.
+  The next heartbeat finds this in the database, and the fence refuses the worker's writes to the run
+  until then. This risk existed before W06. The same fault after a PostgreSQL row wait was new in W06
+  and is closed in W07 by the `live` column.
+- **W07 does not change this one.** The supervisor waits for the heartbeat call. If the call is late for longer than the lease and no
   database lock causes it (for example a slow connection), another worker can claim the run while
   the first graph task still runs. The first worker stops when its call returns.
 - The fence protects the stored run. It does not stop a request that the first worker already sent
@@ -134,15 +135,18 @@ Limits that remain:
 
 ### 2.3 Claim
 
-New columns on `execution_jobs` (revision `0007_job_attempts`; use the next free number):
+New columns on `execution_jobs` (revision `0008_job_attempts`, W07). `attempts` has a server default for
+the rows that exist. **Stop every API and every worker before the upgrade.** The server default is not
+support for old and new processes together (§8, W07 review R2):
 
 ```
 attempts    Integer NOT NULL DEFAULT 0      -- claims so far
-tenant_id   String(64) NULL                 -- filled by create_run; backfilled from runs
+tenant_id   String(64) NULL                 -- filled where a job is created; backfilled from runs
 INDEX ix_execution_jobs_queue (status, created)
 ```
 
-`create_run` (`storage.py:478`) sets `tenant_id`. The revision backfills
+`create_run` (`storage.py:478`), the job recovery at startup and `resume_run` set `tenant_id`. The
+first account registration moves it from `local` with the run (`auth.py`). The revision backfills
 `UPDATE execution_jobs SET tenant_id = (SELECT tenant_id FROM runs WHERE runs.id = run_id)`.
 
 New table (same revision):
@@ -154,7 +158,9 @@ scheduler_tenants
   max_concurrent_runs  Integer NULL            -- NULL = RELAY_TENANT_MAX_CONCURRENT_RUNS (default 8, range 1–1000)
 ```
 
-`create_run` inserts the tenant's row when it is absent (`ON CONFLICT DO NOTHING`).
+`create_run` inserts the tenant's row when it is absent (`ON CONFLICT DO NOTHING`). **W15 adds this
+insert.** W07 creates the table only, and nothing reads or writes it: `LEFT JOIN` + `COALESCE` in the
+pick treats a missing row as "never served".
 
 `claim_next(owner, lease_seconds=None)` — one transaction, in this order:
 
@@ -180,6 +186,14 @@ scheduler_tenants
    A job whose `tenant_id` is `NULL` (a row from before the revision that the backfill missed)
    is treated as tenant `'local'`.
 
+   **W07 state:** both strategies pick with `ORDER BY created`, without the join, the cap and
+   `last_served_at` (W15 adds them).
+
+   **Measured (W07, 2026-12-26, same session):** `skip_locked` stays the default. Against `cas` it has
+   the lower claim p95 at 4, 16 and 32 workers and more runs/min at 16 and 32. Its p50 at 32 workers is
+   worse (67.8 ms against 52.1 ms). Measure again when W15 changes the pick. Numbers:
+   `evals/results/w07-2026-12-26/README.md`.
+
 2. **Take.** `UPDATE execution_jobs SET status='running', owner=:owner,
    lease_until=<now_sql>+:lease, attempts=attempts+1 WHERE run_id=:id AND <eligible>`. On
    `rowcount == 0` go to the next candidate.
@@ -190,17 +204,57 @@ scheduler_tenants
    | Case | Condition | Action in this transaction |
    |---|---|---|
    | a. Orphan (DEF-07) | The run row does not exist | `status='failed'`, `lease_until=0`, `owner=''` on the job; journal `job.orphan` |
+   | a2. Damaged document (W07 review R3, C1; re-check R8, R9) | Python cannot read `runs.data` as an object or, on SQLite, cannot read `runs.accounting` | Job and run columns `failed`, or `cancelled` if `cancel_requested`; unused approvals `cancelled`; a run event with `'reason': 'unreadable'`; journal `job.unreadable`. **`runs.data` and `runs.accounting` are not changed** |
    | b. Cancelled (DEF-05) | `cancel_requested` is true | The same writes as `request_cancel` does for a queued job (`storage.py:784-788`): job and run `cancelled`, `finished_at`, token-limit record, operator values, a `cancelled` run event |
    | c. Poison (DEF-04) | `attempts > RELAY_MAX_CLAIM_ATTEMPTS` (default 5, range 1–100) **and** the run has no unsettled write | Job and run `failed`, error `'This run was started 5 times and never finished. It was stopped (max_attempts).'`, `finished_at`, token-limit record, operator values, a `failed` run event with `'reason': 'max_attempts'` |
    | c2. Poison with an unsettled write | As c, and `check_resume_writes` would raise | The same as c with the uncertain-write message appended. Never clear a marker |
    | d. Normal | otherwise | Today's writes (`storage.py:678-681`) plus `UPDATE scheduler_tenants SET last_served_at=<now_sql> WHERE tenant_id=:t`; commit; return the document |
 
+   **The rule for a2: a document is damaged when Python cannot read it as an object** (`json.loads` on the
+   stored UTF-8 text). One function decides it, `Store._load_run`, for the claim, the sweep, the run page and
+   the run list. The JSON functions of a database do not decide it. Those of SQLite accept a trailing comma,
+   a comment, an unquoted key and text after a NUL character; Python does not, so such a document is damaged.
+   `NaN` is **not** damage: Python writes it and reads it, SQLite keeps it, and the run goes on. JSON has no
+   `NaN` and no `Infinity`, so the run page (`GET /api/runs/{id}`) sends `null` for them; the saved document
+   does not change. PostgreSQL refuses `NaN`, and all text that is not JSON, when a run is saved. Its JSON functions
+   raise for an escaped U+0000, which Python reads, and accept a very long integer, which Python refuses.
+
+   Thus the run list has one reading path on both databases (second re-check R14 to R16, `Store._listed`). One
+   statement returns the status, `runs.data` and `runs.accounting`, the last two as stored text, and Python reads
+   them. The status and the output of a row are always from the same version of the run. When a document is not
+   plainly good, `Store._load_run` reads that run again, and the list takes the status and the fields from this
+   read. Each database error propagates; there is no second way to read the page.
+
+   Case a2 comes before cases b, c and d, because each of them reads and writes the document. A write
+   marker in a damaged document cannot be read, so it counts as unsettled: `resume_run` and
+   `approvals.decide` refuse the run (I7). `request_cancel` and `approvals.expire_pending` close it with the
+   writes of case a2. The run list and the run page show the run with the reason.
+
+   The worker calls `expire_pending` before its claims (re-check R7, C3). It does not read the payload of a
+   review, so a payload that nobody can read stays as it is and does not keep the run open; the run page then
+   shows the review with no payload, and the screen lets nobody decide. The operator values of a run
+   (`Store._set_run_values`, the one guard of every terminal writer) are optional: a document with a part of a
+   wrong type gives none. A document with a `truncation_source` that Relay does not write
+   (`execution_policy.TRUNCATION_SOURCES`) gives none too, because the database can refuse such text, for example
+   U+0000 or half of a surrogate pair (second re-check R13). The run still ends. Any other error in the sweep writes one `approval.sweep_failure` line, and the
+   worker continues with its claims. It tries the sweep again after five seconds.
+
+   Case b comes before case c: a run that is cancelled and over the limit ends as `cancelled`, with no
+   error. A marker that cannot be checked, because the document cannot be read, counts as unsettled
+   (case c2). Cases b and c also journal `run.finish` with the reason `cancelled` or `max_attempts`.
+
    `resume_run` (`storage.py:876`) and `approvals.decide` (`approvals.py:167`) set `attempts = 0`
    when they queue the job again: a person asked for a new start.
 
-4. If the document cannot be built after the commit (`_document` raises), journal
-   `job.unreadable` and finish the job and run as `failed` in a new fenced transaction. Do not
-   raise out of `claim_next`.
+4. The saved document can be an object with a damaged part (for example `loop_progress` as a list). If
+   the document cannot be built after the commit (`_document` raises), journal `job.unreadable` and
+   finish the job and run as `failed` in a new fenced transaction. Do not raise out of `claim_next`.
+
+A database error (`SQLAlchemyError`) is not a damaged document. Before the commit it raises and the claim
+rolls back; after the commit it raises, the run is not failed, and the lease gives it back. There is one
+exception: on SQLite, text that is not UTF-8 arrives as a database error (`Could not decode to UTF-8`). Only
+that error is damage (re-check R10). Each other error propagates, also when the document is damaged in fact,
+because the error does not show it.
 
 ### 2.4 Idle polling and shutdown
 
@@ -211,6 +265,20 @@ scheduler_tenants
   `loop.add_signal_handler` that cancel the `serve()` task. The existing `finally` in `serve`
   (`worker.py:301-303`) cancels the runs; each run's `CancelledError` branch releases its job
   (`worker.py:264-269`). Exit code 0.
+- A claim runs in a thread that a cancel cannot interrupt. When the stop arrives during a claim,
+  `serve` waits for the claim and releases the run that it took. Only the first signal cancels; a
+  second one must not interrupt the release.
+- A release that fails does not stop the shutdown (W07 review R4). The worker writes one journal line,
+  `run.release_failure`, with the run id and the error type, both for a run in flight and for a run that a
+  claim took during the stop. The run then waits for its lease. The stop also reports a claim that failed
+  (`worker.poll_failure`) and an execution that ended with an error (`worker.execution_failure`).
+- `release` and `finish_run` return `False` when the fence refuses the write: the lease is lost, nothing
+  changes, and the write marker stays. The worker then writes one `job.lease_lost` line in place of
+  `run.finish`, because it did not end the run (re-check R11). This is the same for a stop, a cancel, a
+  success and a failure. An approval pause that fails keeps its `approval.pause_failure` line, and a refused
+  finish after it adds the `job.lease_lost` line (second re-check R17).
+- `release` does not change `attempts`: a graceful stop counts as a claim (§2.3, "claims so far"). A
+  run that is stopped five times without an end is failed at the next claim.
 - Slots: `RELAY_WORKER_SLOTS` (1–64, default 4) replaces the constant at `worker.py:58,310`.
 
 ## 3. Rejected alternatives
@@ -279,9 +347,24 @@ scheduler_tenants
 | `test_claim_serves_the_least_recently_served_tenant_first` | Tenant A has 5 queued runs created first, tenant B has 1. Claims in order: A, B, A, A, A, A |
 | `test_claim_respects_the_tenant_concurrency_cap` | Cap 2 for A, 5 queued A runs, 1 queued B run: after two A claims the next claim is B, then `None` while both A leases are live |
 | `test_claim_strategy_setting` | `cas` and `skip_locked` accepted; another value raises; SQLite uses `cas` for both |
+| `test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed` | The document is a list, `null`, a string, text that is not JSON (SQLite) or not UTF-8 (SQLite): one claim closes the run and returns the healthy run behind it; `runs.data` keeps its bytes |
+| `test_a_damaged_run_is_closed_before_every_other_decision` | The same for a cancelled run, a run over the limit and a run whose worker died |
+| `test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run` | List and page 200 with the reason, cancel 200, resume 409 |
+| `test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep` | `expire_pending` closes the damaged run and the next one |
+| `test_a_wrong_type_in_any_field_does_not_stop_the_queue` | Each field of the saved document, and the accounting column, gets eight values of a wrong type, U+0000, half of a surrogate pair and an integer of 5,000 digits; on SQLite also `1e999` (PostgreSQL: DEF-13). The sweep, the normal claim, the attempt limit and the cancel close or start each run, and the healthy run behind them is returned |
+| `test_an_approval_payload_that_cannot_be_read` | The sweep ends the run, the payload keeps its bytes, and the run page answers 200 with an empty payload |
+| `test_the_list_and_the_page_follow_one_rule`, `test_the_list_and_the_page_agree_on_a_damaged_document` | The run list and the run page give the same answer for each text |
+| `test_one_readable_document_does_not_fail_the_list` | U+0000, half of a surrogate pair or a wrong type of `truncated` in one run: the list answers 200 and shows every run |
+| `test_a_document_with_nan_is_not_damaged` | A run with `NaN` starts and finishes; the list, the page and the store's document are correct at each step |
+| `test_the_run_page_shows_null_for_a_number_that_json_does_not_have` | `NaN`, `Infinity` and `1e999`, also in a list and in an event: the page answers 200 with `null` there, every other value is the same, and the saved document keeps its bytes. PostgreSQL holds only `1e999` |
+| `test_a_database_error_is_not_damage_also_when_the_document_is_damaged` | An interrupted read raises in the claim, the page, the cancel and the list |
+| `test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open` | U+0000, half of a surrogate pair and an unknown text: the sweep, the attempt limit, the cancel in the claim and `request_cancel` end the run with no operator values, the write marker stays, and the run of another tenant starts. A known source is copied |
+| `test_the_list_and_the_page_agree_on_an_integer_that_python_refuses` | An integer of 5,000 digits in the document or in the accounting: both show the reason and no output, before and after the claim |
+| `test_the_list_does_not_hide_a_data_error_of_the_database` | A `DataError` in the list query gives HTTP 500 on both list routes |
+| `test_the_list_shows_one_version_of_a_run_that_finishes_now` | A run that ends directly after the list query, or before the second read of its row: the status and the output are from one version, on both list routes |
 
-Parametrize the last three and the two poison tests over SQLite and PostgreSQL
-(`RELAY_TEST_POSTGRES_URL`), and on PostgreSQL over both strategies.
+Parametrize the damage tests and the two poison tests over SQLite and PostgreSQL
+(`RELAY_TEST_POSTGRES_URL`), and on PostgreSQL over both strategies, where the database can hold the text.
 
 ### 6.3 `backend/tests/test_worker_supervision.py`
 
@@ -291,6 +374,11 @@ Parametrize the last three and the two poison tests over SQLite and PostgreSQL
 | `test_heartbeat_interval_is_a_third_of_the_lease` | With lease 30 and a fake `asyncio.wait`, the scheduled interval from the start of one heartbeat to the start of the next is 9–11 s. The remaining wait can be shorter, including zero, because the time that the heartbeat took is subtracted |
 | `test_the_wait_after_a_heartbeat_is_only_the_rest_of_the_interval` | With lease 6, a controlled worker clock and the upper jitter, a heartbeat that takes 0.4 s is followed by a requested wait of 1.8 s: 2.2 s from start to start |
 | `test_sigterm_releases_runs_in_flight` | Start `Worker.serve` in a subprocess with a held model fixture; send `SIGTERM`; the job is `queued` with `owner == ''` within 2 s; exit code 0 |
+| `test_a_failed_release_during_a_claim_is_reported_once`, `test_a_failed_release_of_a_run_in_flight_is_reported_once` | `release` raises during a stop: the stop finishes, exactly one `run.release_failure` line has the run id and the error type, and the job stays `running` |
+| `test_a_worker_that_lost_its_lease_says_so`, `test_a_stop_during_a_claim_that_lost_its_lease_says_so` | The lease ends before a stop, a cancel, a success or a failure: exactly one `job.lease_lost` line, no `run.finish`; the job and the marker do not change |
+| `test_a_failed_approval_pause_says_if_the_lease_was_lost` | The pause fails: one `approval.pause_failure` line. With a lost lease also one `job.lease_lost` line, and the job stays `running`; with a held lease the run ends as `failed` |
+| `test_one_bad_approval_does_not_stop_the_worker` | The real loop with an approval whose run has bad metrics or bad accounting, or whose payload cannot be read: the waiting run of another tenant succeeds |
+| `test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue` | `expire_pending` raises: one `approval.sweep_failure` line, and the waiting run succeeds |
 | `test_idle_worker_backs_off_to_two_seconds` | With no jobs and a counted `claim_next`, at most 8 calls in the first 5 s (0.1, 0.2, 0.4, 0.8, 1.6, 2, 2) |
 
 ### 6.4 Storage checks (`scripts/check_milestone_storage.py`)
@@ -340,19 +428,30 @@ at 4, 16 and 32 workers. Write "unmeasured" where a number is missing. Never est
 | A heartbeat is lost (one failed statement) | Two more arrive before expiry |
 | The heartbeat statement raises | The `finally` cancels the graph task; the generic branch finishes the run as failed, or, if the database is down, the lease expires and another worker takes it. The first worker's task is already cancelled |
 | A worker dies on each attempt | 5 claims, then `failed` with `max_attempts` |
+| Workers are restarted (SIGTERM) five times during one run | The same: each claim counts. A person can resume the run, and `attempts` starts again at 0 |
 | The claim transaction fails after the `UPDATE` | It rolls back; `attempts` is not increased; the job is eligible again |
 | One tenant queues 10,000 runs | Other tenants are picked first by `last_served_at`; the cap bounds the tenant's running count |
 | A tenant's cap is 0 or negative | Not accepted: the setting and the column are validated to ≥ 1 |
 | `scheduler_tenants` row missing | `LEFT JOIN` + `COALESCE`: treated as never served, default cap |
-| Old workers (no `attempts` code) run beside new workers during a restart | Old claims do not increase `attempts`; the limit is reached later. No wrong stop |
+| Python cannot read the saved document of a run as an object | The claim closes that run, keeps the document and takes the next job (§2.3, case a2). A resume is refused |
+| An approval has a payload that nobody can read, or its run has a part of a wrong type | The sweep ends that run and continues; the claims continue (§2.3) |
+| The approval sweep raises for another reason | One `approval.sweep_failure` line; the claims continue; the next sweep tries again (§2.3) |
+| The release fails during a stop | One `run.release_failure` line; the stop finishes; the run waits for its lease (§2.4) |
+| The lease is lost before the worker ends or releases the run | One `job.lease_lost` line; nothing changes; the next claim takes the run (§2.4) |
+| Old and new processes run together on revision 0008 | **Not supported: stop every API and every worker before the upgrade.** An old worker's claim does not increase `attempts`, so the limit is reached later; this alone gives no wrong stop. An old API does give one: its resume or approval queues the run with the old count, and the next new claim can fail the run at once with `max_attempts` |
 
 ## 9. Rollback
 
-- Commits 2–4 and 6–9 are code only: deploy the previous build.
-- Commit 5 (revision): `downgrade()` drops `scheduler_tenants`, the index and the two columns.
-  Nothing else reads them. Old code ignores the columns, so the schema can stay upgraded while
-  the code is rolled back.
-- `RELAY_CLAIM_STRATEGY=cas` returns to the old claim without a deploy.
+- Commits 2–4 (W06) have no revision: deploy the previous build.
+- Commits 5–9 (W07): the code cannot go back alone. A build from before 0008 refuses to start on it
+  (`SchemaStateError`, W07 review R1). Stop every API and every worker, make a backup, downgrade to
+  `0007_action_result_digest` **with the new build**, then start the old build. The exact command is in
+  `docs/operations.md` ("Upgrade to revision 0008, and roll back"); a test runs that text on SQLite and
+  PostgreSQL.
+- `downgrade()` drops `scheduler_tenants`, the index and the two columns. The runs and the jobs stay. The
+  attempt counts are lost: after a new upgrade each count is 0.
+- `RELAY_CLAIM_STRATEGY=cas` changes only the pick. The schema, the attempt limit and the close rules of
+  §2.3 stay.
 - `RELAY_LEASE_SECONDS` and the heartbeat interval: setting only.
 
 ## 10. Done when

@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from .auth_security import clear_success, client_address, reserve_login, security_transaction
 from .observability import journal
-from .storage import Base, CredentialRecord, ModelRecord, RunEventRecord, RunRecord, WorkflowRecord, new_id
+from .storage import Base, CredentialRecord, JobRecord, ModelRecord, RunEventRecord, RunRecord, WorkflowRecord, new_id
 
 COOKIE_NAME = "relay_session"
 SESSION_SECONDS = 7 * 24 * 60 * 60
@@ -238,6 +238,7 @@ def install_auth(app, store, enabled=True):
 
                     for model in (
                         WorkflowRecord,
+                        JobRecord,  # Before the runs: a worker also locks the job first.
                         RunRecord,
                         RunEventRecord,
                         CredentialRecord,

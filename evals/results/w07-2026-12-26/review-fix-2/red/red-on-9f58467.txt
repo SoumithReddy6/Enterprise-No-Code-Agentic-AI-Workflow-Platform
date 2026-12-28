@@ -1,0 +1,422 @@
+..............................FFF....................................... [ 21%]
+........................FF...FF......................................... [ 43%]
+....FFFFFFFF.F..FF....FFFFFFFFFFFF...........FFFFF...F.FFF.FFF.FF....... [ 64%]
+..............................................................FFFFFFFF.. [ 86%]
+..FFFFFFFFF............................FFF....                           [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert (None is False)
+     +  where None = release('526cc661dd1d4fefbbae445e9fbaf637', 'B')
+     +    where release = <backend.app.storage.Store object at 0x10fea7a50>.release
+backend/tests/test_claim_rules.py:256: AssertionError: assert (None is False)
+E   AssertionError: assert (None is False)
+     +  where None = release('aabdaecea5bf4aad9d536f34c378e521', 'B')
+     +    where release = <backend.app.storage.Store object at 0x1105bc0d0>.release
+backend/tests/test_claim_rules.py:256: AssertionError: assert (None is False)
+E   AssertionError: assert (None is False)
+     +  where None = release('3bb9d6ea93ed4f09838389112e6effc7', 'B')
+     +    where release = <backend.app.storage.Store object at 0x1106c2ed0>.release
+backend/tests/test_claim_rules.py:256: AssertionError: assert (None is False)
+E   AssertionError: assert {'ebddc2a943b...7cf79f34': ''} == {'64e6b3e24e3...89a13fb6': ''}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'64e6b3e24e3849bfad3b6d857cf79f34': ''} != {'64e6b3e24e3849bfad3b6d857cf79f34': 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:461: AssertionError: assert {'ebddc2a943b...7cf79f34': ''} == {'64e6b3e24e3...89a13fb6': ''}
+E   AssertionError: assert {'1084fd9b64d...7a9d4058': ''} == {'3d18713f072...61c6e3d0': ''}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'3d18713f07254b81b5cfd1ee7a9d4058': ''} != {'3d18713f07254b81b5cfd1ee7a9d4058': 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:461: AssertionError: assert {'1084fd9b64d...7a9d4058': ''} == {'3d18713f072...61c6e3d0': ''}
+E   Failed: DID NOT RAISE OperationalError
+backend/tests/test_claim_rules.py:489: Failed: DID NOT RAISE OperationalError
+E   Failed: DID NOT RAISE OperationalError
+backend/tests/test_claim_rules.py:489: Failed: DID NOT RAISE OperationalError
+E   AssertionError: assert {'5c66b718265...('stale', '')} == {'1d2d3889477...5e': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'1d2d388947784437ae55590bec4c927e': ('stale', '')} != {'1d2d388947784437ae55590bec4c927e': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:613: AssertionError: assert {'5c66b718265...('stale', '')} == {'1d2d3889477...5e': ('', '')}
+E   AssertionError: assert {'72a6ec45968...('stale', '')} == {'dcd0f7e8841...73': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'dcd0f7e884144ec6aa81af6ca271b660': ('stale', '')} != {'dcd0f7e884144ec6aa81af6ca271b660': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:613: AssertionError: assert {'72a6ec45968...('stale', '')} == {'dcd0f7e8841...73': ('', '')}
+E   AssertionError: assert {'97a959fb37c...('stale', '')} == {'2adc5f76547...c1': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'2adc5f76547b4492867f5fbd1f467010': ('stale', '')} != {'2adc5f76547b4492867f5fbd1f467010': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:613: AssertionError: assert {'97a959fb37c...('stale', '')} == {'2adc5f76547...c1': ('', '')}
+E   AssertionError: assert {'924416416ef...('stale', '')} == {'07813165055...41': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'07813165055f4bc0879edc3391fb35ab': ('stale', '')} != {'07813165055f4bc0879edc3391fb35ab': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:613: AssertionError: assert {'924416416ef...('stale', '')} == {'07813165055...41': ('', '')}
+E   AssertionError: assert {'974ba6e3e92...('stale', '')} == {'5149d4660a9...d4': ('', '')}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'5149d4660a9c423ab9ca9e71bb89c511': ('stale', '')} != {'5149d4660a9c423ab9ca9e71bb89c511': ('', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:613: AssertionError: assert {'974ba6e3e92...('stale', '')} == {'5149d4660a9...d4': ('', '')}
+E   assert [(b' {"error"...uming.'), ...] == [(b' {"error"...uming.'), ...]
+      
+      At index 14 diff: (b'\xef\xbb\xbf{"error": ""}', '') != (b'\xef\xbb\xbf{"error": ""}', 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.')
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:638: assert [(b' {"error"...uming.'), ...] == [(b' {"error"...uming.'), ...]
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_accounting' with text '�'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_accounting' with text '�'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repository>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_accounting' with text '�'
+E   psycopg.errors.UntranslatableCharacter: unsupported Unicode escape sequence
+    DETAIL:  \u0000 cannot be converted to text.
+    CONTEXT:  JSON data, line 1: "a\u0000...
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+    DETAIL:  \u0000 cannot be converted to text.
+    CONTEXT:  JSON data, line 1: "a\u0000...
+    [SQL: SELECT runs.id, runs.created_at, runs.status, runs.name, CAST(runs.data ->> %(data_1)s::TEXT AS VARCHAR) AS output, CAST(runs.data ->> %(data_2)s::TEXT AS VARCHAR) AS error, CAST(runs.data ->> %(data_3)s::TEXT AS VARCHAR) AS finished_at, CAST(runs.data ->> %(data_4)s::TEXT AS BOOLEAN) AS truncated, json_typeof(runs.data) = %(json_typeof_1)s::VARCHAR AS usable 
+    FROM runs 
+    WHERE runs.tenant_id = %(tenant_id_1)s::VARCHAR ORDER BY runs.created_at DESC, runs.id DESC 
+     LIMIT %(param_1)s::INTEGER]
+    [parameters: {'data_1': 'output', 'data_2': 'error', 'data_3': 'finished_at', 'data_4': 'truncated', 'json_typeof_1': 'object', 'tenant_id_1': 'local', 'param_1': 101}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+<repository>/.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+E   psycopg.errors.UntranslatableCharacter: unsupported Unicode escape sequence
+    DETAIL:  \u0000 cannot be converted to text.
+    CONTEXT:  JSON data, line 1: "a\u0000...
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+    DETAIL:  \u0000 cannot be converted to text.
+    CONTEXT:  JSON data, line 1: "a\u0000...
+    [SQL: SELECT runs.id, runs.created_at, runs.status, runs.name, CAST(runs.data ->> %(data_1)s::TEXT AS VARCHAR) AS output, CAST(runs.data ->> %(data_2)s::TEXT AS VARCHAR) AS error, CAST(runs.data ->> %(data_3)s::TEXT AS VARCHAR) AS finished_at, CAST(runs.data ->> %(data_4)s::TEXT AS BOOLEAN) AS truncated, json_typeof(runs.data) = %(json_typeof_1)s::VARCHAR AS usable 
+    FROM runs 
+    WHERE runs.tenant_id = %(tenant_id_1)s::VARCHAR ORDER BY runs.created_at DESC, runs.id DESC 
+     LIMIT %(param_1)s::INTEGER]
+    [parameters: {'data_1': 'output', 'data_2': 'error', 'data_3': 'finished_at', 'data_4': 'truncated', 'json_typeof_1': 'object', 'tenant_id_1': 'local', 'param_1': 101}]
+    (Background on this error at: https://sqlalche.me/e/20/9h9h)
+<repository>/.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+E   AssertionError: /api/runs answers 500 for every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:650: AssertionError: /api/runs answers 500 for every run
+E   AssertionError: /api/runs answers 500 for every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:650: AssertionError: /api/runs answers 500 for every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: one document failed the list of every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:674: AssertionError: one document failed the list of every run
+E   AssertionError: /api/runs/155a0f2c935c457ba5c02b8d6cffddaf answers 500
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:684: AssertionError: /api/runs/155a0f2c935c457ba5c02b8d6cffddaf answers 500
+E   AssertionError: /api/runs/69c03b1eae984a2ca7e501308bb7d134 answers 500
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:684: AssertionError: /api/runs/69c03b1eae984a2ca7e501308bb7d134 answers 500
+E   AssertionError: /api/runs/493b32caa95b436f8f0f8721d86c81b0 answers 500
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:684: AssertionError: /api/runs/493b32caa95b436f8f0f8721d86c81b0 answers 500
+E   AssertionError: /api/runs/1f97996c627b4cdbac5f91d59e3db7a4 answers 500
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:684: AssertionError: /api/runs/1f97996c627b4cdbac5f91d59e3db7a4 answers 500
+E   AssertionError: the person cannot see the run that waits
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:769: AssertionError: the person cannot see the run that waits
+E   AssertionError: the person cannot see the run that waits
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:769: AssertionError: the person cannot see the run that waits
+E   AssertionError: the person cannot see the run that waits
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+backend/tests/test_claim_rules.py:769: AssertionError: the person cannot see the run that waits
+E   AssertionError: assert {'detail': 'I...d1b2236e6af2'} == {'status': 'cancelled'}
+      
+      Left contains 2 more items:
+      {'detail': 'Internal server error',
+       'request_id': '7983345d1b3d465abccfd1b2236e6af2'}
+      Right contains 1 more item:
+      {'status': 'cancelled'}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:794: AssertionError: assert {'detail': 'I...d1b2236e6af2'} == {'status': 'cancelled'}
+E   AssertionError: assert {'detail': 'I...b3173f0bc4cf'} == {'status': 'cancelled'}
+      
+      Left contains 2 more items:
+      {'detail': 'Internal server error',
+       'request_id': 'b6bb1c6c6d6e49d5938bb3173f0bc4cf'}
+      Right contains 1 more item:
+      {'status': 'cancelled'}
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:794: AssertionError: assert {'detail': 'I...b3173f0bc4cf'} == {'status': 'cancelled'}
+E   AssertionError: 10 of 192 cases stopped the queue
+    assert ['checkpoints...teError', ...] == []
+      
+      Left contains 10 more items, first extra item: 'checkpoints = None: AttributeError'
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 10 of 192 cases stopped the queue
+E   AssertionError: 2 of 192 cases stopped the queue
+    assert ['truncation_...rammingError'] == []
+      
+      Left contains 2 more items, first extra item: "truncation_source = ['wrong']: ProgrammingError"
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 2 of 192 cases stopped the queue
+E   AssertionError: 2 of 192 cases stopped the queue
+    assert ['truncation_...rammingError'] == []
+      
+      Left contains 2 more items, first extra item: "truncation_source = ['wrong']: ProgrammingError"
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 2 of 192 cases stopped the queue
+E   AssertionError: 10 of 192 cases stopped the queue
+    assert ['checkpoints...teError', ...] == []
+      
+      Left contains 10 more items, first extra item: 'checkpoints = None: AttributeError'
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 10 of 192 cases stopped the queue
+E   AssertionError: 2 of 192 cases stopped the queue
+    assert ["truncation_...rammingError'] == []
+      
+      Left contains 2 more items, first extra item: "truncation_source = 'wrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrong': DataError"
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 2 of 192 cases stopped the queue
+E   AssertionError: 2 of 192 cases stopped the queue
+    assert ["truncation_...rammingError'] == []
+      
+      Left contains 2 more items, first extra item: "truncation_source = 'wrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrong': DataError"
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 2 of 192 cases stopped the queue
+E   AssertionError: 10 of 192 cases stopped the queue
+    assert ['checkpoints...teError', ...] == []
+      
+      Left contains 10 more items, first extra item: 'checkpoints = None: AttributeError'
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 10 of 192 cases stopped the queue
+E   AssertionError: 2 of 192 cases stopped the queue
+    assert ["truncation_...rammingError'] == []
+      
+      Left contains 2 more items, first extra item: "truncation_source = 'wrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrong': DataError"
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 2 of 192 cases stopped the queue
+E   AssertionError: 2 of 192 cases stopped the queue
+    assert ["truncation_...rammingError'] == []
+      
+      Left contains 2 more items, first extra item: "truncation_source = 'wrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrongwrong': DataError"
+      Use -v to get more diff
+backend/tests/test_claim_rules.py:849: AssertionError: 2 of 192 cases stopped the queue
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...eased', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'released', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...elled', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'cancelled', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...ccess', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'success', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...ailed', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'failed', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...eased', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'released', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...elled', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'cancelled', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...ccess', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'success', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: one line, and it does not say that this worker ended the run
+    assert [('run.finish...ailed', None)] == [('job.lease_..., None, None)]
+      
+      At index 0 diff: ('run.finish', 'failed', None) != ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:513: AssertionError: one line, and it does not say that this worker ended the run
+E   AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_..., None, None)]
+      
+      Right contains one more item: ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:557: AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_..., None, None)]
+E   AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_..., None, None)]
+      
+      Right contains one more item: ('job.lease_lost', None, None)
+      Use -v to get more diff
+backend/tests/test_worker_supervision.py:557: AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_..., None, None)]
+E   AssertionError: the run of the other tenant still waits
+    assert False
+backend/tests/test_worker_supervision.py:593: AssertionError: the run of the other tenant still waits
+E   AssertionError: the run of the other tenant still waits
+    assert False
+backend/tests/test_worker_supervision.py:593: AssertionError: the run of the other tenant still waits
+E   AssertionError: the run of the other tenant still waits
+    assert False
+backend/tests/test_worker_supervision.py:593: AssertionError: the run of the other tenant still waits
+E   AssertionError: the run of the other tenant still waits
+    assert False
+backend/tests/test_worker_supervision.py:593: AssertionError: the run of the other tenant still waits
+E   AssertionError: the run of the other tenant still waits
+    assert False
+backend/tests/test_worker_supervision.py:593: AssertionError: the run of the other tenant still waits
+E   AssertionError: an error in the sweep stopped the claims
+    assert False
+backend/tests/test_worker_supervision.py:610: AssertionError: an error in the sweep stopped the claims
+E   AssertionError: an error in the sweep stopped the claims
+    assert False
+backend/tests/test_worker_supervision.py:610: AssertionError: an error in the sweep stopped the claims
+E   AssertionError: exit 1, printed 'schema revision: 0007_action_result_digest\n'
+    assert (1 != 0 and 'schema revision' not in 'schema revi...ult_digest\n'
+     +  where 1 = CompletedProcess(args=['bash', '-c', '\'<repository>...e_commit_fails\n[SQL: SELECT * FROM the_commit_fails]\n(Background on this error at: https://sqlalche.me/e/20/e3q8)\n').returncode
+      
+      'schema revision' is contained here:
+        schema revision: 0007_action_result_digest
+      ? +++++++++++++++)
+backend/tests/test_schema_migrations.py:470: AssertionError: exit 1, printed 'schema revision: 0007_action_result_digest\n'
+E   AssertionError: exit 1, printed 'schema revision: 0007_action_result_digest\n'
+    assert (1 != 0 and 'schema revision' not in 'schema revi...ult_digest\n'
+     +  where 1 = CompletedProcess(args=['bash', '-c', '\'<repository>...             ^\n[SQL: SELECT * FROM the_commit_fails]\n(Background on this error at: https://sqlalche.me/e/20/f405)\n').returncode
+      
+      'schema revision' is contained here:
+        schema revision: 0007_action_result_digest
+      ? +++++++++++++++)
+backend/tests/test_schema_migrations.py:470: AssertionError: exit 1, printed 'schema revision: 0007_action_result_digest\n'
+E   AssertionError: Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.
+    assert 'exit code is 0' in 'Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.'
+backend/tests/test_schema_migrations.py:483: AssertionError: Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.
+=============================== warnings summary ===============================
+../../../../../../../../..<repository>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repository>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-data]
+FAILED backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-data]
+FAILED backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-output]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-message]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-truncated-is-text]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-output]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-message]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-half-a-surrogate-pair]
+FAILED backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-truncated-is-text]
+FAILED backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-nan]
+FAILED backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]
+FAILED backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-stop]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-cancel]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-success]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-failed]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-stop]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-cancel]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-success]
+FAILED backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-failed]
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[postgres]
+FAILED backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-metrics]
+FAILED backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[postgres-metrics]
+FAILED backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-accounting-not-utf8]
+FAILED backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-payload-not-json]
+FAILED backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-payload-not-utf8]
+FAILED backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[postgres]
+FAILED backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[sqlite]
+FAILED backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[postgres]
+FAILED backend/tests/test_schema_migrations.py::test_the_guide_continues_only_after_a_confirmed_rollback
+64 failed, 270 passed, 1 warning in 124.32s (0:02:04)

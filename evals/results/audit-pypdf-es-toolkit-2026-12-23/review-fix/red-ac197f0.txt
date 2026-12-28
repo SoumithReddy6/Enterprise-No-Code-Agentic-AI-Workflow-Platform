@@ -1,0 +1,39 @@
+# present tests of ac197f0, pypdf 7.4.2, Python 3.14.6, PYTHONTRACEMALLOC=1
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- <scratch>/venv-742/bin/python
+rootdir: <scratch>/reviewfix/base
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0, cov-7.1.0, asyncio-1.4.0, anyio-4.15.1, langsmith-0.16.11
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar] FAILED [ 20%]
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 40%]
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASSED [ 60%]
+backend/tests/test_pdf_extract.py::test_decoded_page_content_is_not_kept_after_its_page PASSED [ 80%]
+backend/tests/test_pdf_extract.py::test_ascii85_page_content_is_decoded_in_bounded_memory PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: 32.4 times the CMap
+    assert 32.373744074012656 < 10
+<scratch>/reviewfix/base/backend/tests/test_pdf_extract.py:88: AssertionError: 32.4 times the CMap
+=========================== short test summary info ============================
+FAILED backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar]
+========================= 1 failed, 4 passed in 3.24s ==========================
+
+# the same, PYTHONTRACEMALLOC not set (control)
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- <scratch>/venv-742/bin/python
+rootdir: <scratch>/reviewfix/base
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0, cov-7.1.0, asyncio-1.4.0, anyio-4.15.1, langsmith-0.16.11
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 20%]
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 40%]
+backend/tests/test_pdf_extract.py::test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASSED [ 60%]
+backend/tests/test_pdf_extract.py::test_decoded_page_content_is_not_kept_after_its_page PASSED [ 80%]
+backend/tests/test_pdf_extract.py::test_ascii85_page_content_is_decoded_in_bounded_memory PASSED [100%]
+
+============================== 5 passed in 2.88s ===============================

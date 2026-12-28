@@ -1,0 +1,20 @@
+helper: peak_memory (test process) | pypdf 7.4.2
+bfchar: no allocation passes; 8 MB during the measurement passes
+bfrange: no allocation passes; 8 MB during the measurement passes
+bfchar-delimited: no allocation passes; 8 MB during the measurement passes
+page content: no allocation passes; 8 MB during the measurement FAILS: 0.46 times the content of all pages
+ascii85: no allocation passes; 8 MB during the measurement passes
+tracing of the caller before True, after False
+exit 1
+
+helper: measured_extract (child process) | pypdf 7.4.2
+bfchar: no allocation passes; 8 MB during the measurement passes; peaks 9879732 and 9879732 B
+bfrange: no allocation passes; 8 MB during the measurement passes; peaks 13880114 and 13880069 B
+bfchar-delimited: no allocation passes; 8 MB during the measurement passes; peaks 9928826 and 9928826 B
+page content: no allocation passes; 8 MB during the measurement passes; peaks 3310101 and 3310048 B
+ascii85: no allocation passes; 8 MB during the measurement passes; peaks 11873196 and 11873151 B
+caller traces and PYTHONTRACEMALLOC=1: bfchar passes; tracing of the caller before True, after True
+child processes: 11; with PYTHONTRACEMALLOC in the environment: 0; timeouts: [60] s
+timeout shortened to 0.05 s: TimeoutExpired
+exit 0
+

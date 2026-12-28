@@ -9,11 +9,12 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast
 
 from sqlalchemy import JSON, CheckConstraint, Float, Integer, String, Text, UniqueConstraint, select, update
-from sqlalchemy.orm import Mapped, Session, mapped_column
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Mapped, Session, defer, mapped_column
 
 from .accounting_state import PAUSE, AccountingUnavailable, checked_snapshot
 from .observability import journal
-from .storage import Base, JobRecord, RunRecord, Store, new_id, now
+from .storage import DAMAGED_RUN, Base, JobRecord, RunRecord, Store, new_id, not_utf8, now
 
 if TYPE_CHECKING:
     from .execution_policy import ExecutionIdentity
@@ -87,6 +88,12 @@ def digest(payload: Any) -> str:
 
 
 def public(row: ApprovalRecord) -> dict[str, Any]:
+    try:
+        payload, payload_json = row.payload, preview(row.payload)
+    except (SQLAlchemyError, ValueError, TypeError, RecursionError) as exc:
+        if isinstance(exc, SQLAlchemyError) and not not_utf8(exc):
+            raise
+        payload, payload_json = None, ""  # Nobody can read it. The page shows the review and lets nobody decide.
     return {
         **{
             key: getattr(row, key)
@@ -96,14 +103,14 @@ def public(row: ApprovalRecord) -> dict[str, Any]:
                 "node_id",
                 "checkpoint_owner",
                 "kind",
-                "payload",
                 "digest",
                 "status",
                 "created_at",
                 "expires_at",
             )
         },
-        "payload_json": preview(row.payload),
+        "payload": payload,
+        "payload_json": payload_json,
     }
 
 
@@ -114,6 +121,7 @@ def listing(session: Session, run_id: str, tenant: str) -> list[dict[str, Any]]:
             select(ApprovalRecord)
             .where(ApprovalRecord.run_id == run_id, ApprovalRecord.tenant_id == tenant)
             .order_by(ApprovalRecord.created_at)
+            .options(defer(ApprovalRecord.payload))  # public reads each payload alone.
         )
     ]
 
@@ -235,10 +243,7 @@ def _close(store: Store, s: Session, row: ApprovalRecord, run: RunRecord, job: J
     run.status = "cancelled"
     run.data = {**run.data, "status": "cancelled", "finished_at": now(), "approval_terminal": True, "error": message}
     store._settle_token_limit(run)
-    from .operator_metrics import run_values
-
-    for key, value in run_values(run.data).items():
-        setattr(run, key, value)
+    store._set_run_values(run)
     store._event(s, run, {"kind": "approval", "node_id": row.node_id, "status": status, "approval_id": row.id})
 
 
@@ -256,8 +261,9 @@ def expire_pending(store: Store, run_id: str | None = None) -> None:
     for approval_id, id in ids:
         with Session(store.engine) as s:
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
-            row = s.get(ApprovalRecord, approval_id)
-            run = s.get(RunRecord, id)
+            # The end of a review does not need its payload, and one that nobody can read must not stop the sweep.
+            row = s.get(ApprovalRecord, approval_id, options=[defer(ApprovalRecord.payload, raiseload=True)])
+            run, damage = store._load_run(s, id)
             job = s.get(JobRecord, id)
             if (
                 row
@@ -266,9 +272,14 @@ def expire_pending(store: Store, run_id: str | None = None) -> None:
                 and cast(JobRecord, job).status in ("awaiting_approval", "queued")
             ):
                 assert run is not None and job is not None  # every approval's run has its job
-                _close(store, s, row, run, job, "expired")
-                s.commit()
-                journal(event="approval.expired", run_id=id, tenant=run.tenant_id)
+                tenant = run.tenant_id
+                if damage:  # One damaged run must not stop the sweep: the worker calls it before each claim.
+                    row.status = "expired"
+                    store._close_damaged(s, run, damage, "cancelled")
+                else:
+                    _close(store, s, row, run, job, "expired")
+                    s.commit()
+                journal(event="approval.expired", run_id=id, tenant=tenant)
 
 
 def _rate_limit(store: Store, tenant: str) -> None:
@@ -313,10 +324,12 @@ def decide(
     with Session(store.engine) as s:
         s.execute(update(JobRecord).where(JobRecord.run_id == run_id).values(run_id=run_id))
         row = s.get(ApprovalRecord, approval_id)
-        run = s.get(RunRecord, run_id)
+        run, damage = store._load_run(s, run_id)
         job = s.get(JobRecord, run_id)
         if not row or not run or row.run_id != run_id or row.tenant_id != tenant or run.tenant_id != tenant:
             raise KeyError("Approval not found")
+        if damage:
+            raise ValueError(DAMAGED_RUN)
         if not hmac.compare_digest(row.digest, digest(row.payload)):
             raise ValueError("Stored review payload no longer matches its digest.")
         if not hmac.compare_digest(row.digest, payload_digest):
@@ -360,6 +373,7 @@ def decide(
             job.status = "queued"
             job.owner = ""
             job.lease_until = 0
+            job.attempts = 0  # A person asked for a new start.
             run.status = "queued"
             run.data = {**run.data, "status": "queued"}
             store._event(

@@ -1,0 +1,575 @@
+................................................FFFFFFFFFFFFFFFFFFFFFFFF [ 28%]
+FFFFFFFFFFFFFFFFFFFFF......FFFFFFFFFFFFFFFFFFFFFFFFFFFF...FF......F..FFF [ 56%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF....................................FFFFFF [ 85%]
+FF..F..........................FF....                                    [100%]
+=================================== FAILURES ===================================
+E   TypeError: 'list' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'NoneType' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'str' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised JSONDecodeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised JSONDecodeError and the healthy run stays queued
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised OperationalError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised OperationalError and the healthy run stays queued
+E   TypeError: 'list' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'NoneType' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'str' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'list' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'NoneType' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'str' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: R3: claim_next raised TypeError and the healthy run stays queued
+<scratch>/red/backend/tests/test_claim_rules.py:386: Failed: R3: claim_next raised TypeError and the healthy run stays queued
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'list' object is not a mapping
+E   AttributeError: 'list' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'list' object has no attribute 'get'
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'NoneType' object is not a mapping
+E   AttributeError: 'NoneType' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'NoneType' object has no attribute 'get'
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'NoneType' object is not a mapping
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'str' object is not a mapping
+E   AttributeError: 'str' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'str' object has no attribute 'get'
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'str' object is not a mapping
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'list' object is not a mapping
+E   AttributeError: 'list' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'list' object has no attribute 'get'
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'NoneType' object is not a mapping
+E   AttributeError: 'NoneType' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'NoneType' object has no attribute 'get'
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'NoneType' object is not a mapping
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'str' object is not a mapping
+E   AttributeError: 'str' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'str' object has no attribute 'get'
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'str' object is not a mapping
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'list' object is not a mapping
+E   AttributeError: 'list' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'list' object has no attribute 'get'
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'NoneType' object is not a mapping
+E   AttributeError: 'NoneType' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'NoneType' object has no attribute 'get'
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'NoneType' object is not a mapping
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1301: TypeError: 'str' object is not a mapping
+E   AttributeError: 'str' object has no attribute 'get'
+<scratch>/red/backend/app/storage.py:1288: AttributeError: 'str' object has no attribute 'get'
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'str' object is not a mapping
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   RecursionError
+<scratch>/red/backend/tests/test_claim_rules.py:439: RecursionError
+E   RecursionError
+<scratch>/red/backend/tests/test_claim_rules.py:439: RecursionError
+E   RecursionError
+<scratch>/red/backend/tests/test_claim_rules.py:439: RecursionError
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: list indices must be integers or slices, not str
+<scratch>/red/backend/app/storage.py:1518: TypeError: list indices must be integers or slices, not str
+E   TypeError: 'NoneType' object is not subscriptable
+<scratch>/red/backend/app/storage.py:1518: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: string indices must be integers, not 'str'
+<scratch>/red/backend/app/storage.py:1518: TypeError: string indices must be integers, not 'str'
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+E   TypeError: list indices must be integers or slices, not str
+<scratch>/red/backend/app/storage.py:1518: TypeError: list indices must be integers or slices, not str
+E   TypeError: 'NoneType' object is not subscriptable
+<scratch>/red/backend/app/storage.py:1518: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: string indices must be integers, not 'str'
+<scratch>/red/backend/app/storage.py:1518: TypeError: string indices must be integers, not 'str'
+E   TypeError: list indices must be integers or slices, not str
+<scratch>/red/backend/app/storage.py:1518: TypeError: list indices must be integers or slices, not str
+E   TypeError: 'NoneType' object is not subscriptable
+<scratch>/red/backend/app/storage.py:1518: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: string indices must be integers, not 'str'
+<scratch>/red/backend/app/storage.py:1518: TypeError: string indices must be integers, not 'str'
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: /api/runs answers 500 for every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+<scratch>/red/backend/tests/test_claim_rules.py:493: AssertionError: /api/runs answers 500 for every run
+E   AssertionError: /api/runs answers 500 for every run
+    assert 500 == 200
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+<scratch>/red/backend/tests/test_claim_rules.py:493: AssertionError: /api/runs answers 500 for every run
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+      
+      At index 3 diff: '' != 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:497: AssertionError: assert ('queued', 'Greeting', '', '') == ('queued', 'G...of resuming.')
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+E   sqlalchemy.exc.OperationalError: (builtins.Exception) the connection was lost
+    [SQL: SELECT runs.id, runs.created_at, runs.status, runs.name, JSON_EXTRACT(runs.data, ?) AS output, JSON_EXTRACT(runs.data, ?) AS error, JSON_EXTRACT(runs.data, ?) AS finished_at, JSON_EXTRACT(runs.data, ?) AS truncated 
+    FROM runs 
+    WHERE runs.tenant_id = ? ORDER BY runs.created_at DESC, runs.id DESC
+     LIMIT ? OFFSET ?]
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<scratch>/red/backend/tests/test_claim_rules.py:365: sqlalchemy.exc.OperationalError: (builtins.Exception) the connection was lost
+E   TypeError: 'list' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'NoneType' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'str' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised JSONDecodeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised JSONDecodeError, so the worker cannot claim
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised OperationalError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised OperationalError, so the worker cannot claim
+E   TypeError: 'list' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'NoneType' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'str' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'list' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'NoneType' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   TypeError: 'str' object is not a mapping
+
+During handling of the above exception, another exception occurred:
+E   Failed: the sweep raised TypeError, so the worker cannot claim
+<scratch>/red/backend/tests/test_claim_rules.py:557: Failed: the sweep raised TypeError, so the worker cannot claim
+E   AssertionError: assert (500, {'detai...75b2aa0dcbb'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...75b2aa0dcbb'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...56d87b4af44'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...56d87b4af44'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...f940e0dd677'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...f940e0dd677'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (409, {'detai...2 (char 11)'}) == (409, {'detai...f resuming.'})
+      
+      At index 1 diff: {'detail': 'Expecting value: line 1 column 12 (char 11)'} != {'detail': 'The saved state of this run could not be read. This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming.'}
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (409, {'detai...2 (char 11)'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...cabc98259a1'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...cabc98259a1'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...5ac29914aaf'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...5ac29914aaf'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...8b5b27f5a95'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...8b5b27f5a95'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...33c048c5efc'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...33c048c5efc'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...0465cbe3931'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...0465cbe3931'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...a1a4a8d990a'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...a1a4a8d990a'}) == (409, {'detai...f resuming.'})
+E   AssertionError: assert (500, {'detai...bbe98318ea9'}) == (409, {'detai...f resuming.'})
+      
+      At index 0 diff: 500 != 409
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_claim_rules.py:572: AssertionError: assert (500, {'detai...bbe98318ea9'}) == (409, {'detai...f resuming.'})
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'NoneType' object is not a mapping
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'str' object is not a mapping
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:363: json.decoder.JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+E   sqlite3.OperationalError: Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/cursor.py:1201: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"output": "�"}'
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'NoneType' object is not a mapping
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'str' object is not a mapping
+E   TypeError: 'list' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'list' object is not a mapping
+E   TypeError: 'NoneType' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'NoneType' object is not a mapping
+E   TypeError: 'str' object is not a mapping
+<scratch>/red/backend/app/storage.py:1227: TypeError: 'str' object is not a mapping
+E   AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_...tionalError')]
+      
+      Right contains one more item: ('run.release_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:392: AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_...tionalError')]
+E   AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_...tionalError')]
+      
+      Right contains one more item: ('run.release_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:392: AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_...tionalError')]
+E   AssertionError: assert [] == [('worker.pol...tionalError')]
+      
+      Right contains one more item: ('worker.poll_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:415: AssertionError: assert [] == [('worker.pol...tionalError')]
+E   AssertionError: assert [] == [('worker.pol...tionalError')]
+      
+      Right contains one more item: ('worker.poll_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:415: AssertionError: assert [] == [('worker.pol...tionalError')]
+E   AssertionError: one line, and none that says "released"
+    assert [] == [('run.releas...tionalError')]
+      
+      Right contains one more item: ('run.release_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:432: AssertionError: one line, and none that says "released"
+E   AssertionError: one line, and none that says "released"
+    assert [] == [('run.releas...tionalError')]
+      
+      Right contains one more item: ('run.release_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:432: AssertionError: one line, and none that says "released"
+E   AssertionError: one line, and none that says "released"
+    assert [] == [('run.releas...tionalError')]
+      
+      Right contains one more item: ('run.release_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:432: AssertionError: one line, and none that says "released"
+E   AssertionError: one line, and none that says "released"
+    assert [] == [('run.releas...tionalError')]
+      
+      Right contains one more item: ('run.release_failure', None, 'OperationalError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:432: AssertionError: one line, and none that says "released"
+E   AssertionError: assert [] == [('worker.exe...untimeError')]
+      
+      Right contains one more item: ('worker.execution_failure', None, 'RuntimeError')
+      Use -v to get more diff
+<scratch>/red/backend/tests/test_worker_supervision.py:476: AssertionError: assert [] == [('worker.exe...untimeError')]
+E   AssertionError: the guide must give exactly one rollback command
+    assert (0 == 1)
+     +  where 0 = len([])
+<scratch>/red/backend/tests/test_schema_migrations.py:420: AssertionError: the guide must give exactly one rollback command
+E   AssertionError: the guide must give exactly one rollback command
+    assert (0 == 1)
+     +  where 0 = len([])
+<scratch>/red/backend/tests/test_schema_migrations.py:420: AssertionError: the guide must give exactly one rollback command
+=============================== warnings summary ===============================
+../../../../../../../../..<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-list]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-null]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-string]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-cas-list]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-cas-null]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-cas-string]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-skip_locked-list]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-skip_locked-null]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-skip_locked-string]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-list-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-list-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-list-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-null-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-null-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-null-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-string-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-string-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-string-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-json-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-json-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-json-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-utf8-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-utf8-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-utf8-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-list-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-list-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-list-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-null-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-null-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-null-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-string-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-string-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-string-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-list-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-list-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-list-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-null-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-null-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-null-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-string-cancelled-cancelled]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-string-over the limit-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-string-its worker died-failed]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_accounting_column_does_not_stop_the_queue[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_document_that_is_nested_too_deep_is_damage[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_document_that_is_nested_too_deep_is_damage[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_document_that_is_nested_too_deep_is_damage[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_more_damaged_runs_than_one_pick_do_not_hide_a_run[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_more_damaged_runs_than_one_pick_do_not_hide_a_run[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_more_damaged_runs_than_one_pick_do_not_hide_a_run[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-list]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-null]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-string]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-cas-list]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-cas-null]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-cas-string]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-skip_locked-list]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-skip_locked-null]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-skip_locked-string]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-list]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-null]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-string]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-list]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-null]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-string]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-list]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-null]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-string]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_the_run_list_does_not_hide_a_database_error[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-list]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-null]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-string]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-list]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-null]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-string]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-list]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-null]
+FAILED backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-string]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-list]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-null]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-string]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-list]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-null]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-string]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-list]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-null]
+FAILED backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-string]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-list]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-null]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-string]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-not-json]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-not-utf8]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-cas-list]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-cas-null]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-cas-string]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-skip_locked-list]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-skip_locked-null]
+FAILED backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-skip_locked-string]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[postgres]
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_reports_a_claim_that_failed[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_reports_a_claim_that_failed[postgres]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]
+FAILED backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_reports_the_error_of_an_execution
+FAILED backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[sqlite]
+FAILED backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[postgres]
+120 failed, 133 passed, 1 warning in 67.57s (0:01:07)

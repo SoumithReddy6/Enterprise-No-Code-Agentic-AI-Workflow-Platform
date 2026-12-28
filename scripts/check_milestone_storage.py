@@ -95,41 +95,172 @@ def migrations():
             with engine.begin() as connection:
                 schema.upgrade(connection, '0001_baseline')
                 assert schema.current_revision(connection) == '0001_baseline'
+                # W07: 0008 fills the tenant of the jobs that exist. A job with no run keeps none.
+                schema.upgrade(connection, '0007_action_result_digest')
+                connection.execute(text("INSERT INTO runs (id,tenant_id,data,created_at,status,name,citation_counter,grounded,abstained,truncated) "
+                                        "VALUES ('r1','one','{}','2026-09-01','queued','r',0,false,false,false)"))
+                connection.execute(text("INSERT INTO execution_jobs (run_id,status,owner,lease_until,cancel_requested,created) "
+                                        "VALUES ('r1','queued','',0,false,1), ('orphan','queued','',0,false,1)"))
+                def jobs():
+                    return [tuple(row) for row in connection.execute(text('SELECT run_id, tenant_id, attempts FROM execution_jobs ORDER BY run_id'))]
                 schema.upgrade(connection)
                 assert schema.current_revision(connection) == schema.head_revision()
+                assert jobs() == [('orphan', None, 0), ('r1', 'one', 0)], jobs()
                 assert compare_metadata(MigrationContext.configure(connection), schema.target_metadata) == []
                 command.downgrade(schema._config(connection), '0001_baseline')
                 schema.upgrade(connection)
+                assert jobs() == [('orphan', None, 0), ('r1', 'one', 0)], jobs()
                 assert compare_metadata(MigrationContext.configure(connection), schema.target_metadata) == []
-            return {'upgrade_downgrade_upgrade': True, 'metadata_diff': []}
+            return {'upgrade_downgrade_upgrade': True, 'metadata_diff': [], 'jobs_kept': 2, 'tenant_backfilled': True}
         finally:
             engine.dispose()
 
 
-def concurrent_workers(output):
-    with database('postgres') as url, deployed(url, output) as (lab, store):
-        runs = [(lab.submit(lab.batch(f'/deliver/concurrent-{i}', n=2, approval=False)), f'/deliver/concurrent-{i}') for i in range(50)]
-        workers = [start_worker(lab) for _ in range(4)]
+def journal_rows(output):
+    """The journal rows of every worker process of a check, with the log each one came from."""
+    rows = []
+    for path in sorted(output.glob('milestone-worker-*.log')):
+        for line in path.read_text().splitlines():
+            try: row = json.loads(line)
+            except json.JSONDecodeError: continue
+            if isinstance(row, dict): rows.append({**row, 'log': path.stem})
+    return rows
+
+
+def concurrent_workers(output, strategy, processes=16, total=500):
+    with database('postgres') as url, deployed(url, output, {'RELAY_CLAIM_STRATEGY': strategy}) as (lab, store):
+        runs = [(lab.submit(lab.batch(f'/deliver/concurrent-{i}', n=2, approval=False)), f'/deliver/concurrent-{i}') for i in range(total)]
+        started = time.monotonic()
+        workers = [start_worker(lab) for _ in range(processes)]
+        finished = {identifier: lab.wait(identifier, timeout=120) for identifier, _ in runs}
+        drained = time.monotonic() - started
+        for process in workers:
+            process.terminate()
+        for process in workers:
+            process.wait(timeout=10)
+        bodies = {}
+        for call in lab.provider.calls:
+            bodies.setdefault(call['path'], []).append(call['body'])
         for identifier, path in runs:
-            run = lab.wait(identifier, timeout=120)
+            run = finished[identifier]
             assert run['status'] == 'success', run.get('error')
             assert len(run['loop_progress']['each']) == 2
             assert run['accounting']['action_budget']['counter'] == 3, run['accounting']
-            deliveries = [call for call in lab.provider.calls if call['path'] == path]
-            assert len(deliveries) == 2
-            assert len({call['body'] for call in deliveries}) == 2, 'Duplicate item delivery'
-        claims = []
-        for process in workers:
-            process.terminate(); process.wait(timeout=10)
-        for path in output.glob('milestone-worker-*.log'):
-            for line in path.read_text().splitlines():
-                try: row = json.loads(line)
-                except json.JSONDecodeError: continue
-                if row.get('event') == 'job.lease_acquired': claims.append(row['run_id'])
-        identifiers = {identifier for identifier, _ in runs}
-        assert len(claims) == 50 and set(claims) == identifiers and len(set(claims)) == 50
+            assert len(bodies[path]) == 2
+            assert len(set(bodies[path])) == 2, 'Duplicate item delivery'
+        with store.engine.connect() as connection:
+            attempts = connection.execute(text('SELECT count(*), min(attempts), max(attempts) FROM execution_jobs')).one()
+            items = connection.scalar(text('SELECT count(*) FROM run_loop_items'))
+        journal = journal_rows(output)
+        claims = [row['run_id'] for row in journal if row.get('event') == 'job.lease_acquired']
+        assert len(claims) == total and set(claims) == set(finished), len(claims)
+        assert tuple(attempts) == (total, 1, 1), attempts
+        assert items == 2 * total, items
+        assert not [row for row in journal if row.get('event') == 'worker.poll_failure'], 'a claim failed'
+        serving = len({row['log'] for row in journal if row.get('event') == 'job.lease_acquired'})
         (output / 'receiver.json').write_text(json.dumps(lab.provider.calls, indent=2))
-        return {'processes': 4, 'worker_slots_per_process': 1, 'runs': 50, 'claims': len(claims), 'deliveries': 100, 'loop_rows': 100, 'action_counter_each': 3}
+        return {'strategy': strategy, 'processes': processes, 'processes_with_a_claim': serving, 'worker_slots_per_process': 1, 'runs': total,
+                'claims': len(claims), 'deliveries': 2 * total, 'loop_rows': items, 'action_counter_each': 3, 'seconds_with_startup': round(drained, 1)}
+
+
+def poison_run(output):
+    """W07 (DEF-04): a run that kills its worker on every attempt stops after five claims, and a
+    healthy run finishes meanwhile. The parent starts a new worker after each exit."""
+    from scripts.check_production_scenarios import flow_nodes, input_node, response
+    with database('postgres') as url, deployed(url, output, {'RELAY_LEASE_SECONDS': '5'}) as (lab, store):
+        def run(identifier): return store.run(identifier, lab.tenant)
+        poison = lab.submit(flow_nodes([input_node(), {'id': 'poison', 'type': 'prompt', 'inputs': {'message': 'input.message'}}, response('poison.text')]))
+        healthy = lab.submit(flow_nodes([input_node(), response()]))
+        worker, exits, healthy_done_after = start_worker(lab, 'serve', '--exit-at-node', 'poison'), 0, None
+        deadline = time.monotonic() + 60
+        while run(poison)['status'] != 'failed':
+            assert time.monotonic() < deadline, f'the run is still {run(poison)["status"]} after {exits} exits'
+            if healthy_done_after is None and run(healthy)['status'] == 'success': healthy_done_after = exits
+            if worker.poll() is not None:
+                assert worker.returncode == 92, worker.returncode
+                exits += 1
+                assert exits <= 5, f'the run was claimed {exits} times'
+                worker = start_worker(lab, 'serve', '--exit-at-node', 'poison')
+            time.sleep(.05)
+        stopped, events = run(poison), [e for e in run(poison)['events'] if e.get('kind') == 'run']
+        assert [e['status'] for e in events] == ['running'] * 5 + ['failed'] and events[-1]['reason'] == 'max_attempts', events
+        assert exits == 5 and 'max_attempts' in stopped['error'], (exits, stopped['error'])
+        assert healthy_done_after is not None and healthy_done_after < 5, 'the healthy run did not finish meanwhile'
+        assert worker.poll() is None, 'the worker that stopped the run must stay up'
+        return {'lease_seconds': 5, 'claims': 5, 'worker_exits': exits, 'healthy_run_done_after_exits': healthy_done_after, 'error': stopped['error']}
+
+
+def sigterm_release(output):
+    """W07: SIGTERM during a held model call. Two real worker processes; the second one takes the
+    run within 2 s, not when the 30 s lease ends, and the model gets one more request."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    calls, release = [], threading.Event()
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args): pass
+        def do_POST(self):
+            self.rfile.read(int(self.headers['Content-Length'])); calls.append(time.monotonic())
+            if len(calls) == 1: release.wait(60)
+            body = json.dumps({'message': {'role': 'assistant', 'content': 'answer'}, 'prompt_eval_count': 10, 'eval_count': 5}).encode()
+            with contextlib.suppress(OSError):  # The first request's connection is gone.
+                self.send_response(200); self.send_header('Content-Length', str(len(body)))
+                self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(body)
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with database('postgres') as url, deployed(url, output, {'OLLAMA_BASE_URL': f'http://127.0.0.1:{server.server_address[1]}'}) as (lab, store):
+            def real_worker():
+                log = open(lab.output / f'milestone-worker-{len(lab.processes)}.log', 'w')
+                lab.logs.append(log)
+                lab.processes.append(subprocess.Popen([sys.executable, '-m', 'backend.app.worker'], cwd=ROOT, env=lab.env, stdout=log, stderr=subprocess.STDOUT))
+                return lab.processes[-1]
+            def seen():
+                with store.engine.connect() as connection: return connection.scalar(text('SELECT count(*) FROM worker_heartbeats'))
+            def owner():
+                with store.engine.connect() as connection:
+                    return connection.scalar(text("SELECT owner FROM execution_jobs WHERE run_id=:id AND status='running'"), {'id': identifier})
+            response = lab.client.post('/api/models', json={'provider': 'ollama', 'model': ACCOUNTING_MODEL})
+            assert response.status_code == 201, response.text
+            identifier = lab.submit(accounting_flow(), 'synthetic stop probe')
+            first = real_worker()
+            wait_for(lambda: calls)
+            holder, workers = owner(), seen()
+            real_worker()
+            wait_for(lambda: seen() > workers)  # The second worker polls now.
+            first.send_signal(signal.SIGTERM); sent = time.monotonic()
+            wait_for(lambda: owner() not in (None, holder))
+            taken = time.monotonic() - sent
+            assert taken < 2, f'the second worker claimed after {taken:.1f} s'
+            assert first.wait(timeout=10) == 0
+            run = lab.wait(identifier)
+            assert run['status'] == 'success', run.get('error')
+            # The flow has two model steps: the held call, its one repeat, and the second step.
+            assert len(calls) == 3, len(calls)
+            assert [e['status'] for e in run['events'] if e.get('kind') == 'run'] == ['running', 'running', 'success']
+            return {'second_claim_after_sigterm_seconds': round(taken, 2), 'exit_code': 0, 'held_call_repeated': 1, 'model_calls': len(calls)}
+    finally:
+        release.set(); server.shutdown(); server.server_close()
+
+
+def clock_skew(output):
+    """W07: two workers whose clocks are wrong by +60 s and -60 s share one queue. Each run holds
+    for 5 s, so the other worker polls while the lease is live. The database clock decides."""
+    from scripts.check_production_scenarios import flow_nodes, input_node, response
+    with database('postgres') as url, deployed(url, output) as (lab, _):
+        runs = [lab.submit(flow_nodes([input_node(), lab.tool(f'/hold/skew-{i}'), response()])) for i in range(20)]
+        for skew in ('60', '-60'):
+            start_worker(lab, 'serve', f'--clock-skew={skew}', '--slots', '4')
+        for index, identifier in enumerate(runs):
+            run = lab.wait(identifier, timeout=60)
+            assert run['status'] == 'success', run.get('error')
+            starts = [e for e in run['events'] if e.get('kind') == 'run' and e['status'] == 'running']
+            assert len(starts) == 1, f'the run started {len(starts)} times while its lease was live'
+            assert lab.provider.count(f'/hold/skew-{index}') == 1
+        claims = [(row['log'], row['run_id']) for row in journal_rows(output) if row.get('event') == 'job.lease_acquired']
+        assert sorted(run for _, run in claims) == sorted(runs), len(claims)
+        by_worker = [sum(log == name for log, _ in claims) for name in sorted({log for log, _ in claims})]
+        assert len(by_worker) == 2, 'both workers must claim'
+        return {'clock_skew_seconds': [60, -60], 'runs': 20, 'claims': len(claims), 'claims_by_worker': by_worker, 'second_starts': 0}
 
 
 def stale_lease(output):
@@ -522,6 +653,9 @@ def populated_downgrade(output):
             command.downgrade(schema._config(connection), '0001_baseline')
             schema.upgrade(connection)
             assert schema.current_revision(connection) == schema.head_revision()
+            # The jobs stay; 0008 fills their tenant again and counts the claims from 0 (W07).
+            jobs = connection.execute(text('SELECT DISTINCT tenant_id, attempts FROM execution_jobs')).all()
+            assert [tuple(row) for row in jobs] == [(lab.tenant, 0)], jobs
         after = run(finished)
         results = after['checkpoints']['each']['results']
         (output / 'finished.json').write_text(json.dumps({'before_results': before['checkpoints']['each']['results'], 'after_results': results,
@@ -576,9 +710,12 @@ def main():
     rows = []
     checks = [
         ('postgres-migrations', migrations),
-        ('postgres-four-workers', lambda: concurrent_workers(output / 'workers')),
+        ('postgres-four-workers', lambda: [concurrent_workers(output / f'workers-{strategy}', strategy) for strategy in ('cas', 'skip_locked')]),
         ('postgres-stale-lease', lambda: stale_lease(output / 'lease')),
         ('postgres-sigkill-loop', lambda: killed_loop(output / 'crash')),
+        ('postgres-poison-run', lambda: poison_run(output / 'poison')),
+        ('sigterm-release', lambda: sigterm_release(output / 'sigterm')),
+        ('postgres-clock-skew', lambda: clock_skew(output / 'clock-skew')),
         ('storage-cost', storage_cost),
         ('copied-workspace', copied_workspace),
         ('populated-downgrade', lambda: populated_downgrade(output / 'downgrade')),

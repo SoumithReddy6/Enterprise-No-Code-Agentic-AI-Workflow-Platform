@@ -1,0 +1,4 @@
+sqlite control -> healthy run started | status success
+sqlite damaged -> healthy run started | status success
+postgres control -> healthy run started | status success
+postgres damaged -> healthy run started | status success

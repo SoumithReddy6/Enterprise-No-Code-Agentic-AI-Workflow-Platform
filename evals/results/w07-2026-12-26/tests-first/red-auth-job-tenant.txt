@@ -1,0 +1,20 @@
+.F......                                                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_setup_moves_the_job_of_a_local_run_with_the_run _____________
+backend/tests/test_auth.py:65: in test_setup_moves_the_job_of_a_local_run_with_the_run
+    assert jobs == {local: tenant, other: 'other', 'orphan': None}
+E   AssertionError: assert {'bc0b9a76a83...orphan': None} == {'bc0b9a76a83...orphan': None}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'bc0b9a76a8374d2fafac686b9f646087': 'local'} != {'bc0b9a76a8374d2fafac686b9f646087': '1fa4127f53a44d07b127b14ea1a89ff6'}
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_auth.py::test_setup_moves_the_job_of_a_local_run_with_the_run
+1 failed, 7 passed, 1 warning in 1.94s

@@ -1,0 +1,42 @@
+T00-claim {}
+T01 {'AssertionError: all the operator values, or none': 16, 'Failed: UnicodeEncodeError: the run stays open': 12, 'Failed: DataError: the run stays open': 8}
+T02 {'AssertionError: all the operator values, or none': 16, 'Failed: UnicodeEncodeError: the run stays open': 12, 'Failed: DataError: the run stays open': 8}
+T03 {'AssertionError: all the operator values, or none': 12}
+T04 {'AssertionError: all the operator values, or none': 36}
+T05 {'AssertionError: 2 of 288 cases stopped the queue': 3, 'AssertionError: 2 of 264 cases stopped the queue': 6}
+T06 {'AssertionError: /api/runs answers 500': 6}
+T07 {"TypeError: string indices must be integers, not 'str'": 2}
+T08 {'assertion mismatch': 6}
+T09 {}
+T10 {'AssertionError: /api/runs hides an error of the database': 1}
+T11 {'assertion mismatch': 4}
+T12 {'assertion mismatch': 6}
+T00-claim-end {}
+T00-metrics {}
+T13 {'assert (0.5 == 0.25)': 1}
+T00-pause {}
+T14 {'assertion mismatch': 2}
+T15 {'assertion mismatch': 4}
+T16 {'assertion mismatch': 2}
+T17 {'assertion mismatch': 4}
+T00-pause-end {}
+S01 {'AssertionError: 11 of 288 cases stopped the queue': 1, 'AssertionError: 10 of 264 cases stopped the queue': 2}
+S02 {'AssertionError: 3 of 288 cases stopped the queue': 3, 'AssertionError: 4 of 264 cases stopped the queue': 6}
+S04 {'AssertionError: 14 of 288 cases stopped the queue': 1, 'AssertionError: 14 of 264 cases stopped the queue': 2}
+S15 {'assertion mismatch': 2}
+S16 {'assertion mismatch': 2}
+S17 {"TypeError: string indices must be integers, not 'str'": 5}
+S18 {'assertion mismatch': 2, 'assert [(b\' {"error"...99\', \'\'), ...] == [(b\' {"error"...99\', \'\'), ...]': 1}
+S19 {'assertion mismatch': 1}
+S24 {'assertion mismatch': 6}
+S25 {'AssertionError: /api/runs answers 500': 1}
+S28 {'AssertionError: one line, and it does not say that this worker ended the run': 4}
+S29 {'AssertionError: one line, and it does not say that this worker ended the run': 2}
+S30 {'AssertionError: one line, and it does not say that this worker ended the run': 2}
+S31 {'AssertionError: one line, and it does not say that this worker ended the run': 2}
+S32 {'AssertionError: one line, and it does not say that this worker ended the run': 2}
+S39 {'assertion mismatch': 2}
+R18 {'assertion mismatch': 11}
+R35 {'AssertionError: one line, and none that says "released"': 4}
+R36 {'AssertionError: one line, and none that says "released"': 4}
+R37 {'AssertionError: one line, and none that says "released"': 4}

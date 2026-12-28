@@ -1,0 +1,7 @@
+before-commit fault sqlite exit 1 stdout schema revision: 0007_action_result_digest fresh revision 0008_job_attempts scheduler False
+before-commit fault postgres exit 1 stdout schema revision: 0007_action_result_digest fresh revision 0008_job_attempts scheduler True
+SQLite interrupted read, invalid data False interrupts 1 outcome OperationalError interrupted job queued attempts 0
+SQLite interrupted read, invalid data True interrupts 1 outcome None job failed attempts 1
+SQLite json_valid for NaN 0
+NaN member returned for execution True job running document unchanged False
+PostgreSQL scalar list UntranslatableCharacter unsupported Unicode escape sequence

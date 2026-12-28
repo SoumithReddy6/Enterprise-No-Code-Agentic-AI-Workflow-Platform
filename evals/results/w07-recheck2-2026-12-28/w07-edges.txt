@@ -1,0 +1,13 @@
+w07 sqlite pause hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+w07 sqlite cancel hook/finish ['running', True] stored cancelled journal [('run.finish', 'success')] sends 0
+w07 sqlite healthy NUL output, list vs detail 'a\x00b' 'a\x00b'
+w07 sqlite source cancel ['UnicodeEncodeError/NoneType', 'UnicodeEncodeError/NoneType'] queued queued
+w07 sqlite source limit ['UnicodeEncodeError/NoneType', 'UnicodeEncodeError/NoneType'] queued queued
+w07 sqlite 5000 digit integer list/detail (200, 'stale', False) 500 claim ValueError/NoneType after (200, 'stale', False) 500
+w07 postgres pause hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+w07 postgres cancel hook/finish ['running', True] stored cancelled journal [('run.finish', 'success')] sends 0
+w07 postgres healthy NUL output, list vs detail DataError/UntranslatableCharacter 'a\x00b'
+w07 postgres source cancel ['DataError/DataError', 'DataError/DataError'] queued queued
+w07 postgres source limit ['DataError/DataError', 'DataError/DataError'] queued queued
+w07 postgres 5000 digit integer list/detail (200, 'stale', False) 500 claim ValueError/NoneType after (200, 'stale', False) 500
+w07 PG injected division by zero, list returned healthy? DataError/DivisionByZero server [1, '22012']

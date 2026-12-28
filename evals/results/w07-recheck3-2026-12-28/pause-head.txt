@@ -1,0 +1,10 @@
+head sqlite held hook/finish [True] stored failed journal [('approval.pause_failure', None)] sends 0
+head sqlite cancelled hook/finish [True] stored cancelled journal [('approval.pause_failure', None)] sends 0
+head sqlite expired hook/finish ['expired', False] stored running journal [('approval.pause_failure', None), ('job.lease_lost', None)] sends 0
+head sqlite taken hook/finish ['expired', False] stored running journal [('approval.pause_failure', None), ('job.lease_lost', None)] sends 0
+head sqlite error hook/finish ['OperationalError'] stored running journal [] sends 0
+head postgres held hook/finish [True] stored failed journal [('approval.pause_failure', None)] sends 0
+head postgres cancelled hook/finish [True] stored cancelled journal [('approval.pause_failure', None)] sends 0
+head postgres expired hook/finish ['expired', False] stored running journal [('approval.pause_failure', None), ('job.lease_lost', None)] sends 0
+head postgres taken hook/finish ['expired', False] stored running journal [('approval.pause_failure', None), ('job.lease_lost', None)] sends 0
+head postgres error hook/finish ['ProgrammingError'] stored running journal [] sends 0

@@ -1,0 +1,4 @@
+sqlite control -> healthy run started | status success
+sqlite damaged -> healthy run NOT started in 8 s | status queued
+postgres control -> healthy run started | status success
+postgres damaged -> healthy run NOT started in 8 s | status queued

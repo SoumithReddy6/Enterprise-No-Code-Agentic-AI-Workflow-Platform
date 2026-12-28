@@ -4,11 +4,19 @@ Covers the two supported initialisation paths, every startup state, and the inva
 that an unrecognised schema is a refusal rather than a best effort.
 """
 import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
 import pytest
 from cryptography.fernet import Fernet
 from sqlalchemy import create_engine, inspect, text
 from backend.app import schema
 from backend.app.storage import Store, Base
+from backend.tests.test_compiler import sample
+from backend.tests.test_parallel_accounting import database
 
 
 def legacy_database(path):
@@ -370,6 +378,109 @@ def test_0002_backfills_the_source_of_existing_truncated_runs(tmp_path):
         from alembic import command
         command.downgrade(schema._config(conn), '0001_baseline')
         assert 'truncation_source' not in {c['name'] for c in inspect(conn).get_columns('runs')}
+
+
+# --------------------------------------------------------------------------- 0008
+
+def test_0008_gives_every_job_its_tenant_and_no_attempts(tmp_path):
+    """W07. A job with no run (DEF-07) keeps a NULL tenant; the claim closes it."""
+    from alembic import command
+    engine = create_engine(f'sqlite:///{tmp_path}/0008.db')
+    with engine.begin() as conn:
+        schema.upgrade(conn, '0007_action_result_digest')
+        conn.execute(text("INSERT INTO runs (id,tenant_id,data,created_at,status,name,citation_counter,grounded,abstained,truncated) "
+                          "VALUES ('r1','one','{}','2026-09-01','running','r',0,0,0,0)"))
+        for id in ('r1', 'orphan'):
+            conn.execute(text("INSERT INTO execution_jobs (run_id,status,owner,lease_until,cancel_requested,created) "
+                              "VALUES (:id,'running','w',5,0,1)"), {'id': id})
+    with engine.begin() as conn:
+        schema.upgrade(conn, '0008_job_attempts')
+        rows = {row.run_id: row for row in conn.execute(text('SELECT * FROM execution_jobs'))}
+        assert (rows['r1'].tenant_id, rows['r1'].attempts, rows['r1'].owner, rows['r1'].lease_until) == ('one', 0, 'w', 5)
+        assert (rows['orphan'].tenant_id, rows['orphan'].attempts) == (None, 0)
+        # An API of the previous release can still queue a run while the workers restart.
+        conn.execute(text("INSERT INTO execution_jobs (run_id,status,owner,lease_until,cancel_requested,created) VALUES ('old','queued','',0,0,2)"))
+        assert conn.scalar(text("SELECT attempts FROM execution_jobs WHERE run_id='old'")) == 0
+        assert 'scheduler_tenants' in inspect(conn).get_table_names()
+    with engine.begin() as conn:
+        command.downgrade(schema._config(conn), '0007_action_result_digest')
+        assert not {'attempts', 'tenant_id'} & {c['name'] for c in inspect(conn).get_columns('execution_jobs')}
+        assert 'scheduler_tenants' not in inspect(conn).get_table_names()
+        assert conn.scalar(text('SELECT count(*) FROM execution_jobs')) == 3, 'the downgrade keeps the jobs'
+
+
+@pytest.mark.parametrize('kind', ['sqlite', 'postgres'])
+def test_the_rollback_command_in_the_operations_guide(kind, tmp_path):
+    """W07 review R1. The previous build starts only on revision 0007, so the guide gives one command for it.
+
+    The test runs that text as it is. It runs in a directory with no .env file, so it cannot reach another database.
+    """
+    root = Path(__file__).resolve().parents[2]
+    blocks = [block for block in re.findall(r'```bash\n(.*?)```', (root / 'docs/operations.md').read_text(), re.DOTALL) if 'downgrade' in block]
+    assert len(blocks) == 1 and blocks[0].count('.venv/bin/python') == 1, 'the guide must give exactly one rollback command'
+    with database(kind, tmp_path) as url:
+        env = {**os.environ, 'PYTHONPATH': str(root), 'DATA_DIR': str(tmp_path)}
+        env.pop('DATABASE_URL', None)
+        if kind == 'sqlite': url = f'sqlite:///{tmp_path}/workflows.db'  # The default of the API and the worker.
+        else: env['DATABASE_URL'] = url
+        key = Fernet.generate_key()
+        store = Store(url, key)
+        id = store.create_run(sample(), 'go')['id']
+        assert store.claim_next('A')['id'] == id
+        store.release(id, 'A')
+        store.engine.dispose()
+        done = subprocess.run(['bash', '-c', blocks[0].replace('.venv/bin/python', shlex.quote(sys.executable))],
+                              cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+        assert done.returncode == 0, done.stderr
+        assert done.stdout.strip() == 'schema revision: 0007_action_result_digest'
+        engine = create_engine(url)
+        with engine.connect() as conn:
+            assert schema.current_revision(conn) == '0007_action_result_digest'
+            assert not {'attempts', 'tenant_id'} & {c['name'] for c in inspect(conn).get_columns('execution_jobs')}
+            assert conn.execute(text('SELECT run_id, status FROM execution_jobs')).all() == [(id, 'queued')]
+        engine.dispose()
+        store = Store(url, key)  # The new build upgrades again. The run had one attempt before the rollback.
+        with store.engine.connect() as conn:
+            assert conn.execute(text('SELECT run_id, attempts, tenant_id FROM execution_jobs')).all() == [(id, 0, 'local')]
+        assert store.claim_next('B')['id'] == id
+        store.engine.dispose()
+
+
+@pytest.mark.parametrize('kind', ['sqlite', 'postgres'])
+def test_the_rollback_command_does_not_confirm_a_failed_commit(kind, tmp_path):
+    """W07 re-check R6. The command printed revision 0007 before the commit, and then the commit failed.
+
+    The guide continues only on the exit code 0 and that text, so a failed rollback must give neither.
+    """
+    root = Path(__file__).resolve().parents[2]
+    guide = (root / 'docs/operations.md').read_text()
+    block, = (block for block in re.findall(r'```bash\n(.*?)```', guide, re.DOTALL) if 'downgrade' in block)
+    # Python imports sitecustomize by itself, so the command stays as it is in the guide.
+    (tmp_path / 'sitecustomize.py').write_text(
+        'from sqlalchemy import event\nfrom sqlalchemy.engine import Engine\n'
+        "event.listen(Engine, 'commit', lambda connection: connection.exec_driver_sql('SELECT * FROM the_commit_fails'))\n")
+    with database(kind, tmp_path) as url:
+        store = Store(url, Fernet.generate_key())
+        id = store.create_run(sample(), 'go')['id']
+        store.engine.dispose()
+        env = {**os.environ, 'PYTHONPATH': os.pathsep.join([str(tmp_path), str(root)]), 'DATA_DIR': str(tmp_path), 'DATABASE_URL': url}
+        done = subprocess.run(['bash', '-c', block.replace('.venv/bin/python', shlex.quote(sys.executable))],
+                              cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+        assert 'the_commit_fails' in done.stderr, done.stderr
+        assert done.returncode != 0 and 'schema revision' not in done.stdout, f'exit {done.returncode}, printed {done.stdout!r}'
+        engine = create_engine(url)
+        with engine.connect() as conn:
+            assert schema.current_revision(conn) == '0008_job_attempts'
+            assert conn.execute(text('SELECT run_id, status FROM execution_jobs')).all() == [(id, 'queued')]
+        engine.dispose()
+
+
+def test_the_guide_continues_only_after_a_confirmed_rollback():
+    guide = (Path(__file__).resolve().parents[2] / 'docs/operations.md').read_text()
+    section = guide[guide.index('### Upgrade to revision 0008, and roll back'):]
+    step = ' '.join(re.search(r'\n4\. (.*?)\n5\. ', section, re.DOTALL).group(1).split())
+    for part in ('exit code is 0', '`schema revision: 0007_action_result_digest`', 'restore the backup', 'do not start the old build'):
+        assert part in step, step
 
 
 # --------------------------------------------------------------------------- retired tables

@@ -1,0 +1,22 @@
+## pypdf 7.4.2, Python 3.12 (python:3.12-alpine, no network, read-only mounts), PYTHONTRACEMALLOC=not set
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASSED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page PASSED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory PASSED [100%]
+============================== 6 passed in 7.14s ===============================
+## pypdf 7.4.2, Python 3.12 (python:3.12-alpine, no network, read-only mounts), PYTHONTRACEMALLOC=1
+test_measurement_is_independent_of_the_test_process PASSED [ 16%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar] PASSED [ 33%]
+test_oversized_character_map_is_refused_before_it_is_split[bfrange] PASSED [ 50%]
+test_oversized_character_map_is_refused_before_it_is_split[bfchar-delimited] PASSED [ 66%]
+test_decoded_page_content_is_not_kept_after_its_page PASSED [ 83%]
+test_ascii85_page_content_is_decoded_in_bounded_memory PASSED [100%]
+============================== 6 passed in 9.07s ===============================
+python 3.12.14 pypdf 7.4.2 bfchar: peak 9798807 B / 2400022 B = 4.08 x, passes
+python 3.12.14 pypdf 7.4.2 bfrange: peak 13799220 B / 2400048 B = 5.75 x, passes
+python 3.12.14 pypdf 7.4.2 bfchar-delimited: peak 9847438 B / 4000022 B = 2.46 x, passes
+python 3.12.14 pypdf 7.4.2 page content: peak 3159700 B / 24001406 B = 0.13 x, passes
+python 3.12.14 pypdf 7.4.2 ascii85: peak 11791519 B / 2000056 B = 5.90 x, passes
+python 3.12.14 pypdf 7.4.2 one small page (independence case): peak 1783613 B

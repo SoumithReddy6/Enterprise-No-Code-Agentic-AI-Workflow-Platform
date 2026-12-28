@@ -1,0 +1,4 @@
+sqlite guide after failed verification: 0008_job_attempts attempts True scheduler_tenants False jobs 1
+sqlite connect after failed verification: 0007_action_result_digest attempts False scheduler_tenants False jobs 1
+postgres guide after failed verification: 0008_job_attempts attempts True scheduler_tenants True jobs 1
+postgres connect after failed verification: 0007_action_result_digest attempts False scheduler_tenants False jobs 1

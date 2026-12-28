@@ -20,6 +20,8 @@ from sqlalchemy import (
     Float,
     Index,
     Integer,
+    LargeBinary,
+    Select,
     String,
     Table,
     Text,
@@ -34,8 +36,8 @@ from sqlalchemy import (
     text,
     update,
 )
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, defer, mapped_column
 from sqlalchemy.sql.expression import cast as sql_cast
 
 from .accounting_state import (
@@ -169,12 +171,26 @@ class ActionResultRecord(Base):
 
 class JobRecord(Base):
     __tablename__ = "execution_jobs"
+    __table_args__ = (Index("ix_execution_jobs_queue", "status", "created"),)
     run_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="queued", index=True)
     owner: Mapped[str] = mapped_column(String(64), nullable=False, default="")
     lease_until: Mapped[float] = mapped_column(Float, nullable=False, default=0)
     cancel_requested: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     created: Mapped[float] = mapped_column(Float, nullable=False, default=time.time)
+    # Claims since the run was queued by a person: at creation, at a resume or at an approval.
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    # The tenant of the run, for the fair pick of W15. NULL when the run is gone.
+    tenant_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class SchedulerTenantRecord(Base):
+    """When each tenant was last served, for the fair pick of W15. Nothing uses it yet."""
+
+    __tablename__ = "scheduler_tenants"
+    tenant_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    last_served_at: Mapped[float] = mapped_column(Float, nullable=False, default=0, server_default="0")
+    max_concurrent_runs: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 def now() -> str:
@@ -378,19 +394,38 @@ DEFAULT_LEASE_SECONDS = 30
 MIN_LEASE_SECONDS, MAX_LEASE_SECONDS = 5, 600
 
 
-def lease_setting() -> int:
-    """Seconds a claimed run stays with its worker without a heartbeat (RELAY_LEASE_SECONDS)."""
-    raw = os.getenv("RELAY_LEASE_SECONDS", "").strip()
+UNSETTLED_WRITE = "This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming."
+UNREADABLE = "The saved state of this run could not be read."
+# A write marker that nobody can read counts as unsettled (I7), so the text gives the same advice.
+DAMAGED_RUN = f"{UNREADABLE} {UNSETTLED_WRITE}"
+
+
+def integer_setting(name: str, default: int, low: int, high: int) -> int:
+    """An integer from the environment, or its default. A value outside the range stops the process."""
+    raw = os.getenv(name, "").strip()
     if not raw:
-        return DEFAULT_LEASE_SECONDS
-    message = f"RELAY_LEASE_SECONDS must be an integer between {MIN_LEASE_SECONDS} and {MAX_LEASE_SECONDS}"
+        return default
+    message = f"{name} must be an integer between {low} and {high}"
     try:
         value = int(raw)
     except ValueError:
         raise ValueError(message) from None
-    if not MIN_LEASE_SECONDS <= value <= MAX_LEASE_SECONDS:
+    if not low <= value <= high:
         raise ValueError(message)
     return value
+
+
+def lease_setting() -> int:
+    """Seconds a claimed run stays with its worker without a heartbeat (RELAY_LEASE_SECONDS)."""
+    return integer_setting("RELAY_LEASE_SECONDS", DEFAULT_LEASE_SECONDS, MIN_LEASE_SECONDS, MAX_LEASE_SECONDS)
+
+
+def claim_strategy(dialect_name: str) -> str:
+    """How a worker picks a job (RELAY_CLAIM_STRATEGY). SQLite has no row locks, so it always uses cas."""
+    value = os.getenv("RELAY_CLAIM_STRATEGY", "").strip() or "skip_locked"
+    if value not in ("cas", "skip_locked"):
+        raise ValueError("RELAY_CLAIM_STRATEGY must be cas or skip_locked")
+    return value if dialect_name == "postgresql" else "cas"
 
 
 def db_epoch(dialect_name: str) -> ColumnElement[float]:
@@ -406,6 +441,29 @@ def db_epoch(dialect_name: str) -> ColumnElement[float]:
     return (func.julianday("now", type_=Float) - 2440587.5) * 86400.0
 
 
+def not_utf8(exc: SQLAlchemyError) -> bool:
+    """True when SQLite stores text that is not UTF-8. It is the only database error that shows damage."""
+    return str(getattr(exc, "orig", "")).startswith("Could not decode to UTF-8")
+
+
+def saved_object(raw: bytes | str) -> dict[str, Any] | None:
+    """The JSON object in the stored bytes or text, or None when Python cannot read one."""
+    try:
+        value = json.loads(raw if isinstance(raw, str) else raw.decode())
+    except (ValueError, RecursionError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def listed_fields(document: dict[str, Any]) -> dict[str, Any]:
+    """What a history page shows of a saved document."""
+    texts = {key: document.get(key) for key in ("output", "error", "finished_at")}
+    return {
+        **{key: value if isinstance(value, str) else None for key, value in texts.items()},
+        "truncated": bool(document.get("truncated")),
+    }
+
+
 class Store:
     def __init__(self, database_url: str, encryption_key: bytes | str, auto_upgrade: bool = True) -> None:
         self.engine = create_engine(
@@ -415,6 +473,8 @@ class Store:
         self.cipher = Fernet(encryption_key)
         self.now_sql = db_epoch(self.engine.dialect.name)
         self.lease_seconds = lease_setting()
+        self.max_claim_attempts = integer_setting("RELAY_MAX_CLAIM_ATTEMPTS", 5, 1, 100)
+        self.claim_strategy = claim_strategy(self.engine.dialect.name)
         from . import agent_memory, approvals, operator_metrics, readiness, schema, tool_service  # noqa: F401 - imported to register their tables before schema creation
         from .observability import journal
 
@@ -449,7 +509,7 @@ class Store:
                     )
                 ):
                     if session.get(JobRecord, row.id) is None:
-                        session.add(JobRecord(run_id=row.id, status="queued"))
+                        session.add(JobRecord(run_id=row.id, status="queued", tenant_id=row.tenant_id))
                         row.data = {**row.data, "status": "queued", "checkpoints": row.data.get("checkpoints", {})}
                         row.status = "queued"
                 session.commit()
@@ -837,7 +897,7 @@ class Store:
                     accounting=zero_snapshot(),
                 )
             )
-            s.add(JobRecord(run_id=data["id"], status="queued"))
+            s.add(JobRecord(run_id=data["id"], status="queued", tenant_id=tenant_id))
             s.commit()
         return {**data, "events": []}
 
@@ -854,17 +914,52 @@ class Store:
 
     def run(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
-            row = s.get(RunRecord, id)
+            row, damage = self._load_run(s, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
             from .approvals import listing
 
             approvals = listing(s, id, tenant_id)
             return {
-                **self._document(s, row),
+                **(self._damaged_document(row) if damage else self._document(s, row)),
                 "events": self._events(s, id, tenant_id),
                 **({"approvals": approvals} if approvals else {}),
             }
+
+    def _load_run(self, s: Session, id: str) -> tuple[RunRecord | None, str]:
+        """The run, and "" or the type of the error that makes its saved document unusable.
+
+        A damaged run comes without its JSON columns, so no caller can use them or write over them.
+        A database error is not damage, and a lack of memory is not: they propagate.
+        """
+        try:
+            row = s.get(RunRecord, id)
+            if row is None or isinstance(row.data, dict):
+                return row, ""
+            s.expunge(row)
+            damage = "TypeError"  # It is JSON, but not an object.
+        except SQLAlchemyError as exc:
+            if not not_utf8(exc):
+                raise
+            damage = "UnicodeDecodeError"
+        except (ValueError, TypeError, RecursionError) as exc:  # SQLite keeps text that is not JSON.
+            damage = type(exc).__name__
+        columns = (defer(RunRecord.data, raiseload=True), defer(RunRecord.accounting, raiseload=True))
+        return s.get(RunRecord, id, options=columns), damage
+
+    @staticmethod
+    def _damaged_document(row: RunRecord) -> dict[str, Any]:
+        """The run page of a damaged run: what the columns still say, and the reason."""
+        return {
+            "id": row.id,
+            "workflow": {"name": row.name, "nodes": [], "edges": []},
+            "message": "",
+            "status": row.status,
+            "created_at": row.created_at,
+            "output": "",
+            "error": DAMAGED_RUN,
+            "checkpoints": {},
+        }
 
     def run_status(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:
@@ -887,16 +982,9 @@ class Store:
     def runs_page(self, tenant_id: str = "local", cursor: str | None = None, limit: int = 100) -> dict[str, Any]:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("History page size must be 1–100")
-        query = select(
-            RunRecord.id,
-            RunRecord.created_at,
-            RunRecord.status,
-            RunRecord.name,
-            RunRecord.data["output"].as_string().label("output"),
-            RunRecord.data["error"].as_string().label("error"),
-            RunRecord.data["finished_at"].as_string().label("finished_at"),
-            RunRecord.data["truncated"].as_boolean().label("truncated"),
-        ).where(RunRecord.tenant_id == tenant_id)
+        query = select(RunRecord.id, RunRecord.created_at, RunRecord.status, RunRecord.name).where(
+            RunRecord.tenant_id == tenant_id
+        )
         if cursor:
             try:
                 if not isinstance(cursor, str) or len(cursor) > 512:
@@ -919,14 +1007,9 @@ class Store:
                 )
             )
         with Session(self.engine) as s:
-            rows = (
-                s.execute(query.order_by(RunRecord.created_at.desc(), RunRecord.id.desc()).limit(limit + 1))
-                .mappings()
-                .all()
-            )
+            rows = self._listed(s, query.order_by(RunRecord.created_at.desc(), RunRecord.id.desc()).limit(limit + 1))
         items = [
-            dict(row)
-            | {"output": row["output"] or "", "error": row["error"] or "", "truncated": bool(row["truncated"])}
+            row | {"output": row["output"] or "", "error": row["error"] or "", "truncated": bool(row["truncated"])}
             for row in rows[:limit]
         ]
         next_cursor = None
@@ -937,6 +1020,30 @@ class Store:
                 base64.urlsafe_b64encode(json.dumps(value, separators=(",", ":")).encode()).decode().rstrip("=")
             )
         return {"items": items, "next_cursor": next_cursor}
+
+    def _listed(self, s: Session, page: Select[Any]) -> list[dict[str, Any]]:
+        """The rows of a history page. One document must not hide the other runs.
+
+        One statement reads the status and the document of a run, so both are from the same version of it.
+        Python reads the documents: the JSON functions of a database follow other rules. `_load_run` decides
+        each document that is not plainly good, so the list and the run page agree.
+        """
+        # SQLite can hold text that is not UTF-8, so it gives bytes. PostgreSQL sends 10 rows in each round trip.
+        on_sqlite = self.engine.dialect.name == "sqlite"
+        kind: Any = LargeBinary if on_sqlite else Text
+        page = page.add_columns(*(sql_cast(c, kind).label(c.key) for c in (RunRecord.data, RunRecord.accounting)))
+        rows: list[dict[str, Any]] = []
+        for row in map(dict, s.execute(page, execution_options={"yield_per": 1 if on_sqlite else 10}).mappings()):
+            document, spend = saved_object(row.pop("data")), row.pop("accounting")
+            usable = document is not None and (spend in (None, b"null", "null") or saved_object(spend) is not None)
+            rows.append(row | listed_fields(document or {}) | {"usable": usable})
+        for row in rows:
+            if not row.pop("usable"):
+                run, damage = self._load_run(s, row["id"])
+                assert run is not None  # the page found it
+                fields = listed_fields({"error": DAMAGED_RUN} if damage else run.data)
+                row.update(fields | {"status": run.status})  # The run can end between the two reads.
+        return rows
 
     @staticmethod
     def _event(s: Session, row: RunRecord, event: dict[str, Any]) -> None:
@@ -976,7 +1083,8 @@ class Store:
             )
         from .operator_metrics import RunTokenRecord, usage_rows
 
-        for usage in usage_rows(event, row.data.get("workflow", {})):
+        # Only an event with usage needs the workflow, and the document of a damaged run cannot be read.
+        for usage in usage_rows(event, row.data.get("workflow", {}) if event.get("usage") else {}):
             s.add(RunTokenRecord(run_id=row.id, seq=0 if last is None else last + 1, **usage))
         from .operator_metrics import RunAdmissionRecord, admission_values
 
@@ -1061,8 +1169,8 @@ class Store:
     def _settle_token_limit(row: RunRecord) -> None:
         """Replace the run's token_limit record with one for its durable spend now.
 
-        Called by every terminal writer (finish_run, request_cancel, approvals._close) inside
-        its own transaction. An earlier attempt's record is always removed. An invalid limit
+        Called by every terminal writer (_end for a worker, a cancel and the claim, and
+        approvals._close) inside its own transaction. An earlier attempt's record is always removed. An invalid limit
         or unreadable accounting gives no record and never stops the run from finishing.
         """
         from .token_budget import overshoot, run_token_limit
@@ -1146,52 +1254,195 @@ class Store:
             document["accounting"] = accounting
         return document
 
+    def _candidates(self, s: Session, eligible: ColumnElement[bool]) -> list[tuple[str, str]]:
+        """The oldest jobs that can be claimed now, as (run id, status)."""
+        query = select(JobRecord.run_id, JobRecord.status).where(eligible).order_by(JobRecord.created)
+        if self.claim_strategy == "skip_locked":
+            # One row, locked until this transaction ends. Other claims pass over it and do not wait.
+            query = query.limit(1).with_for_update(skip_locked=True)
+        else:
+            query = query.limit(20)
+        return [(id, status) for id, status in s.execute(query)]
+
     def claim_next(self, owner: str, lease_seconds: float | None = None) -> dict[str, Any] | None:
+        """Take the oldest run that a worker can start now, and close the jobs that none may start.
+
+        The decision and its writes commit with the claim: a job with no run fails, a run with a damaged
+        document is closed without a change to the document, a cancelled run ends as cancelled, and a run
+        that was started too often fails. Only a run to execute returns.
+        """
+        from .observability import journal
+
         lease = self.lease_seconds if lease_seconds is None else lease_seconds
         eligible = or_(
             JobRecord.status == "queued", and_(JobRecord.status == "running", JobRecord.lease_until < self.now_sql)
         )
         with Session(self.engine) as s:
-            candidates = s.scalars(select(JobRecord.run_id).where(eligible).order_by(JobRecord.created).limit(20)).all()
-            for id in candidates:
-                previous = s.get(JobRecord, id)
-                assert previous is not None  # selected in this transaction
-                expired = previous.status == "running"
-                changed = cast(
-                    CursorResult[Any],
-                    s.execute(
+            closed = True
+            while closed:  # After a closed job, pick again: more candidates can follow it.
+                closed = False
+                for id, previous in self._candidates(s, eligible):
+                    taken = s.execute(
                         update(JobRecord)
                         .where(JobRecord.run_id == id, eligible)
-                        .values(status="running", owner=owner, lease_until=self.now_sql + lease)
+                        .values(
+                            status="running",
+                            owner=owner,
+                            lease_until=self.now_sql + lease,
+                            attempts=JobRecord.attempts + 1,
+                        )
+                        .returning(JobRecord.attempts, JobRecord.cancel_requested)
                         .execution_options(synchronize_session=False)
-                    ),
-                )
-                if not changed.rowcount:
-                    continue
-                row = s.get(RunRecord, id)
-                assert row is not None  # every job has its run
-                row.data = {**row.data, "status": "running"}
-                row.status = "running"
-                self._event(s, row, {"kind": "run", "status": "running", "worker": owner})
-                s.commit()
-                from .observability import journal
-
-                if expired:
-                    journal(
-                        event="job.lease_expired",
-                        run_id=id,
-                        tenant=row.tenant_id,
-                        request_id=row.data.get("request_id"),
-                    )
-                journal(
-                    event="job.lease_acquired",
-                    run_id=id,
-                    tenant=row.tenant_id,
-                    request_id=row.data.get("request_id"),
-                    worker_id=owner,
-                )
-                return {**self._document(s, row), "tenant_id": row.tenant_id, "citation_counter": row.citation_counter}
+                    ).one_or_none()
+                    if taken is None:
+                        continue  # Another worker took it first.
+                    row, damage = self._load_run(s, id)
+                    if row is not None and damage:  # Before every branch that reads or writes the document.
+                        self._close_damaged(s, row, damage, "cancelled" if taken.cancel_requested else "failed")
+                        closed = True
+                        continue
+                    if row is None or taken.cancel_requested or taken.attempts > self.max_claim_attempts:
+                        self._close_unclaimed(s, id, row, taken.attempts - 1, cancelled=taken.cancel_requested)
+                        closed = True
+                        continue
+                    row.data = {**row.data, "status": "running"}
+                    row.status = "running"
+                    self._event(s, row, {"kind": "run", "status": "running", "worker": owner})
+                    s.commit()
+                    trace = {"run_id": id, "tenant": row.tenant_id, "request_id": row.data.get("request_id")}
+                    if previous == "running":
+                        journal(event="job.lease_expired", **trace)
+                    journal(event="job.lease_acquired", **trace, worker_id=owner)
+                    try:
+                        document = self._document(s, row)
+                    except SQLAlchemyError:
+                        raise  # The database failed, not this run. The lease gives the run back.
+                    except Exception as exc:
+                        # No worker can run it, and an error here would stop every later claim too.
+                        advice = UNSETTLED_WRITE if self._unsettled_write(s, row) else "Start a new run."
+                        s.rollback()
+                        journal(event="job.unreadable", **trace, error_type=type(exc).__name__)
+                        self.finish_run(id, owner, "failed", error=f"{UNREADABLE} {advice}")
+                        closed = True
+                        continue
+                    return {**document, "tenant_id": row.tenant_id, "citation_counter": row.citation_counter}
         return None
+
+    def _close_unclaimed(self, s: Session, id: str, row: RunRecord | None, starts: int, *, cancelled: bool) -> None:
+        """Commit the end of a job that no worker may start. The caller's claim holds its row.
+
+        A cancel is stronger than the attempt limit. A write marker is never cleared here, so an
+        unsettled write still blocks a resume (I7).
+        """
+        from .observability import journal
+
+        job = s.get(JobRecord, id)
+        assert job is not None  # the claim holds its row
+        if row is None:
+            job.status = "failed"
+        elif cancelled:
+            self._cancel(s, job, row)
+        else:
+            error = f"This run was started {starts} times and never finished. It was stopped (max_attempts)."
+            if self._unsettled_write(s, row):
+                error += f" {UNSETTLED_WRITE}"
+            self._end(s, job, row, "failed", {"reason": "max_attempts"}, error=error)
+        job.owner = ""
+        job.lease_until = 0
+        s.commit()
+        if row is None:
+            journal(event="job.orphan", run_id=id)
+        else:
+            journal(
+                event="run.finish",
+                run_id=id,
+                tenant=row.tenant_id,
+                request_id=row.data.get("request_id"),
+                status=row.status,
+                reason_code="cancelled" if cancelled else "max_attempts",
+            )
+
+    def _close_damaged(self, s: Session, row: RunRecord, damage: str, status: str) -> None:
+        """Commit the end of a run whose document cannot be used. The caller holds the job row.
+
+        The document stays as it is, for a person who checks or repairs it. It can hold a write marker
+        that nobody can read, so a resume is refused (I7).
+        """
+        from .observability import journal
+
+        job = s.get(JobRecord, row.id)
+        assert job is not None  # the caller holds its row
+        self._cancel_approvals(s, row.id)
+        row.status = job.status = status
+        job.owner = ""
+        job.lease_until = 0
+        self._event(s, row, {"kind": "run", "status": status, "reason": "unreadable"})
+        trace = {"run_id": row.id, "tenant": row.tenant_id}
+        s.commit()
+        journal(event="job.unreadable", **trace, status=status, error_type=damage)
+
+    def _unsettled_write(self, s: Session, row: RunRecord) -> bool:
+        """True when a resume must be refused. A marker that cannot be checked counts as unsettled."""
+        markers = row.data.get("write_nodes", [])
+        try:
+            document = self._document(s, row) if markers else {}
+            return any(not self._write_settled(document, id) for id in markers)
+        except SQLAlchemyError:
+            raise
+        except Exception:
+            return True
+
+    def _end(
+        self, s: Session, job: JobRecord, row: RunRecord, status: str, event: dict[str, Any] | None = None, **data: Any
+    ) -> None:
+        """The writes that every end of a run makes. The caller holds the job row and commits."""
+        row.data = {**row.data, **data, "status": status, "finished_at": now()}
+        row.status = status
+        Store._settle_token_limit(row)
+        Store._set_run_values(row)
+        self._event(s, row, {"kind": "run", "status": status, **(event or {})})
+        job.status = status
+
+    @staticmethod
+    def _set_run_values(row: RunRecord) -> None:
+        """Copy the operator values of an ended run to its columns. Every terminal writer uses this guard.
+
+        A document with a part of a wrong type, or with a source that Relay does not write, gives no values:
+        they must not keep a run open. A database can refuse any other text, for example U+0000.
+        """
+        from .execution_policy import TRUNCATION_SOURCES
+        from .operator_metrics import run_values
+
+        try:
+            values = run_values(row.data)
+        except Exception:
+            return
+        source = values["truncation_source"]
+        if not isinstance(source, str) or source not in {"", *TRUNCATION_SOURCES}:
+            return
+        for key, value in values.items():
+            setattr(row, key, value)
+
+    @staticmethod
+    def _cancel_approvals(s: Session, id: str) -> bool:
+        """Close the approvals of the run that nothing used. True when there was one."""
+        from .approvals import ApprovalRecord
+
+        changed = cast(
+            CursorResult[Any],
+            s.execute(
+                update(ApprovalRecord)
+                .where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(("pending", "approved")))
+                .values(status="cancelled")
+            ),
+        )
+        return bool(changed.rowcount)
+
+    def _cancel(self, s: Session, job: JobRecord, row: RunRecord) -> None:
+        """End a run that no worker executes as cancelled, with the approvals that nothing used."""
+        if self._cancel_approvals(s, row.id):
+            row.data = {**row.data, "approval_terminal": True}
+        self._end(s, job, row, "cancelled")
 
     def _fence(self, s: Session, id: str, owner: str) -> bool:
         # This UPDATE locks the job row and checks lease ownership in the same transaction.
@@ -1217,10 +1468,12 @@ class Store:
         # The database computes the new deadline after this moment. A lock can then delay the UPDATE
         # (PostgreSQL) or the COMMIT (SQLite), and the deadline does not move. So a call that takes
         # less than the lease returns before the deadline; a longer call can return after it, when
-        # another worker can claim.
+        # another worker can claim. Two checks find that. This clock covers the commit, but it can
+        # stop while the computer sleeps. RETURNING reads the database clock after a row wait, but
+        # before the commit.
         started = time.monotonic()
         with Session(self.engine) as s:
-            cancel = s.execute(
+            renewed = s.execute(
                 update(JobRecord)
                 .where(
                     JobRecord.run_id == id,
@@ -1229,13 +1482,13 @@ class Store:
                     JobRecord.lease_until > self.now_sql,
                 )
                 .values(lease_until=self.now_sql + lease)
-                .returning(JobRecord.cancel_requested)
+                .returning(JobRecord.cancel_requested, (JobRecord.lease_until > self.now_sql).label("live"))
                 .execution_options(synchronize_session=False)
-            ).scalar_one_or_none()
+            ).one_or_none()
             s.commit()
-            if cancel is None or time.monotonic() - started >= lease:
+            if renewed is None or not renewed.live or time.monotonic() - started >= lease:
                 return None
-            return bool(cancel)
+            return bool(renewed.cancel_requested)
 
     def cancel_requested(self, id: str, owner: str) -> bool:
         with Session(self.engine) as s:
@@ -1344,23 +1597,16 @@ class Store:
                 updates.pop("output", None)
             row = s.get(RunRecord, id)
             assert row is not None  # the fenced job has its run
-            row.data = {**row.data, **updates, "status": status, "finished_at": now()}
-            row.status = status
-            Store._settle_token_limit(row)
-            from .operator_metrics import run_values
-
-            for key, value in run_values(row.data).items():
-                setattr(row, key, value)
-            self._event(s, row, {"kind": "run", "status": status})
-            job.status = status
+            self._end(s, job, row, status, **updates)
             job.lease_until = 0
             s.commit()
             return True
 
-    def release(self, id: str, owner: str) -> None:
+    def release(self, id: str, owner: str) -> bool:
+        """Give the run back to the queue. False when this worker no longer holds the lease: nothing changed."""
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
-                return
+                return False
             job = s.get(JobRecord, id)
             row = s.get(RunRecord, id)
             assert job is not None and row is not None  # the fence found the job, and it has its run
@@ -1370,44 +1616,27 @@ class Store:
             row.data = {**row.data, "status": "queued"}
             row.status = "queued"
             s.commit()
+            return True
 
     def request_cancel(self, id: str, tenant_id: str = "local") -> str:
         with Session(self.engine) as s:
             # Lock job first, same lock order as workers.
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
             job = s.get(JobRecord, id)
-            row = s.get(RunRecord, id)
+            row, damage = self._load_run(s, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
             if not job or job.status not in ("queued", "running", "awaiting_approval"):
-                status: str = row.data["status"]
-                return status
+                return row.status
             job.cancel_requested = True
             if job.status in ("queued", "awaiting_approval"):
-                from .approvals import ApprovalRecord
-
-                changed = cast(
-                    CursorResult[Any],
-                    s.execute(
-                        update(ApprovalRecord)
-                        .where(ApprovalRecord.run_id == id, ApprovalRecord.status.in_(("pending", "approved")))
-                        .values(status="cancelled")
-                    ),
-                )
-                if changed.rowcount:
-                    row.data = {**row.data, "approval_terminal": True}
-                job.status = "cancelled"
-                row.status = "cancelled"
-                row.data = {**row.data, "status": "cancelled", "finished_at": now()}
-                Store._settle_token_limit(row)
-                from .operator_metrics import run_values
-
-                for key, value in run_values(row.data).items():
-                    setattr(row, key, value)
-                self._event(s, row, {"kind": "run", "status": "cancelled"})
+                if damage:
+                    self._close_damaged(s, row, damage, "cancelled")
+                    return "cancelled"
+                self._cancel(s, job, row)
+            status = row.status  # The column: a damaged run has no document to read it from.
             s.commit()
-            final: str = row.data["status"]
-            return final
+            return status
 
     def reserve_accounting(self, id: str, owner: str, snapshot: Mapping[str, Any] | None) -> bool:
         """Durably reserve spend before an external call. Raises if it cannot.
@@ -1520,29 +1749,30 @@ class Store:
     @staticmethod
     def check_resume_writes(data: dict[str, Any]) -> None:
         if any(not Store._write_settled(data, id) for id in data.get("write_nodes", [])):
-            raise ValueError(
-                "This run may have performed an external write before its step completed. Check the external result, then start a new run instead of resuming."
-            )
+            raise ValueError(UNSETTLED_WRITE)
 
     def resume_run(self, id: str, tenant_id: str = "local") -> dict[str, Any]:
         with Session(self.engine) as s:
             s.execute(update(JobRecord).where(JobRecord.run_id == id).values(run_id=id))
             job = s.get(JobRecord, id)
-            row = s.get(RunRecord, id)
+            row, damage = self._load_run(s, id)
             if not row or row.tenant_id != tenant_id:
                 raise KeyError(id)
+            if damage:
+                raise ValueError(DAMAGED_RUN)
             if row.data.get("approval_terminal"):
                 raise ValueError("Rejected or expired approvals cannot be resumed. Start a new run.")
             if row.data["status"] not in ("failed", "cancelled"):
                 raise ValueError("Only failed or cancelled runs can be resumed.")
             self.check_resume_writes(self._document(s, row))
             if not job:
-                job = JobRecord(run_id=id)
+                job = JobRecord(run_id=id, tenant_id=row.tenant_id)
                 s.add(job)
             job.status = "queued"
             job.owner = ""
             job.lease_until = 0
             job.cancel_requested = False
+            job.attempts = 0  # A person asked for a new start.
             # An active run never shows an earlier attempt's token_limit record.
             row.data = {
                 **{k: v for k, v in row.data.items() if k != "token_limit"},

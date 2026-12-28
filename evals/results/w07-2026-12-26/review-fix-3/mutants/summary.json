@@ -1,0 +1,803 @@
+{
+ "collected": 449,
+ "invalid": [
+  "T09"
+ ],
+ "rows": {
+  "T00-claim": {
+   "cases": 309,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "T01": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-unknown]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T02": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-unknown]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T03": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-known]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-known]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T04": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-unknown]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T05": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T06": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-accounting]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T07": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T08": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-accounting]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[sqlite]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-string]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T09": {
+   "cases": 309,
+   "exit": 0,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "INVALID",
+   "problems": [
+    "pytest exit 0",
+    "planned tests did not fail: ['backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]', 'backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]']"
+   ]
+  },
+  "T10": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_does_not_hide_a_data_error_of_the_database[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T11": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-after-the-list-query-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-after-the-list-query-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-after-the-list-query-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-after-the-list-query-/api/runs/page]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T12": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs/page]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T00-claim-end": {
+   "cases": 309,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "T00-metrics": {
+   "cases": 6,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "T13": {
+   "cases": 6,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_operator_metrics.py::test_operator_metrics_permissions_and_known_aggregates"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T00-pause": {
+   "cases": 63,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "T14": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-lost]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-lost]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T15": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-lost]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-held]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-lost]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-held]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T16": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-held]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-held]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T17": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-lost]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[sqlite-held]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-lost]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_approval_pause_says_if_the_lease_was_lost[postgres-held]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "T00-pause-end": {
+   "cases": 63,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S01": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-claim]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-claim]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-claim]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S02": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-limit-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-request_cancel-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-unknown]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S04": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-cas-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[postgres-skip_locked-sweep-unknown]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-nul]",
+    "backend/tests/test_claim_rules.py::test_a_truncation_source_that_relay_does_not_know_does_not_keep_a_run_open[sqlite-sweep-unknown]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S15": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S16": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S17": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S18": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S19": {
+   "cases": 7,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_run_history.py::test_indexed_pagination_3000_runs_is_bounded_and_stable"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S24": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs/page]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S25": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S28": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-cancel]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S29": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-stop]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S30": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-cancel]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S31": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-success]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-success]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S32": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-failed]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-failed]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S39": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-metrics]",
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[postgres-metrics]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R18": {
+   "cases": 309,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-string]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[sqlite]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_an_integer_that_python_refuses[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-cas-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[postgres-skip_locked-before-the-second-read-/api/runs]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs/page]",
+    "backend/tests/test_claim_rules.py::test_the_list_shows_one_version_of_a_run_that_finishes_now[sqlite-before-the-second-read-/api/runs]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R35": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R36": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R37": {
+   "cases": 63,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

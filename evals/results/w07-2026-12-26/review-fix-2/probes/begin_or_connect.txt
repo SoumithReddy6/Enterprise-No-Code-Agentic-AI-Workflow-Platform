@@ -1,0 +1,12 @@
+sqlite   | none            | guide   | exit 0 | printed schema revision: 0007_action_result_digest    | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+sqlite   | none            | connect | exit 0 | printed schema revision: 0007_action_result_digest    | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+sqlite   | commit fails    | guide   | exit 1 | printed nothing                                       | revision 0008_job_attempts | attempts True | scheduler_tenants False
+sqlite   | commit fails    | connect | exit 1 | printed nothing                                       | revision 0008_job_attempts | attempts True | scheduler_tenants False
+sqlite   | last read fails | guide   | exit 1 | printed nothing                                       | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+sqlite   | last read fails | connect | exit 1 | printed nothing                                       | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+postgres | none            | guide   | exit 0 | printed schema revision: 0007_action_result_digest    | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+postgres | none            | connect | exit 0 | printed schema revision: 0007_action_result_digest    | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+postgres | commit fails    | guide   | exit 1 | printed nothing                                       | revision 0008_job_attempts | attempts True | scheduler_tenants True
+postgres | commit fails    | connect | exit 1 | printed nothing                                       | revision 0008_job_attempts | attempts True | scheduler_tenants True
+postgres | last read fails | guide   | exit 1 | printed nothing                                       | revision 0007_action_result_digest | attempts False | scheduler_tenants False
+postgres | last read fails | connect | exit 1 | printed nothing                                       | revision 0007_action_result_digest | attempts False | scheduler_tenants False

@@ -4,7 +4,8 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below, except DEF-11 (added 2026-12-23), has a test under `backend/tests/defects/`, marked
+- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27), DEF-13 and DEF-14 (added
+  2026-12-28), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
 - When a defect is fixed, its test passes, the strict marker turns that into a failure, and the
@@ -25,18 +26,22 @@ Run them:
 | DEF-01 | **Critical** | **Fixed in `f3771b3` (2026-11-27).** An Agent's settled write is sent a second time on resume when the model changes the step order | `backend/tests/test_agent_write_resume.py::test_def01_…` |
 | DEF-02 | High | **Fixed in `f3771b3` (2026-11-27).** A stored write result is returned for a different request; the new request is never sent and is reported as success | `backend/tests/test_agent_write_resume.py::test_def02_…` |
 | DEF-03 | High | **Fixed (2026-11-27).** Validation takes exponential time; one request stops the API process | `backend/tests/test_validation_cost.py` |
-| DEF-04 | High | A run whose worker dies on every attempt is claimed without limit | `test_def04_def05_def07_claim.py::test_def04_…` |
-| DEF-05 | Medium | A cancelled run is claimed and started again | `test_def04_def05_def07_claim.py::test_def05_…` |
+| DEF-04 | High | **Fixed (2026-12-26, W07).** A run whose worker dies on every attempt is claimed without limit | `backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_…` |
+| DEF-05 | Medium | **Fixed (2026-12-26, W07).** A cancelled run is claimed and started again | `backend/tests/test_claim_rules.py::test_a_cancelled_running_job_…` |
 | DEF-06 | Medium | Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `test_def06_memory_write.py` |
 | DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
-| DEF-07 | Low | One job row with no run row blocks the whole queue | `test_def04_def05_def07_claim.py::test_def07_…` |
+| DEF-07 | Low | **Fixed (2026-12-26, W07).** One job row with no run row blocks the whole queue | `backend/tests/test_claim_rules.py::test_an_orphan_job_…` |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
 | DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
+| DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
+| DEF-13 | Medium | Found 2026-12-28 during the second W07 review fix. On PostgreSQL, the number `1e999` in the document of a queued run stops each claim. Relay cannot save such a number itself | No test yet |
+| DEF-14 | Medium | Found 2026-12-27 during the second W07 review fix. 100 failed runs with an approved but unused review keep later reviews from expiring | No test yet |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
 in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
-(found 2026-12-23) has no card yet.
+(found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28) and DEF-14
+(found 2026-12-27) have no card yet.
 
 ---
 
@@ -250,6 +255,75 @@ it), and macOS, where `RLIMIT_AS` is not set today, so another bound is necessar
 
 **Test.** None yet, so there is no `xfail` marker. The fix must add one.
 
+## DEF-12 — The Alembic command line has no database URL (Low)
+
+**Trigger.** Run a documented Alembic command from the repository root:
+
+```bash
+DATABASE_URL=sqlite:////tmp/relay-def12.db .venv/bin/python -m alembic upgrade head
+```
+
+**Evidence.** It stops with `KeyError: 'url'` before it opens a database, with and without `DATABASE_URL`
+(reproduced 2026-12-27 on `3efe1a6`; `alembic current` and `alembic revision --autogenerate` fail in the
+same way). `alembic.ini` has no `sqlalchemy.url`, and `backend/migrations/env.py:24` reads only that file.
+The files are from `e5e652a` (2026-09-26), so this is older than W07. The startup migration is not
+affected: it gives Alembic a connection (`schema._config`).
+
+**Where Relay gives this command.** `docs/operations.md` ("Database schema"),
+`docs/specs/database-isolation-rls.md:156`, and three error messages: `backend/app/schema.py:319` (the
+database is behind, `auto_upgrade=False`), `backend/app/auth.py:191` and `scripts/auth_admin.py:31`. A
+person who follows them cannot upgrade. A normal start of the API or the worker does upgrade.
+
+**Suggested fix.** `env.py` uses the same rule as the API: `DATABASE_URL`, or `DATA_DIR/workflows.db`.
+Without a card, use the command in `docs/operations.md` ("Upgrade to revision 0008, and roll back") as the
+pattern.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-13 — One number that is too large stops the queue on PostgreSQL (Medium)
+
+**Trigger.** The document of a queued run (`runs.data`) holds the number `1e999`, in any field. PostgreSQL
+accepts this text. Python reads it as `Infinity`. When the claim writes the document back, Python writes
+`Infinity`, and PostgreSQL refuses it. The claim rolls back, the run keeps its place at the front of the queue,
+and each later claim fails in the same way.
+
+**Evidence.** Two claims one after the other raise `DataError`, and the healthy run behind the bad one waits
+(`evals/results/w07-2026-12-26/review-fix-2/probes/not_finite-after.txt`). Codex got the same result on the build
+before W07 (`evals/results/w07-recheck2-2026-12-28/known-old.txt`), so this is older than W07. The approval sweep
+writes the document too and has the same fault. On SQLite the run starts.
+
+**Why Medium.** The effect is the full queue of every tenant, but Relay cannot save such a document itself:
+PostgreSQL refuses `Infinity` when a run is saved. It needs a person or another program that writes to the table.
+
+**What to do now.** Repair the number in that row.
+
+**Suggested fix.** Needs a decision: treat a number that PostgreSQL cannot take back as damage (the claim ends
+the run and keeps the document), or fail one run when its own write is refused and continue with the next one.
+The rule must stay the same for the claim, the sweep, the list and the run page (`Store._load_run`).
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+`test_a_wrong_type_in_any_field_does_not_stop_the_queue` leaves this value out on PostgreSQL and names this
+defect.
+
+## DEF-14 — 100 unused reviews stop the approval sweep (Medium)
+
+**Trigger.** 100 runs failed after a person approved their review and before a worker used it. The deadlines of
+these reviews are over. The worker calls `approvals.expire_pending`, which reads 100 rows with the status
+`pending` or `approved` and a deadline in the past (`backend/app/approvals.py:250`). It changes only a review
+whose job is `awaiting_approval` or `queued`. The jobs of these 100 runs are `failed`, so their rows stay in the
+selection, and the query has no order. Later reviews can stay out of the 100 rows.
+
+**Evidence.** With 100 such runs, review 101 stayed `pending` after three sweeps, on SQLite and on PostgreSQL
+(`evals/results/w07-recheck2-2026-12-28/known-head.txt`; the same before W07 in `known-old.txt`).
+
+**Effect.** The run of the later review stays `awaiting_approval` after its deadline. No write is sent: a
+decision on that review still checks the deadline and is refused.
+
+**Suggested fix.** Select only the reviews whose job is `awaiting_approval` or `queued`, or close the review of a
+run when the run fails. Add an order to the query.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
 ## DEF-04 — A run is claimed without limit (High)
 
 **Trigger.** A run that kills its worker on every attempt (out of memory, a native crash), or
@@ -264,7 +338,11 @@ again (`backend/app/storage.py:671-676`). `execution_jobs` has no attempt column
 (default 5), the claim finishes the run as `failed` with the cause `max_attempts` and does not
 return it. A run with an unsettled write keeps today's rule. This is W07 (d) of the audit.
 
-**Test.** `…test_def04_def05_def07_claim.py::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit`
+**Fixed 2026-12-26 (W07).** `execution_jobs.attempts` (revision 0008); the sixth claim fails the run
+with `max_attempts`. An unsettled write marker stays, so the run cannot be resumed.
+
+**Test.** `backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned`;
+deployed: `postgres-poison-run` in `scripts/check_milestone_storage.py`.
 
 ## DEF-05 — A cancelled run is claimed and started again (Medium)
 
@@ -284,7 +362,10 @@ is possible by timing but was not reproduced.
 the run as `cancelled` (the same writes as `storage.py:784-788`) and continue with the next
 candidate.
 
-**Test.** `…::test_def05_a_cancelled_run_is_not_claimed_and_started_again`
+**Fixed 2026-12-26 (W07).** The claim reads `cancel_requested` and ends the job and the run as
+`cancelled`, with the approvals that no worker used.
+
+**Test.** `backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim`
 
 ## DEF-06 — Agent memory is written with no fence and outside the checkpoint (Medium)
 
@@ -350,7 +431,11 @@ create the path, so fix this before W18.
 **Suggested fix.** The foreign key of audit W08, and in the claim: fail and skip a candidate
 whose run cannot be loaded.
 
-**Test.** `…::test_def07_one_job_without_a_run_does_not_block_the_queue`
+**Fixed 2026-12-26 (W07).** The claim fails a job with no run, journals `job.orphan` and takes the
+next one. A run document that cannot be read has the same effect and is handled too
+(`job.unreadable`). The foreign key is still W08.
+
+**Test.** `backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed`
 
 ## DEF-08 — A saved workflow can hold oversized settings (Low)
 

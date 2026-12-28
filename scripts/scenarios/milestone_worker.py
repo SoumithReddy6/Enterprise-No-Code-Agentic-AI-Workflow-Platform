@@ -15,6 +15,10 @@ def main():
     parser.add_argument('--fail-fast-saves', action='store_true')
     # A5.3 D01 rows: hold at the outcome commit of this node instead of m0.
     parser.add_argument('--barrier-node', default='m0')
+    # W07 rows: the process dies when this node starts; the Python clock is wrong by some seconds.
+    parser.add_argument('--exit-at-node')
+    parser.add_argument('--clock-skew', type=float, default=0)
+    parser.add_argument('--slots', type=int, default=1)
     args = parser.parse_args()
     directory = Path(os.environ['DATA_DIR'])
     if not (directory / 'SCENARIO_LAB_ONLY').is_file():
@@ -22,6 +26,8 @@ def main():
     from backend.app.storage import Store, local_key
     from backend.app.worker import Worker
     from backend.app import tool_service
+    if args.clock_skew:
+        skew_clock(args.clock_skew)
     store = Store(os.environ['DATABASE_URL'], local_key(directory))
     original = tool_service.public_addresses
     port = int(os.environ['SCENARIO_FIXTURE_PORT'])
@@ -31,8 +37,10 @@ def main():
         store.record_accounting = unavailable
     if args.accounting_barrier:
         accounting_barrier(store, directory, args.accounting_barrier, args.barrier_node)
+    if args.exit_at_node:
+        exit_at_node(store, args.exit_at_node)
     if args.mode == 'serve':
-        asyncio.run(Worker(store, concurrency=1).serve())
+        asyncio.run(Worker(store, concurrency=args.slots).serve())
         return
     run = store.claim_next('frozen-worker', lease_seconds=1)
     if run is None:
@@ -60,6 +68,23 @@ def main():
     store.engine.dispose()
     if not all(refused.values()):
         raise SystemExit(1)
+
+
+def skew_clock(seconds):
+    """Make time.time() wrong in this process, as on a computer whose clock is wrong."""
+    from backend.app import storage
+    real = storage.time.time
+    storage.time.time = lambda: real() + seconds
+
+
+def exit_at_node(store, node):
+    """Die when `node` starts, before its event is saved: no finish and no release."""
+    original = store.worker_event
+    def worker_event(id, owner, payload, **kwargs):
+        if payload.get('node_id') == node:
+            os._exit(92)
+        return original(id, owner, payload, **kwargs)
+    store.worker_event = worker_event
 
 
 def accounting_barrier(store, directory, moment, node='m0'):

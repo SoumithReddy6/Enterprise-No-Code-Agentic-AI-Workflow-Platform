@@ -23,14 +23,15 @@ from pathlib import Path
 
 from sqlalchemy import create_engine, text
 
-from backend.app.storage import lease_setting
+from backend.app.storage import claim_strategy, integer_setting, lease_setting
+from backend.app.worker import FIRST_IDLE_SECONDS, MAX_IDLE_SECONDS
 
 from .fixtures import ModelStub, Receiver, self_test
 from .measure import DONE, Reader, cell_flags, idle_rates, per_run, seconds, summarize
 from .stack import MARKER, ROOT, RUN_BUDGET, Stack, free_port
 from .workflows import MODEL, WORKFLOWS
 
-SLOTS = 4  # backend/app/worker.py:58 (fixed in the code under test)
+SLOTS = integer_setting('RELAY_WORKER_SLOTS', 4, 1, 64)  # As backend/app/worker.py reads it.
 POSTGRES_ARGS = ['-c', 'max_connections=500', '-c', 'shared_preload_libraries=pg_stat_statements']
 
 
@@ -205,7 +206,9 @@ def relay_settings():
     lease = lease_setting()
     return {'slots_per_worker': SLOTS, 'lease_seconds': lease,
             'heartbeat_seconds': max(0.2, lease / 3),  # backend/app/worker.py, before the ±10% jitter
-            'idle_poll_seconds': 0.1, 'run_timeout_seconds': 120, 'AGENT_RUN_BUDGET': RUN_BUDGET}
+            'idle_poll_seconds': [FIRST_IDLE_SECONDS, MAX_IDLE_SECONDS],  # Doubles while the queue is empty.
+            'claim_strategy': {'sqlite': claim_strategy('sqlite'), 'postgres': claim_strategy('postgresql')},
+            'run_timeout_seconds': 120, 'AGENT_RUN_BUDGET': RUN_BUDGET}
 
 
 def main():

@@ -96,8 +96,9 @@ not affect Relay: Python 3.9 is dropped, `cryptography` < 43 is dropped (Relay p
 deprecations are removed (Relay uses `PdfReader`, `is_encrypted`, `pages` and `extract_text`). The
 notes from 7.3.0 to 7.4.2 name no breaking change. The runtime requirements are the same.
 
-**Text extraction changes, in whitespace only, and all of it in the step to 7.2.0**
-(`extraction.txt`). The release notes do not name this change. 7.2.0 and 7.4.2 give identical text.
+**On these three PDFs, text extraction changes in whitespace only, and all of it in the step to
+7.2.0** (`extraction.txt`). The release notes do not name this change. On these three PDFs 7.2.0 and
+7.4.2 give identical text.
 
 | Input | 6.21.4 → 7.4.2 | 7.2.0 → 7.4.2 |
 |---|---|---|
@@ -106,10 +107,21 @@ notes from 7.3.0 to 7.4.2 name no breaking change. The runtime requirements are 
 | `evals/real/` NIST SP 800-63B-4, 129 pages | 29 pages differ; 289,616 → 289,569 characters | Identical |
 
 On both real documents the text without whitespace is identical on every page. Most edits remove a
-wrong space: `Y ou` → `You`, `T able` → `Table`, `first -year` → `first-year`. Consequences:
+wrong space: `Y ou` → `You`, `T able` → `Table`, `first -year` → `first-year`.
 
-- A knowledge base that is built or rebuilt after this change gets slightly different chunks. An
-  existing index does not change until it is rebuilt.
+**On other PDFs, characters can change too, also between 7.2.0 and 7.4.2** (review finding R2). The
+reviewer made a font whose encoding has a slash at code 44 and a comma at code 150, with a
+`/ToUnicode` CMap for code 44 only. 6.21.4 and 7.2.0 read `1/234` and `5/678`. 7.4.2 reads `1,234` and
+`5,678`, which is correct for this font. The other six files of the reviewer are identical on the
+three versions
+([probe](../audit-pypdf-es-toolkit-review-2026-12-23/replay/text.py),
+[output](../audit-pypdf-es-toolkit-review-2026-12-23/replay/text.txt)).
+
+Consequences:
+
+- A knowledge base that is built or rebuilt after this change can get different chunks: other
+  whitespace, and possibly other characters, numbers included. An existing index does not change until
+  it is rebuilt.
 - **The grounding gate was not run again.** The 53 questions of README §4 use these two PDFs, and
   the published result was measured with an older pypdf.
 
@@ -121,8 +133,9 @@ wrong space: `Y ou` → `You`, `T able` → `Table`, `first -year` → `first-ye
 | `pip check`, `ruff format --check`, `ruff check`, `mypy`, `check_readme_claims` (`gates.txt`) | Pass |
 | Backend suite, `PYTHONHASHSEED` 0–4, PostgreSQL on 55433 (`suite/`) | New tree: 2,325 passed, 6 xfailed at each seed. Parent: 2,320 passed, 6 xfailed at each seed |
 | Per-test comparison at each seed (`suite/per-test-outcomes.tsv`, `suite/summary.json`) | 2,326 of 2,326 shared tests have the same outcome; no test is lost; the 5 added tests pass; no outcome differs between seeds |
-| Deployed gate, `--all` (`gate/report.json`) | 40 of 40 rows passed. The rows include the frontend unit tests, typecheck, lint and build |
-| `node scripts/audit-gate.mjs`, `npm ci`, `npm test`, `typecheck`, `lint`, `build`, `test:browser` (`gates.txt`, `frontend.txt`) | **Not run again for 7.4.2.** They ran earlier on the same day with this exact `package-lock.json`, and no frontend file changed after that: no high or critical advisories, **5 moderate remain**; 132 unit tests, 68 browser tests |
+| Deployed gate on 7.4.2, `--all` (`gate/report.json`) | 40 of 40 rows passed. Four rows repeat frontend checks: **unit tests, typecheck, lint and build** |
+| Standalone frontend run (`gates.txt`, `frontend.txt`): `node scripts/audit-gate.mjs`, `npm ci`, `npm test`, `typecheck`, `lint`, `build`, `test:browser` | Pass: no high or critical advisories, **5 moderate remain**; 132 unit tests, 68 browser tests. This run was earlier on the same day, before the change to 7.4.2, with this exact `package-lock.json`; no frontend file changed after it |
+| Frontend checks that ran **only** in that earlier run | The npm audit gate, `npm ci` and **the 68 browser tests**. The deployed gate has no row for them |
 
 The parent runs are from the first part of the same session (6.21.4). The same backend gates also
 passed on 7.2.0 before the decision; those runs are not part of this folder.
@@ -155,12 +168,20 @@ changed. In `gate/report.json` the path of the Python program is replaced by `<s
 
 - That the dependency set is clean, or that 7.4.2 has no memory fault. See "Residual risk".
 - That the three advisories that Relay does not reach were tested. They were only read.
-- That extraction is unchanged on PDFs other than the three above.
+- That only whitespace changes on PDFs other than the three above. The reviewer's file shows that
+  characters can change.
 - That the results of the grounding gate or the retrieval evaluations hold with the new text.
 - The full suite on Python 3.12: the local runs use 3.14.6. Only the memory ratios were measured on
   3.12. CI runs the suite on 3.12 after the push.
 - `request_enforcement` on PostgreSQL: not run, because no write, storage or approval code changed.
 - That the user's own `.venv` and `frontend/node_modules` are updated. They are not.
+
+## Review and follow-up
+
+Codex approved this commit with three findings that did not block it
+([review](../../../docs/reviews/audit-pypdf-es-toolkit-review-2026-12-23.md)). `review-fix/` closes them
+(2026-12-26). R1: the tests now measure the memory in a new process; the limits did not change. R2
+and R3: the wording above. The measurements of this page are those of the reviewed commit.
 
 ## Repeat
 

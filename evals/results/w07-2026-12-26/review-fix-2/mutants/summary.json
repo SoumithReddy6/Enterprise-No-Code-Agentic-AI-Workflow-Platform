@@ -1,0 +1,1128 @@
+{
+ "collected": 371,
+ "invalid": [],
+ "rows": {
+  "S00-claim": {
+   "cases": 241,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S01": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-checkpoints]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-claim]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-claim]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-claim]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S02": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S03": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-cancel]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-limit]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S04": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[sqlite-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-cas-sweep]",
+    "backend/tests/test_claim_rules.py::test_a_wrong_type_in_any_field_does_not_stop_the_queue[postgres-skip_locked-sweep]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S05": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-utf8]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S06": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-utf8]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S07": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_database_error_in_the_approvals_of_a_page_is_not_damage[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_in_the_approvals_of_a_page_is_not_damage[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_in_the_approvals_of_a_page_is_not_damage[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S08": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-utf8]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S09": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-nan]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-json]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S10": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-nan]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S11": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-utf8-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-utf8-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-utf8-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S12": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_while_the_run_is_read_is_not_damage[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_while_the_run_is_read_is_not_damage[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_while_the_run_is_read_is_not_damage[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S13": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_an_approval_payload_that_cannot_be_read[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S14": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_database_error_while_the_run_is_read_is_not_damage[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_while_the_run_is_read_is_not_damage[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S15": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S16": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S17": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S18": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S00-history": {
+   "cases": 7,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S19": {
+   "cases": 7,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_run_history.py::test_indexed_pagination_3000_runs_is_bounded_and_stable"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S20": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S21": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-truncated-is-text]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-truncated-is-text]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S22": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-truncated-is-text]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-truncated-is-text]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S23": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-truncated-is-text]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-truncated-is-text]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S24": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-truncated-is-text]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-truncated-is-text]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S25": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S26": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[sqlite]",
+    "backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S27": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[sqlite]",
+    "backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_release_tells_if_it_gave_the_run_back[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S00-claim-end": {
+   "cases": 241,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S00-stop": {
+   "cases": 59,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S28": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-cancel]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S29": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-stop]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S30": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-cancel]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-cancel]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S31": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-success]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-success]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S32": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-failed]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-failed]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S33": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S34": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-cancel]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-success]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[sqlite-failed]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-stop]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-cancel]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-success]",
+    "backend/tests/test_worker_supervision.py::test_a_worker_that_lost_its_lease_says_so[postgres-failed]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S35": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S36": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S37": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S38": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-payload-not-json]",
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-payload-not-utf8]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S39": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-metrics]",
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[postgres-metrics]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S40": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_one_bad_approval_does_not_stop_the_worker[sqlite-accounting-not-utf8]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S00-stop-end": {
+   "cases": 59,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S00-guide": {
+   "cases": 31,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S41": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[sqlite]",
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S43": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_guide_continues_only_after_a_confirmed_rollback"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S44": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_guide_continues_only_after_a_confirmed_rollback"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S00-guide-end": {
+   "cases": 31,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "R02": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-string]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-list-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-list-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-list-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-null-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-null-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-null-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-string-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-string-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-cas-string-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-list-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-list-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-list-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-null-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-null-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-null-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-string-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-string-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[postgres-skip_locked-string-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-list-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-list-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-list-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-null-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-null-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-null-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-string-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-string-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-string-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[sqlite]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_more_damaged_runs_than_one_pick_do_not_hide_a_run[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_more_damaged_runs_than_one_pick_do_not_hide_a_run[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_more_damaged_runs_than_one_pick_do_not_hide_a_run[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R03": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_and_the_run_behind_it_is_claimed[sqlite-not-json]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_cancel_of_a_damaged_run_that_a_worker_holds[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_accounting_column_does_not_stop_the_queue[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_belongs_to_its_tenant[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-json-cancelled-cancelled]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-json-its worker died-failed]",
+    "backend/tests/test_claim_rules.py::test_a_damaged_run_is_closed_before_every_other_decision[sqlite-not-json-over the limit-failed]",
+    "backend/tests/test_claim_rules.py::test_a_database_error_is_not_damage_also_when_the_document_is_damaged[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_approved_action_of_a_damaged_run_is_never_used[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R07": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_lack_of_memory_while_the_run_is_read_is_not_damage[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_lack_of_memory_while_the_run_is_read_is_not_damage[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_lack_of_memory_while_the_run_is_read_is_not_damage[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R08": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_document_that_is_nested_too_deep_is_damage[sqlite]",
+    "backend/tests/test_claim_rules.py::test_a_document_that_is_nested_too_deep_is_damage[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_document_that_is_nested_too_deep_is_damage[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R09": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_damaged_accounting_column_does_not_stop_the_queue[sqlite]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R18": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-string]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[sqlite]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-cas-truncated-is-text]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-half-a-surrogate-pair]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-message]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-nul-in-the-output]",
+    "backend/tests/test_claim_rules.py::test_one_readable_document_does_not_fail_the_list[postgres-skip_locked-truncated-is-text]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R20": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_the_run_list_the_page_the_cancel_and_the_resume_of_a_damaged_run[postgres-skip_locked-string]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[postgres-skip_locked-string]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_a_decision_on_a_damaged_run_is_refused[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_json_string_with_an_escaped_nul_does_not_fail_the_list[sqlite]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_damaged_accounting_gives_the_same_result_as_a_damaged_document[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-comment]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-not-utf8-in-another-field]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-text-after-nul]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-trailing-comma]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_agree_on_a_damaged_document[sqlite-unquoted-key]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-cas-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[postgres-skip_locked-data]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R27": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-string]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R28": {
+   "cases": 241,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-json]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[sqlite-not-utf8]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-cas-string]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-list]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-null]",
+    "backend/tests/test_claim_rules.py::test_an_expired_approval_of_a_damaged_run_does_not_stop_the_sweep[postgres-skip_locked-string]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R29": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[sqlite]",
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R30": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[postgres]",
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_does_not_confirm_a_failed_commit[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R40": {
+   "cases": 31,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_schema_migrations.py::test_the_rollback_command_in_the_operations_guide[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R31": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_releases_the_claimed_run[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_releases_the_claimed_run[postgres]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[postgres]"
+   ],
+   "also_failed": [
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[postgres]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_that_lost_its_lease_says_so[sqlite]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R32": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R33": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R34": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_stop_reports_a_claim_that_failed[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_stop_reports_a_claim_that_failed[postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R35": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R36": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R37": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R38": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_stop_reports_the_error_of_an_execution"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "R39": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[sqlite]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_during_a_claim_is_reported_once[postgres]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[sqlite-cancel_requested]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-release]",
+    "backend/tests/test_worker_supervision.py::test_a_failed_release_of_a_run_in_flight_is_reported_once[postgres-cancel_requested]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M42": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_idle_worker_backs_off_to_two_seconds"
+   ],
+   "also_failed": [
+    "backend/tests/test_worker_supervision.py::test_a_claimed_run_resets_the_idle_backoff"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M43": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_a_claimed_run_resets_the_idle_backoff"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M44": {
+   "cases": 59,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_worker_supervision.py::test_sigterm_releases_runs_in_flight[SIGTERM-sqlite]",
+    "backend/tests/test_worker_supervision.py::test_sigterm_releases_runs_in_flight[SIGTERM-postgres]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

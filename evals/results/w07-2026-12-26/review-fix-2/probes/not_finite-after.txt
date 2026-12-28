@@ -1,0 +1,9 @@
+sqlite   | NaN   | page    | HTTP 200, a browser can read it
+sqlite   | NaN   | 2 claims| the run with the number, the healthy run
+sqlite   | NaN   | stream  | first event: a browser cannot read it (NaN)
+sqlite   | 1e999 | page    | HTTP 200, a browser can read it
+sqlite   | 1e999 | 2 claims| the run with the number, the healthy run
+sqlite   | 1e999 | stream  | first event: a browser cannot read it (Infinity)
+postgres | 1e999 | page    | HTTP 200, a browser can read it
+postgres | 1e999 | 2 claims| raises DataError, raises DataError
+postgres | 1e999 | stream  | first event: a browser cannot read it (Infinity)

@@ -1,0 +1,20 @@
+original 2547 added 81 removed 0, unchanged shared cases
+each saved seed: 2625 passed, 3 xfailed
+fresh Counter({'passed': 270, 'failed': 64}) Counter({'passed': 334}) saved red vs fresh ID difference 0
+summary 371 Counter({'killed': 67, 'control passes': 7})
+summary-s41-repeat 371 Counter({'control passes': 1, 'killed': 1})
+summary-s42 371 Counter({'INVALID': 1})
+summary-page 374 Counter({'killed': 7, 'control passes': 2})
+saved current Counter({'killed': 73, 'control passes': 9, 'INVALID': 1}) matched plans, mutation sites checked 129
+first fix variants incl original R30 Counter({'killed': 76, 'INVALID': 1})
+gate Counter({'passed': 40}) matching source hashes 72
+storage Counter({True: 16})
+enforcement ['PostgreSQL migrations round trip and model parity passed', 'sqlite pause passed', 'sqlite confirmation passed', 'sqlite settlement passed', 'sqlite uncertain passed', 'postgres pause passed', 'postgres confirmation passed', 'postgres settlement passed', 'postgres uncertain passed']
+session 1 matching blobs, 3000 claims, no flags, reclaims or lost updates. Three files identical
+| before | 39.4 (30.9–57.2) | 117.1 (72.8–149.9) | 196.1 (155.4–226.9) | 0.0 | 4,960.6 (3,353.7–5,144.0) |
+| after | 33.5 (31.5–35.4) | 71.4 (67.6–75.0) | 121.9 (93.1–147.2) | 0.0 | 5,115.2 (5,083.4–5,432.7) |
+session 2 matching blobs, 3000 claims, no flags, reclaims or lost updates. Three files identical
+| before | 31.2 (28.5–33.7) | 70.9 (68.1–77.8) | 98.5 (88.0–105.4) | 0.0 | 5,218.5 (5,000.6–5,408.7) |
+| after | 33.1 (32.5–33.6) | 69.9 (68.9–70.2) | 88.9 (82.1–137.2) | 0.0 | 5,241.1 (5,128.0–5,298.2) |
+fresh collection 2628 name difference 0
+Fresh replay Counter({'killed': 73, 'control passes': 9, 'survived': 1})

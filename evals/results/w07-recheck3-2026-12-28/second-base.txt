@@ -1,0 +1,12 @@
+sqlite late-finish ['page', 'row'] list running 'final' damage False
+sqlite bad-query ['page', 'row'] OperationalError OperationalError
+sqlite repair-before ['page', 'row'] list running 'repaired' damage False
+fresh detail success repaired
+sqlite repair-after ['page', 'row', 'row'] list running '' damage True
+fresh detail success repaired
+postgres late-finish ['page'] list running '' damage False
+postgres bad-query ['page'] list running '' damage False
+postgres repair-before ['page', 'row'] list running 'repaired' damage False
+fresh detail success repaired
+postgres repair-after ['page', 'row', 'row'] list running '' damage True
+fresh detail success repaired

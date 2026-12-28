@@ -241,6 +241,32 @@ Draft bullet:
 
 - **Lease protocol:** Moved a SQL job queue's lease checks to the database clock, so a worker with a wrong host clock cannot take a live run, and cut heartbeat writes from 4.7 to 0.11 commits/s for each active run (PostgreSQL 17, same-session before and after); 20-node throughput at 16 workers rose 17%.
 
+## 12. Claim rules, poison runs and a clean stop (W07, 2026-12-26, parent `bacd066`)
+
+Verified numbers, with their conditions. Evidence: `evals/results/w07-2026-12-26/README.md`. Before and
+after on the same cells in one session, the order of the sides changes in each pass (user decision A).
+One laptop (Apple M5) on battery power, PostgreSQL 17 in a container on the same machine, **not capacity
+claims**. 500 runs of the 3-node workflow in each cell, stub at 0 ms, 4 slots for each worker, 3 passes.
+
+| Claim | Before | After | Conditions |
+|---|---|---|---|
+| Claim p95, 16 workers | 173.5 ms (168.4–175.8) | 66.9 ms (65.3–68.6) | 1,500 claims for each side; compare-and-set before, `SKIP LOCKED` after |
+| Claim p99, 16 workers | 227.3 ms (219.4–234.5) | 95.9 ms (80.6–97.0) | the same |
+| Claim p95, 32 workers | 272.8 ms (201.7–325.5) | 132.0 ms (122.5–141.2) | the same |
+| Drain, 16 workers | 4,757.8 runs/min (4,713.8–4,767.4) | 5,528.9 (5,421.2–5,556.8) | median of 3 |
+| Drain, 32 workers | 3,441.0 runs/min (2,915.9–3,639.0) | 4,750.8 (4,524.3–4,915.0) | median of 3 |
+| Idle polling, for each worker | 9.5 and 9.3 rollbacks/s | 0.7 and 0.7 | 4 and 16 workers, empty queue, 30 s, one cell for each |
+| A run that kills its worker every time | 25 claims in the test, no limit | stopped after 5 | unit test on both databases; real worker processes on PostgreSQL |
+
+Not claimed: p50 at 32 workers got worse (60.7 → 67.8 ms; compare-and-set on the new code: 52.1 ms). At
+4 workers the drain ranges overlap. The worker timed the claim itself, on a laptop where the database, the
+API and the workers share 10 CPUs. Say this if asked: an idle worker now waits up to 2 s between polls, so
+the first run on an idle queue can wait that long.
+
+Draft bullet:
+
+- **Job queue:** Added claim rules to a SQL job queue (attempt limit, cancelled and orphaned jobs closed in the claim transaction, clean `SIGTERM` release) and moved PostgreSQL claims to `SKIP LOCKED`; claim p95 fell from 174 to 67 ms at 16 workers and idle polling from 9.3 to 0.7 transactions/s for each worker (same-session before and after); 37 of 37 mutants killed.
+
 ## Changelog
 
 - 2026-11-16: File created at `7c4aa62`. Six draft claims checked; numbers for claims 2, 3, 5 and 6 reproduced or re-checked. Claim 5 moved to an alternate bullet; claims 3, 4 and 6 reworded. Re-ran the deployed gate (33 of 33), 539 targeted backend tests and the storage probe on `bc62b0b`, `11f8773` and HEAD. The PostgreSQL checks and the live grounding run were not re-run (CI and saved evidence used).
@@ -254,3 +280,5 @@ Draft bullet:
 - 2026-12-21: Added §11, W06. Numbers from `evals/results/w06-2026-12-21/`. Not claimed: throughput at 4 workers, two-host skew, a cancel-latency percentile.
 - 2026-12-21: §11 after the W06 review (R4, R5): 9–11 s is the scheduled heartbeat wait, not a limit for a cancel; heartbeat statements and all commits stated separately. No number changed.
 - 2026-12-23: §11 after the W06 re-check: the heartbeat judges the lease by its own duration and is scheduled from its start. Load not measured again; no number changed.
+- 2026-12-26: Added §12, W07. Numbers from `evals/results/w07-2026-12-26/`. Not claimed: p50 at 32 workers (worse), throughput at 4 workers, two hosts.
+- 2026-12-27: §12 after the W07 review fix. No number changed: the table is `3da8a33` against `bacd066`. The fix adds a check to each claim; in its own same-session run at 16 workers no cost is visible (`evals/results/w07-2026-12-26/review-fix/`). Do not claim that old and new versions can run together.

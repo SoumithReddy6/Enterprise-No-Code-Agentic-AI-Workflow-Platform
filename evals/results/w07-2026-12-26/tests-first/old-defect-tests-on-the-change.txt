@@ -1,0 +1,15 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______ test_def04_a_run_that_never_finishes_is_not_claimed_without_limit _______
+[XPASS(strict)] DEF-04
+_________ test_def05_a_cancelled_run_is_not_claimed_and_started_again __________
+[XPASS(strict)] DEF-05
+__________ test_def07_one_job_without_a_run_does_not_block_the_queue ___________
+[XPASS(strict)] DEF-07
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 failed, 1 warning in 0.50s

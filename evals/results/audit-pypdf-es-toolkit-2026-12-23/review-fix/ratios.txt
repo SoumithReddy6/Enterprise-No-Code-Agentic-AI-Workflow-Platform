@@ -1,0 +1,18 @@
+python 3.14.6 pypdf 6.21.4 bfchar: peak 51013705 B / 2400022 B = 21.26 x, FAILS: 21.3 times the CMap
+python 3.14.6 pypdf 6.21.4 bfrange: peak 41940105 B / 2400048 B = 17.47 x, FAILS: 17.5 times the CMap
+python 3.14.6 pypdf 6.21.4 bfchar-delimited: peak 112346805 B / 4000022 B = 28.09 x, FAILS: 28.1 times the CMap
+python 3.14.6 pypdf 6.21.4 page content: peak 26142880 B / 24001406 B = 1.09 x, FAILS: 1.09 times the content of all pages
+python 3.14.6 pypdf 6.21.4 ascii85: peak 72227968 B / 2000056 B = 36.11 x, FAILS: 36.1 times the content
+python 3.14.6 pypdf 6.21.4 one small page (independence case): peak 133052 B
+python 3.14.6 pypdf 7.2.0 bfchar: peak 9866989 B / 2400022 B = 4.11 x, passes
+python 3.14.6 pypdf 7.2.0 bfrange: peak 13867504 B / 2400048 B = 5.78 x, passes
+python 3.14.6 pypdf 7.2.0 bfchar-delimited: peak 112560092 B / 4000022 B = 28.14 x, FAILS: 28.1 times the CMap
+python 3.14.6 pypdf 7.2.0 page content: peak 26108424 B / 24001406 B = 1.09 x, FAILS: 1.09 times the content of all pages
+python 3.14.6 pypdf 7.2.0 ascii85: peak 72441231 B / 2000056 B = 36.22 x, FAILS: 36.2 times the content
+python 3.14.6 pypdf 7.2.0 one small page (independence case): peak 366020 B
+python 3.14.6 pypdf 7.4.2 bfchar: peak 9879724 B / 2400022 B = 4.12 x, passes
+python 3.14.6 pypdf 7.4.2 bfrange: peak 13879979 B / 2400048 B = 5.78 x, passes
+python 3.14.6 pypdf 7.4.2 bfchar-delimited: peak 9928826 B / 4000022 B = 2.48 x, passes
+python 3.14.6 pypdf 7.4.2 page content: peak 3310054 B / 24001406 B = 0.14 x, passes
+python 3.14.6 pypdf 7.4.2 ascii85: peak 11873151 B / 2000056 B = 5.94 x, passes
+python 3.14.6 pypdf 7.4.2 one small page (independence case): peak 378182 B

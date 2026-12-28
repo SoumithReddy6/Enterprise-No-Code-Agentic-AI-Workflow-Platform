@@ -1,0 +1,4 @@
+base plain min/max bytes 941749 967250 7 reads ms [364.0, 370.7, 365.0, 368.2, 366.7, 364.6, 364.2] median 365.0
+head plain min/max bytes 941749 967250 7 reads ms [509.4, 491.2, 534.8, 540.2, 550.1, 525.4, 527.1] median 527.1
+head quoted min/max bytes 941749 967250 7 reads ms [555.8, 541.2, 593.2, 578.9, 542.4, 535.8, 557.9] median 555.8
+base quoted min/max bytes 941749 967250 7 reads ms [482.7, 483.0, 483.1, 483.8, 481.3, 480.1, 483.7] median 483.0

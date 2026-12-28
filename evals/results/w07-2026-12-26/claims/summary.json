@@ -1,0 +1,325 @@
+{
+ "git_blobs": {
+  "before": {
+   "backend/app/storage.py": "55d28f92dd443de558b27a87effd7fe1f9d6b4fa",
+   "backend/app/worker.py": "bf66aaa29b7b8d38686c674bcf8010baee9436b3",
+   "backend/app/approvals.py": "b214e69ff8ce82e57357e747da36e3bfbb9878a8"
+  },
+  "cas": {
+   "backend/app/storage.py": "28948f1157d0eb64dd50ab799f4a43a4afb42be0",
+   "backend/app/worker.py": "4742c541086e50aca931e0aa1d2a9d41018f333f",
+   "backend/app/approvals.py": "cc93ccced6231b9f9dc51096435c134060373dda"
+  },
+  "idle-after": {
+   "backend/app/storage.py": "28948f1157d0eb64dd50ab799f4a43a4afb42be0",
+   "backend/app/worker.py": "4742c541086e50aca931e0aa1d2a9d41018f333f",
+   "backend/app/approvals.py": "cc93ccced6231b9f9dc51096435c134060373dda"
+  },
+  "idle-before": {
+   "backend/app/storage.py": "55d28f92dd443de558b27a87effd7fe1f9d6b4fa",
+   "backend/app/worker.py": "bf66aaa29b7b8d38686c674bcf8010baee9436b3",
+   "backend/app/approvals.py": "b214e69ff8ce82e57357e747da36e3bfbb9878a8"
+  },
+  "skip": {
+   "backend/app/storage.py": "28948f1157d0eb64dd50ab799f4a43a4afb42be0",
+   "backend/app/worker.py": "4742c541086e50aca931e0aa1d2a9d41018f333f",
+   "backend/app/approvals.py": "cc93ccced6231b9f9dc51096435c134060373dda"
+  }
+ },
+ "postgres": "17.11",
+ "started_at": "2026-12-26T22:40:07.922949+00:00",
+ "completed_at": "2026-12-26T22:50:21.046299+00:00",
+ "cells": [
+  {
+   "workers": 4,
+   "side": "before",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 32.5,
+    "min": 32.4,
+    "max": 32.6
+   },
+   "p95_ms": {
+    "all": 55.6,
+    "min": 50.2,
+    "max": 60.5
+   },
+   "p99_ms": {
+    "all": 76.9,
+    "min": 72.0,
+    "max": 90.7
+   },
+   "lost_updates_per_claim": 0.71,
+   "runs_per_min": {
+    "median": 3328.1,
+    "min": 2958.3,
+    "max": 3352.1
+   }
+  },
+  {
+   "workers": 4,
+   "side": "cas",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 31.4,
+    "min": 30.7,
+    "max": 32.0
+   },
+   "p95_ms": {
+    "all": 49.0,
+    "min": 46.0,
+    "max": 54.8
+   },
+   "p99_ms": {
+    "all": 72.4,
+    "min": 70.6,
+    "max": 72.9
+   },
+   "lost_updates_per_claim": 0.54,
+   "runs_per_min": {
+    "median": 3473.5,
+    "min": 3371.3,
+    "max": 3515.9
+   }
+  },
+  {
+   "workers": 4,
+   "side": "skip",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 30.8,
+    "min": 30.2,
+    "max": 31.8
+   },
+   "p95_ms": {
+    "all": 37.0,
+    "min": 35.7,
+    "max": 37.9
+   },
+   "p99_ms": {
+    "all": 67.3,
+    "min": 65.6,
+    "max": 72.2
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": {
+    "median": 3527.7,
+    "min": 3338.8,
+    "max": 3571.1
+   }
+  },
+  {
+   "workers": 16,
+   "side": "before",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 46.4,
+    "min": 44.2,
+    "max": 48.4
+   },
+   "p95_ms": {
+    "all": 173.5,
+    "min": 168.4,
+    "max": 175.8
+   },
+   "p99_ms": {
+    "all": 227.3,
+    "min": 219.4,
+    "max": 234.5
+   },
+   "lost_updates_per_claim": 5.73,
+   "runs_per_min": {
+    "median": 4757.8,
+    "min": 4713.8,
+    "max": 4767.4
+   }
+  },
+  {
+   "workers": 16,
+   "side": "cas",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 45.9,
+    "min": 43.5,
+    "max": 47.1
+   },
+   "p95_ms": {
+    "all": 167.9,
+    "min": 165.4,
+    "max": 173.8
+   },
+   "p99_ms": {
+    "all": 214.8,
+    "min": 211.2,
+    "max": 216.6
+   },
+   "lost_updates_per_claim": 5.43,
+   "runs_per_min": {
+    "median": 4998.5,
+    "min": 4875.6,
+    "max": 5068.1
+   }
+  },
+  {
+   "workers": 16,
+   "side": "skip",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 30.8,
+    "min": 30.4,
+    "max": 31.5
+   },
+   "p95_ms": {
+    "all": 66.9,
+    "min": 65.3,
+    "max": 68.6
+   },
+   "p99_ms": {
+    "all": 95.9,
+    "min": 80.6,
+    "max": 97.0
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": {
+    "median": 5528.9,
+    "min": 5421.2,
+    "max": 5556.8
+   }
+  },
+  {
+   "workers": 32,
+   "side": "before",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 60.7,
+    "min": 53.4,
+    "max": 66.9
+   },
+   "p95_ms": {
+    "all": 272.8,
+    "min": 201.7,
+    "max": 325.5
+   },
+   "p99_ms": {
+    "all": 382.8,
+    "min": 303.3,
+    "max": 411.9
+   },
+   "lost_updates_per_claim": 11.12,
+   "runs_per_min": {
+    "median": 3441.0,
+    "min": 2915.9,
+    "max": 3639.0
+   }
+  },
+  {
+   "workers": 32,
+   "side": "cas",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 52.1,
+    "min": 50.1,
+    "max": 53.2
+   },
+   "p95_ms": {
+    "all": 202.5,
+    "min": 199.9,
+    "max": 206.8
+   },
+   "p99_ms": {
+    "all": 264.3,
+    "min": 246.8,
+    "max": 286.8
+   },
+   "lost_updates_per_claim": 10.85,
+   "runs_per_min": {
+    "median": 4261.7,
+    "min": 4132.0,
+    "max": 4339.1
+   }
+  },
+  {
+   "workers": 32,
+   "side": "skip",
+   "passes": 3,
+   "claims": 1500,
+   "flags": [],
+   "reclaims": 0,
+   "p50_ms": {
+    "all": 67.8,
+    "min": 65.6,
+    "max": 68.9
+   },
+   "p95_ms": {
+    "all": 132.0,
+    "min": 122.5,
+    "max": 141.2
+   },
+   "p99_ms": {
+    "all": 163.3,
+    "min": 141.8,
+    "max": 171.2
+   },
+   "lost_updates_per_claim": 0.0,
+   "runs_per_min": {
+    "median": 4750.8,
+    "min": 4524.3,
+    "max": 4915.0
+   }
+  }
+ ],
+ "idle": [
+  {
+   "side": "idle-after",
+   "workers": 4,
+   "seconds": 30,
+   "commits_per_second_per_worker": 0.3,
+   "rollbacks_per_second_per_worker": 0.7
+  },
+  {
+   "side": "idle-after",
+   "workers": 16,
+   "seconds": 30,
+   "commits_per_second_per_worker": 0.2,
+   "rollbacks_per_second_per_worker": 0.7
+  },
+  {
+   "side": "idle-before",
+   "workers": 4,
+   "seconds": 30,
+   "commits_per_second_per_worker": 0.3,
+   "rollbacks_per_second_per_worker": 9.5
+  },
+  {
+   "side": "idle-before",
+   "workers": 16,
+   "seconds": 30,
+   "commits_per_second_per_worker": 0.2,
+   "rollbacks_per_second_per_worker": 9.3
+  }
+ ]
+}

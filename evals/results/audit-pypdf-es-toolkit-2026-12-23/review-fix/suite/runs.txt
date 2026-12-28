@@ -1,0 +1,5 @@
+new seed 0 exit 0 215s 2326 passed, 6 xfailed, 4 warnings in 211.12s (0:03:31)
+new seed 1 exit 0 212s 2326 passed, 6 xfailed, 4 warnings in 209.58s (0:03:29)
+new seed 2 exit 0 213s 2326 passed, 6 xfailed, 4 warnings in 209.54s (0:03:29)
+new seed 3 exit 0 213s 2326 passed, 6 xfailed, 4 warnings in 210.33s (0:03:30)
+new seed 4 exit 0 215s 2326 passed, 6 xfailed, 4 warnings in 211.68s (0:03:31)

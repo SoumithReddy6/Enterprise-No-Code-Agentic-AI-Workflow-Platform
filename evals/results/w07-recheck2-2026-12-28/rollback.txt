@@ -1,0 +1,4 @@
+guide sqlite old refused 0008, schema revision: 0007_action_result_digest persisted, old claimed and released, new upgrade retained 2 jobs at 0
+guide postgres old refused 0008, schema revision: 0007_action_result_digest persisted, old claimed and released, new upgrade retained 2 jobs at 0
+connect sqlite old refused 0008, schema revision: 0007_action_result_digest persisted, old claimed and released, new upgrade retained 2 jobs at 0
+connect postgres old refused 0008, schema revision: 0007_action_result_digest persisted, old claimed and released, new upgrade retained 2 jobs at 0

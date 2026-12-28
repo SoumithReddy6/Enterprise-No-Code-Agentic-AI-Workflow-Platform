@@ -6,7 +6,7 @@ import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -30,6 +30,16 @@ from .storage import Store, WorkflowConflict, local_key
 from .tool_api import install_tool_routes
 from .tool_service import ToolService
 from .worker import Worker
+
+
+class RunPage(JSONResponse):
+    """A saved run can hold NaN or Infinity. JSON has neither, so the page shows null; the saved run does not change."""
+
+    def render(self, content: Any) -> bytes:
+        try:
+            return super().render(content)
+        except ValueError:
+            return super().render(json.loads(json.dumps(content), parse_constant=lambda name: None))
 
 
 class RunRequest(StrictModel):
@@ -273,7 +283,7 @@ def create_app(
         trace_run_id.set(run["id"])
         return {"id": run["id"], "status": "queued"}
 
-    @app.get("/api/runs/{id}")
+    @app.get("/api/runs/{id}", response_class=RunPage)
     async def run(id: str, tenant_id: str = Depends(tenant)):
         return fetch_run(id, tenant_id)
 
@@ -308,6 +318,8 @@ def create_app(
     @app.post("/api/runs/{id}/resume", status_code=202)
     async def resume(id: str, tenant_id: str = Depends(tenant)):
         previous = fetch_run(id, tenant_id)
+        if not previous["workflow"]["nodes"]:  # A submitted workflow has a node: this run has a damaged document.
+            raise HTTPException(409, previous["error"])
         workflow = Workflow.model_validate(previous["workflow"])
         errors = (
             store.model_errors(workflow, tenant_id)

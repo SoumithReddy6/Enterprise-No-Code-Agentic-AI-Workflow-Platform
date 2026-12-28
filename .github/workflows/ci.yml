@@ -12,7 +12,8 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Two full suite passes: up to 19 minutes before W07, over 20 with W07 on a slow runner (2026-12-28).
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -138,8 +139,9 @@ jobs:
           --checks postgres-migrations postgres-four-workers postgres-stale-lease postgres-sigkill-loop
           postgres-accounting-before-commit postgres-accounting-after-commit postgres-parallel-sigkill
           populated-downgrade postgres-repeat-sigkill
-      # The parallel accounting cases skip without this URL; each uses a temporary schema.
-      - run: python -m pytest backend/tests/test_parallel_accounting.py -q -rs
+          postgres-poison-run sigterm-release postgres-clock-skew
+      # The PostgreSQL cases of these files skip without this URL; each uses a temporary schema.
+      - run: python -m pytest backend/tests/test_parallel_accounting.py backend/tests/test_claim_rules.py -q -rs
         env:
           RELAY_TEST_POSTGRES_URL: postgresql+psycopg://relay:relay_local@127.0.0.1:55432/relay
       - run: python -u -m scripts.scenarios.request_enforcement --out evals/results/postgres-ci/request-reviews

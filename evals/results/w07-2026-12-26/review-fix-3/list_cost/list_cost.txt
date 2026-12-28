@@ -1,0 +1,19 @@
+round 1
+before         | postgres | document  21,950 bytes | median   12.2 ms (11.9-13.1) | peak  0.08 MB
+after, 10      | postgres | document  21,950 bytes | median   14.6 ms (14.4-19.0) | peak  0.54 MB
+after, 1       | postgres | document  21,950 bytes | median   34.2 ms (32.6-36.5) | peak  0.16 MB
+before         | postgres | document 967,250 bytes | median  482.1 ms (478.5-488.9) | peak  0.08 MB
+after, 10      | postgres | document 967,250 bytes | median  532.8 ms (531.0-536.0) | peak 20.56 MB
+after, 1       | postgres | document 967,250 bytes | median  544.4 ms (540.7-598.2) | peak  3.33 MB
+round 2, the other order
+after, 1       | postgres | document 967,250 bytes | median  547.6 ms (539.3-569.3) | peak  3.33 MB
+after, 10      | postgres | document 967,250 bytes | median  533.8 ms (530.3-538.3) | peak 20.56 MB
+before         | postgres | document 967,250 bytes | median  486.8 ms (482.7-528.5) | peak  0.08 MB
+after, 1       | postgres | document  21,950 bytes | median   34.9 ms (33.4-36.6) | peak  0.16 MB
+after, 10      | postgres | document  21,950 bytes | median   15.0 ms (14.5-15.9) | peak  0.54 MB
+before         | postgres | document  21,950 bytes | median   11.6 ms (11.0-11.8) | peak  0.08 MB
+SQLite, the reading path did not change
+before         | sqlite   | document  21,950 bytes | median    3.9 ms (3.8-3.9) | peak  0.17 MB
+after          | sqlite   | document  21,950 bytes | median    3.8 ms (3.7-3.9) | peak  0.17 MB
+before         | sqlite   | document 967,250 bytes | median  143.7 ms (142.8-145.2) | peak  4.29 MB
+after          | sqlite   | document 967,250 bytes | median  145.2 ms (144.7-148.9) | peak  4.29 MB

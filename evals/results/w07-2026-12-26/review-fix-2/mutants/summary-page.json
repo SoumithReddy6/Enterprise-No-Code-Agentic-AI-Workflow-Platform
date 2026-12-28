@@ -1,0 +1,111 @@
+{
+ "collected": 374,
+ "invalid": [],
+ "rows": {
+  "S00-page": {
+   "cases": 244,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "S45": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S46": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S47": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S48": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]",
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S49": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S50": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[sqlite]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-cas]",
+    "backend/tests/test_claim_rules.py::test_the_run_page_shows_null_for_a_number_that_json_does_not_have[postgres-skip_locked]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S25": {
+   "cases": 244,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_claim_rules.py::test_a_document_with_nan_is_not_damaged[sqlite]"
+   ],
+   "also_failed": [
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-accounting]",
+    "backend/tests/test_claim_rules.py::test_the_list_and_the_page_follow_one_rule[sqlite-data]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "S00-page-end": {
+   "cases": 244,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  }
+ }
+}

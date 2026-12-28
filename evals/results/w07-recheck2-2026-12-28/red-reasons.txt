@@ -1,0 +1,25 @@
+3 test_release_tells_if_it_gave_the_run_back AssertionError: assert (None is False)
+2 test_damaged_accounting_gives_the_same_result_as_a_damaged_document AssertionError: assert {'<id>...<id>': ''} == {'<id>...<id>': ''}
+2 test_a_database_error_is_not_damage_also_when_the_document_is_damaged Failed: DID NOT RAISE OperationalError
+1 test_the_list_and_the_page_agree_on_a_damaged_document AssertionError: assert {'<id>...('stale', '')} == {'<id>...af': ('', '')}
+1 test_the_list_and_the_page_agree_on_a_damaged_document AssertionError: assert {'<id>...('stale', '')} == {'<id>...65': ('', '')}
+1 test_the_list_and_the_page_agree_on_a_damaged_document AssertionError: assert {'<id>...('stale', '')} == {'<id>...d1': ('', '')}
+1 test_the_list_and_the_page_agree_on_a_damaged_document AssertionError: assert {'<id>...('stale', '')} == {'<id>...b0': ('', '')}
+1 test_the_list_and_the_page_agree_on_a_damaged_document AssertionError: assert {'<id>...('stale', '')} == {'<id>...d9': ('', '')}
+1 test_the_list_and_the_page_follow_one_rule assert [(b' {"error"...uming.'), ...] == [(b' {"error"...uming.'), ...]
+1 test_the_list_and_the_page_follow_one_rule sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_accounting' with text '�'
+2 test_the_list_and_the_page_follow_one_rule sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+2 test_a_json_string_with_an_escaped_nul_does_not_fail_the_list AssertionError: /api/runs answers 500 for every run
+8 test_one_readable_document_does_not_fail_the_list AssertionError: one document failed the list of every run
+1 test_a_document_with_nan_is_not_damaged AssertionError: /api/runs/<id> answers 500
+3 test_the_run_page_shows_null_for_a_number_that_json_does_not_have AssertionError: /api/runs/<id> answers 500
+3 test_an_approval_payload_that_cannot_be_read AssertionError: the person cannot see the run that waits
+2 test_a_person_can_cancel_a_run_whose_approval_payload_cannot_be_read AssertionError: assert {'detail': 'I...<id>'} == {'status': 'cancelled'}
+3 test_a_wrong_type_in_any_field_does_not_stop_the_queue AssertionError: 10 of 192 cases stopped the queue
+6 test_a_wrong_type_in_any_field_does_not_stop_the_queue AssertionError: 2 of 192 cases stopped the queue
+2 test_the_rollback_command_does_not_confirm_a_failed_commit AssertionError: exit 1, printed 'schema revision: 0007_action_result_digest\n'
+1 test_the_guide_continues_only_after_a_confirmed_rollback AssertionError: Make sure that it prints `schema revision: 0007_action_result_digest`. If it does not, restore the backup.
+8 test_a_worker_that_lost_its_lease_says_so AssertionError: one line, and it does not say that this worker ended the run
+2 test_a_stop_during_a_claim_that_lost_its_lease_says_so AssertionError: assert [('job.lease_..., None, None)] == [('job.lease_..., None, None)]
+5 test_one_bad_approval_does_not_stop_the_worker AssertionError: the run of the other tenant still waits
+2 test_an_error_in_the_approval_sweep_is_logged_and_the_claims_continue AssertionError: an error in the sweep stopped the claims

@@ -1,0 +1,16 @@
+M00-claim OK exit 0 cases 17
+M05 OK exit 1 cases 6
+M06 OK exit 1 cases 3
+M07 OK exit 1 cases 3
+M10 OK exit 1 cases 1
+M39 OK exit 1 cases 6
+M52 OK exit 1 cases 1
+M00-claim-end OK exit 0 cases 17
+M00-lease OK exit 0 cases 4
+M24 OK exit 1 cases 2
+M25 OK exit 1 cases 2
+M00-lease-end OK exit 0 cases 4
+M00-supervision OK exit 0 cases 3
+M45 OK exit 1 cases 2
+M46 OK exit 1 cases 1
+M00-supervision-end OK exit 0 cases 3

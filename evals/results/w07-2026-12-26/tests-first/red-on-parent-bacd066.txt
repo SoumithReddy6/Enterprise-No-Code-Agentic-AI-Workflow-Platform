@@ -1,0 +1,360 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...FFFF...FFFFFF........... [ 39%]
+...FF.........................FF..FFFFFFF.....................F......... [ 78%]
+........................F....F......xxx                                  [100%]
+=================================== FAILURES ===================================
+E   KeyError: 'attempts'
+<scratch>/final/red/backend/tests/test_claim_rules.py:86: KeyError: 'attempts'
+E   KeyError: 'attempts'
+<scratch>/final/red/backend/tests/test_claim_rules.py:86: KeyError: 'attempts'
+E   KeyError: 'attempts'
+<scratch>/final/red/backend/tests/test_claim_rules.py:86: KeyError: 'attempts'
+E   AssertionError: DEF-04: the run was claimed 25 times
+    assert 25 == 5
+<scratch>/final/red/backend/tests/test_claim_rules.py:103: AssertionError: DEF-04: the run was claimed 25 times
+E   AssertionError: DEF-04: the run was claimed 25 times
+    assert 25 == 5
+<scratch>/final/red/backend/tests/test_claim_rules.py:103: AssertionError: DEF-04: the run was claimed 25 times
+E   AssertionError: DEF-04: the run was claimed 25 times
+    assert 25 == 5
+<scratch>/final/red/backend/tests/test_claim_rules.py:103: AssertionError: DEF-04: the run was claimed 25 times
+E   AttributeError: 'Store' object has no attribute 'max_claim_attempts'
+<scratch>/final/red/backend/tests/test_claim_rules.py:119: AttributeError: 'Store' object has no attribute 'max_claim_attempts'
+E   AttributeError: 'Store' object has no attribute 'max_claim_attempts'
+<scratch>/final/red/backend/tests/test_claim_rules.py:119: AttributeError: 'Store' object has no attribute 'max_claim_attempts'
+E   AttributeError: 'Store' object has no attribute 'max_claim_attempts'
+<scratch>/final/red/backend/tests/test_claim_rules.py:119: AttributeError: 'Store' object has no attribute 'max_claim_attempts'
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'bb0ffc832898498c94b4f24ac6e99b6d', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': 'bb0ffc832898498c94b4f24ac6e99b6d', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111be1050>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:138: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'bb0ffc832898498c94b4f24ac6e99b6d', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '52b5c760aa704f21aa55d0903648bd22', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '52b5c760aa704f21aa55d0903648bd22', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e54a50>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:138: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '52b5c760aa704f21aa55d0903648bd22', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '285d8f90b55749c4803f641f3b072e2a', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '285d8f90b55749c4803f641f3b072e2a', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e55850>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:138: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '285d8f90b55749c4803f641f3b072e2a', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '04dfc92d6ea94531920cce560a055f36', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '04dfc92d6ea94531920cce560a055f36', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111be0f50>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:156: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '04dfc92d6ea94531920cce560a055f36', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '4d7b4aa45c4a43f3b27b767d099f571b', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '4d7b4aa45c4a43f3b27b767d099f571b', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e56150>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:156: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '4d7b4aa45c4a43f3b27b767d099f571b', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '814d7adbe67a442e9b470a00d5d0c387', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '814d7adbe67a442e9b470a00d5d0c387', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e56050>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:156: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '814d7adbe67a442e9b470a00d5d0c387', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert ({'approval_required': False, 'request_id': None, 'id': '379f7b0296804dbda06cd467e0199422', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None)
+     +  where {'approval_required': False, 'request_id': None, 'id': '379f7b0296804dbda06cd467e0199422', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e56850>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:176: AssertionError: assert ({'approval_required': False, 'request_id': None, 'id': '379f7b0296804dbda06cd467e0199422', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None)
+E   AssertionError: assert ({'approval_required': False, 'request_id': None, 'id': '3a7b4638fab5433195fd0677edd883df', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None)
+     +  where {'approval_required': False, 'request_id': None, 'id': '3a7b4638fab5433195fd0677edd883df', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e57250>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:176: AssertionError: assert ({'approval_required': False, 'request_id': None, 'id': '3a7b4638fab5433195fd0677edd883df', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None)
+E   AssertionError: assert ({'approval_required': False, 'request_id': None, 'id': 'e7604270e9b54137b8dfaea9246a21ce', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None)
+     +  where {'approval_required': False, 'request_id': None, 'id': 'e7604270e9b54137b8dfaea9246a21ce', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e56b50>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:176: AssertionError: assert ({'approval_required': False, 'request_id': None, 'id': 'e7604270e9b54137b8dfaea9246a21ce', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None)
+E   AssertionError: DEF-05: a cancelled run was claimed and set running again
+    assert {'approval_required': False, 'request_id': None, 'id': '5ab88122290247858ff9b577d6b6b89b', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '5ab88122290247858ff9b577d6b6b89b', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('new-worker')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e57750>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:196: AssertionError: DEF-05: a cancelled run was claimed and set running again
+E   AssertionError: DEF-05: a cancelled run was claimed and set running again
+    assert {'approval_required': False, 'request_id': None, 'id': '5385ae70ada94e0f865adc9e141dc057', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '5385ae70ada94e0f865adc9e141dc057', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('new-worker')
+     +    where claim_next = <backend.app.storage.Store object at 0x112378250>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:196: AssertionError: DEF-05: a cancelled run was claimed and set running again
+E   AssertionError: DEF-05: a cancelled run was claimed and set running again
+    assert {'approval_required': False, 'request_id': None, 'id': '2e467831b10541a7bd926dca1ffd1ee0', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '2e467831b10541a7bd926dca1ffd1ee0', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('new-worker')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e54450>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:196: AssertionError: DEF-05: a cancelled run was claimed and set running again
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '91754617099441f08fbf9b22702abc21', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '91754617099441f08fbf9b22702abc21', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('new-worker')
+     +    where claim_next = <backend.app.storage.Store object at 0x112378850>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:213: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '91754617099441f08fbf9b22702abc21', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'fb048cda41834a8093a5176a944ac1be', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': 'fb048cda41834a8093a5176a944ac1be', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('new-worker')
+     +    where claim_next = <backend.app.storage.Store object at 0x111e57e50>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:213: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'fb048cda41834a8093a5176a944ac1be', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'a05e63a22f38433dbdcd80562f8c4029', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': 'a05e63a22f38433dbdcd80562f8c4029', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('new-worker')
+     +    where claim_next = <backend.app.storage.Store object at 0x11237a650>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:213: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'a05e63a22f38433dbdcd80562f8c4029', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '44d648e3baa248abb81c1a82a57e75a3', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': '44d648e3baa248abb81c1a82a57e75a3', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x11237b250>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:226: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': '44d648e3baa248abb81c1a82a57e75a3', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'f43ba89c7a6b46d694bf0760031c7bfb', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': 'f43ba89c7a6b46d694bf0760031c7bfb', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x1119fa850>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:226: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'f43ba89c7a6b46d694bf0760031c7bfb', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'c4925f9944ae43a190f1c795644da7eb', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+     +  where {'approval_required': False, 'request_id': None, 'id': 'c4925f9944ae43a190f1c795644da7eb', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} = claim_next('sixth')
+     +    where claim_next = <backend.app.storage.Store object at 0x1119f9750>.claim_next
+<scratch>/final/red/backend/tests/test_claim_rules.py:226: AssertionError: assert {'approval_required': False, 'request_id': None, 'id': 'c4925f9944ae43a190f1c795644da7eb', 'workflow': {'version': 1, ... 'edges': [{'id': 'a', 'source': 'input', 'target': 'prompt'}, {'id': 'b', 'source': 'prompt', 'target': 'out'}]}, ...} is None
+E   AssertionError
+
+During handling of the above exception, another exception occurred:
+E   Failed: DEF-07: claim_next raised AssertionError and the valid run stays queued
+<scratch>/final/red/backend/tests/test_claim_rules.py:238: Failed: DEF-07: claim_next raised AssertionError and the valid run stays queued
+E   AssertionError
+
+During handling of the above exception, another exception occurred:
+E   Failed: DEF-07: claim_next raised AssertionError and the valid run stays queued
+<scratch>/final/red/backend/tests/test_claim_rules.py:238: Failed: DEF-07: claim_next raised AssertionError and the valid run stays queued
+E   AssertionError
+
+During handling of the above exception, another exception occurred:
+E   Failed: DEF-07: claim_next raised AssertionError and the valid run stays queued
+<scratch>/final/red/backend/tests/test_claim_rules.py:238: Failed: DEF-07: claim_next raised AssertionError and the valid run stays queued
+E   AssertionError
+<scratch>/final/red/backend/app/storage.py:1172: AssertionError
+E   AssertionError
+<scratch>/final/red/backend/app/storage.py:1172: AssertionError
+E   AssertionError
+<scratch>/final/red/backend/app/storage.py:1172: AssertionError
+E   AttributeError: 'list' object has no attribute 'items'
+<scratch>/final/red/backend/app/storage.py:1128: AttributeError: 'list' object has no attribute 'items'
+E   AttributeError: 'list' object has no attribute 'items'
+<scratch>/final/red/backend/app/storage.py:1141: AttributeError: 'list' object has no attribute 'items'
+E   AttributeError: 'list' object has no attribute 'items'
+<scratch>/final/red/backend/app/storage.py:1128: AttributeError: 'list' object has no attribute 'items'
+E   AttributeError: 'list' object has no attribute 'items'
+<scratch>/final/red/backend/app/storage.py:1141: AttributeError: 'list' object has no attribute 'items'
+E   AttributeError: 'list' object has no attribute 'items'
+<scratch>/final/red/backend/app/storage.py:1128: AttributeError: 'list' object has no attribute 'items'
+E   AttributeError: 'list' object has no attribute 'items'
+<scratch>/final/red/backend/app/storage.py:1141: AttributeError: 'list' object has no attribute 'items'
+E   sqlite3.OperationalError: no such column: attempts
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: attempts
+    [SQL: UPDATE execution_jobs SET attempts=?]
+    [parameters: (0,)]
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py:952: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: attempts
+E   sqlite3.OperationalError: no such column: attempts
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: attempts
+    [SQL: UPDATE execution_jobs SET attempts=?]
+    [parameters: (5,)]
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py:952: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: attempts
+E   psycopg.errors.UndefinedColumn: column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+    [SQL: UPDATE execution_jobs SET attempts=%(starts)s]
+    [parameters: {'starts': 0}]
+    (Background on this error at: https://sqlalche.me/e/20/f405)
+<repo>/.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+E   psycopg.errors.UndefinedColumn: column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+    [SQL: UPDATE execution_jobs SET attempts=%(starts)s]
+    [parameters: {'starts': 5}]
+    (Background on this error at: https://sqlalche.me/e/20/f405)
+<repo>/.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+E   psycopg.errors.UndefinedColumn: column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+    [SQL: UPDATE execution_jobs SET attempts=%(starts)s]
+    [parameters: {'starts': 0}]
+    (Background on this error at: https://sqlalche.me/e/20/f405)
+<repo>/.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+E   psycopg.errors.UndefinedColumn: column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+    LINE 1: UPDATE execution_jobs SET attempts=$1
+                                      ^
+    [SQL: UPDATE execution_jobs SET attempts=%(starts)s]
+    [parameters: {'starts': 5}]
+    (Background on this error at: https://sqlalche.me/e/20/f405)
+<repo>/.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "attempts" of relation "execution_jobs" does not exist
+E   AttributeError: 'Store' object has no attribute 'claim_strategy'
+<scratch>/final/red/backend/tests/test_claim_rules.py:317: AttributeError: 'Store' object has no attribute 'claim_strategy'
+E   AttributeError: 'Store' object has no attribute 'claim_strategy'
+<scratch>/final/red/backend/tests/test_claim_rules.py:317: AttributeError: 'Store' object has no attribute 'claim_strategy'
+E   AttributeError: 'Store' object has no attribute 'claim_strategy'
+<scratch>/final/red/backend/tests/test_claim_rules.py:317: AttributeError: 'Store' object has no attribute 'claim_strategy'
+E   TimeoutError
+
+During handling of the above exception, another exception occurred:
+E   Failed: the claim waited for a row that another session holds
+<scratch>/final/red/backend/tests/test_claim_rules.py:334: Failed: the claim waited for a row that another session holds
+E   KeyError: 'tenant_id'
+<scratch>/final/red/backend/tests/test_claim_rules.py:362: KeyError: 'tenant_id'
+E   KeyError: 'tenant_id'
+<scratch>/final/red/backend/tests/test_claim_rules.py:362: KeyError: 'tenant_id'
+E   KeyError: 'tenant_id'
+<scratch>/final/red/backend/tests/test_claim_rules.py:362: KeyError: 'tenant_id'
+E   AssertionError: assert 'ix_execution_jobs_queue' in {'ix_execution_jobs_status'}
+<scratch>/final/red/backend/tests/test_claim_rules.py:373: AssertionError: assert 'ix_execution_jobs_queue' in {'ix_execution_jobs_status'}
+E   AssertionError: assert 'ix_execution_jobs_queue' in {'ix_execution_jobs_status'}
+<scratch>/final/red/backend/tests/test_claim_rules.py:373: AssertionError: assert 'ix_execution_jobs_queue' in {'ix_execution_jobs_status'}
+E   AssertionError: assert 'ix_execution_jobs_queue' in {'ix_execution_jobs_status'}
+<scratch>/final/red/backend/tests/test_claim_rules.py:373: AssertionError: assert 'ix_execution_jobs_queue' in {'ix_execution_jobs_status'}
+E   AssertionError: the worker was told that it holds a lease that is over
+    assert False is None
+<scratch>/final/red/backend/tests/test_lease_clock.py:214: AssertionError: the worker was told that it holds a lease that is over
+E   AssertionError: the worker was told that it holds a lease that is over
+    assert False is None
+<scratch>/final/red/backend/tests/test_lease_clock.py:214: AssertionError: the worker was told that it holds a lease that is over
+E   AssertionError: the run was not released: ('running', '0d4c66b2351f427f89c9049ab3518dad', 1798330602.5019872), exit -15
+    assert 332933.140598041 < (332931.137716958 + 2)
+     +  where 332933.140598041 = <built-in function monotonic>()
+     +    where <built-in function monotonic> = time.monotonic
+<scratch>/final/red/backend/tests/test_worker_supervision.py:294: AssertionError: the run was not released: ('running', '0d4c66b2351f427f89c9049ab3518dad', 1798330602.5019872), exit -15
+E   AssertionError: the run was not released: ('running', 'a9897b2f5e45493a9a73ad92620d5d10', 1798330605.874562), exit -15
+    assert 332936.517372958 < (332934.514080791 + 2)
+     +  where 332936.517372958 = <built-in function monotonic>()
+     +    where <built-in function monotonic> = time.monotonic
+<scratch>/final/red/backend/tests/test_worker_supervision.py:294: AssertionError: the run was not released: ('running', 'a9897b2f5e45493a9a73ad92620d5d10', 1798330605.874562), exit -15
+E   AttributeError: module 'backend.app.worker' has no attribute 'serve_until_stopped'
+<scratch>/final/red/backend/tests/test_worker_supervision.py:318: AttributeError: module 'backend.app.worker' has no attribute 'serve_until_stopped'
+E   AssertionError: assert ('running', '...8330611.14499) == ('queued', '', 0)
+      
+      At index 0 diff: 'running' != 'queued'
+      Use -v to get more diff
+<scratch>/final/red/backend/tests/test_worker_supervision.py:351: AssertionError: assert ('running', '...8330611.14499) == ('queued', '', 0)
+E   AssertionError: assert ('running', '...330611.395009) == ('queued', '', 0)
+      
+      At index 0 diff: 'running' != 'queued'
+      Use -v to get more diff
+<scratch>/final/red/backend/tests/test_worker_supervision.py:351: AssertionError: assert ('running', '...330611.395009) == ('queued', '', 0)
+E   AssertionError: 51 claims in the first 5 s of an empty queue
+    assert 51 <= 8
+     +  where 51 = <test_worker_supervision.ScriptedQueue object at 0x1138830e0>.claims
+<scratch>/final/red/backend/tests/test_worker_supervision.py:397: AssertionError: 51 claims in the first 5 s of an empty queue
+E   assert [0.1, 0.1, 0.1, 0.1, 0.1] == approx([0.1 ±....2 ± 2.0e-07])
+      
+      comparison failed. Mismatched elements: 3 / 5:
+      Max absolute difference: 0.30000000000000004
+      Max relative difference: 3.0000000000000004
+      Index | Obtained | Expected     
+      1     | 0.1      | 0.2 ± 2.0e-07
+      2     | 0.1      | 0.4 ± 4.0e-07
+      4     | 0.1      | 0.2 ± 2.0e-07
+<scratch>/final/red/backend/tests/test_worker_supervision.py:405: assert [0.1, 0.1, 0.1, 0.1, 0.1] == approx([0.1 ±....2 ± 2.0e-07])
+E   Failed: DID NOT RAISE ValueError
+<scratch>/final/red/backend/tests/test_worker_supervision.py:415: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+<scratch>/final/red/backend/tests/test_worker_supervision.py:415: Failed: DID NOT RAISE ValueError
+E   alembic.script.revision.ResolutionError: No such revision or branch '0008_job_attempts'
+
+The above exception was the direct cause of the following exception:
+E   alembic.util.exc.CommandError: Can't locate revision identified by '0008_job_attempts'
+<repo>/.venv/lib/python3.14/site-packages/alembic/script/base.py:239: alembic.util.exc.CommandError: Can't locate revision identified by '0008_job_attempts'
+E   KeyError: 'claim_strategy'
+<scratch>/final/red/backend/tests/test_load_harness.py:326: KeyError: 'claim_strategy'
+E   sqlite3.OperationalError: no such column: tenant_id
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: tenant_id
+    [SQL: SELECT run_id, tenant_id FROM execution_jobs]
+    (Background on this error at: https://sqlalche.me/e/20/e3q8)
+<repo>/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py:952: sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: tenant_id
+=============================== warnings summary ===============================
+../../../../../../../..<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_claim_rules.py::test_attempts_increase_once_for_each_claim[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_attempts_increase_once_for_each_claim[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_attempts_increase_once_for_each_claim[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_is_failed_in_the_claim_and_not_returned[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_the_attempt_limit_setting[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_poison_run_with_an_unsettled_write_stays_unresumable[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_poison_run_with_a_settled_write_can_be_resumed[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_resume_and_approval_reset_attempts[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_cancelled_running_job_is_finished_as_cancelled_by_the_claim[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_closes_the_approval_that_no_worker_used[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_cancel_is_stronger_than_the_attempt_limit[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_an_orphan_job_is_failed_and_the_next_run_is_claimed[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_more_dead_jobs_than_one_pick_do_not_hide_a_run[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-loop_progress]
+FAILED backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[sqlite-checkpoints]
+FAILED backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-loop_progress]
+FAILED backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-cas-checkpoints]
+FAILED backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-loop_progress]
+FAILED backend/tests/test_claim_rules.py::test_a_run_document_that_cannot_be_read_is_failed_and_the_next_run_is_claimed[postgres-skip_locked-checkpoints]
+FAILED backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-0-could not be read]
+FAILED backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[sqlite-5-max_attempts]
+FAILED backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-0-could not be read]
+FAILED backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-cas-5-max_attempts]
+FAILED backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-0-could not be read]
+FAILED backend/tests/test_claim_rules.py::test_an_unreadable_run_with_a_write_marker_warns_about_the_write[postgres-skip_locked-5-max_attempts]
+FAILED backend/tests/test_claim_rules.py::test_claim_strategy_setting[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_claim_strategy_setting[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_claim_strategy_setting[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_skip_locked_does_not_wait_on_a_locked_candidate[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_a_job_carries_the_tenant_of_its_run[postgres-skip_locked]
+FAILED backend/tests/test_claim_rules.py::test_the_fair_queue_table_exists_and_nothing_uses_it_before_w15[sqlite]
+FAILED backend/tests/test_claim_rules.py::test_the_fair_queue_table_exists_and_nothing_uses_it_before_w15[postgres-cas]
+FAILED backend/tests/test_claim_rules.py::test_the_fair_queue_table_exists_and_nothing_uses_it_before_w15[postgres-skip_locked]
+FAILED backend/tests/test_lease_clock.py::test_a_row_wait_is_lost_when_the_monotonic_clock_stops[update-rollback-postgres]
+FAILED backend/tests/test_lease_clock.py::test_a_row_wait_is_lost_when_the_monotonic_clock_stops[select-commit-postgres]
+FAILED backend/tests/test_worker_supervision.py::test_sigterm_releases_runs_in_flight[SIGTERM-sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_sigterm_releases_runs_in_flight[SIGTERM-postgres]
+FAILED backend/tests/test_worker_supervision.py::test_a_second_signal_does_not_interrupt_the_release
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_releases_the_claimed_run[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_a_stop_during_a_claim_releases_the_claimed_run[postgres]
+FAILED backend/tests/test_worker_supervision.py::test_idle_worker_backs_off_to_two_seconds
+FAILED backend/tests/test_worker_supervision.py::test_a_claimed_run_resets_the_idle_backoff
+FAILED backend/tests/test_worker_supervision.py::test_worker_slots_setting[sqlite]
+FAILED backend/tests/test_worker_supervision.py::test_worker_slots_setting[postgres]
+FAILED backend/tests/test_schema_migrations.py::test_0008_gives_every_job_its_tenant_and_no_attempts
+FAILED backend/tests/test_load_harness.py::test_the_report_records_the_claim_strategy_and_the_idle_poll
+FAILED backend/tests/test_auth.py::test_setup_moves_the_job_of_a_local_run_with_the_run
+XFAIL backend/tests/defects/test_def04_def05_def07_claim.py::test_def04_a_run_that_never_finishes_is_not_claimed_without_limit - DEF-04
+XFAIL backend/tests/defects/test_def04_def05_def07_claim.py::test_def05_a_cancelled_run_is_not_claimed_and_started_again - DEF-05
+XFAIL backend/tests/defects/test_def04_def05_def07_claim.py::test_def07_one_job_without_a_run_does_not_block_the_queue - DEF-07
+69 failed, 111 passed, 3 xfailed, 1 warning in 99.49s (0:01:39)

@@ -13,7 +13,7 @@ metrics, after the baseline is saved.
 | Process launcher that exists | `python -m scripts.scenarios.lab api|worker --port N` starts the real API or worker in an isolated data directory (`scripts/scenarios/lab.py:12-43`); the gate's `Lab` class starts them and registers the first account (`scripts/check_production_scenarios.py:99-123`) |
 | Model stub that exists | An Ollama-compatible HTTP fixture, selected with `OLLAMA_BASE_URL` (`scripts/check_production_scenarios.py:393,408`; `scripts/scenarios/repeat_loops.py:33-71`) |
 | Timestamps that exist | `runs.created_at` (`backend/app/storage.py:477`); the claim's `running` run event with its timestamp (`storage.py:680`, `:539-540`); `runs.data['finished_at']` (`storage.py:757`); each node event's timestamp |
-| Fixed settings | 4 slots for each worker process (`backend/app/worker.py:58`); lease 30 s (`storage.py:669`); heartbeat every 0.2 s (`worker.py:247`); idle poll 0.1 s (`worker.py:300`); run timeout 120 s (`worker.py:19`) |
+| Fixed settings | 4 slots for each worker process (`backend/app/worker.py:58`); lease 30 s (`storage.py:669`); heartbeat every 0.2 s (`worker.py:247`); idle poll 0.1 s (`worker.py:300`); run timeout 120 s (`worker.py:19`). These are the values of 2026-11-16. W06 and W07 changed them: read `relay_settings` in each `results.json` |
 
 ## 2. Target design
 

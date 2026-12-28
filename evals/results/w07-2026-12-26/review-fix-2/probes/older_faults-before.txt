@@ -1,0 +1,7 @@
+sqlite   | 100 failed runs with an approved, unused review | the later expired review is pending after 3 sweeps
+sqlite   | NaN | HTTP list 200, HTTP page 500, store.run reads it
+sqlite   | half of a surrogate pair in output | HTTP list 500, HTTP page 500, store.run reads it
+sqlite   | half of a surrogate pair in error | HTTP list 500, HTTP page 500, store.run reads it
+postgres | 100 failed runs with an approved, unused review | the later expired review is pending after 3 sweeps
+postgres | half of a surrogate pair in output | HTTP list 500, HTTP page 500, store.run reads it
+postgres | half of a surrogate pair in error | HTTP list 500, HTTP page 500, store.run reads it

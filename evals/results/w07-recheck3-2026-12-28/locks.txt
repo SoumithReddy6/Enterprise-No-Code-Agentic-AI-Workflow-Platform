@@ -1,0 +1,13 @@
+sqlite claim propagated OperationalError database is locked
+sqlite cancel propagated OperationalError database is locked
+sqlite resume propagated OperationalError database is locked
+sqlite healthy untouched after lock errors
+SQLite unrelated OperationalError with already invalid data: injected 1 answer OperationalError job queued attempts 0
+sqlite foreign tenant hidden, five refusals, status unchanged
+sqlite cancel/resume/sweep/reject concurrent: ['cancelled', 'ValueError', None, 'ValueError'] approval cancelled terminal events 1
+postgres claim propagated LockNotAvailable canceling statement due to lock timeout
+postgres cancel propagated LockNotAvailable canceling statement due to lock timeout
+postgres resume propagated LockNotAvailable canceling statement due to lock timeout
+postgres healthy untouched after lock errors
+postgres foreign tenant hidden, five refusals, status unchanged
+postgres cancel/resume/sweep/reject concurrent: ['cancelled', 'ValueError', None, 'ValueError'] approval cancelled terminal events 1

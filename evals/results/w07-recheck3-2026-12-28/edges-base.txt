@@ -1,0 +1,13 @@
+base sqlite pause hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+base sqlite cancel hook/finish ['running', True] stored cancelled journal [('run.finish', 'success')] sends 0
+base sqlite healthy NUL output, list vs detail 'a\x00b' 'a\x00b'
+base sqlite source cancel ['UnicodeEncodeError/NoneType', 'UnicodeEncodeError/NoneType'] queued queued
+base sqlite source limit ['UnicodeEncodeError/NoneType', 'UnicodeEncodeError/NoneType'] queued queued
+base sqlite 5000 digit integer list/detail (200, '', True) (200, '', True) claim False after (200, '', True) (200, '', True)
+base postgres pause hook/finish ['expired', False] stored running journal [('approval.pause_failure', None)] sends 0
+base postgres cancel hook/finish ['running', True] stored cancelled journal [('run.finish', 'success')] sends 0
+base postgres healthy NUL output, list vs detail 'a\x00b' 'a\x00b'
+base postgres source cancel ['DataError/DataError', 'DataError/DataError'] queued queued
+base postgres source limit ['DataError/DataError', 'DataError/DataError'] queued queued
+base postgres 5000 digit integer list/detail (200, 'stale', False) (200, '', True) claim False after (200, 'stale', False) (200, '', True)
+base PG injected division by zero, list returned healthy? True server [1, '22012']

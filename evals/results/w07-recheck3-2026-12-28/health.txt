@@ -1,0 +1,6 @@
+sqlite full list, two pages, five details and six POST answers equal True different indices []
+HTTP [(200, 'failed'), (202, 'queued'), (200, 'cancelled'), (202, 'queued'), (200, 'success'), (409, 'refused')]
+store cancel running and queued: running cancelled
+postgres full list, two pages, five details and six POST answers equal True different indices []
+HTTP [(200, 'failed'), (202, 'queued'), (200, 'cancelled'), (202, 'queued'), (200, 'success'), (409, 'refused')]
+store cancel running and queued: running cancelled

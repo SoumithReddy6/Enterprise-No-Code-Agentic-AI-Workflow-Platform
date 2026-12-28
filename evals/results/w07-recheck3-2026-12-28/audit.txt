@@ -1,0 +1,17 @@
+original 2628 added 69 removed 0, unchanged shared cases
+each saved seed: 2694 passed, 3 xfailed
+fresh Counter({'passed': 310, 'failed': 62}) Counter({'passed': 372}) saved red vs fresh ID difference 0
+parent failures on new tests 53 previous table IDs 9
+saved collected 449 retired 5 retained earlier 95
+saved current Counter({'killed': 36, 'control passes': 5, 'INVALID': 1}) matched plans, mutation sites checked 137
+gate Counter({'passed': 40}) matching source hashes 72
+storage Counter({True: 16})
+enforcement ['PostgreSQL migrations round trip and model parity passed', 'sqlite pause passed', 'sqlite confirmation passed', 'sqlite settlement passed', 'sqlite uncertain passed', 'postgres pause passed', 'postgres confirmation passed', 'postgres settlement passed', 'postgres uncertain passed']
+fresh collection 2697 name difference 0
+Fresh replay Counter({'killed': 36, 'control passes': 5, 'survived': 1})
+saved console counts match all 42 rows
+storage IDs ['postgres-migrations', 'postgres-four-workers', 'postgres-stale-lease', 'postgres-sigkill-loop', 'postgres-poison-run', 'sigterm-release', 'postgres-clock-skew', 'populated-downgrade', 'sqlite-accounting-before-commit', 'sqlite-accounting-after-commit', 'postgres-accounting-before-commit', 'postgres-accounting-after-commit', 'sqlite-parallel-sigkill', 'postgres-parallel-sigkill', 'sqlite-repeat-sigkill', 'postgres-repeat-sigkill']
+saved check_postgres PostgreSQL verified: workflows/runs, tenant isolation, ownership, leases, fencing, encrypted connections and agent memory. Knowledge services are covered by scripts.check_kb_postgres. Remote calls were not made.
+storage 179907fe9d4ebd705d9843fb9f5d396c2e71db26
+worker 314a390b1f8a0c57d872e28296664ca1fd2ef378
+fresh JUnit, first line of failure by type

@@ -1,0 +1,109 @@
+{
+ "seed 0": {
+  "b9b2fb6": {
+   "tests": 2628,
+   "xfailed": 3,
+   "passed": 2625
+  },
+  "fix": {
+   "tests": 2697,
+   "xfailed": 3,
+   "passed": 2694
+  },
+  "same outcome": 2628,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 69,
+  "added by file": {
+   "backend.tests.test_claim_rules": 65,
+   "backend.tests.test_worker_supervision": 4
+  }
+ },
+ "seed 1": {
+  "b9b2fb6": {
+   "tests": 2628,
+   "xfailed": 3,
+   "passed": 2625
+  },
+  "fix": {
+   "tests": 2697,
+   "xfailed": 3,
+   "passed": 2694
+  },
+  "same outcome": 2628,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 69,
+  "added by file": {
+   "backend.tests.test_claim_rules": 65,
+   "backend.tests.test_worker_supervision": 4
+  }
+ },
+ "seed 2": {
+  "b9b2fb6": {
+   "tests": 2628,
+   "xfailed": 3,
+   "passed": 2625
+  },
+  "fix": {
+   "tests": 2697,
+   "xfailed": 3,
+   "passed": 2694
+  },
+  "same outcome": 2628,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 69,
+  "added by file": {
+   "backend.tests.test_claim_rules": 65,
+   "backend.tests.test_worker_supervision": 4
+  }
+ },
+ "seed 3": {
+  "b9b2fb6": {
+   "tests": 2628,
+   "xfailed": 3,
+   "passed": 2625
+  },
+  "fix": {
+   "tests": 2697,
+   "xfailed": 3,
+   "passed": 2694
+  },
+  "same outcome": 2628,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 69,
+  "added by file": {
+   "backend.tests.test_claim_rules": 65,
+   "backend.tests.test_worker_supervision": 4
+  }
+ },
+ "seed 4": {
+  "b9b2fb6": {
+   "tests": 2628,
+   "xfailed": 3,
+   "passed": 2625
+  },
+  "fix": {
+   "tests": 2697,
+   "xfailed": 3,
+   "passed": 2694
+  },
+  "same outcome": 2628,
+  "neither passed nor xfailed": [],
+  "changed": {},
+  "removed": [],
+  "added": 69,
+  "added by file": {
+   "backend.tests.test_claim_rules": 65,
+   "backend.tests.test_worker_supervision": 4
+  }
+ },
+ "tests that differ between seeds": [],
+ "result": "pass"
+}

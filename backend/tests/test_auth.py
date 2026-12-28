@@ -48,6 +48,23 @@ def test_setup_claims_local_records_only_once(auth_app):
         assert session.get(WorkflowRecord, 'w').tenant_id == tenant
 
 
+def test_setup_moves_the_job_of_a_local_run_with_the_run(auth_app):
+    """W07: the fair pick of W15 groups jobs by their own tenant, so a job must not stay 'local'.
+    A job of a run in another workspace, and a job with no run, keep what they have."""
+    from sqlalchemy import text
+    client, store = auth_app
+    run = {'version': 1, 'name': 'Echo', 'nodes': [], 'edges': []}
+    local, other = store.create_run(run, 'go')['id'], store.create_run(run, 'go', tenant_id='other')['id']
+    with store.engine.begin() as connection:
+        connection.execute(text("INSERT INTO execution_jobs (run_id,status,owner,lease_until,cancel_requested,created) VALUES ('orphan','queued','',0,0,1)"))
+    tenant = register(client).json()['tenant_id']
+    with store.engine.connect() as connection:
+        jobs = dict(tuple(row) for row in connection.execute(text('SELECT run_id, tenant_id FROM execution_jobs')))
+        runs = dict(tuple(row) for row in connection.execute(text('SELECT id, tenant_id FROM runs')))
+    assert runs == {local: tenant, other: 'other'}
+    assert jobs == {local: tenant, other: 'other', 'orphan': None}
+
+
 def test_login_cookie_revocation_expiry_and_invalid_tokens(auth_app):
     from backend.app.auth import SessionRecord, COOKIE_NAME
     client, store = auth_app

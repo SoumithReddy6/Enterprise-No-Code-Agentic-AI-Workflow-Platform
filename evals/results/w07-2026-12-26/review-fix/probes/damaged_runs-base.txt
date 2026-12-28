@@ -1,0 +1,100 @@
+== sqlite list
+  list   HTTP 200 [{"id":"891143551f624f0bb604ecc5fc1421a3","created_at":"2026-12-27T05:22:19.717304+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"de061170e03c4fa18092559f361de0f9"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"7ffe85de13e34391b445564510c5cc00"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"c2c1e78e17d44c5fbd1a79c7e878e799"}
+  claim  raises TypeError: 'list' object is not a mapping
+  decide raises AttributeError: 'list' object has no attribute 'get'
+  expire raises TypeError: 'list' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10e4ae350>
+== sqlite null
+  list   HTTP 200 [{"id":"c7a1018c356042d1a944dbe1c15a7432","created_at":"2026-12-27T05:22:19.846830+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"f70ee0de4974491bbd352a045e101348"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"6b723708bd9f4d339138b8df60f0fec1"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"b7acb1308659417aa1c1ec3b9ea1174f"}
+  claim  raises TypeError: 'NoneType' object is not a mapping
+  decide raises AttributeError: 'NoneType' object has no attribute 'get'
+  expire raises TypeError: 'NoneType' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10e55fbf0>
+== sqlite string
+  list   HTTP 200 [{"id":"301c1c7a37f94650aef0adb19fc403ae","created_at":"2026-12-27T05:22:19.965527+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"ce34111e7cfb470a82274055b4efb4a5"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"d5845e78e44849a8a3cc3a8dfcbe1480"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"cd421bbc6e124a7d9841225107d383da"}
+  claim  raises TypeError: 'str' object is not a mapping
+  decide raises AttributeError: 'str' object has no attribute 'get'
+  expire raises TypeError: 'str' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10e40f050>
+== sqlite number
+  list   HTTP 200 [{"id":"40550941d9a148dfa3a1dd1e34d9b274","created_at":"2026-12-27T05:22:20.131572+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"d8ed90fdb57242e09c6ed6029ca08c56"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"055d61680587411ca49d8f78fc820b54"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"9609d1c857a14891b32f79eb70822cb4"}
+  claim  raises TypeError: 'int' object is not a mapping
+  decide raises AttributeError: 'int' object has no attribute 'get'
+  expire raises TypeError: 'int' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10ea15220>
+== sqlite invalid
+  list   HTTP 500 {"detail":"Internal server error","request_id":"5f615816ee93479cbc3bc8e7c877c2b1"}
+  page   HTTP 500 {"detail":"Internal server error","request_id":"c26bb16f771440cdb8443173bccb7b83"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"01595136ef3f46f78c28768e0aa24c85"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"62d4ecda82be424b9d6fa21e56992230"}
+  claim  raises JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+  decide raises JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+  expire raises JSONDecodeError: Expecting value: line 1 column 12 (char 11)
+  start  returns <backend.app.storage.Store object at 0x10eb60d50>
+== sqlite utf8
+  list   HTTP 200 [{"id":"05d44293d2cb4e67bafe7dee6eea7d15","created_at":"2026-12-27T05:22:20.369641+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"0138ef49bcbd4c57a0daff95a17193d5"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"3df4cb9583d0483e9cae5fd68eaf5484"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"d7a477b033d1470ab81ae862a689e2d6"}
+  claim  raises OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"a": "
+  decide raises OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"a": "
+  expire raises OperationalError: (sqlite3.OperationalError) Could not decode to UTF-8 column 'runs_data' with text '{"a": "
+  start  returns <backend.app.storage.Store object at 0x10ec80520>
+== postgres list
+  list   HTTP 200 [{"id":"17b7a1ad192f464e8fda263a4818a521","created_at":"2026-12-27T05:22:20.598621+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"890fd5d354a94e1194fec0fe82fd79c7"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"9e6efd9e2708421ebe10bdee0f5edf92"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"9fbe261cc5744b359a5da05e49bbcd69"}
+  claim  raises TypeError: 'list' object is not a mapping
+  decide raises AttributeError: 'list' object has no attribute 'get'
+  expire raises TypeError: 'list' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10fb2fc50>
+== postgres null
+  list   HTTP 200 [{"id":"8b35c89a93c4449ebae0f69f054d2adb","created_at":"2026-12-27T05:22:20.900254+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"5892707bba184be49ae090fd548fb189"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"fe0cf8048c884319bafcb9b22c3bd301"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"46154c0a6da549e9830ce4e99072a91f"}
+  claim  raises TypeError: 'NoneType' object is not a mapping
+  decide raises AttributeError: 'NoneType' object has no attribute 'get'
+  expire raises TypeError: 'NoneType' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10fe67ad0>
+== postgres string
+  list   HTTP 200 [{"id":"65e56b8caa514e60bbeb8c08dd1e52ad","created_at":"2026-12-27T05:22:21.303737+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"a713de9f39c649a8b91f7f4cfcc3ca87"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"861c2898c1d4495b857438d039e0659f"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"26f97241cca84b4382faa184f98144a1"}
+  claim  raises TypeError: 'str' object is not a mapping
+  decide raises AttributeError: 'str' object has no attribute 'get'
+  expire raises TypeError: 'str' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10e62b5d0>
+== postgres number
+  list   HTTP 200 [{"id":"7b6d2c8166144178b3f835bbc7a10f94","created_at":"2026-12-27T05:22:21.649617+00:00","status":"queued","name":"Greeting","output":"","error":"","f
+  page   HTTP 500 {"detail":"Internal server error","request_id":"2e892af2009947af8831752cf258edc2"}
+  events returns []
+  cancel HTTP 500 {"detail":"Internal server error","request_id":"4b11d74e120d457f84c2fb3502191eae"}
+  resume HTTP 500 {"detail":"Internal server error","request_id":"8a75b267aca241e69d32fab5b5f3969d"}
+  claim  raises TypeError: 'int' object is not a mapping
+  decide raises AttributeError: 'int' object has no attribute 'get'
+  expire raises TypeError: 'int' object is not a mapping
+  start  returns <backend.app.storage.Store object at 0x10e1c2fd0>
