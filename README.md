@@ -262,7 +262,7 @@ The plan is the 8-week plan of [`docs/gap-audit.md`](docs/gap-audit.md) §8. Eac
 
 ## 7. Known limitations
 
-**Open defects.** Each one except DEF-11, DEF-12, DEF-13 and DEF-14 has a strict `xfail` test in `backend/tests/defects/`; details in [`docs/defects.md`](docs/defects.md).
+**Open defects.** Each one except DEF-11 to DEF-17 has a strict `xfail` test in `backend/tests/defects/`; details in [`docs/defects.md`](docs/defects.md).
 
 | Id | Severity | Defect |
 | --- | --- | --- |
@@ -273,6 +273,9 @@ The plan is the 8-week plan of [`docs/gap-audit.md`](docs/gap-audit.md) §8. Eac
 | DEF-14 | Medium | 100 failed runs with an approved but unused review keep later reviews from expiring |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit |
 | DEF-12 | Low | The documented `python -m alembic …` commands fail, because they get no database URL |
+| DEF-15 | Low | A repair of a damaged run document between two reads of one request can show the new status with the old damage message; the next read is correct |
+| DEF-16 | Low | In a truncated run, a `truncation_source` of `0`, `false`, `[]` or `{}` is copied as `confirmed` |
+| DEF-17 | Low | When `finish_run` raises after a failed approval pause, the journal has no `approval.pause_failure` line |
 
 **Other limits.**
 

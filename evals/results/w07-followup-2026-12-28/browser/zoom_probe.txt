@@ -1,0 +1,41 @@
+Running 4 tests using 1 worker
+window 1440 x 1000: card 238 px, 50 frames with labels
+  time ms   zoom   rectangle px   layout px (min-max)   text px
+       41  1.0000      166.3           166-170           166
+      172  0.9994      166.2           166-170           166
+      188  0.9946      165.4           166-170           166
+      206  0.9824      163.4           166-170           166
+      222  0.9576      159.3           166-170           166
+      239  0.9192      152.9           166-170           166
+      256  0.8683      144.4           166-170           166
+      272  0.8014      133.3           166-170           166
+      289  0.7326      121.9           166-170           166
+      305  0.6861      114.1           166-170           166
+      322  0.6573      109.3           166-170           166
+      339  0.6398      106.4           166-170           166
+      356  0.6302      104.8           166-170           166
+      372  0.6254      104.0           166-170           166
+      389  0.6236      103.7           166-170           166
+      406  0.6234      103.7           166-170           166
+      906  0.6234      103.7           166-170           166
+  largest difference between the rectangle and zoom x layout: 0.34 px
+  ✓  1 tests/browser/zoom_probe.spec.ts:80:3 › zoom probe 1000 (2.7s)
+window 1440 x 900: card 238 px, 51 frames with labels
+  time ms   zoom   rectangle px   layout px (min-max)   text px
+       34  1.0000      166.3           166-170           166
+      902  0.5064       84.2           166-170           166
+  largest difference between the rectangle and zoom x layout: 0.34 px
+  ✓  2 tests/browser/zoom_probe.spec.ts:80:3 › zoom probe 900 (1.6s)
+window 1440 x 800: card 238 px, 52 frames with labels
+  time ms   zoom   rectangle px   layout px (min-max)   text px
+       34  1.0000      166.3           166-170           166
+      916  0.3894       64.8           166-170           166
+  largest difference between the rectangle and zoom x layout: 0.34 px
+  ✓  3 tests/browser/zoom_probe.spec.ts:80:3 › zoom probe 800 (1.6s)
+window 1440 x 1400: card 238 px, 52 frames with labels
+  time ms   zoom   rectangle px   layout px (min-max)   text px
+       32  1.0000      166.3           166-170           166
+      906  0.8592      142.9           166-170           166
+  largest difference between the rectangle and zoom x layout: 0.34 px
+  ✓  4 tests/browser/zoom_probe.spec.ts:80:3 › zoom probe 1400 (1.6s)
+  4 passed (9.2s)

@@ -1,0 +1,12 @@
+$ ruff check backend/app
+All checks passed!
+exit 0
+$ ruff format --check backend/app
+61 files already formatted
+exit 0
+$ mypy
+Success: no issues found in 5 source files
+exit 0
+$ python -m scripts.check_readme_claims
+README claims match: backend tests, scenarios, CI jobs, stack
+exit 0

@@ -273,9 +273,10 @@ test('fifteen cases with long labels draw sixteen separate, readable routes', as
   const card = page.locator('[data-id="route"]');
   await expect(card.locator('.switch-route .react-flow__handle')).toHaveCount(16);
   const measure = await card.evaluate((el) => {
-    const boxes = (selector: string) => Array.from(el.querySelectorAll(selector)).map((e) => {
+    const boxes = (selector: string) => Array.from(el.querySelectorAll<HTMLElement>(selector)).map((e) => {
       const r = e.getBoundingClientRect();
-      return { text: e.textContent, x: r.x, y: r.y, w: r.width, h: r.height, cut: e.scrollWidth > e.clientWidth };
+      return { text: e.textContent, x: r.x, y: r.y, w: r.width, h: r.height, layoutWidth: e.offsetWidth,
+        cut: e.scrollWidth > e.clientWidth };
     });
     const overlaps = (list: ReturnType<typeof boxes>) => list.flatMap((a, i) => list.slice(i + 1)
       .filter((b) => Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y))
@@ -291,8 +292,9 @@ test('fifteen cases with long labels draw sixteen separate, readable routes', as
   expect(measure.labelHandleOverlaps).toEqual([]);
   // Long labels get real width (cut with an ellipsis only at the card edge); short ones are
   // shown whole. The full text is always available on hover. Independent of the system font.
+  // The import starts a 250 ms zoom of the canvas. It scales the rectangle, but not the layout width.
   const [cases, fallback] = [measure.labels.slice(0, 15), measure.labels[15]];
-  for (const label of cases) expect(label.w).toBeGreaterThan(100);
+  for (const label of cases) expect(label.layoutWidth).toBeGreaterThan(100);
   expect(fallback).toMatchObject({ text: 'Default', cut: false });
   await expect(card.getByTitle('Customer success department 15', { exact: true })).toHaveCount(1);
   await expect(card.getByText('Default', { exact: true })).toBeVisible();

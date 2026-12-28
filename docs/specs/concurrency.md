@@ -221,9 +221,14 @@ pick treats a missing row as "never served".
 
    Thus the run list has one reading path on both databases (second re-check R14 to R16, `Store._listed`). One
    statement returns the status, `runs.data` and `runs.accounting`, the last two as stored text, and Python reads
-   them. The status and the output of a row are always from the same version of the run. When a document is not
-   plainly good, `Store._load_run` reads that run again, and the list takes the status and the fields from this
-   read. Each database error propagates; there is no second way to read the page.
+   them. The status and the output of a row are from the same version of the run, with one exception (DEF-15,
+   below). When a document is not plainly good, `Store._load_run` reads that run again, and the list takes the
+   status and the fields from this read. Each database error propagates; there is no second way to read the page.
+
+   The exception (DEF-15, open; corrected 2026-12-28): when `_load_run` refuses a damaged document, it reads the
+   other columns of the run once more, without the document. If a person or another program repairs the document
+   between these two reads and the run ends, the row shows the new status with the old damage message. No worker
+   does this, and the next read is correct.
 
    Case a2 comes before cases b, c and d, because each of them reads and writes the document. A write
    marker in a damaged document cannot be read, so it counts as unsettled: `resume_run` and

@@ -90,16 +90,36 @@ finishes after the query. The failed pause with a lost lease writes one `job.lea
 100 runs on one page, the median of 7 reads (lowest–highest), alone on the laptop. The sides ran in two orders; the
 table has both rounds. The peak is the Python memory of one more read (`tracemalloc`).
 
-| Size of each document | Before | After, 10 rows for each round trip (chosen) | After, 1 row |
+**Corrected 2026-12-28 (R22).** 10 is the batch size (`yield_per`), not a fixed number of rows for each round trip: the
+driver asks for 1, 9 and then 10 rows (`../../w07-recheck3-2026-12-28/fetch.txt`). The first text said "10 rows for each
+round trip". The measurements did not change.
+
+**Workload 1, quoted text (named 2026-12-28).** The text in these documents is `some words of a "document"` with a line
+break, 30 times in each checkpoint. JSON writes each quote and each line break with a backslash.
+
+| Size of each document | Before | After, batch size 10 (chosen) | After, batch size 1 |
 |---|---|---|---|
 | 22 KB | 12.2 and 11.6 ms, 0.08 MB | 14.6 and 15.0 ms, 0.54 MB | 34.2 and 34.9 ms, 0.16 MB |
 | 967 KB | 482 and 487 ms, 0.08 MB | 533 and 534 ms, 20.6 MB | 544 and 548 ms, 3.3 MB |
 
-**Choice: 10 rows (`yield_per`).** With documents of a normal size, 1 row for each round trip takes more than twice
-the time of 10 rows. Its advantage is memory with documents of about 1 MB: 3.3 MB in place of 20.6 MB for one request.
+**Choice: batch size 10 (`yield_per`).** With documents of a normal size, batch size 1 takes more than twice
+the time of batch size 10. Its advantage is memory with documents of about 1 MB: 3.3 MB in place of 20.6 MB for one request.
 
 **Cost of this fix:** about 3 ms more for a page of 100 runs with 22 KB documents, and about 50 ms more (10%) with
-967 KB documents. On SQLite the reading path did not change, and the times are the same (3.9 → 3.8 ms, 144 → 145 ms).
+967 KB documents, for this text. On SQLite the reading path did not change, and the times are the same (3.9 → 3.8 ms,
+144 → 145 ms).
+
+**Workload 2, plain text (added 2026-12-28 from `docs/reviews/W07-recheck3-2026-12-28.md`).** The same 100 runs on
+PostgreSQL and the same size of each row (942–967 KB), but the text is only the letter `p`, so JSON writes no backslash.
+The median of 7 reads, batch size 10. The two workloads are not one average.
+
+| Measured by | Before → after, first pair | Before → after, second pair |
+|---|---|---|
+| Coordinator (order: before, after, after, before) | 362.3 → 478.1 ms (+32%) | 369.8 → 478.3 ms (+29%) |
+| Codex (`../../w07-recheck3-2026-12-28/timing.txt`, `timing-reverse.txt`) | 371.7 → 483.9 ms (+30%) | 365.0 → 527.1 ms (+44%) |
+
+Thus the added cost depends on the text: about 10% for the quoted text above, and 29% to 44% for this plain text.
+These two examples are not a limit for other text. The memory was not measured for workload 2.
 
 ## The claim time was not measured again
 
@@ -111,7 +131,7 @@ the change in `worker.py` only after a failed approval pause. The last measureme
 - **DEF-13 is open.** On PostgreSQL, `1e999` in the document of a queued run stops each claim. No test shows it as an
   expected failure yet.
 - **DEF-14 is open.** 100 failed runs with an approved but unused review keep later reviews from expiring.
-- No test checks the number of rows for each round trip. A change of `yield_per` changes the memory and the time, and
+- No test checks the batch size (corrected 2026-12-28, R22). A change of `yield_per` changes the memory and the time, and
   no test fails.
 - The peak memory is for 10 documents of about 1 MB at the same time in one request. Larger documents and more than
   one request at the same time were not measured. The memory of the PostgreSQL server was not measured.

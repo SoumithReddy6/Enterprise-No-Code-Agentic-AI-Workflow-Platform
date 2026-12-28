@@ -1028,7 +1028,8 @@ class Store:
         Python reads the documents: the JSON functions of a database follow other rules. `_load_run` decides
         each document that is not plainly good, so the list and the run page agree.
         """
-        # SQLite can hold text that is not UTF-8, so it gives bytes. PostgreSQL sends 10 rows in each round trip.
+        # SQLite can hold text that is not UTF-8, so it gives bytes. On PostgreSQL, 10 is the batch size, not a fixed
+        # number of rows for each round trip: the driver asks for 1, 9 and then 10 (corrected 2026-12-28, R22).
         on_sqlite = self.engine.dialect.name == "sqlite"
         kind: Any = LargeBinary if on_sqlite else Text
         page = page.add_columns(*(sql_cast(c, kind).label(c.key) for c in (RunRecord.data, RunRecord.accounting)))

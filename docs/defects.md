@@ -4,7 +4,7 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27), DEF-13 and DEF-14 (added
+- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27) and DEF-13 to DEF-17 (added
   2026-12-28), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
@@ -37,11 +37,14 @@ Run them:
 | DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
 | DEF-13 | Medium | Found 2026-12-28 during the second W07 review fix. On PostgreSQL, the number `1e999` in the document of a queued run stops each claim. Relay cannot save such a number itself | No test yet |
 | DEF-14 | Medium | Found 2026-12-27 during the second W07 review fix. 100 failed runs with an approved but unused review keep later reviews from expiring | No test yet |
+| DEF-15 | Low | Found 2026-12-28 in the third W07 re-check (R19). A repair of a damaged run document between two reads of one request can show the new status with the old damage message. The next read is correct | No test yet |
+| DEF-16 | Low | Found 2026-12-28 in the third W07 re-check (R20). With `truncated` true, a `truncation_source` of `0`, `false`, `[]` or `{}` is copied as `confirmed` | No test yet |
+| DEF-17 | Low | Found 2026-12-28 in the third W07 re-check (R21). When `finish_run` raises after a failed approval pause, the `approval.pause_failure` line is not written | No test yet |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
 in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
-(found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28) and DEF-14
-(found 2026-12-27) have no card yet.
+(found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28), DEF-14
+(found 2026-12-27) and DEF-15 to DEF-17 (found 2026-12-28) have no card yet.
 
 ---
 
@@ -321,6 +324,63 @@ decision on that review still checks the deadline and is refused.
 
 **Suggested fix.** Select only the reviews whose job is `awaiting_approval` or `queued`, or close the review of a
 run when the run fails. Add an order to the query.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-15 — A repair during one read shows the new status with the old damage message (Low)
+
+**Trigger.** The document of a run (`runs.data`) is damaged, and somebody opens the run list. `Store._load_run`
+(`backend/app/storage.py:929`) reads the run and refuses the document. Then it reads the other columns of the run,
+without the document. Between these two reads, a person or another program repairs the document, and the run ends.
+
+**Evidence.** The list shows `success` with no output and the damage message. The next read is correct: `success`
+with the output (`evals/results/w07-recheck3-2026-12-28/second-head.txt`, `repair-after`, on SQLite and on
+PostgreSQL). On the commit before `30a592a` the same schedule gives the old status, `running`
+(`second-base.txt`), so the fault of the list is new in `30a592a`, the third W07 review fix.
+The run page (`GET /api/runs/{id}`) uses the same two reads and has the same fault, already in `b9b2fb6`
+(`evals/results/w07-followup-2026-12-28/def15/`).
+
+**Why Low.** (Codex rated it P2.) It needs a repair from outside Relay at that moment; no worker does this. Only the
+answer of that one request is wrong, and no saved data changes.
+
+**Suggested fix.** Take the status and the damage result from one read of the row.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-16 — An empty value of a wrong type counts as a confirmed truncation (Low)
+
+**Trigger.** The document of a run has `truncated` true and a `truncation_source` of `0`, `false`, `[]` or `{}`.
+`run_values` (`backend/app/operator_metrics.py:145`) uses `confirmed` for each source that is empty for Python.
+The guard in `Store._set_run_values` checks the result, not the saved value, so it accepts the row.
+
+**Evidence.** The column `runs.truncation_source` gets `confirmed`, and the duration is copied
+(`evals/results/w07-recheck3-2026-12-28/sources-head.txt`, on SQLite and on PostgreSQL). `docs/specs/concurrency.md`
+says that a document with a part of a wrong type gives no operator values. The result is the same on `bacd066`
+(`sources-old.txt`), so this is older than W07.
+
+**Why Low.** The run ends. Only the operator values are wrong: they show a confirmed truncation. Relay itself writes
+only the two names in `execution_policy.TRUNCATION_SOURCES`, or an empty text.
+
+**Suggested fix.** Check the type of the saved value before the default. Decide first which empty values are a
+correct default for an old document: an empty text and `null` give `confirmed` too.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-17 — A second error hides the line of a failed approval pause (Low)
+
+**Trigger.** The worker cannot save an approval pause. It then calls `finish_run`, and this call raises too, for
+example because the database is not available (`backend/app/worker.py:495`). The line `approval.pause_failure`
+comes after this call, so the worker does not write it.
+
+**Evidence.** With an error of the database in `finish_run`, the journal has no `approval.pause_failure` line and no
+`job.lease_lost` line, and the run stays `running` (`evals/results/w07-recheck3-2026-12-28/pause-head.txt`, the
+`error` rows, on SQLite and on PostgreSQL). The result is the same on `bacd066` (`pause-old.txt`), so this is older
+than W07.
+
+**Why Low.** Only the first cause is missing in the journal. Nothing was sent, and another claim can take the run
+after its lease ends.
+
+**Suggested fix.** Write the `approval.pause_failure` line before the call of `finish_run`.
 
 **Test.** None yet, so there is no `xfail` marker. The fix must add one.
 
