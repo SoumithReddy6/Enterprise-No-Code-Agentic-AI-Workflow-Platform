@@ -1,0 +1,85 @@
+Each pair of lines is one run of the two tests with "healthy" in the name (the slower one is shown), PYTHONHASHSEED=3.
+
+== with the fix
+0.38s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 1.16s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.91s
+0.31s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.95s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.76s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.71s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.76s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.71s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.76s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.71s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.28s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.79s
+
+== 6675090
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.84s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.71s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.70s
+0.33s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.80s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.71s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.74s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.73s
+0.27s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.74s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.74s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.72s
+0.28s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.74s
+0.24s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.71s

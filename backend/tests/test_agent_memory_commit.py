@@ -259,6 +259,57 @@ async def test_only_an_agent_can_return_memory_entries(client, monkeypatch):
     assert answers(store) == ['noted']
 
 
+@pytest.mark.parametrize('output', ['with the key', 'without the key'])
+@pytest.mark.parametrize('place', ['loop body', 'attached tool'])
+@pytest.mark.asyncio
+async def test_only_an_attached_agent_can_return_memory_entries(client, monkeypatch, place, output):
+    """The same rule for a For each body and for a tool of an Agent (review R2). No handler returns the key
+    today, so a Query with another handler does it here. Without the key, the same workflow succeeds."""
+    from dataclasses import replace
+
+    from backend.app.registry import REGISTRY
+    from backend.tests.test_execution_safety import jira_payload
+    store, worker, connection, _ = setup(client, monkeypatch)
+
+    async def handler(inputs, config, ctx):
+        extra = {'_memory': [{'key': 'k', 'input': 'x', 'answer': 'not from an Agent'}]} if output == 'with the key' else {}
+        return {'text': 'found', 'provider': 'demo', 'sources': '[]', 'grounding': '{}', **extra}
+    monkeypatch.setitem(REGISTRY, 'query', replace(REGISTRY['query'], handler=handler))
+
+    async def available(*args, **kwargs): return {}
+    monkeypatch.setattr(worker.kbs.management, 'call', available)
+    monkeypatch.setattr(client.app.state.knowledge_services.management, 'call', available)
+    query = {'id': 'lookup', 'type': 'query', 'config': {'provider': 'demo', 'knowledge_base_id': 'kb'}}
+    if place == 'loop body':
+        jira = client.post('/api/connections', json={'name': 'Jira', 'provider': 'jira', 'endpoint': 'https://jira.example.com',
+                                                     'username': 'bot', 'secret': 't'}).json()['id']
+
+        async def prepared(_p, tenant_id='local'): return jira_payload(2)
+        monkeypatch.setattr(worker.tools, 'execute_prepared', prepared)
+        graph = loop_agent_flow(jira, connection).model_dump()
+        graph['nodes'] = [{**query, 'id': 'agent'} if n['id'] == 'agent' else n for n in graph['nodes'] if n['id'] != 'post']
+        graph['edges'] = [e for e in graph['edges'] if e['source'] != 'post']
+        next(n for n in graph['nodes'] if n['id'] == 'each')['config']['on_item_error'] = 'continue'
+    else:
+        graph = specialist_flow().model_dump()
+        graph['nodes'] = [query if n['id'] == 'spec' else n for n in graph['nodes']]
+        graph['edges'] = [e for e in graph['edges'] if e['kind'] != 'agent']
+        graph['edges'].append({'id': 't', 'source': 'lookup', 'target': 'agent', 'kind': 'tool', 'targetHandle': 'tools'})
+        script_model(monkeypatch, [call('lookup', 'x'), final(json.dumps({'answer': '', 'citations': [], 'abstain': True, 'reason': 'no evidence'}))])
+    run_id = start(client, Workflow.model_validate(graph))
+    await attempt(store, worker)
+    run = store.run(run_id)
+    assert answers(store) == [], 'a node that is not an Agent wrote memory'
+    id = 'agent' if place == 'loop body' else 'lookup'
+    ended = [e for e in run['events'] if e.get('node_id') == id and e.get('status') in ('success', 'failed')]
+    assert len(ended) == (2 if place == 'loop body' else 1), run.get('error')
+    if output == 'with the key':
+        assert all(e['status'] == 'failed' and 'declared contract' in e['error'] for e in ended), ended
+    else:
+        assert all(e['status'] == 'success' for e in ended) and run['status'] == 'success', (ended, run.get('error'))
+    assert_key_is_never_saved(store)
+
+
 @pytest.mark.parametrize('contract', [1, 2])
 @pytest.mark.asyncio
 async def test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved(client, monkeypatch, contract):

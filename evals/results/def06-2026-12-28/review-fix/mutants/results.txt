@@ -1,0 +1,15 @@
+M00 control passes 0 failed of 87
+M01-frame-check-removed killed 27 failed of 87; planned 27, all failed
+M02-frame-never-restored killed 43 failed of 87; planned 15, all failed
+M03-task-not-compared killed 2 failed of 87; planned 2, all failed
+M04-invocation-not-compared killed 5 failed of 87; planned 5, all failed
+M05-only-the-last-call-of-the-chain-compared killed 5 failed of 87; planned 2, all failed
+M06-every-attached-node-may-return-the-key killed 4 failed of 87; planned 4, all failed
+M07-an-attached-agent-may-not-return-the-key killed 50 failed of 87; planned 4, all failed
+M08-repeat-calls-compared-with-the-owner killed 1 failed of 87; planned 1, all failed
+M09-entries-of-a-dropped-frame-come-back killed 26 failed of 87; planned 24, all failed
+M10-settle-frame-without-entries killed 16 failed of 87; planned 2, all failed
+M11-pause-frame-without-entries killed 18 failed of 87; planned 2, all failed
+M12-frame-entries-not-restored killed 34 failed of 87; planned 4, all failed
+M13-an-older-run-may-call-the-model killed 2 failed of 87; planned 2, all failed
+M00-end control passes 0 failed of 87

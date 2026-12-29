@@ -283,3 +283,4 @@ Draft bullet:
 - 2026-12-26: Added §12, W07. Numbers from `evals/results/w07-2026-12-26/`. Not claimed: p50 at 32 workers (worse), throughput at 4 workers, two hosts.
 - 2026-12-27: §12 after the W07 review fix. No number changed: the table is `3da8a33` against `bacd066`. The fix adds a check to each claim; in its own same-session run at 16 workers no cost is visible (`evals/results/w07-2026-12-26/review-fix/`). Do not claim that old and new versions can run together.
 - 2026-12-28: DEF-06 fixed: agent memory commits with the checkpoint, under the fence. No new metric and no new bullet. Evidence: `evals/results/def06-2026-12-28/`.
+- 2026-12-28: DEF-06 review fix and DEF-18 fixed: a second delegation to the same specialist does its own task after a pause or a resume. No new metric and no new bullet. Evidence: `evals/results/def06-2026-12-28/review-fix/`.

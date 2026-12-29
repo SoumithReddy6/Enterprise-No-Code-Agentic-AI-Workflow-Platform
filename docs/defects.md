@@ -4,8 +4,8 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27) and DEF-13 to DEF-17 (added
-  2026-12-28), has a test under `backend/tests/defects/`, marked
+- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27), DEF-13 to DEF-17 (added
+  2026-12-28) and DEF-18 (added 2026-12-28, fixed in the same commit), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
 - When a defect is fixed, its test passes, the strict marker turns that into a failure, and the
@@ -40,11 +40,13 @@ Run them:
 | DEF-15 | Low | Found 2026-12-28 in the third W07 re-check (R19). A repair of a damaged run document between two reads of one request can show the new status with the old damage message. The next read is correct | No test yet |
 | DEF-16 | Low | Found 2026-12-28 in the third W07 re-check (R20). With `truncated` true, a `truncation_source` of `0`, `false`, `[]` or `{}` is copied as `confirmed` | No test yet |
 | DEF-17 | Low | Found 2026-12-28 in the third W07 re-check (R21). When `finish_run` raises after a failed approval pause, the `approval.pause_failure` line is not written | No test yet |
+| DEF-18 | High | **Fixed (2026-12-28).** Found in the DEF-06 review (R1). After a pause or a resume, the next delegation to the same specialist gets the saved position of the earlier one: its task is skipped, and the run ends with `success` | `backend/tests/test_agent_frame_restore.py` |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
 in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
 (found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28), DEF-14
-(found 2026-12-27) and DEF-15 to DEF-17 (found 2026-12-28) have no card yet.
+(found 2026-12-27) and DEF-15 to DEF-17 (found 2026-12-28) have no card yet. DEF-18 (found
+2026-12-28) is fixed with the review of DEF-06 and needs no card.
 
 ---
 
@@ -464,11 +466,59 @@ event or a checkpoint. One precision to the trigger above: the old call did chec
 earlier transaction (`Store.run_tenant`), so the write itself had no fence.
 
 When the Agent that called a specialist fails, the entry of the specialist is not saved (before the fix
-it stayed). If that caller runs again, the specialist runs again too, and one entry is saved.
+it stayed). What occurs next depends on the caller (corrected 2026-12-28, review R3):
 
-**Test.** `backend/tests/test_agent_memory_commit.py`: `test_def06_…` (moved here without `xfail`) and
-the commit, lease, For each, specialist, frame and two-run cases. Evidence:
+- The caller starts from the beginning, because it has no saved frame: the specialist runs again too.
+- The caller continues from its saved frame, after an approval pause or a settled write: the specialist
+  that finished before that step does **not** run again. The frame keeps its entry.
+
+In both cases one entry is saved.
+
+Review fix (2026-12-28, R2): only an Agent can return the reserved key, also as a For each body or as an
+attached tool (`execution_policy.invoke_attached`). Before, the check covered a flow step only.
+
+**Test.** `backend/tests/test_agent_memory_commit.py`: `test_def06_…` (moved here without `xfail`; the
+fault and the assertions are the same, the workflow comes from a shared helper) and the commit, lease,
+For each, specialist, frame, two-run and attached-node cases. Evidence:
 `evals/results/def06-2026-12-28/`.
+
+## DEF-18 — The next delegation continues the earlier one (High)
+
+**Trigger.** 1. An Agent calls a specialist Agent. The specialist sends a write, or waits for an approval,
+so its position (its frame) is saved in the run. 2. The specialist ends. 3. The caller sends a write of its
+own, or waits for an approval. 4. The run stops and continues: after the approval, or by a resume. 5. The
+caller calls the same specialist again, with another task.
+
+A frame has the key `<checkpoint owner>:<depth>:<node>` (`agent_runtime._execute_agent`). Each delegation of
+one caller to one specialist has the same key, and the pause or the write of step 3 saves the frame of the
+caller only. So the frame of the first delegation is still in the run at step 5, and the second delegation
+continued from it.
+
+**Evidence.** On `a4a28e4` and on `6675090`: the caller asks for `first` and `second`; the specialist does
+`first` only; 2 of the 3 writes are sent; the run ends with `success`. With no stop between the two calls, both
+tasks run correctly. `evals/results/def06-2026-12-28/review-fix/tests-first/`.
+
+**Effect.** Work and a write that the caller asked for are missing, and nothing shows it. The caller gets the
+answer of the first task as the answer of the second. The defect is older than DEF-06. With DEF-06, the memory
+entry of the first delegation was also saved two times (R1), because the frame keeps the entries.
+
+**Fixed (2026-12-28).** `agent_runtime.saved_by_this_call`: an Agent continues from a frame only when the saved
+step has the invocation that this call would give it. The invocation of a specialist's step starts with the
+invocation of its delegation, which has the caller's step in it, so two delegations are always different. A
+specialist's task must be the same too, because a caller that starts again uses the same invocations. A frame
+of another call is not used, and its memory entries are not taken. The form of a frame does not change.
+
+Frames of older releases:
+
+- Since `b2a7101` (2026-09-27) an invocation has the form that the check expects. Such a run continues as before.
+- Before that, an invocation had an action counter (`<owner>:<counter>:<target>`), and the frame of a specialist
+  does not match. Such a run is older than the accounting contract (2026-10-31), so Relay starts no model request
+  for it. The specialist cannot ask for its write again, and nothing is sent again.
+
+**Test.** `backend/tests/test_agent_frame_restore.py`: the next delegation after a pause and after a settled
+write, also when the first one failed; three Agent levels; a For each item; two equal tasks; the delegation in
+progress (the control: it continues and sends nothing again); a retried caller; frames of older releases; and
+the call form of a Repeat, which saves no frame today because it refuses writes.
 
 ## DEF-09 — A heartbeat error leaves the graph task running (Medium)
 

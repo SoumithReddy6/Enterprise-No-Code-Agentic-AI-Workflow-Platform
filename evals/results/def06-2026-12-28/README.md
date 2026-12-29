@@ -1,5 +1,8 @@
 # DEF-06: the memory entry of an Agent commits with the Agent's checkpoint (2026-12-28)
 
+**Review.** Codex blocked the push of this commit (R1 to R3, `docs/reviews/def06-review-2026-12-28.md`). The fix and its
+evidence are in [`review-fix/`](review-fix/README.md). The numbers below are for the first commit (`8739d5d`).
+
 Card: `docs/tasks/09-DEF-06-fenced-memory-write.md`. Parent: `a4a28e4`. The runs used clean scratch copies
 (`git archive` of the parent, and the same with the changed files), on one laptop (Apple M5), with PostgreSQL 17 in
 a throwaway container on port 55433.
@@ -16,7 +19,12 @@ a throwaway container on port 55433.
 | `iteration.py` (not in the card's file list) | The `loop_item` event carries the entries. The card's For each test needs this |
 | `registry.py` (not in the card's file list) | `Context.unsaved_memory`: a specialist still reads the entries of the specialists that finished before it in the same run |
 
-`grep -rn "memory_write" backend/app` returns nothing. No schema change, no API change, no frontend change.
+`grep -rn "memory_write" backend/app` returns nothing. No schema change, no new or changed route, no frontend change.
+
+**Corrected 2026-12-28 (review R3).** The first text said "no API change". The run page (`GET /api/runs/{id}`) returns the
+saved frames of a run, and a frame has a new field: `agent_frames.*.memory_entries`. While a caller waits for an approval
+or for a resume, this field shows the entries that are not saved yet, with their input and answer. The reserved key
+`_memory` is not in the page.
 
 ## Where the code of the card is now
 
@@ -48,7 +56,9 @@ The card names `test_memory_stays_bounded_and_workspace_scoped`. Its real name i
    written in the commit of the Agent that called it. The frame of that Agent (approval pause, settled write) keeps
    the entries of the specialists that finished, because they do not run again.
 2. **A behavior change.** If the Agent that called the specialist fails, the entry of the specialist is not saved.
-   Before, it stayed. A failed For each item saves no entry either.
+   Before, it stayed. A failed For each item saves no entry either. On a resume, a caller that starts from the beginning
+   runs the specialist again. A caller that continues from its frame does not: the frame keeps the entry (precision
+   added 2026-12-28, review R3).
 3. **A row lock and not the global lock.** The card says that the row key and the fence are sufficient. The fence
    orders the writers of one run. Two runs with one memory key need one more thing, or one entry is lost: M06 below
    shows it. `write_in` locks the memory row (`FOR UPDATE`), and takes several keys in sorted order.
@@ -58,7 +68,9 @@ The card names `test_memory_stays_bounded_and_workspace_scoped`. Its real name i
 ## Tests first (`tests-first/`)
 
 `backend/tests/test_agent_memory_commit.py` has 36 cases: 18 on SQLite and the same 18 on PostgreSQL. The defect test
-moved there with no change to its body and without `xfail`.
+moved there without `xfail`. **Corrected 2026-12-28 (review R3):** the first text said "with no change to its body". The
+setup is different: the workflow comes from the shared helper `memory_flow()`, with other edge IDs and shared imports. The
+last 16 statements, with the fault and the assertions, are the same.
 
 | Commit | Result |
 |---|---|

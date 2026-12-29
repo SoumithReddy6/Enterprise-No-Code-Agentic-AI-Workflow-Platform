@@ -1,0 +1,456 @@
+{
+ "collected": 87,
+ "invalid": [],
+ "rows": {
+  "M00": {
+   "cases": 87,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "reasons": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M01-frame-check-removed": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_repeat_iteration_matches_its_own_child_calls"
+   ],
+   "also_failed": [],
+   "reasons": [
+    "AssertionError: assert (('done', ['r:...er:3:lookup']) == ('done', ['r:...er:1:lookup'])",
+    "AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}",
+    "AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}",
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M02-frame-never-restored": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_paused_run_of_a_release_before_def06_continues[sqlite]",
+    "backend/tests/test_agent_frame_restore.py::test_a_paused_run_of_a_release_before_def06_continues[postgres]",
+    "backend/tests/test_agent_frame_restore.py::test_a_repeat_iteration_matches_its_own_child_calls",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]"
+   ],
+   "reasons": [
+    "AssertionError: ('failed', 'Model provider is unavailable.', ['{\"ticket\": \"X\"}'], ['spec', 'failed', 'spec', 'failed'])",
+    "AssertionError: ('success', '', ['{\"ticket\": \"X\"}'], ['spec', 'spec'])",
+    "AssertionError: an Agent in progress started again: [('agent', '', 0), ('mid', 'first', 0), ('low', 'first', 0), ('low', 'first', 1), ('low', 'first', 2), ('mid', 'first', 1), ('agent', '', 1), ('mid'",
+    "AssertionError: an Agent in progress started again: [('agent', '', 0), ('mid', 'first', 0), ('low', 'first', 0)]",
+    "AssertionError: an Agent in progress started again: [('agent', '', 0), ('mid', 'first', 0), ('mid', 'first', 1), ('mid', 'first', 2), ('agent', '', 1), ('mid', 'second', 0), ('mid', 'second', 1), ('mi",
+    "AssertionError: an Agent in progress started again: [('agent', '', 0), ('mid', 'first', 0)]",
+    "AssertionError: assert (('done', []) == ('done', ['r:...er:2:lookup'])",
+    "AssertionError: assert (['first', 'first'] == ['first']",
+    "AssertionError: assert {'worker': ['...OJ-1 second']} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}",
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M03-task-not-compared": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-another task]"
+   ],
+   "also_failed": [],
+   "reasons": [
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M04-invocation-not-compared": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]",
+    "backend/tests/test_agent_frame_restore.py::test_a_repeat_iteration_matches_its_own_child_calls"
+   ],
+   "also_failed": [],
+   "reasons": [
+    "AssertionError: assert (('done', ['r:...er:3:lookup']) == ('done', ['r:...er:1:lookup'])",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M05-only-the-last-call-of-the-chain-compared": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_a_repeat_iteration_matches_its_own_child_calls",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]"
+   ],
+   "reasons": [
+    "AssertionError: assert (('done', ['r:...er:3:lookup']) == ('done', ['r:...er:1:lookup'])",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M06-every-attached-node-may-return-the-key": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[sqlite-loop body-with the key]",
+    "backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[sqlite-attached tool-with the key]",
+    "backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[postgres-loop body-with the key]",
+    "backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[postgres-attached tool-with the key]"
+   ],
+   "also_failed": [],
+   "reasons": [
+    "AssertionError: a node that is not an Agent wrote memory"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M07-an-attached-agent-may-not-return-the-key": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]",
+    "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]",
+    "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]",
+    "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]",
+    "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[postgres]",
+    "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[sqlite]",
+    "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[postgres]",
+    "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[sqlite]",
+    "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres]",
+    "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]"
+   ],
+   "reasons": [
+    "AssertionError: ('success', '')",
+    "AssertionError: ('success', '', [])",
+    "AssertionError: assert [] == ['answer firs...nswer second']",
+    "AssertionError: assert {'one': ['before the run']} == {'one': ['bef..., 'three': []}",
+    "AssertionError: assert {'worker': ['... 'memory': []} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['... 'memory': []} == {'worker': ['...answer same']}",
+    "AssertionError: assert {'worker': ['... 'memory': []} == {'worker': ['...swer second']}",
+    "assert ([])"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M08-repeat-calls-compared-with-the-owner": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_a_repeat_iteration_matches_its_own_child_calls"
+   ],
+   "also_failed": [],
+   "reasons": [
+    "AssertionError: assert (('done', []) == ('done', ['r:...er:2:lookup'])"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M09-entries-of-a-dropped-frame-come-back": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-another task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-another task]"
+   ],
+   "reasons": [
+    "AssertionError: assert {'worker': ['...OJ-1 second']} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}",
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M10-settle-frame-without-entries": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-3]"
+   ],
+   "reasons": [
+    "AssertionError: assert [] == ['answer firs...nswer second']",
+    "AssertionError: assert [] == ['noted']",
+    "AssertionError: assert {'worker': ['...OJ-1 second']} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M11-pause-frame-without-entries": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]"
+   ],
+   "reasons": [
+    "AssertionError: assert [] == ['answer firs...nswer second']",
+    "AssertionError: assert [] == ['noted']",
+    "AssertionError: assert {'worker': ['...OJ-1 second']} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}",
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M12-frame-entries-not-restored": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]",
+    "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]"
+   ],
+   "also_failed": [
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-the same task]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]",
+    "backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[postgres-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-pause in progress-3]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-2]",
+    "backend/tests/test_agent_frame_restore.py::test_the_delegation_in_progress_continues_and_sends_nothing_again[sqlite-settled write-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]",
+    "backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]"
+   ],
+   "reasons": [
+    "AssertionError: assert [] == ['answer firs...nswer second']",
+    "AssertionError: assert [] == ['noted']",
+    "AssertionError: assert {'worker': ['...OJ-1 second']} == {'worker': ['...OJ-1 second']}",
+    "AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}",
+    "AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M13-an-older-run-may-call-the-model": {
+   "cases": 87,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_agent_frame_restore.py::test_a_frame_with_a_counter_invocation_sends_nothing_again[sqlite-tokens left]",
+    "backend/tests/test_agent_frame_restore.py::test_a_frame_with_a_counter_invocation_sends_nothing_again[postgres-tokens left]"
+   ],
+   "also_failed": [],
+   "reasons": [
+    "AssertionError: ('awaiting_approval', '')"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M00-end": {
+   "cases": 87,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "reasons": [],
+   "verdict": "control passes",
+   "problems": []
+  }
+ }
+}

@@ -382,6 +382,18 @@ def run_budget():
     return value
 
 
+def saved_by_this_call(frame, call_prefix, task):
+    """Whether the current call of an Agent is the one that saved this frame (DEF-18).
+
+    The key of a frame has no call in it, so a later delegation to the same specialist finds the
+    frame of an earlier one. The saved step tells them apart: its invocation starts with the
+    invocation of the call that saved it. A caller that starts again uses the same invocations,
+    so a specialist's task must be the same too; task is None for an Agent that no Agent called.
+    """
+    step = f"{call_prefix}{frame['step'] + 1}:{frame['action']['target']}"
+    return frame["invocation"] == step and task in (None, frame["transcript"][0]["task"])
+
+
 async def execute_agent(node_id, input_text, workflow, ctx, emit, depth=0, budget=None, checkpoint_owner=None):
     held = set()
     remembered = []
@@ -442,7 +454,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
     # A Repeat's body and checker share one checkpoint owner per iteration, so their root
     # calls derive from their own invocation (child_base) instead; None everywhere else.
     identity_base = parent.invocation_id if nested else (getattr(parent, "child_base", None) or checkpoint_owner)
-    identity_join = ">" if nested else ":"
+    call_prefix = identity_base + (">" if nested else ":")
     tools = {e.source: nodes[e.source] for e in workflow.edges if e.kind == "tool" and e.target == node_id}
     specialists = {e.target: nodes[e.target] for e in workflow.edges if e.kind == "agent" and e.source == node_id}
     targets = {**tools, **specialists}
@@ -460,6 +472,8 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
             raise AgentBudgetExhausted("Nested agent budget exhausted without evidence.")
         return immediate_abstention()
     prompt = config.user_prompt.replace("{input}", render_evidence(envelope) if envelope is not None else input_text)
+    if frame and not saved_by_this_call(frame, call_prefix, prompt if nested else None):
+        frame = None  # Its position and its memory entries belong to a call that ended.
     evidence = []
 
     def collect(passages):
@@ -611,7 +625,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
         )
         from .request_safety import UnsafeExecutionError
 
-        invocation = frame["invocation"] if replay else f"{identity_base}{identity_join}{step + 1}:{target}"
+        invocation = frame["invocation"] if replay else f"{call_prefix}{step + 1}:{target}"
         identity = ExecutionIdentity(target, checkpoint_owner, invocation, node_id)
         common = {**identity.event_fields(), "transient": True}
         await emit({**common, "status": "running", "inputs": {"input": task}})
