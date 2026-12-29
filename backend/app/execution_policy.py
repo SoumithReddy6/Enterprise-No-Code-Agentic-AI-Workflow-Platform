@@ -426,6 +426,12 @@ async def invoke_attached(
     else:
         outputs = await definition.handler({"query": input_text}, config, child)
     from . import provenance
+    from .agent_memory import MEMORY_KEY
+
+    # The callers take memory entries from these outputs, and only an Agent has any. The compiler has
+    # the same rule for a flow step.
+    if node.type != "agent" and MEMORY_KEY in outputs:
+        raise ValueError("Node returned outputs that do not match its declared contract.")
 
     record = provenance.for_node(
         node,

@@ -1,0 +1,27 @@
+17:41:45 start red
+17:42:07 end   red exit 1
+17:42:07 start green
+17:42:21 end   green exit 0
+17:42:21 start mutants-a
+17:45:14 end   mutants-a exit 0
+17:45:14 start mutants-b
+17:48:24 end   mutants-b exit 0
+17:48:24 start seed-1
+17:53:42 end   seed-1 exit 0
+17:53:42 start seed-2
+17:58:53 end   seed-2 exit 0
+17:58:53 start seed-3
+18:04:03 end   seed-3 exit 0
+18:04:03 start seed-4
+18:09:14 end   seed-4 exit 0
+18:09:14 start seed-0-no-postgres
+18:12:38 end   seed-0-no-postgres exit 0
+18:12:38 start request-enforcement
+18:13:07 end   request-enforcement exit 0
+18:13:07 start check-postgres
+18:13:08 end   check-postgres exit 0
+18:13:08 start checks-a
+18:15:29 end   checks-a exit 0
+18:15:29 start checks-b
+18:18:23 end   checks-b exit 0
+18:18:23 all steps done

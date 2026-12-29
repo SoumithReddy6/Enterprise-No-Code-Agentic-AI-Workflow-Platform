@@ -1,0 +1,7 @@
+seed-0: 2783 cases, {'passed': 2781, 'xfailed': 2, 'skipped': 0, 'failed': 0}
+seed-1: 2783 cases, {'passed': 2781, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-2: 2783 cases, {'passed': 2781, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-3: 2783 cases, {'passed': 2780, 'xfailed': 2, 'skipped': 0, 'failed': 1}; cases added or removed: 0; other outcome than seed 0: 1: [('backend.tests.test_sandbox::test_a_healthy_sandbox_is_ok', 'failed')]
+seed-3-repeat: 2783 cases, {'passed': 2781, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-4: 2783 cases, {'passed': 2781, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-0-no-postgres: 2783 cases, {'passed': 2508, 'xfailed': 2, 'skipped': 273, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 273, all of them skipped [postgres] cases

@@ -1,0 +1,16 @@
+M00 planned 0 actual failures 0 different IDs vs submitted 0
+M01-frame-check-removed planned 27 actual failures 27 different IDs vs submitted 0
+M02-frame-never-restored planned 15 actual failures 43 different IDs vs submitted 0
+M03-task-not-compared planned 2 actual failures 2 different IDs vs submitted 0
+M04-invocation-not-compared planned 5 actual failures 5 different IDs vs submitted 0
+M05-only-the-last-call-of-the-chain-compared planned 2 actual failures 5 different IDs vs submitted 0
+M06-every-attached-node-may-return-the-key planned 4 actual failures 4 different IDs vs submitted 0
+M07-an-attached-agent-may-not-return-the-key planned 4 actual failures 50 different IDs vs submitted 0
+M08-repeat-calls-compared-with-the-owner planned 1 actual failures 1 different IDs vs submitted 0
+M09-entries-of-a-dropped-frame-come-back planned 24 actual failures 26 different IDs vs submitted 0
+M10-settle-frame-without-entries planned 2 actual failures 16 different IDs vs submitted 0
+M11-pause-frame-without-entries planned 2 actual failures 18 different IDs vs submitted 0
+M12-frame-entries-not-restored planned 4 actual failures 34 different IDs vs submitted 0
+M13-an-older-run-may-call-the-model planned 2 actual failures 2 different IDs vs submitted 0
+M00-end planned 0 actual failures 0 different IDs vs submitted 0
+Totals {'outcomes': 1305, 'kills': 13, 'controls': 2, 'planned': 94, 'different': 0}

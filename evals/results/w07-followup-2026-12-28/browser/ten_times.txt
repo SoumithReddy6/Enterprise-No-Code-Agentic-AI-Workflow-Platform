@@ -1,0 +1,11 @@
+run 1: exit 0 | 16 passed (18.1s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (563ms)
+run 2: exit 0 | 16 passed (17.1s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (559ms)
+run 3: exit 0 | 16 passed (17.3s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (563ms)
+run 4: exit 0 | 16 passed (16.7s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (591ms)
+run 5: exit 0 | 16 passed (16.8s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (579ms)
+run 6: exit 0 | 16 passed (16.9s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (560ms)
+run 7: exit 0 | 16 passed (17.2s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (575ms)
+run 8: exit 0 | 16 passed (16.2s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (561ms)
+run 9: exit 0 | 16 passed (17.2s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (573ms)
+run 10: exit 0 | 16 passed (17.1s) | ✓ 7 tests/browser/switch.spec.ts:262:1 › fifteen cases with long labels draw sixteen separate, readable routes (571ms)
+ten runs passed

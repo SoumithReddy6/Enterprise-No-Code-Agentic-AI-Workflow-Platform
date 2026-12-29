@@ -8,6 +8,7 @@ import re
 from dataclasses import replace
 
 from . import token_budget
+from .agent_memory import MEMORY_KEY, appended, memory_entry, split_entries
 from .approvals import ApprovalPause
 from .tool_service import UncertainWriteError, WriteNotSent, is_write
 
@@ -381,8 +382,21 @@ def run_budget():
     return value
 
 
+def saved_by_this_call(frame, call_prefix, task):
+    """Whether the current call of an Agent is the one that saved this frame (DEF-18).
+
+    The key of a frame has no call in it, so a later delegation to the same specialist finds the
+    frame of an earlier one. The saved step tells them apart: its invocation starts with the
+    invocation of the call that saved it. A caller that starts again uses the same invocations,
+    so a specialist's task must be the same too; task is None for an Agent that no Agent called.
+    """
+    step = f"{call_prefix}{frame['step'] + 1}:{frame['action']['target']}"
+    return frame["invocation"] == step and task in (None, frame["transcript"][0]["task"])
+
+
 async def execute_agent(node_id, input_text, workflow, ctx, emit, depth=0, budget=None, checkpoint_owner=None):
     held = set()
+    remembered = []
     from .execution_policy import ExecutionIdentity
 
     owner = checkpoint_owner or node_id
@@ -395,9 +409,13 @@ async def execute_agent(node_id, input_text, workflow, ctx, emit, depth=0, budge
         execution_identity=ctx.execution_identity or ExecutionIdentity(node_id, owner, node_id),
     )
     try:
-        output = await _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget, checkpoint_owner, held)
+        output = await _execute_agent(
+            node_id, input_text, workflow, ctx, emit, depth, budget, checkpoint_owner, held, remembered
+        )
         evidence_from_outputs(ctx.run, output)
-        return output
+        # An Agent never writes memory itself. Its entries, and those of its specialists, wait for the
+        # event that saves its result, so they commit with it or not at all (DEF-06).
+        return {**output, MEMORY_KEY: remembered} if remembered else output
     finally:
         if ctx.run is not None:
             pins = ctx.run.get("evidence_pins", {})
@@ -408,7 +426,7 @@ async def execute_agent(node_id, input_text, workflow, ctx, emit, depth=0, budge
         await emit_evidence_notice(ctx.run, emit, node_id)
 
 
-async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget, checkpoint_owner, held):
+async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget, checkpoint_owner, held, remembered):
     from .registry import REGISTRY, llm_node
 
     if depth > 3:
@@ -436,7 +454,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
     # A Repeat's body and checker share one checkpoint owner per iteration, so their root
     # calls derive from their own invocation (child_base) instead; None everywhere else.
     identity_base = parent.invocation_id if nested else (getattr(parent, "child_base", None) or checkpoint_owner)
-    identity_join = ">" if nested else ":"
+    call_prefix = identity_base + (">" if nested else ":")
     tools = {e.source: nodes[e.source] for e in workflow.edges if e.kind == "tool" and e.target == node_id}
     specialists = {e.target: nodes[e.target] for e in workflow.edges if e.kind == "agent" and e.source == node_id}
     targets = {**tools, **specialists}
@@ -454,6 +472,8 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
             raise AgentBudgetExhausted("Nested agent budget exhausted without evidence.")
         return immediate_abstention()
     prompt = config.user_prompt.replace("{input}", render_evidence(envelope) if envelope is not None else input_text)
+    if frame and not saved_by_this_call(frame, call_prefix, prompt if nested else None):
+        frame = None  # Its position and its memory entries belong to a call that ended.
     evidence = []
 
     def collect(passages):
@@ -474,6 +494,9 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
     memory = frame.get("memory", "") if frame else ""
     if config.role == "memory" and ctx.platform and not frame:
         memory = await ctx.platform("memory_read", config.memory_key)
+        unsaved = [entry for entry in ctx.unsaved_memory if entry["key"] == config.memory_key]
+        if unsaved:
+            memory = json.dumps(appended(json.loads(memory), unsaved), ensure_ascii=False)
     instructions = (
         ROLES[config.role]
         + "\n"
@@ -506,6 +529,9 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
         grounded = frame["grounded"]
         truncations = frame["truncations"]
         provider = frame["provider"]
+        # The specialists that finished before the saved step do not run again. A frame of an older
+        # release has no entries: that release had already written them.
+        remembered.extend(frame.get("memory_entries", []))
     for step in range(frame["step"] if frame else 0, config.max_steps + 1):
         replay = bool(frame and step == frame["step"])
         out_of_tokens = not replay and token_budget.exhausted(ctx.run)
@@ -599,7 +625,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
         )
         from .request_safety import UnsafeExecutionError
 
-        invocation = frame["invocation"] if replay else f"{identity_base}{identity_join}{step + 1}:{target}"
+        invocation = frame["invocation"] if replay else f"{call_prefix}{step + 1}:{target}"
         identity = ExecutionIdentity(target, checkpoint_owner, invocation, node_id)
         common = {**identity.event_fields(), "transient": True}
         await emit({**common, "status": "running", "inputs": {"input": task}})
@@ -616,6 +642,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
             execution_identity=identity,
             node_id=target_node.id,
             node_type=target_node.type,
+            unsaved_memory=(*ctx.unsaved_memory, *remembered),
         )
         write_attempt = False
         # While this call runs, the Agent's position is open: a write settled under it saves
@@ -635,6 +662,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
                     "truncations": list(truncations),
                     "provider": provider,
                     "memory": memory,
+                    "memory_entries": list(remembered),
                 },
             }
         )
@@ -694,7 +722,8 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
                     )
                 transcript.extend([{"agent_action": action}, {"tool_error": outcome.error}])
                 continue
-            output = outcome.outputs
+            output, entries = split_entries(outcome.outputs)
+            remembered.extend(entries)
             child_grounding = json.loads(output.get("grounding", "{}"))
             if child_grounding.get("truncated"):
                 child_records = child_grounding.get("truncations") or [{}]
@@ -738,6 +767,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
                 "truncations": truncations,
                 "provider": provider,
                 "memory": memory,
+                "memory_entries": remembered,
             }
             from .execution_policy import usage_for
 
@@ -886,7 +916,7 @@ async def _execute_agent(node_id, input_text, workflow, ctx, emit, depth, budget
         except ValueError as exc:
             raise ValueError(f"Agent output did not match the required structure: {exc}") from None
     if config.role == "memory" and ctx.platform:
-        await ctx.platform("memory_write", config.memory_key, input_text, final)
+        remembered.append(memory_entry(config.memory_key, input_text, final))
     if truncations:
         grounding = json.dumps(
             {

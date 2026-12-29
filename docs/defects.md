@@ -4,8 +4,8 @@ Code under test: source equal to commit `24e659c` (no source file changed since)
 the claim, heartbeat, fence, finish, cancel, approval, resume, loop, Agent and tool paths in full,
 trace interleavings by hand, then reproduce each suspect with a test.
 
-- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27), DEF-13 and DEF-14 (added
-  2026-12-28), has a test under `backend/tests/defects/`, marked
+- Each defect below, except DEF-11 (added 2026-12-23), DEF-12 (added 2026-12-27), DEF-13 to DEF-17 (added
+  2026-12-28) and DEF-18 (added 2026-12-28, fixed in the same commit), has a test under `backend/tests/defects/`, marked
   `@pytest.mark.xfail(strict=True, reason="<id>")`. Each test was first run with `--runxfail` and
   **failed for the stated reason**. With the marker, the directory gives `9 xfailed`.
 - When a defect is fixed, its test passes, the strict marker turns that into a failure, and the
@@ -28,7 +28,7 @@ Run them:
 | DEF-03 | High | **Fixed (2026-11-27).** Validation takes exponential time; one request stops the API process | `backend/tests/test_validation_cost.py` |
 | DEF-04 | High | **Fixed (2026-12-26, W07).** A run whose worker dies on every attempt is claimed without limit | `backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_…` |
 | DEF-05 | Medium | **Fixed (2026-12-26, W07).** A cancelled run is claimed and started again | `backend/tests/test_claim_rules.py::test_a_cancelled_running_job_…` |
-| DEF-06 | Medium | Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `test_def06_memory_write.py` |
+| DEF-06 | Medium | **Fixed (2026-12-28).** Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `backend/tests/test_agent_memory_commit.py` |
 | DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
 | DEF-07 | Low | **Fixed (2026-12-26, W07).** One job row with no run row blocks the whole queue | `backend/tests/test_claim_rules.py::test_an_orphan_job_…` |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
@@ -37,11 +37,16 @@ Run them:
 | DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
 | DEF-13 | Medium | Found 2026-12-28 during the second W07 review fix. On PostgreSQL, the number `1e999` in the document of a queued run stops each claim. Relay cannot save such a number itself | No test yet |
 | DEF-14 | Medium | Found 2026-12-27 during the second W07 review fix. 100 failed runs with an approved but unused review keep later reviews from expiring | No test yet |
+| DEF-15 | Low | Found 2026-12-28 in the third W07 re-check (R19). A repair of a damaged run document between two reads of one request can show the new status with the old damage message. The next read is correct | No test yet |
+| DEF-16 | Low | Found 2026-12-28 in the third W07 re-check (R20). With `truncated` true, a `truncation_source` of `0`, `false`, `[]` or `{}` is copied as `confirmed` | No test yet |
+| DEF-17 | Low | Found 2026-12-28 in the third W07 re-check (R21). When `finish_run` raises after a failed approval pause, the `approval.pause_failure` line is not written | No test yet |
+| DEF-18 | High | **Fixed (2026-12-28).** Found in the DEF-06 review (R1). After a pause or a resume, the next delegation to the same specialist gets the saved position of the earlier one: its task is skipped, and the run ends with `success` | `backend/tests/test_agent_frame_restore.py` |
 
 Fix order: DEF-01 and DEF-02 together (one root cause), DEF-03, DEF-04 with DEF-05 and DEF-07 (all
 in `claim_next`), DEF-09, DEF-06, DEF-08. DEF-10 (found 2026-11-27) needs a decision first. DEF-11
-(found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28) and DEF-14
-(found 2026-12-27) have no card yet.
+(found 2026-12-23), DEF-12 (found 2026-12-26), DEF-13 (found 2026-12-28), DEF-14
+(found 2026-12-27) and DEF-15 to DEF-17 (found 2026-12-28) have no card yet. DEF-18 (found
+2026-12-28) is fixed with the review of DEF-06 and needs no card.
 
 ---
 
@@ -324,6 +329,63 @@ run when the run fails. Add an order to the query.
 
 **Test.** None yet, so there is no `xfail` marker. The fix must add one.
 
+## DEF-15 — A repair during one read shows the new status with the old damage message (Low)
+
+**Trigger.** The document of a run (`runs.data`) is damaged, and somebody opens the run list. `Store._load_run`
+(`backend/app/storage.py:929`) reads the run and refuses the document. Then it reads the other columns of the run,
+without the document. Between these two reads, a person or another program repairs the document, and the run ends.
+
+**Evidence.** The list shows `success` with no output and the damage message. The next read is correct: `success`
+with the output (`evals/results/w07-recheck3-2026-12-28/second-head.txt`, `repair-after`, on SQLite and on
+PostgreSQL). On the commit before `30a592a` the same schedule gives the old status, `running`
+(`second-base.txt`), so the fault of the list is new in `30a592a`, the third W07 review fix.
+The run page (`GET /api/runs/{id}`) uses the same two reads and has the same fault, already in `b9b2fb6`
+(`evals/results/w07-followup-2026-12-28/def15/`).
+
+**Why Low.** (Codex rated it P2.) It needs a repair from outside Relay at that moment; no worker does this. Only the
+answer of that one request is wrong, and no saved data changes.
+
+**Suggested fix.** Take the status and the damage result from one read of the row.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-16 — An empty value of a wrong type counts as a confirmed truncation (Low)
+
+**Trigger.** The document of a run has `truncated` true and a `truncation_source` of `0`, `false`, `[]` or `{}`.
+`run_values` (`backend/app/operator_metrics.py:145`) uses `confirmed` for each source that is empty for Python.
+The guard in `Store._set_run_values` checks the result, not the saved value, so it accepts the row.
+
+**Evidence.** The column `runs.truncation_source` gets `confirmed`, and the duration is copied
+(`evals/results/w07-recheck3-2026-12-28/sources-head.txt`, on SQLite and on PostgreSQL). `docs/specs/concurrency.md`
+says that a document with a part of a wrong type gives no operator values. The result is the same on `bacd066`
+(`sources-old.txt`), so this is older than W07.
+
+**Why Low.** The run ends. Only the operator values are wrong: they show a confirmed truncation. Relay itself writes
+only the two names in `execution_policy.TRUNCATION_SOURCES`, or an empty text.
+
+**Suggested fix.** Check the type of the saved value before the default. Decide first which empty values are a
+correct default for an old document: an empty text and `null` give `confirmed` too.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
+## DEF-17 — A second error hides the line of a failed approval pause (Low)
+
+**Trigger.** The worker cannot save an approval pause. It then calls `finish_run`, and this call raises too, for
+example because the database is not available (`backend/app/worker.py:495`). The line `approval.pause_failure`
+comes after this call, so the worker does not write it.
+
+**Evidence.** With an error of the database in `finish_run`, the journal has no `approval.pause_failure` line and no
+`job.lease_lost` line, and the run stays `running` (`evals/results/w07-recheck3-2026-12-28/pause-head.txt`, the
+`error` rows, on SQLite and on PostgreSQL). The result is the same on `bacd066` (`pause-old.txt`), so this is older
+than W07.
+
+**Why Low.** Only the first cause is missing in the journal. Nothing was sent, and another claim can take the run
+after its lease ends.
+
+**Suggested fix.** Write the `approval.pause_failure` line before the call of `finish_run`.
+
+**Test.** None yet, so there is no `xfail` marker. The fix must add one.
+
 ## DEF-04 — A run is claimed without limit (High)
 
 **Trigger.** A run that kills its worker on every attempt (out of memory, a native crash), or
@@ -387,7 +449,76 @@ through the fence (design rule 2, `README.md:73`). The rest of the fenced paths 
 `worker_event`, in the checkpoint's transaction; or fence the write and key it by `(run, node)`
 so that a repeat is an update.
 
-**Test.** `backend/tests/defects/test_def06_memory_write.py`
+**Fix (2026-12-28).** The first option. An Agent returns its entries beside its outputs under a
+reserved key (`agent_memory.MEMORY_KEY`). The code that emits the event of the result moves them to
+that event, and `Store.worker_event` writes them after the fence, in the commit of the event:
+
+- a flow step: with its checkpoint;
+- a For each body: with the saved item. A failed item saves no entry;
+- a specialist: with the checkpoint or item of the Agent that called it, because a specialist has no
+  checkpoint. The caller's saved frame (approval pause, settled write) keeps the entries of the
+  specialists that finished before it, because they do not run again. A specialist still reads the
+  entries of the specialists that finished before it in the same run.
+
+The global lock is not in the fenced transaction. `write_in` locks the memory row, because the fence
+orders the writers of one run and not of two runs with one key. The reserved key is never saved in an
+event or a checkpoint. One precision to the trigger above: the old call did check the lease, but in an
+earlier transaction (`Store.run_tenant`), so the write itself had no fence.
+
+When the Agent that called a specialist fails, the entry of the specialist is not saved (before the fix
+it stayed). What occurs next depends on the caller (corrected 2026-12-28, review R3):
+
+- The caller starts from the beginning, because it has no saved frame: the specialist runs again too.
+- The caller continues from its saved frame, after an approval pause or a settled write: the specialist
+  that finished before that step does **not** run again. The frame keeps its entry.
+
+In both cases one entry is saved.
+
+Review fix (2026-12-28, R2): only an Agent can return the reserved key, also as a For each body or as an
+attached tool (`execution_policy.invoke_attached`). Before, the check covered a flow step only.
+
+**Test.** `backend/tests/test_agent_memory_commit.py`: `test_def06_…` (moved here without `xfail`; the
+fault and the assertions are the same, the workflow comes from a shared helper) and the commit, lease,
+For each, specialist, frame, two-run and attached-node cases. Evidence:
+`evals/results/def06-2026-12-28/`.
+
+## DEF-18 — The next delegation continues the earlier one (High)
+
+**Trigger.** 1. An Agent calls a specialist Agent. The specialist sends a write, or waits for an approval,
+so its position (its frame) is saved in the run. 2. The specialist ends. 3. The caller sends a write of its
+own, or waits for an approval. 4. The run stops and continues: after the approval, or by a resume. 5. The
+caller calls the same specialist again, with another task.
+
+A frame has the key `<checkpoint owner>:<depth>:<node>` (`agent_runtime._execute_agent`). Each delegation of
+one caller to one specialist has the same key, and the pause or the write of step 3 saves the frame of the
+caller only. So the frame of the first delegation is still in the run at step 5, and the second delegation
+continued from it.
+
+**Evidence.** On `a4a28e4` and on `6675090`: the caller asks for `first` and `second`; the specialist does
+`first` only; 2 of the 3 writes are sent; the run ends with `success`. With no stop between the two calls, both
+tasks run correctly. `evals/results/def06-2026-12-28/review-fix/tests-first/`.
+
+**Effect.** Work and a write that the caller asked for are missing, and nothing shows it. The caller gets the
+answer of the first task as the answer of the second. The defect is older than DEF-06. With DEF-06, the memory
+entry of the first delegation was also saved two times (R1), because the frame keeps the entries.
+
+**Fixed (2026-12-28).** `agent_runtime.saved_by_this_call`: an Agent continues from a frame only when the saved
+step has the invocation that this call would give it. The invocation of a specialist's step starts with the
+invocation of its delegation, which has the caller's step in it, so two delegations are always different. A
+specialist's task must be the same too, because a caller that starts again uses the same invocations. A frame
+of another call is not used, and its memory entries are not taken. The form of a frame does not change.
+
+Frames of older releases:
+
+- Since `b2a7101` (2026-09-27) an invocation has the form that the check expects. Such a run continues as before.
+- Before that, an invocation had an action counter (`<owner>:<counter>:<target>`), and the frame of a specialist
+  does not match. Such a run is older than the accounting contract (2026-10-31), so Relay starts no model request
+  for it. The specialist cannot ask for its write again, and nothing is sent again.
+
+**Test.** `backend/tests/test_agent_frame_restore.py`: the next delegation after a pause and after a settled
+write, also when the first one failed; three Agent levels; a For each item; two equal tasks; the delegation in
+progress (the control: it continues and sends nothing again); a retried caller; frames of older releases; and
+the call form of a Repeat, which saves no frame today because it refuses writes.
 
 ## DEF-09 — A heartbeat error leaves the graph task running (Medium)
 
@@ -459,7 +590,7 @@ in the API.
 | Area | What was checked | Result |
 |---|---|---|
 | Two workers, one run | Compare-and-set claim; a new owner id for each claim (`storage.py:676`, `worker.py:292`) | Sound on one host |
-| Stale worker, database writes | Every worker write runs `_fence` as its first statement: `worker_event` `:711`, `finish_run` `:753`, `release` `:766`, `reserve_accounting` `:798`, `record_accounting` `:811`, `mark_write` `:816`, `settle_write` `:838`, `record_vector_dependencies` `:742`; `approvals.pause` `:71`, `resolve` `:175`, `begin` `:185`, `complete` `:198`, `consume_review` `:210`, `checked_review` `:237` | Sound. One exception: DEF-06 |
+| Stale worker, database writes | Every worker write runs `_fence` as its first statement: `worker_event` `:711`, `finish_run` `:753`, `release` `:766`, `reserve_accounting` `:798`, `record_accounting` `:811`, `mark_write` `:816`, `settle_write` `:838`, `record_vector_dependencies` `:742`; `approvals.pause` `:71`, `resolve` `:175`, `begin` `:185`, `complete` `:198`, `consume_review` `:210`, `checked_review` `:237` | Sound. The one exception, DEF-06, is fixed (2026-12-28) |
 | Stale worker, send in flight | Stall after `mark_write`, during the send, or before `settle_write`: the next claim finds the marker and fails the run (`worker.py:125`) | Sound: one send, run stops as uncertain |
 | API writers against a worker | `request_cancel`, `resume_run`, `decide`, `expire_pending` take the job row lock first (`storage.py:774,868`; `approvals.py:121,145`) | Sound |
 | Cancel, timeout or shutdown during a send | `CancelledError` is not caught by `except Exception` (`worker.py:192,207`); the marker or the `executing` state stays; resume is refused | Sound |

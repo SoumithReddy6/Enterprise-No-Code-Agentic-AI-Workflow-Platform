@@ -1028,7 +1028,8 @@ class Store:
         Python reads the documents: the JSON functions of a database follow other rules. `_load_run` decides
         each document that is not plainly good, so the list and the run page agree.
         """
-        # SQLite can hold text that is not UTF-8, so it gives bytes. PostgreSQL sends 10 rows in each round trip.
+        # SQLite can hold text that is not UTF-8, so it gives bytes. On PostgreSQL, 10 is the batch size, not a fixed
+        # number of rows for each round trip: the driver asks for 1, 9 and then 10 (corrected 2026-12-28, R22).
         on_sqlite = self.engine.dialect.name == "sqlite"
         kind: Any = LargeBinary if on_sqlite else Text
         page = page.add_columns(*(sql_cast(c, kind).label(c.key) for c in (RunRecord.data, RunRecord.accounting)))
@@ -1503,7 +1504,13 @@ class Store:
         A checkpoint, loop item or reported usage is reusable or counted work, so on a run
         under the accounting contract it commits only with the snapshot it was produced
         under. None preserves the saved accounting; it never erases it.
+
+        The memory entries of the Agents that the event covers are written here too (DEF-06),
+        and are not part of the saved event.
         """
+        from .agent_memory import split_entries, write_in
+
+        event, remembered = split_entries(event)
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 return False
@@ -1568,6 +1575,8 @@ class Store:
                 }
             if data is not row.data:
                 row.data = data
+            if remembered:  # Last, so that a run holds the memory row, which other runs share, for a short time.
+                write_in(s, row.tenant_id, remembered)
             s.commit()
             return True
 

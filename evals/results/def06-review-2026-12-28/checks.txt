@@ -1,0 +1,15 @@
+base
+README claims match: backend tests, scenarios, CI jobs, stack
+2697 tests collected in 2.12s
+head
+README claims match: backend tests, scenarios, CI jobs, stack
+2732 tests collected in 2.06s
+.xx                                                                      [100%]
+1 passed, 2 xfailed, 1 warning in 10.51s
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 29%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 58%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 87%]
+ssssssssssssssssssssssssssssssss                                         [100%]
+248 skipped, 2484 deselected, 1 warning in 2.54s
+Removed IDs ['backend/tests/defects/test_def06_memory_write.py::test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once']
+Added IDs 36 in ['backend/tests/test_agent_memory_commit.py']

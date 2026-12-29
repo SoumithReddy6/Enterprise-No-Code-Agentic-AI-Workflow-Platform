@@ -1,0 +1,80 @@
+W07 storage AST identical
+suite-0.txt 2694 passed, 3 xfailed, 4 warnings in 294.60s (0:04:54)
+compare.txt result: pass
+browser.txt   68 passed (1.3m)
+static.txt exit 0
+Switch 10 x 16 and frontend unit 132 in saved logs
+Moved test: old statements 23 new 19 identical after setup 16
+No memory_write in backend/app
+Gate files 72 hash mismatches [] changed in run []
+Gate 40 unique passes, saved scratch hash 088de24c5386cf31c9d91a8b1605d82b254f242d
+seed-0-no-postgres.txt 2482 passed, 248 skipped, 2 xfailed, 4 warnings in 200.61s (0:03:20)
+seed-0.txt 2730 passed, 2 xfailed, 4 warnings in 307.77s (0:05:07)
+seed-1.txt 2730 passed, 2 xfailed, 4 warnings in 314.37s (0:05:14)
+seed-2.txt 2730 passed, 2 xfailed, 4 warnings in 307.19s (0:05:07)
+seed-3.txt 2730 passed, 2 xfailed, 4 warnings in 306.21s (0:05:06)
+seed-4.txt 2730 passed, 2 xfailed, 4 warnings in 307.65s (0:05:07)
+Serial log 13 paired steps, monotone, expected exit codes
+Saved storage 12/12, request enforcement 8/8
+Parent red matches saved failure IDs. HEAD same IDs, no failures.
+test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once[sqlite] AssertionError: DEF-06: one run wrote 2 memory entries
+test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once[postgres] AssertionError: DEF-06: one run wrote 2 memory entries
+test_memory_entry_commits_with_the_agent_checkpoint[sqlite] AssertionError: [((False, False, True), (True, True, True))]
+test_memory_entry_commits_with_the_agent_checkpoint[postgres] AssertionError: [((False, False, True), (True, True, True))]
+test_a_refused_checkpoint_commit_saves_no_part_of_it[sqlite] assert (False, False, True) == (False, False, False)
+test_a_refused_checkpoint_commit_saves_no_part_of_it[postgres] assert (False, False, True) == (False, False, False)
+test_a_worker_without_the_lease_writes_no_memory[sqlite] AssertionError: a worker without the lease wrote memory
+test_a_worker_without_the_lease_writes_no_memory[postgres] AssertionError: a worker without the lease wrote memory
+test_the_entry_belongs_to_the_workspace_of_the_run[sqlite] pass
+test_the_entry_belongs_to_the_workspace_of_the_run[postgres] pass
+test_only_an_agent_can_return_memory_entries[sqlite] pass
+test_only_an_agent_can_return_memory_entries[postgres] pass
+test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-1] pass
+test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-2] pass
+test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-1] pass
+test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-2] pass
+test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body] AssertionError: an entry is saved without the commit that covers its Agent
+test_a_specialist_or_loop_body_memory_agent[sqlite-specialist] AssertionError: an entry is saved without the commit that covers its Agent
+test_a_specialist_or_loop_body_memory_agent[postgres-loop_body] AssertionError: an entry is saved without the commit that covers its Agent
+test_a_specialist_or_loop_body_memory_agent[postgres-specialist] AssertionError: an entry is saved without the commit that covers its Agent
+test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[sqlite] AssertionError: assert ['noted', 'noted'] == ['noted']
+test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[postgres] AssertionError: assert ['noted', 'noted'] == ['noted']
+test_a_caller_that_fails_and_is_called_again_adds_one_entry[sqlite] AssertionError: assert ['noted', 'noted'] == ['noted']
+test_a_caller_that_fails_and_is_called_again_adds_one_entry[postgres] AssertionError: assert ['noted', 'noted'] == ['noted']
+test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write] AssertionError: an entry is saved before the checkpoint that covers its Agent
+test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause] AssertionError: an entry is saved before the checkpoint that covers its Agent
+test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write] AssertionError: an entry is saved before the checkpoint that covers its Agent
+test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause] AssertionError: an entry is saved before the checkpoint that covers its Agent
+test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite] pass
+test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres] pass
+test_two_runs_that_write_one_key_keep_both_entries[sqlite-new] AssertionError: the first run did not read the memory row
+test_two_runs_that_write_one_key_keep_both_entries[sqlite-existing] AssertionError: the first run did not read the memory row
+test_two_runs_that_write_one_key_keep_both_entries[postgres-new] AssertionError: the first run did not read the memory row
+test_two_runs_that_write_one_key_keep_both_entries[postgres-existing] AssertionError: the first run did not read the memory row
+test_two_runs_that_write_two_keys_in_the_opposite_order_do_not_deadlock[sqlite] AssertionError: assert (['old'] == ['A1', 'B1', 'old']
+test_two_runs_that_write_two_keys_in_the_opposite_order_do_not_deadlock[postgres] AssertionError: assert (['old'] == ['A1', 'B1', 'old']
+M00 altered [] planned kills 0 other failures 0 same failures as saved True
+M01-own-commit-after-the-checkpoint altered ['backend/app/storage.py'] planned kills 2 other failures 4 same failures as saved True
+M02-own-transaction-before-the-fence altered ['backend/app/storage.py'] planned kills 4 other failures 6 same failures as saved True
+M03-same-transaction-before-the-fence altered ['backend/app/storage.py'] planned kills 2 other failures 2 same failures as saved True
+M04-tenant-of-the-run-ignored altered ['backend/app/storage.py'] planned kills 2 other failures 0 same failures as saved True
+M05-key-stays-in-the-event altered ['backend/app/storage.py'] planned kills 4 other failures 4 same failures as saved True
+M06-no-row-lock altered ['backend/app/agent_memory.py'] planned kills 1 other failures 1 same failures as saved True
+M07-plain-insert altered ['backend/app/agent_memory.py'] planned kills 1 other failures 1 same failures as saved True
+M08-keys-not-sorted altered ['backend/app/agent_memory.py'] planned kills 1 other failures 0 same failures as saved True
+M09-global-lock-in-the-fence altered ['backend/app/agent_memory.py'] planned kills 1 other failures 0 same failures as saved True
+M10-settle-frame-without-entries altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M11-pause-frame-without-entries altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M12-frame-entries-not-restored altered ['backend/app/agent_runtime.py'] planned kills 4 other failures 0 same failures as saved True
+M13-unsaved-entries-not-read altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M14-callers-unsaved-entries-dropped altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M15-own-unsaved-entries-dropped altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M16-specialist-entries-dropped altered ['backend/app/agent_runtime.py'] planned kills 4 other failures 8 same failures as saved True
+M17-key-stays-in-the-specialist-event altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M18-step-entries-dropped altered ['backend/app/compiler.py'] planned kills 4 other failures 24 same failures as saved True
+M19-key-stays-in-the-checkpoint altered ['backend/app/compiler.py'] planned kills 4 other failures 2 same failures as saved True
+M20-every-node-may-return-the-key altered ['backend/app/compiler.py'] planned kills 2 other failures 0 same failures as saved True
+M21-item-entries-dropped altered ['backend/app/iteration.py'] planned kills 2 other failures 0 same failures as saved True
+M22-key-stays-in-the-item-event altered ['backend/app/iteration.py'] planned kills 2 other failures 0 same failures as saved True
+M23-entries-kept-when-the-agent-fails altered ['backend/app/agent_runtime.py'] planned kills 2 other failures 0 same failures as saved True
+M00-end altered [] planned kills 0 other failures 0 same failures as saved True

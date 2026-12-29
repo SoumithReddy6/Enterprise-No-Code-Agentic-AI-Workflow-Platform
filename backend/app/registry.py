@@ -91,6 +91,8 @@ class Context:
     # Runtime-set by the compiler for a Repeat: a guarded retrieval upstream abstained, so the
     # models the Repeat dispatches refuse as a standalone model node would.
     upstream_abstained: bool = False
+    # Entries of memory specialists that finished in this call path and are not saved yet.
+    unsaved_memory: tuple = ()
 
 
 # Ports named with this prefix would collide with run metadata carried in a node's graph

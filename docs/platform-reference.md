@@ -54,7 +54,7 @@ flowchart LR
 4. The Agent may call attached tools or delegate to specialist agents within bounded limits.
 5. **Response** validates citation labels against evidence collected across the entire run.
 
-Agent nodes support Planner, Reasoner, Reflection, Critic, Router, Memory, Summarizer, Extraction, and Classification roles. Their four connection directions represent flow input, flow output, attached tools, and specialist-agent delegation.
+Agent nodes support Planner, Reasoner, Reflection, Critic, Router, Memory, Summarizer, Extraction, and Classification roles. Their four connection directions represent flow input, flow output, attached tools, and specialist-agent delegation. An Agent with the Memory role saves its entry in the same commit as its result: its checkpoint, or the item in a For each. The entry of a specialist waits for the Agent that called it, so a run that fails before that commit saves no entry, and a resume adds each entry once.
 
 ## System architecture
 

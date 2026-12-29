@@ -1,0 +1,309 @@
+FFFFFFFFFFFFFFFFFFFFFFFF.........F.F......F............F.F.F.F.......... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first']} != {'memory': ['answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first']} != {'memory': ['answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first']} != {'memory': ['answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first']} != {'memory': ['answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:176: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+      
+      Differing items:
+      {'memory': ['answer first', 'answer first']} != {'memory': ['answer first', 'answer second']}
+      {'worker': ['first']} != {'worker': ['first', 'second']}
+      {'sent': ['first', 'review']} != {'sent': ['first', 'review', 'second']}
+      {'spec': ['first']} != {'spec': ['first', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:202: AssertionError: assert {'worker': ['...nswer first']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+      
+      Differing items:
+      {'memory': ['answer PROJ-0 first', 'answer PROJ-0 first', 'answer PROJ-1 first', 'answer PROJ-1 first']} != {'memory': ['answer PROJ-0 first', 'answer PROJ-0 second', 'answer PROJ-1 first', 'answer PROJ-1 second']}
+      {'worker': ['PROJ-0 first', 'PROJ-1 first']} != {'worker': ['PROJ-0 first', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1 second']}
+      {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-1 first', 'PROJ-1']} != {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1', 'PROJ-1 second']}
+      {'spec': ['PROJ-0 first', 'PROJ-1 first']} != {'spec': ['P...
+      
+      ...Full output truncated (2 lines hidden), use '-vv' to show
+<scratch>/head/backend/tests/test_agent_frame_restore.py:222: AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+E   AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+      
+      Differing items:
+      {'memory': ['answer PROJ-0 first', 'answer PROJ-0 first', 'answer PROJ-1 first', 'answer PROJ-1 first']} != {'memory': ['answer PROJ-0 first', 'answer PROJ-0 second', 'answer PROJ-1 first', 'answer PROJ-1 second']}
+      {'worker': ['PROJ-0 first', 'PROJ-1 first']} != {'worker': ['PROJ-0 first', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1 second']}
+      {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-1 first', 'PROJ-1']} != {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1', 'PROJ-1 second']}
+      {'spec': ['PROJ-0 first', 'PROJ-1 first']} != {'spec': ['P...
+      
+      ...Full output truncated (2 lines hidden), use '-vv' to show
+<scratch>/head/backend/tests/test_agent_frame_restore.py:222: AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+E   AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+      
+      Differing items:
+      {'memory': ['answer PROJ-0 first', 'answer PROJ-0 first', 'answer PROJ-1 first', 'answer PROJ-1 first']} != {'memory': ['answer PROJ-0 first', 'answer PROJ-0 second', 'answer PROJ-1 first', 'answer PROJ-1 second']}
+      {'worker': ['PROJ-0 first', 'PROJ-1 first']} != {'worker': ['PROJ-0 first', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1 second']}
+      {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-1 first', 'PROJ-1']} != {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1', 'PROJ-1 second']}
+      {'spec': ['PROJ-0 first', 'PROJ-1 first']} != {'spec': ['P...
+      
+      ...Full output truncated (2 lines hidden), use '-vv' to show
+<scratch>/head/backend/tests/test_agent_frame_restore.py:222: AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+E   AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+      
+      Differing items:
+      {'memory': ['answer PROJ-0 first', 'answer PROJ-0 first', 'answer PROJ-1 first', 'answer PROJ-1 first']} != {'memory': ['answer PROJ-0 first', 'answer PROJ-0 second', 'answer PROJ-1 first', 'answer PROJ-1 second']}
+      {'worker': ['PROJ-0 first', 'PROJ-1 first']} != {'worker': ['PROJ-0 first', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1 second']}
+      {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-1 first', 'PROJ-1']} != {'sent': ['PROJ-0 first', 'PROJ-0', 'PROJ-0 second', 'PROJ-1 first', 'PROJ-1', 'PROJ-1 second']}
+      {'spec': ['PROJ-0 first', 'PROJ-1 first']} != {'spec': ['P...
+      
+      ...Full output truncated (2 lines hidden), use '-vv' to show
+<scratch>/head/backend/tests/test_agent_frame_restore.py:222: AssertionError: assert {'worker': ['...ROJ-1 first']} == {'worker': ['...OJ-1 second']}
+E   AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'worker': ['same']} != {'worker': ['same', 'same']}
+      {'sent': ['same', 'review']} != {'sent': ['same', 'review', 'same']}
+      {'spec': ['same']} != {'spec': ['same', 'same']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:237: AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+E   AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'worker': ['same']} != {'worker': ['same', 'same']}
+      {'sent': ['same', 'review']} != {'sent': ['same', 'review', 'same']}
+      {'spec': ['same']} != {'spec': ['same', 'same']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:237: AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+E   AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'worker': ['same']} != {'worker': ['same', 'same']}
+      {'sent': ['same', 'review']} != {'sent': ['same', 'review', 'same']}
+      {'spec': ['same']} != {'spec': ['same', 'same']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:237: AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+E   AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'worker': ['same']} != {'worker': ['same', 'same']}
+      {'sent': ['same', 'review']} != {'sent': ['same', 'review', 'same']}
+      {'spec': ['same']} != {'spec': ['same', 'same']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:237: AssertionError: assert {'worker': ['...answer same']} == {'worker': ['...answer same']}
+E   AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'memory': ['answer first', 'answer second']} != {'memory': ['answer other', 'answer second']}
+      {'worker': ['first', 'second']} != {'worker': ['first', 'other', 'second']}
+      {'spec': ['first', 'second']} != {'spec': ['first', 'other', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:298: AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}
+E   AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'memory': ['answer first', 'answer second']} != {'memory': ['answer other', 'answer second']}
+      {'worker': ['first', 'second']} != {'worker': ['first', 'other', 'second']}
+      {'spec': ['first', 'second']} != {'spec': ['first', 'other', 'second']}
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_frame_restore.py:298: AssertionError: assert {'worker': ['...swer second']} == {'worker': ['...swer second']}
+E   AssertionError: assert (('done', ['r:...er:3:lookup']) == ('done', ['r:...er:1:lookup'])
+      
+      At index 1 diff: ['r:0:2:lookup', 'r:0:writer:3:lookup'] != ['r:0:writer:1:lookup']
+      Use -v to get more diff)
+<scratch>/head/backend/tests/test_agent_frame_restore.py:390: AssertionError: assert (('done', ['r:...er:3:lookup']) == ('done', ['r:...er:1:lookup'])
+E   AssertionError: a node that is not an Agent wrote memory
+    assert ['not from an...rom an Agent'] == []
+      
+      Left contains 2 more items, first extra item: 'not from an Agent'
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_memory_commit.py:302: AssertionError: a node that is not an Agent wrote memory
+E   AssertionError: a node that is not an Agent wrote memory
+    assert ['not from an Agent'] == []
+      
+      Left contains one more item: 'not from an Agent'
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_memory_commit.py:302: AssertionError: a node that is not an Agent wrote memory
+E   AssertionError: a node that is not an Agent wrote memory
+    assert ['not from an...rom an Agent'] == []
+      
+      Left contains 2 more items, first extra item: 'not from an Agent'
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_memory_commit.py:302: AssertionError: a node that is not an Agent wrote memory
+E   AssertionError: a node that is not an Agent wrote memory
+    assert ['not from an Agent'] == []
+      
+      Left contains one more item: 'not from an Agent'
+      Use -v to get more diff
+<scratch>/head/backend/tests/test_agent_memory_commit.py:302: AssertionError: a node that is not an Agent wrote memory
+=============================== warnings summary ===============================
+..<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first succeeds-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[sqlite-first fails-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first succeeds-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_the_next_delegation_does_its_own_task[postgres-first fails-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the middle Agent-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[sqlite-of the first Agent-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the middle Agent-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_three_agent_levels[postgres-of the first Agent-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[sqlite-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-approval pause]
+FAILED backend/tests/test_agent_frame_restore.py::test_def18_a_for_each_item[postgres-settled write]
+FAILED backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-2]
+FAILED backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[sqlite-3]
+FAILED backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-2]
+FAILED backend/tests/test_agent_frame_restore.py::test_two_equal_answers_of_two_delegations_are_two_entries[postgres-3]
+FAILED backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[sqlite-another task]
+FAILED backend/tests/test_agent_frame_restore.py::test_a_caller_that_is_retried_after_a_resume[postgres-another task]
+FAILED backend/tests/test_agent_frame_restore.py::test_a_repeat_iteration_matches_its_own_child_calls
+FAILED backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[sqlite-loop body-with the key]
+FAILED backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[sqlite-attached tool-with the key]
+FAILED backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[postgres-loop body-with the key]
+FAILED backend/tests/test_agent_memory_commit.py::test_only_an_attached_agent_can_return_memory_entries[postgres-attached tool-with the key]
+31 failed, 56 passed, 1 warning in 27.54s

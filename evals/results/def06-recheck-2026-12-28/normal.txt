@@ -1,0 +1,13 @@
+normal cases 6 failed 0
+test_normal_retry[sqlite-provider_busy] passed
+RESULT {"status": "success", "reason": "", "reads": 0, "root_prompts": [3, 3], "retried": [], "sent": ["first"], "memory": ["answer first"]}
+test_normal_retry[sqlite-provider_exhausted] passed
+RESULT {"status": "failed", "reason": "fixture provider (after 3 attempts)", "reads": 0, "root_prompts": [3, 3, 3], "retried": [], "sent": ["first"], "memory": []}
+test_normal_retry[sqlite-tool_busy] passed
+RESULT {"status": "success", "reason": "", "reads": 2, "root_prompts": [3, 5], "retried": ["review"], "sent": ["first"], "memory": ["answer first"]}
+test_normal_retry[postgres-provider_busy] passed
+RESULT {"status": "success", "reason": "", "reads": 0, "root_prompts": [3, 3], "retried": [], "sent": ["first"], "memory": ["answer first"]}
+test_normal_retry[postgres-provider_exhausted] passed
+RESULT {"status": "failed", "reason": "fixture provider (after 3 attempts)", "reads": 0, "root_prompts": [3, 3, 3], "retried": [], "sent": ["first"], "memory": []}
+test_normal_retry[postgres-tool_busy] passed
+RESULT {"status": "success", "reason": "", "reads": 2, "root_prompts": [3, 5], "retried": ["review"], "sent": ["first"], "memory": ["answer first"]}

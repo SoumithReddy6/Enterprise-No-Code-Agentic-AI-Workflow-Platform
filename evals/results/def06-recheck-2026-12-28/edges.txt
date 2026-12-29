@@ -1,0 +1,103 @@
+head cases 34 failed 4
+test_six_pauses[sqlite] passed
+RESULT {"status": "success", "pauses": 6, "worker": ["PROJ-0 A", "PROJ-0 B", "PROJ-1 A", "PROJ-1 B"], "spec": ["PROJ-0 A", "PROJ-0 B", "PROJ-1 A", "PROJ-1 B"], "sent": ["PROJ-0 A", "PROJ-0", "PROJ-0 B", "PROJ-1 A", "PROJ-1", "PROJ-1 B"], "memory": ["answer PROJ-0 A", "answer PROJ-0 B", "answer PROJ-1 A", "answer PROJ-1 B"]}
+test_six_pauses[postgres] passed
+RESULT {"status": "success", "pauses": 6, "worker": ["PROJ-0 A", "PROJ-0 B", "PROJ-1 A", "PROJ-1 B"], "spec": ["PROJ-0 A", "PROJ-0 B", "PROJ-1 A", "PROJ-1 B"], "sent": ["PROJ-0 A", "PROJ-0", "PROJ-0 B", "PROJ-1 A", "PROJ-1", "PROJ-1 B"], "memory": ["answer PROJ-0 A", "answer PROJ-0 B", "answer PROJ-1 A", "answer PROJ-1 B"]}
+test_real_resume_task[sqlite-template] passed
+RESULT {"status": "success", "same_prompt": true, "steps": [1, 3, 5, 5], "sent": ["X"], "memory": ["memo"]}
+test_real_resume_task[sqlite-envelope] passed
+RESULT {"status": "success", "same_prompt": true, "steps": [1, 3, 5, 5], "sent": ["X"], "memory": ["memo"]}
+test_real_resume_task[postgres-template] passed
+RESULT {"status": "success", "same_prompt": true, "steps": [1, 3, 5, 5], "sent": ["X"], "memory": ["memo"]}
+test_real_resume_task[postgres-envelope] passed
+RESULT {"status": "success", "same_prompt": true, "steps": [1, 3, 5, 5], "sent": ["X"], "memory": ["memo"]}
+test_historical[sqlite-completed-021517e] passed
+RESULT {"version": "021517e", "before": "completed", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": ["first"], "reason": "Past token usage cannot be verified for this older run. No further model request was started. Saved results were kept."}
+test_historical[sqlite-completed-b2a7101] passed
+RESULT {"version": "b2a7101", "before": "completed", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": ["first"], "reason": "Past token usage cannot be verified for this older run. No further model request was started. Saved results were kept."}
+test_historical[sqlite-completed-f3771b3] passed
+RESULT {"version": "f3771b3", "before": "completed", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[sqlite-completed-prior] passed
+RESULT {"version": "prior", "before": "completed", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[sqlite-completed-head] passed
+RESULT {"version": "head", "before": "completed", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[sqlite-approved-021517e] passed
+RESULT {"version": "021517e", "before": "approved", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": [], "reason": "Past token usage cannot be verified for this older run. The unstarted approved action was not sent by this attempt. Saved results were kept."}
+test_historical[sqlite-approved-b2a7101] passed
+RESULT {"version": "b2a7101", "before": "approved", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": [], "reason": "Past token usage cannot be verified for this older run. The unstarted approved action was not sent by this attempt. Saved results were kept."}
+test_historical[sqlite-approved-f3771b3] passed
+RESULT {"version": "f3771b3", "before": "approved", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[sqlite-approved-prior] passed
+RESULT {"version": "prior", "before": "approved", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[sqlite-approved-head] passed
+RESULT {"version": "head", "before": "approved", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[postgres-completed-021517e] passed
+RESULT {"version": "021517e", "before": "completed", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": ["first"], "reason": "Past token usage cannot be verified for this older run. No further model request was started. Saved results were kept."}
+test_historical[postgres-completed-b2a7101] passed
+RESULT {"version": "b2a7101", "before": "completed", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": ["first"], "reason": "Past token usage cannot be verified for this older run. No further model request was started. Saved results were kept."}
+test_historical[postgres-completed-f3771b3] passed
+RESULT {"version": "f3771b3", "before": "completed", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[postgres-completed-prior] passed
+RESULT {"version": "prior", "before": "completed", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[postgres-completed-head] passed
+RESULT {"version": "head", "before": "completed", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[postgres-approved-021517e] passed
+RESULT {"version": "021517e", "before": "approved", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": [], "reason": "Past token usage cannot be verified for this older run. The unstarted approved action was not sent by this attempt. Saved results were kept."}
+test_historical[postgres-approved-b2a7101] passed
+RESULT {"version": "b2a7101", "before": "approved", "status": "failed", "provider_inputs": [], "approvals": 1, "sends": [], "reason": "Past token usage cannot be verified for this older run. The unstarted approved action was not sent by this attempt. Saved results were kept."}
+test_historical[postgres-approved-f3771b3] passed
+RESULT {"version": "f3771b3", "before": "approved", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[postgres-approved-prior] passed
+RESULT {"version": "prior", "before": "approved", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_historical[postgres-approved-head] passed
+RESULT {"version": "head", "before": "approved", "status": "success", "provider_inputs": [3, 3], "approvals": 1, "sends": ["first"], "reason": ""}
+test_retry_after_consuming_frame[sqlite-False] passed
+RESULT {"status": "success", "retried": [], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post"], "worker": ["first"], "spec": ["first"], "sent": ["first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[sqlite-True] failed
+RESULT {"status": "success", "retried": ["agent"], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post", "agent:1:mid>1:post"], "worker": ["first"], "spec": ["first"], "sent": ["first", "first"], "memory": []}
+test_retry_after_consuming_frame[postgres-False] passed
+RESULT {"status": "success", "retried": [], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post"], "worker": ["first"], "spec": ["first"], "sent": ["first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[postgres-True] failed
+RESULT {"status": "success", "retried": ["agent"], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post", "agent:1:mid>1:post"], "worker": ["first"], "spec": ["first"], "sent": ["first", "first"], "memory": []}
+test_retry_prompt_collision[sqlite-False] passed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": ["other"], "worker": ["first"], "spec": ["first"], "sent": ["first", "review"], "memory": []}
+test_retry_prompt_collision[sqlite-True] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["fixed"], "spec": ["fixed"], "sent": ["fixed", "review"], "memory": ["answer fixed"]}
+test_retry_prompt_collision[postgres-False] passed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": ["other"], "worker": ["first"], "spec": ["first"], "sent": ["first", "review"], "memory": []}
+test_retry_prompt_collision[postgres-True] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["fixed"], "spec": ["fixed"], "sent": ["fixed", "review"], "memory": ["answer fixed"]}
+red cases 8 failed 6
+test_retry_after_consuming_frame[sqlite-False] passed
+RESULT {"status": "success", "retried": [], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post"], "worker": ["first"], "spec": ["first"], "sent": ["first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[sqlite-True] failed
+RESULT {"status": "success", "retried": ["agent"], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post", "agent:1:mid>1:post"], "worker": ["first"], "spec": ["first"], "sent": ["first", "first"], "memory": []}
+test_retry_after_consuming_frame[postgres-False] passed
+RESULT {"status": "success", "retried": [], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post"], "worker": ["first"], "spec": ["first"], "sent": ["first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[postgres-True] failed
+RESULT {"status": "success", "retried": ["agent"], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post", "agent:1:mid>1:post"], "worker": ["first"], "spec": ["first"], "sent": ["first", "first"], "memory": []}
+test_retry_prompt_collision[sqlite-False] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["first"], "spec": ["first"], "sent": ["first", "review"], "memory": ["answer first"]}
+test_retry_prompt_collision[sqlite-True] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["fixed"], "spec": ["fixed"], "sent": ["fixed", "review"], "memory": ["answer fixed"]}
+test_retry_prompt_collision[postgres-False] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["first"], "spec": ["first"], "sent": ["first", "review"], "memory": ["answer first"]}
+test_retry_prompt_collision[postgres-True] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["fixed"], "spec": ["fixed"], "sent": ["fixed", "review"], "memory": ["answer fixed"]}
+prior cases 8 failed 6
+test_retry_after_consuming_frame[sqlite-False] passed
+RESULT {"status": "success", "retried": [], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post"], "worker": ["first"], "spec": ["first"], "sent": ["first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[sqlite-True] failed
+RESULT {"status": "success", "retried": ["agent"], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post", "agent:1:mid>1:post"], "worker": ["first"], "spec": ["first"], "sent": ["first", "first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[postgres-False] passed
+RESULT {"status": "success", "retried": [], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post"], "worker": ["first"], "spec": ["first"], "sent": ["first"], "memory": ["answer first"]}
+test_retry_after_consuming_frame[postgres-True] failed
+RESULT {"status": "success", "retried": ["agent"], "invocations": ["agent:1:mid>2:post", "agent:1:mid>2:post", "agent:1:mid>1:post"], "worker": ["first"], "spec": ["first"], "sent": ["first", "first"], "memory": ["answer first"]}
+test_retry_prompt_collision[sqlite-False] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["first"], "spec": ["first"], "sent": ["first", "review"], "memory": ["answer first"]}
+test_retry_prompt_collision[sqlite-True] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["fixed"], "spec": ["fixed"], "sent": ["fixed", "review"], "memory": ["answer fixed"]}
+test_retry_prompt_collision[postgres-False] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["first"], "spec": ["first"], "sent": ["first", "review"], "memory": ["answer first"]}
+test_retry_prompt_collision[postgres-True] failed
+RESULT {"status": "success", "requested": ["first", "other"], "new_model_start": [], "worker": ["fixed"], "spec": ["fixed"], "sent": ["fixed", "review"], "memory": ["answer fixed"]}

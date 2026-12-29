@@ -1,0 +1,178 @@
+FFFFFFFF........FFFFFFFFFFFF..FFFFFF                                     [100%]
+=================================== FAILURES ===================================
+E   AssertionError: DEF-06: one run wrote 2 memory entries
+    assert 2 == 1
+     +  where 2 = len([{'input': 'remember this', 'answer': 'noted'}, {'input': 'remember this', 'answer': 'noted'}])
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:168: AssertionError: DEF-06: one run wrote 2 memory entries
+E   AssertionError: DEF-06: one run wrote 2 memory entries
+    assert 2 == 1
+     +  where 2 = len([{'input': 'remember this', 'answer': 'noted'}, {'input': 'remember this', 'answer': 'noted'}])
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:168: AssertionError: DEF-06: one run wrote 2 memory entries
+E   AssertionError: [((False, False, True), (True, True, True))]
+    assert [((False, Fal... True, True))] == [((False, Fal... True, True))]
+      
+      At index 0 diff: ((False, False, True), (True, True, True)) != ((False, False, False), (True, True, True))
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:191: AssertionError: [((False, False, True), (True, True, True))]
+E   AssertionError: [((False, False, True), (True, True, True))]
+    assert [((False, Fal... True, True))] == [((False, Fal... True, True))]
+      
+      At index 0 diff: ((False, False, True), (True, True, True)) != ((False, False, False), (True, True, True))
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:191: AssertionError: [((False, False, True), (True, True, True))]
+E   assert (False, False, True) == (False, False, False)
+      
+      At index 2 diff: True != False
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:205: assert (False, False, True) == (False, False, False)
+E   assert (False, False, True) == (False, False, False)
+      
+      At index 2 diff: True != False
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:205: assert (False, False, True) == (False, False, False)
+E   AssertionError: a worker without the lease wrote memory
+    assert ['late'] == []
+      
+      Left contains one more item: 'late'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:227: AssertionError: a worker without the lease wrote memory
+E   AssertionError: a worker without the lease wrote memory
+    assert ['late'] == []
+      
+      Left contains one more item: 'late'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:227: AssertionError: a worker without the lease wrote memory
+E   AssertionError: an entry is saved without the commit that covers its Agent
+    assert ['answer PROJ...nswer PROJ-1'] == ['answer PROJ-0']
+      
+      Left contains one more item: 'answer PROJ-1'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:316: AssertionError: an entry is saved without the commit that covers its Agent
+E   AssertionError: an entry is saved without the commit that covers its Agent
+    assert ['noted'] == []
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:316: AssertionError: an entry is saved without the commit that covers its Agent
+E   AssertionError: an entry is saved without the commit that covers its Agent
+    assert ['answer PROJ...nswer PROJ-1'] == ['answer PROJ-0']
+      
+      Left contains one more item: 'answer PROJ-1'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:316: AssertionError: an entry is saved without the commit that covers its Agent
+E   AssertionError: an entry is saved without the commit that covers its Agent
+    assert ['noted'] == []
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:316: AssertionError: an entry is saved without the commit that covers its Agent
+E   AssertionError: assert ['noted', 'noted'] == ['noted']
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:341: AssertionError: assert ['noted', 'noted'] == ['noted']
+E   AssertionError: assert ['noted', 'noted'] == ['noted']
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:341: AssertionError: assert ['noted', 'noted'] == ['noted']
+E   AssertionError: assert ['noted', 'noted'] == ['noted']
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:366: AssertionError: assert ['noted', 'noted'] == ['noted']
+E   AssertionError: assert ['noted', 'noted'] == ['noted']
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:366: AssertionError: assert ['noted', 'noted'] == ['noted']
+E   AssertionError: an entry is saved before the checkpoint that covers its Agent
+    assert ['noted'] == []
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:396: AssertionError: an entry is saved before the checkpoint that covers its Agent
+E   AssertionError: an entry is saved before the checkpoint that covers its Agent
+    assert ['noted'] == []
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:396: AssertionError: an entry is saved before the checkpoint that covers its Agent
+E   AssertionError: an entry is saved before the checkpoint that covers its Agent
+    assert ['noted'] == []
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:396: AssertionError: an entry is saved before the checkpoint that covers its Agent
+E   AssertionError: an entry is saved before the checkpoint that covers its Agent
+    assert ['noted'] == []
+      
+      Left contains one more item: 'noted'
+      Use -v to get more diff
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:396: AssertionError: an entry is saved before the checkpoint that covers its Agent
+E   AssertionError: the first run did not read the memory row
+    assert False
+     +  where False = wait(3)
+     +    where wait = <threading.Event at 0x110ae6390: unset>.wait
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:495: AssertionError: the first run did not read the memory row
+E   AssertionError: the first run did not read the memory row
+    assert False
+     +  where False = wait(3)
+     +    where wait = <threading.Event at 0x110b9daf0: unset>.wait
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:495: AssertionError: the first run did not read the memory row
+E   AssertionError: the first run did not read the memory row
+    assert False
+     +  where False = wait(3)
+     +    where wait = <threading.Event at 0x110cb2ed0: unset>.wait
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:495: AssertionError: the first run did not read the memory row
+E   AssertionError: the first run did not read the memory row
+    assert False
+     +  where False = wait(3)
+     +    where wait = <threading.Event at 0x110db3350: unset>.wait
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:495: AssertionError: the first run did not read the memory row
+E   AssertionError: assert (['old'] == ['A1', 'B1', 'old']
+      
+      At index 0 diff: 'old' != 'A1'
+      Right contains 2 more items, first extra item: 'B1'
+      Use -v to get more diff)
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:527: AssertionError: assert (['old'] == ['A1', 'B1', 'old']
+E   AssertionError: assert (['old'] == ['A1', 'B1', 'old']
+      
+      At index 0 diff: 'old' != 'A1'
+      Right contains 2 more items, first extra item: 'B1'
+      Use -v to get more diff)
+<scratch>/parent/backend/tests/test_agent_memory_commit.py:527: AssertionError: assert (['old'] == ['A1', 'B1', 'old']
+=============================== warnings summary ===============================
+../../../../../../..<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_agent_memory_commit.py::test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once[postgres]
+FAILED backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[postgres]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_refused_checkpoint_commit_saves_no_part_of_it[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_refused_checkpoint_commit_saves_no_part_of_it[postgres]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_worker_without_the_lease_writes_no_memory[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_worker_without_the_lease_writes_no_memory[postgres]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[postgres]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[postgres]
+FAILED backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]
+FAILED backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]
+FAILED backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]
+FAILED backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]
+FAILED backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[sqlite-new]
+FAILED backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[sqlite-existing]
+FAILED backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[postgres-new]
+FAILED backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[postgres-existing]
+FAILED backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_two_keys_in_the_opposite_order_do_not_deadlock[sqlite]
+FAILED backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_two_keys_in_the_opposite_order_do_not_deadlock[postgres]
+26 failed, 10 passed, 1 warning in 19.77s

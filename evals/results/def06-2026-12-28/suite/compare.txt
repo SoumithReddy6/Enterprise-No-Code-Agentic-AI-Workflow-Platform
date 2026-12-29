@@ -1,0 +1,6 @@
+seed 0: 2732 cases, {'passed': 2730, 'xfailed': 2, 'skipped': 0, 'failed': 0}
+seed-1: 2732 cases, {'passed': 2730, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-2: 2732 cases, {'passed': 2730, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-3: 2732 cases, {'passed': 2730, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-4: 2732 cases, {'passed': 2730, 'xfailed': 2, 'skipped': 0, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 0
+seed-0-no-postgres: 2732 cases, {'passed': 2482, 'xfailed': 2, 'skipped': 248, 'failed': 0}; cases added or removed: 0; other outcome than seed 0: 248, all of them skipped [postgres] cases: True

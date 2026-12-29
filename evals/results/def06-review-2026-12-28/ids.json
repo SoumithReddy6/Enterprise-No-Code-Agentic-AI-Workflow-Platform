@@ -1,0 +1,315 @@
+{
+  "M00": {
+    "exit": 0,
+    "planned": [],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "control passes"
+  },
+  "M01-own-commit-after-the-checkpoint": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[postgres]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M02-own-transaction-before-the-fence": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_worker_without_the_lease_writes_no_memory[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_a_worker_without_the_lease_writes_no_memory[postgres]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[sqlite]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M03-same-transaction-before-the-fence": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[postgres]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[sqlite]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M04-tenant-of-the-run-ignored": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M05-key-stays-in-the-event": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-1]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-2]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-1]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-2]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M06-no-row-lock": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[postgres-existing]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_two_keys_in_the_opposite_order_do_not_deadlock[postgres]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M07-plain-insert": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[postgres-new]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_one_key_keep_both_entries[postgres-existing]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M08-keys-not-sorted": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_two_runs_that_write_two_keys_in_the_opposite_order_do_not_deadlock[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M09-global-lock-in-the-fence": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M10-settle-frame-without-entries": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M11-pause-frame-without-entries": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M12-frame-entries-not-restored": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M13-unsaved-entries-not-read": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M14-callers-unsaved-entries-dropped": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M15-own-unsaved-entries-dropped": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M16-specialist-entries-dropped": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M17-key-stays-in-the-specialist-event": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M18-step-entries-dropped": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_def06_one_run_adds_one_memory_entry_when_the_checkpoint_commit_fails_once[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_entry_commits_with_the_agent_checkpoint[postgres]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_after_its_memory_specialist_adds_one_entry[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_a_refused_checkpoint_commit_saves_no_part_of_it[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_refused_checkpoint_commit_saves_no_part_of_it[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-1]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-2]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-1]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-2]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_worker_without_the_lease_writes_no_memory[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_a_worker_without_the_lease_writes_no_memory[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_memory_specialists_of_one_caller_see_the_entries_before_them[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_only_an_agent_can_return_memory_entries[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_only_an_agent_can_return_memory_entries[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-approval pause]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[postgres-settled write]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-approval pause]",
+      "backend/tests/test_agent_memory_commit.py::test_the_callers_frame_keeps_the_entry_of_a_finished_specialist[sqlite-settled write]",
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[postgres]",
+      "backend/tests/test_agent_memory_commit.py::test_the_entry_belongs_to_the_workspace_of_the_run[sqlite]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M19-key-stays-in-the-checkpoint": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-1]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[sqlite-2]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-1]",
+      "backend/tests/test_agent_memory_commit.py::test_a_restored_agent_adds_no_entry_and_the_reserved_key_is_never_saved[postgres-2]"
+    ],
+    "also_failed": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-specialist]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-specialist]"
+    ],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M20-every-node-may-return-the-key": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_only_an_agent_can_return_memory_entries[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_only_an_agent_can_return_memory_entries[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M21-item-entries-dropped": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M22-key-stays-in-the-item-event": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[sqlite-loop_body]",
+      "backend/tests/test_agent_memory_commit.py::test_a_specialist_or_loop_body_memory_agent[postgres-loop_body]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M23-entries-kept-when-the-agent-fails": {
+    "exit": 1,
+    "planned": [
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[sqlite]",
+      "backend/tests/test_agent_memory_commit.py::test_a_caller_that_fails_and_is_called_again_adds_one_entry[postgres]"
+    ],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "killed"
+  },
+  "M00-end": {
+    "exit": 0,
+    "planned": [],
+    "also_failed": [],
+    "cases": 36,
+    "verdict": "control passes"
+  }
+}

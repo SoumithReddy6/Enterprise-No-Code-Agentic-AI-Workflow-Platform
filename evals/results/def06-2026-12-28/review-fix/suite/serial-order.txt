@@ -1,0 +1,35 @@
+21:41:51 start red-head
+21:42:21 end   red-head exit 1
+21:42:21 start red-base
+21:42:30 end   red-base exit 1
+21:42:30 start green
+21:43:01 end   green exit 0
+21:43:01 start reviewer-probes-head
+21:43:12 end   reviewer-probes-head exit 1
+21:43:12 start reviewer-probes-fix
+21:43:24 end   reviewer-probes-fix exit 0
+21:43:24 start seed-0
+21:48:58 end   seed-0 exit 0
+21:48:58 start seed-1
+21:54:29 end   seed-1 exit 0
+21:54:29 start seed-2
+21:59:59 end   seed-2 exit 0
+21:59:59 start seed-3
+22:05:27 end   seed-3 exit 1
+22:05:27 start seed-4
+22:10:57 end   seed-4 exit 0
+22:10:57 start seed-0-no-postgres
+22:14:26 end   seed-0-no-postgres exit 0
+22:14:26 start request-enforcement
+22:14:55 end   request-enforcement exit 0
+22:14:55 start check-postgres
+22:14:57 end   check-postgres exit 0
+22:14:57 start gate
+22:20:56 end   gate exit 0
+22:20:56 all steps done
+22:21:34 start sandbox-20-fix
+22:22:04 end   sandbox-20-fix
+22:22:04 start sandbox-20-head
+22:22:33 end   sandbox-20-head
+22:22:33 start seed-3-repeat
+22:28:02 end   seed-3-repeat exit 0

@@ -1,0 +1,66 @@
+.FFF.FFF..FF..FF..................                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+      
+      At index 1 diff: 'answer first' != 'answer second'
+      Use -v to get more diff
+<scratch>/probe/extra_probes.py:125: AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+E   AssertionError: assert ['answer first'] == ['answer second']
+      
+      At index 0 diff: 'answer first' != 'answer second'
+      Use -v to get more diff
+<scratch>/probe/extra_probes.py:125: AssertionError: assert ['answer first'] == ['answer second']
+E   AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+      
+      At index 1 diff: 'answer first' != 'answer second'
+      Use -v to get more diff
+<scratch>/probe/extra_probes.py:125: AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+E   AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+      
+      At index 1 diff: 'answer first' != 'answer second'
+      Use -v to get more diff
+<scratch>/probe/extra_probes.py:125: AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+E   AssertionError: assert ['answer first'] == ['answer second']
+      
+      At index 0 diff: 'answer first' != 'answer second'
+      Use -v to get more diff
+<scratch>/probe/extra_probes.py:125: AssertionError: assert ['answer first'] == ['answer second']
+E   AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+      
+      At index 1 diff: 'answer first' != 'answer second'
+      Use -v to get more diff
+<scratch>/probe/extra_probes.py:125: AssertionError: assert ['answer firs...answer first'] == ['answer firs...nswer second']
+E   AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}, {'input': 'from query', 'answer': 'non-agent'}]
+     +  where [{'input': 'from query', 'answer': 'non-agent'}, {'input': 'from query', 'answer': 'non-agent'}] = <function entries at 0x10bf0ba00>(<backend.app.storage.Store object at 0x10e5917c0>)
+     +    where <function entries at 0x10bf0ba00> = m.entries
+<scratch>/probe/extra_probes.py:195: AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}, {'input': 'from query', 'answer': 'non-agent'}]
+E   AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}]
+     +  where [{'input': 'from query', 'answer': 'non-agent'}] = <function entries at 0x10bf0ba00>(<backend.app.storage.Store object at 0x10c94e5d0>)
+     +    where <function entries at 0x10bf0ba00> = m.entries
+<scratch>/probe/extra_probes.py:195: AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}]
+E   AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}, {'input': 'from query', 'answer': 'non-agent'}]
+     +  where [{'input': 'from query', 'answer': 'non-agent'}, {'input': 'from query', 'answer': 'non-agent'}] = <function entries at 0x10bf0ba00>(<backend.app.storage.Store object at 0x10ecba750>)
+     +    where <function entries at 0x10bf0ba00> = m.entries
+<scratch>/probe/extra_probes.py:195: AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}, {'input': 'from query', 'answer': 'non-agent'}]
+E   AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}]
+     +  where [{'input': 'from query', 'answer': 'non-agent'}] = <function entries at 0x10bf0ba00>(<backend.app.storage.Store object at 0x10ebfc110>)
+     +    where <function entries at 0x10bf0ba00> = m.entries
+<scratch>/probe/extra_probes.py:195: AssertionError: assert not [{'input': 'from query', 'answer': 'non-agent'}]
+=============================== warnings summary ===============================
+..<repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  <repo>/.venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED probe/extra_probes.py::test_repeated_delegation[sqlite-True-False]
+FAILED probe/extra_probes.py::test_repeated_delegation[sqlite-True-True]
+FAILED probe/extra_probes.py::test_repeated_delegation[sqlite-settled-False]
+FAILED probe/extra_probes.py::test_repeated_delegation[postgres-True-False]
+FAILED probe/extra_probes.py::test_repeated_delegation[postgres-True-True]
+FAILED probe/extra_probes.py::test_repeated_delegation[postgres-settled-False]
+FAILED probe/extra_probes.py::test_only_agent[sqlite-True-loop]
+FAILED probe/extra_probes.py::test_only_agent[sqlite-True-attached]
+FAILED probe/extra_probes.py::test_only_agent[postgres-True-loop]
+FAILED probe/extra_probes.py::test_only_agent[postgres-True-attached]
+10 failed, 24 passed, 1 warning in 10.34s

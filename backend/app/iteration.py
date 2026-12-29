@@ -9,6 +9,7 @@ instead of repeating paid work or external writes.
 import asyncio
 import json
 
+from .agent_memory import MEMORY_KEY, split_entries
 from .execution_policy import (
     ExecutionIdentity,
     accounting_snapshot,
@@ -384,7 +385,7 @@ async def for_each_node(inputs, config, ctx):
             entry = budget.admit(saved)
             halt = budget_halt(entry, index)
         else:
-            entry, exhausted = await _run_item(ctx, body, emit, index, value)
+            entry, exhausted, remembered = await _run_item(ctx, body, emit, index, value)
             if entry is None:
                 # A budget refused the item before any call: nothing ran, so there is no
                 # item result to record, and every later item would be refused the same way.
@@ -402,6 +403,8 @@ async def for_each_node(inputs, config, ctx):
                     "item_index": index,
                     "item_result": entry,
                     "transient": True,
+                    # Written in the commit of this item, and never part of its result.
+                    **({MEMORY_KEY: remembered} if remembered else {}),
                 }
             )
             halt = budget_halt(entry, index)
@@ -431,7 +434,7 @@ async def for_each_node(inputs, config, ctx):
 
 
 async def _run_item(ctx, body, emit, index, value):
-    """Execute one fresh item. Returns (entry, exhaustion reason or '').
+    """Execute one fresh item. Returns (entry, exhaustion reason or '', memory entries).
 
     entry is None when a run-wide budget refused the item before it made any call. An
     item refused after it did work is a failed entry marked budget_halt. The caller
@@ -486,6 +489,7 @@ async def _run_item(ctx, body, emit, index, value):
         node_type=body.type,
     )
     common = {**identity.event_fields(), "transient": True}
+    remembered = []  # A failed item saves no memory.
     await item_emit({**common, "status": "running", "inputs": {"input": text[:PREVIEW_CHARS]}})
     try:
 
@@ -512,7 +516,7 @@ async def _run_item(ctx, body, emit, index, value):
                 node_id=ctx.node_id,
                 reason_code="token_budget" if outcome.budget_kind == "tokens" else "action_budget",
             )
-            return None, outcome.error
+            return None, outcome.error, remembered
         if outcome.status == "failed":
             entry = {"index": index, "status": "failed", "value": "", "error": outcome.error}
             if outcome.budget_exhausted:
@@ -535,7 +539,7 @@ async def _run_item(ctx, body, emit, index, value):
             await item_emit(event)
             journal(event="loop.item_failed", node_id=ctx.node_id, reason_code="item_error")
         else:
-            output = outcome.outputs
+            output, remembered = split_entries(outcome.outputs)
             port = result_port(body.type)
             entry = {"index": index, "status": "success", "value": output[port], "error": ""}
             record = output.get(provenance.PROVENANCE_KEY)
@@ -578,4 +582,4 @@ async def _run_item(ctx, body, emit, index, value):
         if "usage" in failure:
             await item_emit(failure)
         raise
-    return entry, (outcome.error if outcome.budget_exhausted else "")
+    return entry, (outcome.error if outcome.budget_exhausted else ""), remembered

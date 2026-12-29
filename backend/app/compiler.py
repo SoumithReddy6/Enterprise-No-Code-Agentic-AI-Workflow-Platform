@@ -849,6 +849,7 @@ def compile_workflow(
     if errors:
         raise ValueError("\n".join(errors))
     from . import provenance, request_safety
+    from .agent_memory import MEMORY_KEY, split_entries
     from .agent_runtime import evidence_from_outputs, execute_agent, run_budget
     from .evidence_registry import emit_evidence_notice, prepare_checkpoint_labels
     from .observability import journal
@@ -1078,10 +1079,11 @@ def compile_workflow(
                         "request_reader": request_safety.request_reader_node,
                     }.get(node.type, definition.handler)
                     outputs = await implementation(inputs, config, node_ctx)
-                    # Run metadata may travel beside the declared ports under the reserved key.
+                    # Run metadata may travel beside the declared ports under a reserved key.
                     from .execution_policy import TRUNCATION_KEY, checked_truncation
 
-                    ports = {name: value for name, value in outputs.items() if name != TRUNCATION_KEY}
+                    reserved = (TRUNCATION_KEY, MEMORY_KEY) if node.type == "agent" else (TRUNCATION_KEY,)
+                    ports = {name: value for name, value in outputs.items() if name not in reserved}
                     if set(ports) != set(definition.outputs) or any(
                         not (isinstance(value, list) and all(isinstance(item, dict) for item in value))
                         if definition.outputs[name] == "array<object>"
@@ -1161,7 +1163,7 @@ def compile_workflow(
                             {TRUNCATION_KEY: budget_truncation(node.id, outcome)} if outcome.budget_exhausted else {}
                         )
                         return {"values": {node.id: value}}
-                    outputs = outcome.outputs
+                    outputs, remembered = split_entries(outcome.outputs)
                     outputs = await request_safety.finalize(node_ctx, node, inputs, outputs, config)
                     if node.type == "request_router":
                         from .request_router import ROUTING_KEY, routing_record
@@ -1234,6 +1236,8 @@ def compile_workflow(
                     event.update(run_state.get("tool_output_metadata", {}).get(node.id, {}))
                     if outcome.usage:
                         event["usage"] = outcome.usage
+                    if remembered:
+                        event[MEMORY_KEY] = remembered  # Written in the commit of this checkpoint.
                     await emit(event)
                     return {"values": {node.id: outputs}}
                 except ApprovalPause:

@@ -1,0 +1,12 @@
+ok  | old rule, test as it is                    | tests 1 | expected pass | got pass | 
+ok  | old rule, after the zoom                   | tests 1 | expected pass | got pass | 
+ok  | old rule, after the zoom, window 900 high  | tests 1 | expected fail | got fail | width rule, received 85.08642578125
+ok  | old rule, after the zoom, text 6% narrower | tests 1 | expected fail | got fail | width rule, received 99.295166015625
+ok  | M00 new rule, no change                    | tests 1 | expected pass | got pass | 
+ok  | new rule, after the zoom                   | tests 1 | expected pass | got pass | 
+ok  | new rule, after the zoom, window 900 high  | tests 1 | expected pass | got pass | 
+ok  | new rule, after the zoom, text 6% narrower | tests 1 | expected pass | got pass | 
+ok  | M01 CSS: labels at most 60px               | tests 1 | expected fail | got fail | width rule, received 60
+ok  | M02 CSS: labels at most 100px              | tests 1 | expected fail | got fail | width rule, received 100
+ok  | M03 CSS: labels at most 40% of the row     | tests 1 | expected fail | got fail | width rule, received 84
+result: pass
