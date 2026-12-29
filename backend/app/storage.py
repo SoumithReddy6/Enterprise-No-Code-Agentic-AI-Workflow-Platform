@@ -1504,7 +1504,13 @@ class Store:
         A checkpoint, loop item or reported usage is reusable or counted work, so on a run
         under the accounting contract it commits only with the snapshot it was produced
         under. None preserves the saved accounting; it never erases it.
+
+        The memory entries of the Agents that the event covers are written here too (DEF-06),
+        and are not part of the saved event.
         """
+        from .agent_memory import split_entries, write_in
+
+        event, remembered = split_entries(event)
         with Session(self.engine) as s:
             if not self._fence(s, id, owner):
                 return False
@@ -1569,6 +1575,8 @@ class Store:
                 }
             if data is not row.data:
                 row.data = data
+            if remembered:  # Last, so that a run holds the memory row, which other runs share, for a short time.
+                write_in(s, row.tenant_id, remembered)
             s.commit()
             return True
 

@@ -11,13 +11,13 @@ You draw a workflow on a canvas: a chat input, retrieval over your documents, ag
 | **Status** | Working local platform, single workspace per account. Intended for loopback use until the deployment and identity work in §6 lands. Open defects: §7. |
 | **Stack, run live** | React + React Flow · FastAPI · LangGraph · SQLAlchemy on SQLite or PostgreSQL · Alembic · Ollama · FAISS · Docker sandbox |
 | **Stack, adapter, tested with fixtures** | OpenAI, Claude (recorded response shapes) · Elasticsearch, Pinecone (fake clients) · Jira, GitHub, Confluence, SMTP (local fixture receivers). None of these has run against the live service. |
-| **Verification** | 2,697 backend tests run under five hash seeds · 132 frontend unit tests + 68 Chromium tests · 34 deployed-process production scenarios · PostgreSQL conformance · five CI jobs, plus the deployed scenario gate on each push and pull request · a 53-question grounding gate on a calibration set (§4) |
+| **Verification** | 2,732 backend tests run under five hash seeds · 132 frontend unit tests + 68 Chromium tests · 34 deployed-process production scenarios · PostgreSQL conformance · five CI jobs, plus the deployed scenario gate on each push and pull request · a 53-question grounding gate on a calibration set (§4) |
 
 **Four measured numbers**
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
-| Backend tests | 2,697 backend tests collected; at `PYTHONHASHSEED` 0–4 each run with PostgreSQL gives 2,694 passed, 3 xfailed (open defects of §7); without PostgreSQL 230 of them are skipped | `pytest --collect-only`; CI checks this number with [`scripts/check_readme_claims.py`](scripts/check_readme_claims.py) |
+| Backend tests | 2,732 backend tests collected; at `PYTHONHASHSEED` 0–4 each run with PostgreSQL gives 2,730 passed, 2 xfailed (open defects of §7); without PostgreSQL 248 of them are skipped | `pytest --collect-only`; CI checks this number with [`scripts/check_readme_claims.py`](scripts/check_readme_claims.py) |
 | Deployed-process scenarios | 34 deployed scenarios (S01–S29 with variants); on 2026-11-27 the gate passed 40 of 40 rows (34 scenarios, M01 and 5 stages), with no source file changed during the run | [`scripts/check_production_scenarios.py`](scripts/check_production_scenarios.py), [`evals/results/w03-2026-11-27/`](evals/results/w03-2026-11-27/) |
 | A worker killed after the receiver accepted a write, before the response arrived (S16) | the receiver logged 1 request; resume was refused with HTTP 409 | `crash_during_write` in [`scripts/check_production_scenarios.py`](scripts/check_production_scenarios.py) |
 | SQL bytes written by a 100-item loop (1 KB items, SQLite, one worker) | 19,470,202 → 738,803 (−96%); growth became linear | [`docs/resume-evidence.md`](docs/resume-evidence.md) §3; [`evals/results/loop-storage-2026-09-29/`](evals/results/loop-storage-2026-09-29/), [`evals/results/loop-checkpoint-2026-09-30/`](evals/results/loop-checkpoint-2026-09-30/) |
@@ -215,7 +215,7 @@ These are substring and abstention heuristics, not proof of semantic correctness
 
 | Layer | What runs | Where |
 | --- | --- | --- |
-| Unit and integration | 2,697 backend tests (230 need PostgreSQL; 3 are strict `xfail` tests of open defects); 132 frontend tests | CI (a random hash seed, then seed 1) + local (`PYTHONHASHSEED` 0–4 for each change, to catch hidden ordering assumptions) |
+| Unit and integration | 2,732 backend tests (248 need PostgreSQL; 2 are strict `xfail` tests of open defects); 132 frontend tests | CI (a random hash seed, then seed 1) + local (`PYTHONHASHSEED` 0–4 for each change, to catch hidden ordering assumptions) |
 | Deployed processes | 34 scenarios against a real API process, real worker processes and an HTTP receiver: kill -9 mid-write, mid-fork and mid-Repeat, restarts between approvals, stale leases, SSRF, tenant isolation, parallel branches | `scripts/check_production_scenarios.py`; CI on each push and pull request (`.github/workflows/production-scenarios.yml`), and by hand |
 | PostgreSQL | migrations up/down/up with populated history, 16 concurrent workers on 500 runs with each claim strategy, a stale lease, `SIGKILL` inside a loop, inside a Repeat and at the accounting commit, a run that kills its worker every time, a clean stop with `SIGTERM`, two workers with wrong clocks | CI `postgres-conformance` |
 | Browser | 68 Chromium tests: layout, the condition and Switch editors, request routing, building a fork with real drags, building a Repeat, Delete acting only on the last selection, invalid-JSON edits that must never run, and validation errors that name and open their node, against intercepted API fixtures (the fork, Repeat and Switch-port fixtures are held to the real validator) | CI `browser-layout` |
@@ -258,7 +258,7 @@ The plan is the 8-week plan of [`docs/gap-audit.md`](docs/gap-audit.md) §8. Eac
 | Elasticsearch, Pinecone | Code kept; not in the "run live" stack |
 | Jira, Confluence, GitHub, SMTP live runs | Frozen; fixtures are enough for the write protocol |
 
-**Done so far.** Error policy and retries (A3), for-each loops (A4), typed conditions (A5.1), the [Switch](docs/multi-way-routing.md) (A5.2), token accounting TA01–TA08, [parallel branches](docs/operations.md#parallel-branches) with a Join (A5.3 Parts 1–3), the [Repeat](docs/operations.md#bounded-loops-repeat) node with its editor and deployed scenarios S25–S29 (A6.1 Parts 1–3), Alembic (B1), the load-baseline harness (W05, part), leases on the database clock with a heartbeat at a third of the lease (W06), claim rules with an attempt limit and a clean stop (W07), and the fixes of defects DEF-01 to DEF-05, DEF-07 and DEF-09 ([`docs/defects.md`](docs/defects.md)).
+**Done so far.** Error policy and retries (A3), for-each loops (A4), typed conditions (A5.1), the [Switch](docs/multi-way-routing.md) (A5.2), token accounting TA01–TA08, [parallel branches](docs/operations.md#parallel-branches) with a Join (A5.3 Parts 1–3), the [Repeat](docs/operations.md#bounded-loops-repeat) node with its editor and deployed scenarios S25–S29 (A6.1 Parts 1–3), Alembic (B1), the load-baseline harness (W05, part), leases on the database clock with a heartbeat at a third of the lease (W06), claim rules with an attempt limit and a clean stop (W07), and the fixes of defects DEF-01 to DEF-07 and DEF-09 ([`docs/defects.md`](docs/defects.md)).
 
 ## 7. Known limitations
 
@@ -266,7 +266,6 @@ The plan is the 8-week plan of [`docs/gap-audit.md`](docs/gap-audit.md) §8. Eac
 
 | Id | Severity | Defect |
 | --- | --- | --- |
-| DEF-06 | Medium | Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice |
 | DEF-10 | Medium | Validation is still exponential when bindings form a cycle; one request holds a validation thread |
 | DEF-11 | Medium | Document extraction for a knowledge base runs with no memory limit and no CPU limit |
 | DEF-13 | Medium | On PostgreSQL, the number `1e999` in the document of a queued run stops each claim; Relay cannot save such a number itself |

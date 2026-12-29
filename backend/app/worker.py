@@ -390,8 +390,6 @@ class Worker:
                         )
                     if action == "memory_read":
                         return self.memory.read(*args, tenant)  # type: ignore[call-arg]  # the platform call passes the leading arguments
-                    if action == "memory_write":
-                        return self.memory.write(*args, tenant)  # type: ignore[call-arg]  # the platform call passes the leading arguments
                 except KeyError:
                     raise ValueError("Platform resource is unavailable in this workspace.") from None
                 raise ValueError("Unsupported platform operation.")

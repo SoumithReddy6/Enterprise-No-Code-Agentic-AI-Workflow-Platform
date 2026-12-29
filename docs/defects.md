@@ -28,7 +28,7 @@ Run them:
 | DEF-03 | High | **Fixed (2026-11-27).** Validation takes exponential time; one request stops the API process | `backend/tests/test_validation_cost.py` |
 | DEF-04 | High | **Fixed (2026-12-26, W07).** A run whose worker dies on every attempt is claimed without limit | `backend/tests/test_claim_rules.py::test_a_run_over_the_attempt_limit_…` |
 | DEF-05 | Medium | **Fixed (2026-12-26, W07).** A cancelled run is claimed and started again | `backend/tests/test_claim_rules.py::test_a_cancelled_running_job_…` |
-| DEF-06 | Medium | Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `test_def06_memory_write.py` |
+| DEF-06 | Medium | **Fixed (2026-12-28).** Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `backend/tests/test_agent_memory_commit.py` |
 | DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
 | DEF-07 | Low | **Fixed (2026-12-26, W07).** One job row with no run row blocks the whole queue | `backend/tests/test_claim_rules.py::test_an_orphan_job_…` |
 | DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
@@ -447,7 +447,28 @@ through the fence (design rule 2, `README.md:73`). The rest of the fenced paths 
 `worker_event`, in the checkpoint's transaction; or fence the write and key it by `(run, node)`
 so that a repeat is an update.
 
-**Test.** `backend/tests/defects/test_def06_memory_write.py`
+**Fix (2026-12-28).** The first option. An Agent returns its entries beside its outputs under a
+reserved key (`agent_memory.MEMORY_KEY`). The code that emits the event of the result moves them to
+that event, and `Store.worker_event` writes them after the fence, in the commit of the event:
+
+- a flow step: with its checkpoint;
+- a For each body: with the saved item. A failed item saves no entry;
+- a specialist: with the checkpoint or item of the Agent that called it, because a specialist has no
+  checkpoint. The caller's saved frame (approval pause, settled write) keeps the entries of the
+  specialists that finished before it, because they do not run again. A specialist still reads the
+  entries of the specialists that finished before it in the same run.
+
+The global lock is not in the fenced transaction. `write_in` locks the memory row, because the fence
+orders the writers of one run and not of two runs with one key. The reserved key is never saved in an
+event or a checkpoint. One precision to the trigger above: the old call did check the lease, but in an
+earlier transaction (`Store.run_tenant`), so the write itself had no fence.
+
+When the Agent that called a specialist fails, the entry of the specialist is not saved (before the fix
+it stayed). If that caller runs again, the specialist runs again too, and one entry is saved.
+
+**Test.** `backend/tests/test_agent_memory_commit.py`: `test_def06_…` (moved here without `xfail`) and
+the commit, lease, For each, specialist, frame and two-run cases. Evidence:
+`evals/results/def06-2026-12-28/`.
 
 ## DEF-09 — A heartbeat error leaves the graph task running (Medium)
 
@@ -519,7 +540,7 @@ in the API.
 | Area | What was checked | Result |
 |---|---|---|
 | Two workers, one run | Compare-and-set claim; a new owner id for each claim (`storage.py:676`, `worker.py:292`) | Sound on one host |
-| Stale worker, database writes | Every worker write runs `_fence` as its first statement: `worker_event` `:711`, `finish_run` `:753`, `release` `:766`, `reserve_accounting` `:798`, `record_accounting` `:811`, `mark_write` `:816`, `settle_write` `:838`, `record_vector_dependencies` `:742`; `approvals.pause` `:71`, `resolve` `:175`, `begin` `:185`, `complete` `:198`, `consume_review` `:210`, `checked_review` `:237` | Sound. One exception: DEF-06 |
+| Stale worker, database writes | Every worker write runs `_fence` as its first statement: `worker_event` `:711`, `finish_run` `:753`, `release` `:766`, `reserve_accounting` `:798`, `record_accounting` `:811`, `mark_write` `:816`, `settle_write` `:838`, `record_vector_dependencies` `:742`; `approvals.pause` `:71`, `resolve` `:175`, `begin` `:185`, `complete` `:198`, `consume_review` `:210`, `checked_review` `:237` | Sound. The one exception, DEF-06, is fixed (2026-12-28) |
 | Stale worker, send in flight | Stall after `mark_write`, during the send, or before `settle_write`: the next claim finds the marker and fails the run (`worker.py:125`) | Sound: one send, run stops as uncertain |
 | API writers against a worker | `request_cancel`, `resume_run`, `decide`, `expire_pending` take the job row lock first (`storage.py:774,868`; `approvals.py:121,145`) | Sound |
 | Cancel, timeout or shutdown during a send | `CancelledError` is not caught by `except Exception` (`worker.py:192,207`); the marker or the `executing` state stays; resume is refused | Sound |
