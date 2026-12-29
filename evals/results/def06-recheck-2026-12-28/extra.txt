@@ -1,0 +1,192 @@
+base
+test_repeated_delegation[sqlite-False-False] passed
+   repeat False requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 2 answers ['answer first', 'answer second']
+test_repeated_delegation[sqlite-True-False] failed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'first', 2)] sends 2 answers ['answer first', 'answer first']
+test_repeated_delegation[sqlite-True-True] failed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': [], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), 'mid failed', ('mid', 'first', 2)] sends 2 answers ['answer first']
+test_repeated_delegation[sqlite-settled-False] failed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat settled requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), 'outer failed', ('mid', 'first', 2)] sends 2 answers ['answer first', 'answer first']
+test_repeated_delegation[postgres-False-False] passed
+   repeat False requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 2 answers ['answer first', 'answer second']
+test_repeated_delegation[postgres-True-False] failed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'first', 2)] sends 2 answers ['answer first', 'answer first']
+test_repeated_delegation[postgres-True-True] failed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': [], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), 'mid failed', ('mid', 'first', 2)] sends 2 answers ['answer first']
+test_repeated_delegation[postgres-settled-False] failed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat settled requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), 'outer failed', ('mid', 'first', 2)] sends 2 answers ['answer first', 'answer first']
+test_only_agent[sqlite-False-loop] passed
+   query loop success  []
+test_only_agent[sqlite-False-attached] passed
+   query attached success  []
+test_only_agent[sqlite-True-loop] failed
+   query loop success  ['non-agent', 'non-agent']
+test_only_agent[sqlite-True-attached] failed
+   query attached success  ['non-agent']
+test_only_agent[postgres-False-loop] passed
+   query loop success  []
+test_only_agent[postgres-False-attached] passed
+   query attached success  []
+test_only_agent[postgres-True-loop] failed
+   query loop success  ['non-agent', 'non-agent']
+test_only_agent[postgres-True-attached] failed
+   query attached success  ['non-agent']
+test_ack_lost[sqlite-False] passed
+   lost ack False success ['one']
+test_ack_lost[sqlite-True] passed
+   lost ack True success ['one', 'two']
+test_ack_lost[postgres-False] passed
+   lost ack False success ['one']
+test_ack_lost[postgres-True] passed
+   lost ack True success ['one', 'two']
+test_true_retry[sqlite] passed
+   transient retry success  ['second']
+test_true_retry[postgres] passed
+   transient retry success  ['second']
+test_frame_after_fault[sqlite-False] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes False success ['spec', 'failure'] 1 ['kept']
+test_frame_after_fault[sqlite-True] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes True success ['spec', 'failure'] 1 ['kept']
+test_frame_after_fault[postgres-False] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes False success ['spec', 'failure'] 1 ['kept']
+test_frame_after_fault[postgres-True] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes True success ['spec', 'failure'] 1 ['kept']
+test_overlap_rollback[sqlite-False] passed
+   rollback and retry False ['B', 'A'] ['B', 'A'] first statement fenced
+test_overlap_rollback[sqlite-True] passed
+   rollback and retry True ['old', 'B', 'A'] ['B', 'A'] first statement fenced
+test_overlap_rollback[postgres-False] passed
+   rollback and retry False ['B', 'A'] ['B', 'A'] first statement fenced
+test_overlap_rollback[postgres-True] passed
+   rollback and retry True ['old', 'B', 'A'] ['B', 'A'] first statement fenced
+test_failed_loop_item[sqlite] passed
+   loop ['failed', 'success'] ['keep']
+test_failed_loop_item[postgres] passed
+   loop ['failed', 'success'] ['keep']
+test_pause_per_item[sqlite] passed
+   page memory_entries field {'each:0:0:agent': True}
+   page memory_entries field {'each:1:0:agent': True}
+   two approvals and refused item commit success ['PROJ-0', 'PROJ-1'] sends 2 ['PROJ-0', 'PROJ-1']
+test_pause_per_item[postgres] passed
+   page memory_entries field {'each:0:0:agent': True}
+   page memory_entries field {'each:1:0:agent': True}
+   two approvals and refused item commit success ['PROJ-0', 'PROJ-1'] sends 2 ['PROJ-0', 'PROJ-1']
+count 34 failed 10
+head
+test_repeated_delegation[sqlite-False-False] passed
+   repeat False requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 2 answers ['answer first', 'answer second']
+test_repeated_delegation[sqlite-True-False] passed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 3 answers ['answer first', 'answer second']
+test_repeated_delegation[sqlite-True-True] passed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': [], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), 'mid failed', ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 3 answers ['answer second']
+test_repeated_delegation[sqlite-settled-False] passed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat settled requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), 'outer failed', ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 3 answers ['answer first', 'answer second']
+test_repeated_delegation[postgres-False-False] passed
+   repeat False requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 2 answers ['answer first', 'answer second']
+test_repeated_delegation[postgres-True-False] passed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 3 answers ['answer first', 'answer second']
+test_repeated_delegation[postgres-True-True] passed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': [], 'agent:1:mid': ['answer first']} memory []
+   repeat True requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), 'mid failed', ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 3 answers ['answer second']
+test_repeated_delegation[postgres-settled-False] passed
+   page memory_entries field {'agent:0:agent': True, 'agent:1:mid': True}
+   saved frames on page {'agent:0:agent': ['answer first'], 'agent:1:mid': ['answer first']} memory []
+   repeat settled requested ['first', 'second'] success  [('mid', 'first', 0), ('spec', 'first'), ('mid', 'first', 1), ('mid', 'first', 2), 'outer failed', ('mid', 'second', 0), ('spec', 'second'), ('mid', 'second', 1), ('mid', 'second', 2)] sends 3 answers ['answer first', 'answer second']
+test_only_agent[sqlite-False-loop] passed
+   query loop success  []
+test_only_agent[sqlite-False-attached] passed
+   query attached success  []
+test_only_agent[sqlite-True-loop] passed
+   query loop success  []
+test_only_agent[sqlite-True-attached] passed
+   query attached success  []
+test_only_agent[postgres-False-loop] passed
+   query loop success  []
+test_only_agent[postgres-False-attached] passed
+   query attached success  []
+test_only_agent[postgres-True-loop] passed
+   query loop success  []
+test_only_agent[postgres-True-attached] passed
+   query attached success  []
+test_ack_lost[sqlite-False] passed
+   lost ack False success ['one']
+test_ack_lost[sqlite-True] passed
+   lost ack True success ['one', 'two']
+test_ack_lost[postgres-False] passed
+   lost ack False success ['one']
+test_ack_lost[postgres-True] passed
+   lost ack True success ['one', 'two']
+test_true_retry[sqlite] passed
+   transient retry success  ['second']
+test_true_retry[postgres] passed
+   transient retry success  ['second']
+test_frame_after_fault[sqlite-False] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes False success ['spec', 'failure'] 1 ['kept']
+test_frame_after_fault[sqlite-True] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes True success ['spec', 'failure'] 1 ['kept']
+test_frame_after_fault[postgres-False] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes False success ['spec', 'failure'] 1 ['kept']
+test_frame_after_fault[postgres-True] passed
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   page memory_entries field {'agent:0:agent': True}
+   resumes True success ['spec', 'failure'] 1 ['kept']
+test_overlap_rollback[sqlite-False] passed
+   rollback and retry False ['B', 'A'] ['B', 'A'] first statement fenced
+test_overlap_rollback[sqlite-True] passed
+   rollback and retry True ['old', 'B', 'A'] ['B', 'A'] first statement fenced
+test_overlap_rollback[postgres-False] passed
+   rollback and retry False ['B', 'A'] ['B', 'A'] first statement fenced
+test_overlap_rollback[postgres-True] passed
+   rollback and retry True ['old', 'B', 'A'] ['B', 'A'] first statement fenced
+test_failed_loop_item[sqlite] passed
+   loop ['failed', 'success'] ['keep']
+test_failed_loop_item[postgres] passed
+   loop ['failed', 'success'] ['keep']
+test_pause_per_item[sqlite] passed
+   page memory_entries field {'each:0:0:agent': True}
+   page memory_entries field {'each:1:0:agent': True}
+   two approvals and refused item commit success ['PROJ-0', 'PROJ-1'] sends 2 ['PROJ-0', 'PROJ-1']
+test_pause_per_item[postgres] passed
+   page memory_entries field {'each:0:0:agent': True}
+   page memory_entries field {'each:1:0:agent': True}
+   two approvals and refused item commit success ['PROJ-0', 'PROJ-1'] sends 2 ['PROJ-0', 'PROJ-1']
+count 34 failed 0

@@ -1,0 +1,39 @@
+red 87 cases 31 failures match saved test names and parameters
+  test_a_caller_that_is_retried_after_a_resume 2
+  test_a_repeat_iteration_matches_its_own_child_calls 1
+  test_def18_a_for_each_item 4
+  test_def18_the_next_delegation_does_its_own_task 8
+  test_def18_three_agent_levels 8
+  test_only_an_attached_agent_can_return_memory_entries 4
+  test_two_equal_answers_of_two_delegations_are_two_entries 4
+prior 24 cases 24 failures match saved test names and parameters
+  test_def18_a_for_each_item 4
+  test_def18_the_next_delegation_does_its_own_task 8
+  test_def18_three_agent_levels 8
+  test_two_equal_answers_of_two_delegations_are_two_entries 4
+head 87 cases 0 failures match saved test names and parameters
+base-extra 34 cases 10 failures match saved test names and parameters
+  test_only_agent 4
+  test_repeated_delegation 6
+head-extra 34 cases 0 failures match saved test names and parameters
+Previous memory tests unchanged. Original defect test last 16 statements identical.
+Added IDs {'backend/tests/test_agent_frame_restore.py': 43, 'backend/tests/test_agent_memory_commit.py': 8} removed 0
+seed-0-no-postgres.txt 2508 passed, 273 skipped, 2 xfailed, 4 warnings in 205.42s (0:03:25)
+seed-0.txt 2781 passed, 2 xfailed, 4 warnings in 330.75s (0:05:30)
+seed-1.txt 2781 passed, 2 xfailed, 4 warnings in 326.78s (0:05:26)
+seed-2.txt 2781 passed, 2 xfailed, 4 warnings in 326.65s (0:05:26)
+seed-3-repeat.txt 2781 passed, 2 xfailed, 4 warnings in 325.56s (0:05:25)
+seed-3.txt 1 failed, 2780 passed, 2 xfailed, 4 warnings in 324.32s (0:05:24)
+seed-4.txt 2781 passed, 2 xfailed, 4 warnings in 325.99s (0:05:25)
+Serial order: 17 paired steps. Logged return codes as expected.
+Saved healthy sandbox: with the fix 20 pairs, max recorded 0.38
+Saved healthy sandbox: 6675090 20 pairs, max recorded 0.33
+Sandbox runtime and tests byte-identical on base and head
+Gate 40/40 saved passes, all 72 recorded hashes match HEAD. Scratch ID 1781f13046bc1cc2fa7b081b920823818a895178
+Request enforcement 8 passes recorded, PostgreSQL check: PostgreSQL verified: workflows/runs, tenant isolation, ownership, leases, fencing, encrypted connections and agent memory. Knowledge services are covered by scripts.check_kb_postgres. Remote calls were not made.
+Planned mutant case executions 94
+021517e {'agent:1:mid': ('agent:2:post', 0, 'first', False), 'agent:0:agent': ('agent:1:mid', 0, '', False)}
+b2a7101 {'agent:1:mid': ('agent:1:mid>1:post', 0, 'first', False), 'agent:0:agent': ('agent:1:mid', 0, '', False)}
+f3771b3 {'agent:1:mid': ('agent:1:mid>1:post', 0, 'first', False), 'agent:0:agent': ('agent:1:mid', 0, '', False)}
+prior {'agent:1:mid': ('agent:1:mid>1:post', 0, 'first', False), 'agent:0:agent': ('agent:1:mid', 0, '', False)}
+head {'agent:1:mid': ('agent:1:mid>1:post', 0, 'first', True), 'agent:0:agent': ('agent:1:mid', 0, '', True)}

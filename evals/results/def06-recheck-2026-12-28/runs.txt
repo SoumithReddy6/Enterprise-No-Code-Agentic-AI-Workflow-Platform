@@ -1,0 +1,10 @@
+base reviewer exit 1
+================== 10 failed, 24 passed, 1 warning in 14.40s ===================
+head reviewer exit 0
+======================== 34 passed, 1 warning in 10.24s ========================
+red submitted exit 1
+31 failed, 56 passed, 1 warning in 28.20s
+prior submitted exit 1
+24 failed, 19 deselected, 1 warning in 8.10s
+head submitted exit 0
+87 passed, 1 warning in 28.41s

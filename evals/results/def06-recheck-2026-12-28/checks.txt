@@ -1,0 +1,43 @@
+head
+README claims match: backend tests, scenarios, CI jobs, stack
+2783 tests collected in 2.09s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.17s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.76s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.15s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.75s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.14s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.74s
+0.32s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+0.27s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+2 passed, 19 deselected, 1 warning in 0.92s
+0.35s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.21s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.89s
+base
+README claims match: backend tests, scenarios, CI jobs, stack
+2732 tests collected in 2.05s
+0.27s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.22s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.83s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.17s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.76s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.16s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.75s
+0.25s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.15s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.75s
+0.26s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_reads_ok_when_required
+0.15s call     backend/tests/test_sandbox.py::test_a_healthy_sandbox_is_ok
+2 passed, 19 deselected, 1 warning in 0.74s
+..........xx.                                                            [100%]
+11 passed, 2 xfailed, 1 warning in 12.14s
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 26%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 52%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 79%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssss                [100%]
+273 skipped, 2510 deselected, 1 warning in 2.31s
