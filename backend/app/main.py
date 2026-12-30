@@ -5,6 +5,7 @@ import json
 import os
 import time
 from contextlib import asynccontextmanager
+from itertools import islice
 from pathlib import Path
 from typing import Any, Literal
 
@@ -26,10 +27,44 @@ from .platform_validation import kb_errors, platform_errors
 from .providers import ollama_models, supports
 from .readiness import Readiness
 from .registry import REGISTRY
+from .setting_limits import limit_errors
 from .storage import Store, WorkflowConflict, local_key
 from .tool_api import install_tool_routes
 from .tool_service import ToolService
 from .worker import Worker
+
+# The proxy and the document upload stop at 25 MB. This limit is higher, so that they give their own answer first.
+MAX_BODY_MB = 26
+
+
+class BodyLimitMiddleware:
+    """Refuse a request body over the limit with 413, before a parser reads it.
+
+    A declared length over the limit is refused without a read. The bytes that arrive are counted in each case,
+    because the length can be absent (a chunked request) or false."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        limit, size = MAX_BODY_MB * 1024 * 1024, 0
+        refusal = HTTPException(413, f"The request is over the {MAX_BODY_MB} MB limit.")
+
+        async def counted():
+            nonlocal size
+            message = await receive()
+            size += len(message.get("body", b""))
+            if size > limit:
+                raise refusal  # FastAPI lets an HTTPException from a middleware through as the response.
+            return message
+
+        declared = dict(scope["headers"]).get(b"content-length", b"")
+        # int() refuses a text of thousands of digits, so a length of 19 digits or more is not converted.
+        if declared.isdigit() and (len(declared) > 18 or int(declared) > limit):
+            return await JSONResponse({"detail": refusal.detail}, status_code=413)(scope, receive, send)
+        await self.app(scope, counted, send)
 
 
 class RunPage(JSONResponse):
@@ -99,6 +134,7 @@ def create_app(
 
     app = FastAPI(title="Relay Workflow API", version="0.2.0", lifespan=lifespan)
     app.state.store = store
+    app.add_middleware(BodyLimitMiddleware)  # Added first, so it is the innermost: its refusal is journaled too.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", "backend"])
     app.add_middleware(
         CORSMiddleware,
@@ -148,6 +184,9 @@ def create_app(
                 raise HTTPException(
                     422, "Unknown node configuration. Credentials must be stored separately and referenced by ID."
                 )
+        # Upper limits only (DEF-08): a draft with a missing, empty or unfinished setting must save.
+        if errors := list(islice((error for node in workflow.nodes for error in limit_errors(node)), 20)):
+            raise HTTPException(422, errors)
         return workflow.model_dump(mode="json")
 
     def fetch_run(id, tenant_id):

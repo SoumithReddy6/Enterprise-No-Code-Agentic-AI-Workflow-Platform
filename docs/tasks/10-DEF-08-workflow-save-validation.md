@@ -12,9 +12,20 @@
 
 A saved workflow cannot hold a setting over its declared limit, and the API has a request size limit.
 
+## User decision (2026-12-29)
+
+This replaces "validate each node config with its model" below.
+
+- Save refuses a setting only when its value is over a declared limit: too long, too many items, or too large a number.
+- A missing, empty or unfinished setting still saves, because a draft must stay possible.
+- Reason: full validation refuses 5 of the 9 workflows in `examples/` and a new block with an empty required setting.
+- A run keeps its full validation.
+- A setting with no declared limit gets no new limit here. The evidence lists these settings.
+
 ## Files to touch
 
-- `backend/app/main.py:81-88,121-133` (`safe_draft`: validate each node config with its model; keep the generic message that hides credential hints)
+- `backend/app/main.py:81-88,121-133` (`safe_draft`: ~~validate each node config with its model~~ refuse a setting over its declared limit, see the decision; keep the generic message that hides credential hints)
+- `backend/app/setting_limits.py` (new, 2026-12-29: the limit check; the config models do not change)
 - `backend/app/main.py` (a middleware that refuses a body over 26 MB with 413, before parsing)
 
 ## Tests to write first

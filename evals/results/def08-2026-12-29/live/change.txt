@@ -1,0 +1,12 @@
+27 MB, true length                   | HTTP/1.1 413 Content Too Large | {"detail":"The request is over the 26 MB limit."} | 0.3 MB, BrokenPipeError, then ConnectionResetError
+27 MB, chunked, no length            | HTTP/1.1 413 Content Too Large | {"detail":"The request is over the 26 MB limit."} | 26.2 MB, BrokenPipeError, then ConnectionResetError
+200 MB, chunked, no length           | HTTP/1.1 413 Content Too Large | {"detail":"The request is over the 26 MB limit."} | 26.2 MB, BrokenPipeError, then ConnectionResetError
+27 MB, false length 10               | HTTP/1.1 422 Unprocessable Content | {"detail":[{"loc":["body",0],"msg":"JSON decode error","type":"json_invalid"}]} | 0.2 MB, BrokenPipeError, then ConnectionResetError
+1 MB, false length 27 MB             | HTTP/1.1 413 Content Too Large | {"detail":"The request is over the 26 MB limit."} | 0.2 MB, BrokenPipeError, then ConnectionResetError
+1 MB, false length 2 MB              | no answer |  | 1.0 MB, all sent
+27 MB, chunked and false length 10   | HTTP/1.1 400 Bad Request | Invalid HTTP request received. | 0.1 MB, BrokenPipeError, then ConnectionResetError
+25 MB upload, true length            | HTTP/1.1 202 Accepted | {"id":"14e6a13a22e54e56a044badd39fef33d","filename":"live.txt","status":"queued","content_ | 25.0 MB, all sent
+25 MB upload, chunked                | HTTP/1.1 202 Accepted | {"id":"89a83128150348f5a68ed4c031f384c6","filename":"live.txt","status":"queued","content_ | 25.0 MB, all sent
+25 MB + 1 byte upload                | HTTP/1.1 413 Content Too Large | {"detail":"File limit is 25 MB"} | 25.0 MB, all sent
+stored documents: [26214402, 26214402]
+API still answers: HTTP/1.1 422 Unprocessable Content

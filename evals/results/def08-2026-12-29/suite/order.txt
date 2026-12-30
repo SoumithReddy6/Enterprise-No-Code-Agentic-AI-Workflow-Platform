@@ -1,0 +1,15 @@
+19:05:09 start seed-0
+19:11:11 end   seed-0 exit 0
+19:11:11 start seed-1
+19:17:08 end   seed-1 exit 0
+19:17:08 start seed-2
+19:23:04 end   seed-2 exit 0
+19:23:04 start seed-3
+19:28:59 end   seed-3 exit 0
+19:28:59 start seed-4
+19:34:46 end   seed-4 exit 0
+19:34:46 start seed-0-no-postgres
+19:38:28 end   seed-0-no-postgres exit 0
+19:38:36 start gate
+19:44:55 end   gate exit 0
+19:44:55 all steps done

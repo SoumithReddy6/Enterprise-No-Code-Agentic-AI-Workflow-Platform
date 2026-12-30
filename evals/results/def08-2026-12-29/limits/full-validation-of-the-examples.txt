@@ -1,0 +1,11 @@
+examples/ai-workflow.json accepted
+examples/hello-workflow.json accepted
+examples/purchase-routing.json accepted
+examples/request-admission/purchase-demo.json accepted
+examples/request-admission/purchase.json refused: reader: model string_too_short
+examples/request-admission/qa.json refused: reader: model string_too_short; agent: model string_too_short
+examples/request-admission/refund.json refused: reader: model string_too_short
+examples/request-admission/support.json refused: reader: model string_too_short
+examples/request-admission/yesno.json refused: reader: model string_too_short
+full validation of each config refuses 5 of 9 workflows
+a new block with no setting is refused for: condition, calculate, repeat, request_router, verify_extraction, switch, request_reader
