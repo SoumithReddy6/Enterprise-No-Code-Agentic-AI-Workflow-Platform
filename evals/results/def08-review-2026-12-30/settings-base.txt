@@ -1,0 +1,32 @@
+llm 1 model True post 201 put 200 read-back 1
+llm 1.01 model False post 201 put 200 read-back 1.01
+llm '1.5' model False post 201 put 200 read-back '1.5'
+llm 2 model False post 201 put 200 read-back 2
+llm 2.01 model False post 201 put 200 read-back 2.01
+agent 1 model True post 201 put 200 read-back 1
+agent 1.01 model False post 201 put 200 read-back 1.01
+agent '1.5' model False post 201 put 200 read-back '1.5'
+agent 2 model False post 201 put 200 read-back 2
+agent 2.01 model False post 201 put 200 read-back 2.01
+query 1 model True post 201 put 200 read-back 1
+query 1.01 model False post 201 put 200 read-back 1.01
+query '1.5' model False post 201 put 200 read-back '1.5'
+query 2 model False post 201 put 200 read-back 2
+query 2.01 model False post 201 put 200 read-back 2.01
+id 201 reflected True None
+id also in setting 201 reflected True None
+value 201 reflected True None
+unknown 422 reflected False Unknown node configuration. Credentials must be stored separately and referenced by ID.
+free key 201 reflected True None
+case id 201 reflected True None
+extra node field 422 reflected True
+boundary model True run submit 201 save 201
+at schema cap model True run submit 201 save 201
+float cap model True run submit 201 save 201
+strictly over as decimal model False run submit 422 save 201
+high exponent model False run submit 422 save 201
+unfinished model False run submit 422 save 201
+padded matching Content-Length run submit 201 normal save 201 padded save 201
+NaN schema, before/after 20000 20001 default after None save 201 model before/after True False unchanged PUT 200
+1e400 schema 201
+stored size 19997

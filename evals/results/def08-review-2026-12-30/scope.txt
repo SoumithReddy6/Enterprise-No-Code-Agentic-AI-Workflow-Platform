@@ -1,0 +1,43 @@
+33360044146da98db8fb669dd29534f65196f81a
+8558b43dd2e04e7def548aea462c2b226d8fa1b5
+M	README.md
+M	backend/app/main.py
+A	backend/app/setting_limits.py
+D	backend/tests/defects/test_def08_workflow_save_size.py
+A	backend/tests/test_workflow_save_limits.py
+M	docs/defects.md
+M	docs/gap-audit.md
+M	docs/resume-evidence.md
+M	docs/tasks/10-DEF-08-workflow-save-validation.md
+M	evals/results/def06-2026-12-28/review-fix/README.md
+A	evals/results/def08-2026-12-29/README.md
+A	evals/results/def08-2026-12-29/gate/console.txt
+A	evals/results/def08-2026-12-29/gate/report.json
+A	evals/results/def08-2026-12-29/limits/full-validation-of-the-examples.txt
+A	evals/results/def08-2026-12-29/limits/full_validation.py
+A	evals/results/def08-2026-12-29/limits/no-declared-limit.txt
+A	evals/results/def08-2026-12-29/limits/no_limit.py
+A	evals/results/def08-2026-12-29/limits/still-saves-change.txt
+A	evals/results/def08-2026-12-29/limits/still-saves-parent.txt
+A	evals/results/def08-2026-12-29/limits/still_saves.py
+A	evals/results/def08-2026-12-29/live/change.txt
+A	evals/results/def08-2026-12-29/live/live.py
+A	evals/results/def08-2026-12-29/live/parent.txt
+A	evals/results/def08-2026-12-29/mutants/mutants.py
+A	evals/results/def08-2026-12-29/mutants/summary.json
+A	evals/results/def08-2026-12-29/suite/compare.py
+A	evals/results/def08-2026-12-29/suite/compare.txt
+A	evals/results/def08-2026-12-29/suite/order.txt
+A	evals/results/def08-2026-12-29/suite/seed-0-no-postgres.txt
+A	evals/results/def08-2026-12-29/suite/seed-0.txt
+A	evals/results/def08-2026-12-29/suite/seed-1.txt
+A	evals/results/def08-2026-12-29/suite/seed-2.txt
+A	evals/results/def08-2026-12-29/suite/seed-3.txt
+A	evals/results/def08-2026-12-29/suite/seed-4.txt
+A	evals/results/def08-2026-12-29/suite/seed.sh
+A	evals/results/def08-2026-12-29/suite/static.txt
+A	evals/results/def08-2026-12-29/tests-first/change-green.txt
+A	evals/results/def08-2026-12-29/tests-first/parent-red.txt
+git diff --check 3336004..HEAD exit 2
+  49 evals/results/def08-2026-12-29/tests-first/parent-red.txt
+same excluding parent-red.txt exit 0

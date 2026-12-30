@@ -1,0 +1,78 @@
+Collection 2783 to 2913 removed one strict xfail and added 131 cases. Moved test body AST identical.
+PostgreSQL parameter IDs 273
+Fresh red failures identical to saved IDs 86 passing controls 45 fresh green 131
+11 test_a_limit_inside_a_validator_is_the_same_for_save_and_run
+9 test_a_limit_is_checked_while_another_setting_is_missing_or_wrong
+1 test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing
+13 test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong
+1 test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected
+4 test_an_oversized_body_is_not_read_to_its_end
+20 test_an_oversized_request_body_is_refused_before_parsing
+1 test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit
+20 test_each_limit_that_a_node_type_declares_is_checked_on_save
+1 test_one_field_rule_is_measured_like_its_model
+1 test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow
+1 test_the_message_names_the_block_and_the_setting_and_never_the_value
+1 test_the_number_of_messages_has_a_limit
+2 test_the_request_size_limit_is_exact
+500 responses ['broken character]', 'broken character in a measured schema]']
+seed-0-no-postgres.txt {'x': 1, '.': 2639, 's': 273} 2639 passed, 273 skipped, 1 xfailed, 4 warnings in 219.65s (0:03:39)
+seed-0.txt {'x': 1, '.': 2912} 2912 passed, 1 xfailed, 4 warnings in 358.19s (0:05:58)
+seed-1.txt {'x': 1, '.': 2912} 2912 passed, 1 xfailed, 4 warnings in 352.99s (0:05:52)
+seed-2.txt {'x': 1, '.': 2912} 2912 passed, 1 xfailed, 4 warnings in 352.55s (0:05:52)
+seed-3.txt {'x': 1, '.': 2912} 2912 passed, 1 xfailed, 4 warnings in 351.73s (0:05:51)
+seed-4.txt {'x': 1, '.': 2912} 2912 passed, 1 xfailed, 4 warnings in 342.98s (0:05:42)
+Saved gate 40 passed, S rows 34 matching SHA-256 records 73
+Examples identical. Unbounded fields identical after dropping 2 duplicate numeric rows.
+Submitted rows 50
+M00 ran 131 planned failures 0 extra 0 all match
+M01-no-limit-check ran 131 planned failures 4 extra 56 all match
+M02-full-validation-on-save ran 131 planned failures 8 extra 51 all match
+M03-the-model-is-asked-for-its-limit-errors ran 131 planned failures 11 extra 29 all match
+M04-post-not-checked ran 131 planned failures 3 extra 56 all match
+M05-put-not-checked ran 131 planned failures 2 extra 0 all match
+M06-only-the-first-block ran 131 planned failures 2 extra 0 all match
+M07-limits-before-unknown-settings ran 131 planned failures 1 extra 1 all match
+M08-no-limit-on-the-messages ran 131 planned failures 1 extra 0 all match
+M10-text-limit-off-by-one ran 131 planned failures 6 extra 23 all match
+M11-item-limit-off-by-one ran 131 planned failures 3 extra 5 all match
+M12-number-limit-off-by-one ran 131 planned failures 4 extra 6 all match
+M13-no-text-limit ran 131 planned failures 2 extra 36 all match
+M14-no-item-limit ran 131 planned failures 2 extra 5 all match
+M15-no-number-limit ran 131 planned failures 3 extra 15 all match
+M16-lists-not-walked ran 131 planned failures 4 extra 14 all match
+M17-nested-models-not-walked ran 131 planned failures 3 extra 13 all match
+M18-only-the-first-item ran 131 planned failures 3 extra 3 all match
+M19-item-limit-on-unfinished-text ran 131 planned failures 1 extra 1 all match
+M20-optional-setting-counted-two-times ran 131 planned failures 2 extra 0 all match
+M22-the-value-in-the-message ran 131 planned failures 1 extra 4 all match
+M23-no-block-in-the-message ran 131 planned failures 2 extra 46 all match
+M24-number-in-text-not-read ran 131 planned failures 4 extra 0 all match
+M25-a-list-in-a-text-setting-not-measured ran 131 planned failures 1 extra 0 all match
+M30-no-option-limit ran 131 planned failures 5 extra 2 all match
+M31-no-filter-limit ran 131 planned failures 4 extra 2 all match
+M32-no-case-id-limit ran 131 planned failures 2 extra 1 all match
+M33-inherited-setting-not-found ran 131 planned failures 2 extra 4 all match
+M34-no-output-schema-limit ran 131 planned failures 2 extra 2 all match
+M35-no-limit-for-one-rule ran 131 planned failures 1 extra 2 all match
+M36-no-limit-for-the-checks ran 131 planned failures 2 extra 3 all match
+M37-no-limit-for-the-checks-of-a-reader ran 131 planned failures 2 extra 0 all match
+M38-no-limit-for-the-whole-reader ran 131 planned failures 2 extra 0 all match
+M39-defaults-not-counted ran 131 planned failures 3 extra 6 all match
+M21-the-key-of-a-filter-in-the-message ran 131 planned failures 1 extra 1 all match
+M40-defaults-of-nested-settings-not-counted ran 131 planned failures 2 extra 4 all match
+M41-white-space-of-unfinished-text-counted ran 131 planned failures 2 extra 0 all match
+M42-unfinished-text-not-measured ran 131 planned failures 2 extra 0 all match
+M43-a-broken-character-stops-the-count ran 131 planned failures 1 extra 0 all match
+M50-no-body-limit ran 131 planned failures 11 extra 15 all match
+M51-only-the-declared-length ran 131 planned failures 17 extra 1 all match
+M52-the-declared-length-not-used ran 131 planned failures 2 extra 0 all match
+M53-a-false-length-is-trusted ran 131 planned failures 11 extra 0 all match
+M54-a-very-long-length-is-converted ran 131 planned failures 1 extra 0 all match
+M55-limit-of-25-mb ran 131 planned failures 3 extra 23 all match
+M56-limit-of-24-mb ran 131 planned failures 2 extra 24 all match
+M57-body-limit-off-by-one ran 131 planned failures 2 extra 2 all match
+M58-another-error-for-a-large-body ran 131 planned failures 10 extra 8 all match
+M59-body-limit-outside-the-journal ran 131 planned failures 5 extra 0 all match
+M00-end ran 131 planned failures 0 extra 0 all match
+Complete replay summary matches saved JSON, including exits and all failure sets.

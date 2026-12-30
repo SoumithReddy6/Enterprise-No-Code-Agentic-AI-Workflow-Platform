@@ -1,0 +1,27 @@
+disconnect JSON status [400] receive 2 heartbeat False complete True exception -
+workflows after disconnect 0
+split valid status [201] receive 3 heartbeat False complete True exception -
+zero padded status [201] receive 1 heartbeat False complete True exception -
+over declared status [422] receive 1 heartbeat False complete True exception -
+exact JSON + padding status [201] receive 27 heartbeat False complete True exception -
+false short status [422] receive 27 heartbeat False complete True exception -
+no length status [422] receive 27 heartbeat False complete True exception -
+27 MiB offered to health status [200] receive 0 heartbeat False complete True exception -
+27 MiB offered to logout status [200] receive 0 heartbeat False complete True exception -
+same logout declared status [200] receive 0 heartbeat False complete True exception -
+disconnect upload status [500] receive 2 heartbeat False complete True exception -
+file cap status [413] receive 26 heartbeat False complete True exception - File limit is 25 MB
+file cap crossed before body cap status [413] receive 26 heartbeat False complete True exception - File limit is 25 MB
+body cap first status [413] receive 26 heartbeat False complete True exception - File limit is 25 MB
+stored documents after partial and over 0
+exact upload status [202] receive 25 heartbeat False complete True exception -
+stored bytes 26214400 identical True
+SSE disconnect status [200] receive 2 heartbeat True complete False exception -
+SSE declared status [200] receive 28 heartbeat True complete False exception -
+SSE undeclared status [200] receive 28 heartbeat True complete False exception -
+SSE short length status [200] receive 28 heartbeat True complete False exception -
+declared cancel status [200] receive 0 heartbeat False complete True exception -
+run status cancelled
+no length cancel status [200] receive 0 heartbeat False complete True exception -
+run status cancelled
+health after status [200] receive 0 heartbeat False complete True exception -
