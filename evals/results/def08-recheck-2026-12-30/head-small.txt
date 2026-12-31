@@ -1,0 +1,10 @@
+('checks', (201, 200, True)) 15
+('checks', (422,)) 15
+('draft', (201, 200, True)) 5
+('non-text', (201, 200, True)) 15
+('non-text', (422,)) 15
+('reader', (201, 200, True)) 15
+('reader', (422,)) 15
+('schema', (201, 200, True)) 15
+('schema', (422,)) 15
+failed unchanged updates 0

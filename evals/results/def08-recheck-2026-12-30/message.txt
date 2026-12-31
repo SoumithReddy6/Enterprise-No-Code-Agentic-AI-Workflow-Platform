@@ -1,0 +1,16 @@
+M00 control passes 0 failed of 152 []
+str returned 1 marker in message False
+list returned 1 marker in message False
+message test pass
+failed before checking the message False
+M22-the-value-in-the-message killed 39 failed of 152 []
+str NameError name 'text' is not defined
+list NameError name 'text' is not defined
+message test assert 500 == 422
+failed before checking the message True
+same failed IDs as submitted True
+M22-corrected killed 5 failed of 152 []
+str returned 1 marker in message True
+list returned 1 marker in message True
+message test AssertionError: assert ['writer: sys...0,000 bytes.'] == ['writer: sys...0,000 bytes.']
+failed before checking the message False

@@ -1,0 +1,2 @@
+{'paths': 23, 'cases': 1408, 'accepted model': 161, 'upper limit refusals': 508}
+wrong upper-limit result or valid model refused 0

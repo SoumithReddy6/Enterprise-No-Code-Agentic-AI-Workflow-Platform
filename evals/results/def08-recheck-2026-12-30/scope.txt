@@ -1,0 +1,68 @@
+33360044146da98db8fb669dd29534f65196f81a
+8558b43dd2e04e7def548aea462c2b226d8fa1b5
+ff23502c131d6e6b0f0cf3a64ae6657532f4ba69
+42e922f109303f19e047077eb22caa62f59bd901
+A	docs/reviews/def08-review-2026-12-30.md
+A	evals/results/def08-review-2026-12-30/README.md
+A	evals/results/def08-review-2026-12-30/bodies-base.txt
+A	evals/results/def08-review-2026-12-30/bodies-head.txt
+A	evals/results/def08-review-2026-12-30/bodies.py
+A	evals/results/def08-review-2026-12-30/compare_models.py
+A	evals/results/def08-review-2026-12-30/comparison.txt
+A	evals/results/def08-review-2026-12-30/drift.py
+A	evals/results/def08-review-2026-12-30/drift.txt
+A	evals/results/def08-review-2026-12-30/evidence.py
+A	evals/results/def08-review-2026-12-30/evidence.txt
+A	evals/results/def08-review-2026-12-30/perf.py
+A	evals/results/def08-review-2026-12-30/perf.txt
+A	evals/results/def08-review-2026-12-30/replay.txt
+A	evals/results/def08-review-2026-12-30/scope.txt
+A	evals/results/def08-review-2026-12-30/settings-base.txt
+A	evals/results/def08-review-2026-12-30/settings-head.txt
+A	evals/results/def08-review-2026-12-30/settings.py
+M	README.md
+M	backend/app/main.py
+M	backend/app/setting_limits.py
+M	backend/tests/test_workflow_save_limits.py
+M	docs/defects.md
+M	docs/gap-audit.md
+M	docs/resume-evidence.md
+M	docs/tasks/10-DEF-08-workflow-save-validation.md
+M	evals/results/def08-2026-12-29/README.md
+A	evals/results/def08-2026-12-29/review-fix/README.md
+A	evals/results/def08-2026-12-29/review-fix/gate/console.txt
+A	evals/results/def08-2026-12-29/review-fix/gate/report.json
+A	evals/results/def08-2026-12-29/review-fix/live/change.txt
+A	evals/results/def08-2026-12-29/review-fix/live/live.py
+A	evals/results/def08-2026-12-29/review-fix/live/parent.txt
+A	evals/results/def08-2026-12-29/review-fix/mutants/console.txt
+A	evals/results/def08-2026-12-29/review-fix/mutants/mutants.py
+A	evals/results/def08-2026-12-29/review-fix/mutants/summary.json
+A	evals/results/def08-2026-12-29/review-fix/request-enforcement/console.txt
+A	evals/results/def08-2026-12-29/review-fix/request-enforcement/report.json
+A	evals/results/def08-2026-12-29/review-fix/reviewer-probes/bodies-fix.txt
+A	evals/results/def08-2026-12-29/review-fix/reviewer-probes/comparison-fix.txt
+A	evals/results/def08-2026-12-29/review-fix/reviewer-probes/drift-fix.txt
+A	evals/results/def08-2026-12-29/review-fix/reviewer-probes/perf-fix.txt
+A	evals/results/def08-2026-12-29/review-fix/reviewer-probes/perf-nan.py
+A	evals/results/def08-2026-12-29/review-fix/reviewer-probes/settings-fix.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/compare.py
+A	evals/results/def08-2026-12-29/review-fix/suite/compare.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/order.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/queue.sh
+A	evals/results/def08-2026-12-29/review-fix/suite/seed-0.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/seed-1.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/seed-2.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/seed-3.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/seed-4.txt
+A	evals/results/def08-2026-12-29/review-fix/suite/static.txt
+A	evals/results/def08-2026-12-29/review-fix/tests-first/change-green.txt
+A	evals/results/def08-2026-12-29/review-fix/tests-first/parent-red.txt
+3336004..8558b43 diff --check exit 2
+  49 evals/results/def08-2026-12-29/tests-first/parent-red.txt
+8558b43..ff23502 diff --check exit 0
+ff23502..HEAD diff --check exit 0
+3336004..HEAD diff --check exit 2
+  49 evals/results/def08-2026-12-29/tests-first/parent-red.txt
+combined without original transcript exit 0
+original transcript diff exit 0
