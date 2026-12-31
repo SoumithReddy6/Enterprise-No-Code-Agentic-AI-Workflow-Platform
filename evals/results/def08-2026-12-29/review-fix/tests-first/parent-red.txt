@@ -1,0 +1,165 @@
+........................................................................ [ 47%]
+...FFFFFF.......................FFFFFFFF...............................F [ 94%]
+FFFFF...                                                                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert (['llm', 'agent', 'query'] == ['llm', 'agent', 'query']
+
+      Use -v to get more diff and [('claude', 1...imit of 2.'])] == []
+
+      Left contains 5 more items, first extra item: ('claude', 1.01, None)
+      Use -v to get more diff)
+red/backend/tests/test_workflow_save_limits.py:310: AssertionError: assert (['llm', 'agent', 'query'] == ['llm', 'agent', 'query']
+E   AssertionError: assert (['llm', 'agent', 'query'] == ['llm', 'agent', 'query']
+
+      Use -v to get more diff and [('claude', 1...imit of 2.'])] == []
+
+      Left contains 5 more items, first extra item: ('claude', 1.01, None)
+      Use -v to get more diff)
+red/backend/tests/test_workflow_save_limits.py:310: AssertionError: assert (['llm', 'agent', 'query'] == ['llm', 'agent', 'query']
+E   AssertionError: assert (['llm', 'agent', 'query'] == ['llm', 'agent', 'query']
+
+      Use -v to get more diff and [('claude', 1...imit of 2.'])] == []
+
+      Left contains 5 more items, first extra item: ('claude', 1.01, None)
+      Use -v to get more diff)
+red/backend/tests/test_workflow_save_limits.py:310: AssertionError: assert (['llm', 'agent', 'query'] == ['llm', 'agent', 'query']
+E   AssertionError: assert (200, {'id': ...96610+00:00'}) == (422, {'detai...imit of 1.']})
+
+      At index 0 diff: 200 != 422
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: assert (200, {'id': ...96610+00:00'}) == (422, {'detai...imit of 1.']})
+E   AssertionError: assert (200, {'id': ...72713+00:00'}) == (422, {'detai...imit of 1.']})
+
+      At index 0 diff: 200 != 422
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: assert (200, {'id': ...72713+00:00'}) == (422, {'detai...imit of 1.']})
+E   AssertionError: assert (200, {'id': ...47123+00:00'}) == (422, {'detai...imit of 1.']})
+
+      At index 0 diff: 200 != 422
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: assert (200, {'id': ...47123+00:00'}) == (422, {'detai...imit of 1.']})
+E   AssertionError: assert {'12.00000000...of 12.'], ...} == {'12.00000000...of 12.'], ...}
+
+      Omitting 14 identical items, use -vv to show
+      Differing items:
+      {'12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000...000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001': None} != {'12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000...0000000000000000000000000000000000000000000000000000000000000000000001': ['block: max_steps is over its limit of 12.']}
+      {'12.0000000000000001': None} !=...
+
+      ...Full output truncated (3 lines hidden), use '-vv' to show
+red/backend/tests/test_workflow_save_limits.py:382: AssertionError: assert {'12.00000000...of 12.'], ...} == {'12.00000000...of 12.'], ...}
+E   AssertionError: assert {'16384.00000...6,384.'], ...} == {'16384.00000...6,384.'], ...}
+
+      Omitting 14 identical items, use -vv to show
+      Differing items:
+      {'16384.0000000000000001': None} != {'16384.0000000000000001': ['block: max_tokens is over its limit of 16,384.']}
+      {'16384.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000...000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001': None} != {'16384.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000...0000000000000000000000000000000000000...
+
+      ...Full output truncated (3 lines hidden), use '-vv' to show
+red/backend/tests/test_workflow_save_limits.py:382: AssertionError: assert {'16384.00000...6,384.'], ...} == {'16384.00000...6,384.'], ...}
+E   AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'NaN': [False, False]} != {'NaN': [False, True]}
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:433: AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+E   AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'NaN': [False, False]} != {'NaN': [False, True]}
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:433: AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+E   AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'NaN': [False, False]} != {'NaN': [False, True]}
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:433: AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+E   AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'NaN': [False, False]} != {'NaN': [False, True]}
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:433: AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+E   AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'NaN': [False, False]} != {'NaN': [False, True]}
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:433: AssertionError: assert {'NaN': [Fals...[False, True]} == {'NaN': [Fals...[False, True]}
+E   AssertionError: assert {('output sch...000 bytes.']}} == {}
+
+      Left contains 3 more items:
+      {('extraction checks', 20000): {'detail': ['block: expected_schema, together '
+                                                 'with the settings that are counted '
+                                                 'with it, is over the limit of '
+                                                 '20,000 bytes.']},
+       ('list in a text setting', 20000): {'detail': ['block: system is over its '...
+
+      ...Full output truncated (4 lines hidden), use '-vv' to show
+red/backend/tests/test_workflow_save_limits.py:453: AssertionError: assert {('output sch...000 bytes.']}} == {}
+E   AssertionError: assert {('small', 19...(413, 0), ...} == {('small', 19...(201, 1), ...}
+
+      Omitting 2 identical items, use -vv to show
+      Differing items:
+      {('small', 5000): (413, 0)} != {('small', 5000): (201, 1)}
+      {('zero', 19): 413} != {('zero', 19): 422}
+      {('small', 19): (413, 0)} != {('small', 19): (201, 1)}
+      {('zero', 5000): 413} != {('zero', 5000): 422}
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:602: AssertionError: assert {('small', 19...(413, 0), ...} == {('small', 19...(201, 1), ...}
+E   fastapi.exceptions.HTTPException: 413: The request is over the 26 MB limit.
+
+The above exception was the direct cause of the following exception:
+E   RuntimeError: Caught handled exception, but response already started.
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:56: RuntimeError: Caught handled exception, but response already started.
+E   fastapi.exceptions.HTTPException: 413: The request is over the 26 MB limit.
+
+The above exception was the direct cause of the following exception:
+E   RuntimeError: Caught handled exception, but response already started.
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:56: RuntimeError: Caught handled exception, but response already started.
+E   fastapi.exceptions.HTTPException: 413: The request is over the 26 MB limit.
+
+The above exception was the direct cause of the following exception:
+E   RuntimeError: Caught handled exception, but response already started.
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:56: RuntimeError: Caught handled exception, but response already started.
+E   fastapi.exceptions.HTTPException: 413: The request is over the 26 MB limit.
+
+The above exception was the direct cause of the following exception:
+E   RuntimeError: Caught handled exception, but response already started.
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:56: RuntimeError: Caught handled exception, but response already started.
+E   fastapi.exceptions.HTTPException: 413: The request is over the 26 MB limit.
+red/backend/app/main.py:60: fastapi.exceptions.HTTPException: 413: The request is over the 26 MB limit.
+=============================== warnings summary ===============================
+../../../../../../../...venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  .venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]
+FAILED backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]
+FAILED backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]
+FAILED backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]
+FAILED backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]
+FAILED backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]
+FAILED backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]
+FAILED backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change
+FAILED backend/tests/test_workflow_save_limits.py::test_zeros_before_the_declared_length_do_not_count
+FAILED backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]
+FAILED backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away
+20 failed, 132 passed, 1 warning in 13.54s
+exit 1

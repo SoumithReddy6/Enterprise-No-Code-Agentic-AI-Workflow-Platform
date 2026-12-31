@@ -1,0 +1,52 @@
+Collected 2913 to 2934 new 21 lost 0
+PostgreSQL parameter IDs 273
+Red failures 20 all match saved IDs. Passes 132 green 152
+4 test_a_large_body_ends_the_event_stream_without_an_error
+5 test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored
+1 test_a_workflow_that_saves_can_be_saved_again_with_no_change
+1 test_after_the_answer_started_the_limit_is_a_client_that_went_away
+2 test_number_text_of_a_whole_number_setting_is_compared_exactly
+3 test_put_refuses_a_temperature_over_the_limit_of_claude
+3 test_the_temperature_limit_depends_on_the_provider_like_in_the_model
+1 test_zeros_before_the_declared_length_do_not_count
+New passing cases on parent ['backend/tests/test_workflow_save_limits.py::test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length']
+seed-0.txt 2933 passed, 1 xfailed, 4 warnings in 339.89s (0:05:39)
+seed-1.txt 2933 passed, 1 xfailed, 4 warnings in 340.31s (0:05:40)
+seed-2.txt 2933 passed, 1 xfailed, 4 warnings in 337.34s (0:05:37)
+seed-3.txt 2933 passed, 1 xfailed, 4 warnings in 339.00s (0:05:38)
+seed-4.txt 2933 passed, 1 xfailed, 4 warnings in 339.01s (0:05:39)
+gate 40 passed. Matching SHA256 records 73
+S rows 34
+backend stage 0
+request-enforcement 9 passed. Matching SHA256 records 74
+bodies matches reviewer-probes
+compare_models matches reviewer-probes
+settings matches reviewer-probes
+All old planned IDs unchanged. Changed mutations ['M10', 'M12', 'M24', 'M25', 'M34', 'M43', 'M51', 'M53', 'M54', 'M57']
+Saved rows 76 old mutants 48 new mutants 26
+Mode selected all rows matched expected IDs and exits, no skips or errors {'ran': 563, 'planned': 259, 'failed': 259}
+M02-full-validation-on-save unmarked extra-failure delta 1
+M10-text-limit-off-by-one old extra-failure delta 0
+M12-number-limit-off-by-one old extra-failure delta 0
+M22-the-value-in-the-message unmarked extra-failure delta 33
+M23-no-block-in-the-message unmarked extra-failure delta 1
+M24-number-in-text-not-read old extra-failure delta 0
+M25-a-list-in-a-text-setting-not-measured old extra-failure delta 0
+M34-no-output-schema-limit old extra-failure delta 0
+M43-a-broken-character-stops-the-count old extra-failure delta 0
+M51-only-the-declared-length old extra-failure delta 0
+M53-a-false-length-is-trusted old extra-failure delta 0
+M54-a-very-long-length-is-converted old extra-failure delta 0
+M57-body-limit-off-by-one old extra-failure delta 0
+Rows where the field rule comparison fails per saved summary
+M01-no-limit-check also_failed
+M02-full-validation-on-save also_failed
+M03-the-model-is-asked-for-its-limit-errors also_failed
+M04-post-not-checked also_failed
+M16-lists-not-walked also_failed
+M17-nested-models-not-walked also_failed
+M23-no-block-in-the-message also_failed
+M35-no-limit-for-one-rule planned
+M39-defaults-not-counted planned
+N50-rule-limit-of-the-model-19999 planned
+N51-rule-limit-of-the-model-20001 planned

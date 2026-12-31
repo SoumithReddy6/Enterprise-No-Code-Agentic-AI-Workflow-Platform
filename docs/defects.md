@@ -31,7 +31,7 @@ Run them:
 | DEF-06 | Medium | **Fixed (2026-12-28).** Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `backend/tests/test_agent_memory_commit.py` |
 | DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
 | DEF-07 | Low | **Fixed (2026-12-26, W07).** One job row with no run row blocks the whole queue | `backend/tests/test_claim_rules.py::test_an_orphan_job_…` |
-| DEF-08 | Low | A saved workflow can hold a setting far over its declared limit | `test_def08_workflow_save_size.py` |
+| DEF-08 | Low | **Fixed (2026-12-29; review fix 2026-12-30).** A saved workflow can hold a setting far over its declared limit | `backend/tests/test_workflow_save_limits.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
 | DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
 | DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
@@ -504,9 +504,24 @@ entry of the first delegation was also saved two times (R1), because the frame k
 
 **Fixed (2026-12-28).** `agent_runtime.saved_by_this_call`: an Agent continues from a frame only when the saved
 step has the invocation that this call would give it. The invocation of a specialist's step starts with the
-invocation of its delegation, which has the caller's step in it, so two delegations are always different. A
-specialist's task must be the same too, because a caller that starts again uses the same invocations. A frame
-of another call is not used, and its memory entries are not taken. The form of a frame does not change.
+invocation of its delegation, which has the caller's step in it, so two delegations are always different. The
+rendered task text of a specialist (its prompt after the template is filled) must be the same too, because a
+caller that starts again uses the same invocations. A frame of another call is not used, and its memory
+entries are not taken. The form of a frame does not change.
+
+The check compares the rendered text and not the raw task (corrected 2026-12-29, re-check R5). When the
+`user_prompt` of the specialist has no `{input}`, two different tasks give the same text, and the second part of
+the check cannot tell them apart. This matters only for a caller that starts again; see the condition below.
+
+**Condition for a later change (2026-12-29, re-check R4).** A retry of a whole Agent after a resume could send a
+write two times. The restored specialist uses its frame, finishes, and its frame is then gone from the memory of
+the worker. If the caller now starts again from the beginning, the specialist starts from the beginning too, and
+its model can ask for the same write at another step. That step has another invocation, so the stored result is
+not found, and the write is sent again. The re-check reproduced this with a forced error only. **No current error
+causes it:** only a `TransientToolError` retries a node, only `tool_service.py` raises it, and an Agent runs its
+tools through `execute_with_policy`, which gives the last failure to the model as a `tool_error`. This must be
+solved before a retry of a whole Agent is added: restore the settled steps on each attempt, or stop before the
+next send. The check of the raw task (R5) belongs to the same change.
 
 Frames of older releases:
 
@@ -581,7 +596,50 @@ use and slow lists, not execution.
 **Suggested fix.** Validate each node's config with its model on save, and add a body size limit
 in the API.
 
-**Test.** `backend/tests/defects/test_def08_workflow_save_size.py`
+**User decision (2026-12-29), which replaces the first half of the suggested fix.** Save refuses a setting only
+when its value is over a declared limit: text too long, too many items, or a number too large. A missing, empty
+or unfinished setting still saves, because a draft must stay possible. Reason: full validation refuses 5 of the 9
+workflows in `examples/`, and a new block with an empty required setting. A run keeps its full validation.
+
+**Fixed (2026-12-29).** `POST` and `PUT /api/workflows` check each setting with
+`backend/app/setting_limits.py`, also inside nested settings (a Switch case, a stop rule, a field rule). The check
+reads the limits from the config model and measures the raw value itself, because the model often stops before it
+measures: a missing setting skips the size rules of the whole model, and `1e400`, `12.5` or a broken character skip
+the limit of their own setting. Limits that are only in a validator or a pattern are repeated in that module, and a
+test compares each one with its model. The answer is 422 with at most 20 messages. A message names the block and the
+setting, and never the value of a setting. **The ID of the block is not hidden:** the message starts with it, because the
+editor uses it to find the block. The ID has a fixed pattern, and the message goes only to the sender. An unknown
+setting keeps the general message.
+
+**The request size limit** (`BodyLimitMiddleware` in `main.py`, 26 MB; text corrected 2026-12-30, review R4):
+
+- A declared length (`Content-Length`) over the limit gives 413 on each route, before the route starts.
+- Without a true declared length, the limit applies when a route reads the body. A route that parses a body gives 413
+  before it parses.
+- **A route that reads no body still does its action.** Example: a cancel with 27 MB in chunks cancels the run and gives
+  200. No route reads a body only to measure it.
+- When the answer has started, a 413 is no longer possible. The route then sees a client that went away. Example: the
+  event stream of a run ends, with no exception.
+
+A document upload of 25 MB still works.
+
+**Review fix (2026-12-30, `docs/reviews/def08-review-2026-12-30.md`, R1 to R6).** With the provider `claude`, the maximum
+temperature is 1 in `llm`, `agent` and `query`; for the other providers it is 2 (R1). The text of a whole-number setting
+is compared as an exact decimal; a decimal setting is compared as a float, as a run reads it (R2). Each size is measured
+as the setting arrives and as storage keeps it (`null` for `NaN`), and the larger size counts (R3). So a saved workflow can
+be saved again with no change, but only if the complete update request, with its default settings and timestamp, is not over
+the body limit (corrected after the re-check, R10). After the answer started, the size limit raises nothing (R4). Zeros before the
+declared length do not count (R5). A test compares the limit of one field rule directly with its model (R6).
+
+A workflow that an older version saved over a limit still opens. A new save of it, also with only another name, is
+refused until the setting is shorter, and the saved copy does not change.
+
+Not covered: some settings have no declared limit, and this fix adds none. A value of a wrong type and an unknown
+setting inside a nested setting still save. The lists are in `evals/results/def08-2026-12-29/README.md`.
+
+**Test.** `backend/tests/test_workflow_save_limits.py`: `test_def08_…` (moved from `backend/tests/defects/`; no xfail)
+and the draft, limit, message, older-workflow, body-size and upload cases. Evidence: `evals/results/def08-2026-12-29/`
+and its folder `review-fix/`.
 
 ---
 

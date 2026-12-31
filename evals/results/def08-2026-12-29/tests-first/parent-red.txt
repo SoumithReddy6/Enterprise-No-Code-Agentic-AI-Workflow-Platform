@@ -1,0 +1,445 @@
+F..........................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 54%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFF..              [100%]
+=================================== FAILURES ===================================
+E   AssertionError: DEF-08: a 2 MB setting with a 20,000-character limit was stored (201)
+    assert 201 == 422
+     +  where 201 = <Response [201 Created]>.status_code
+red/backend/tests/test_workflow_save_limits.py:71: AssertionError: DEF-08: a 2 MB setting with a 20,000-character limit was stored (201)
+E   AssertionError: assert ['template: m...er the limit'] == []
+      
+      Left contains one more item: 'template: maxLength 20000 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['template: m...er the limit'] == []
+E   AssertionError: assert ['model: maxL...er the limit'] == []
+      
+      Left contains 6 more items, first extra item: 'model: maxLength 100 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['model: maxL...er the limit'] == []
+E   AssertionError: assert ['field: maxL...er the limit'] == []
+      
+      Left contains 4 more items, first extra item: 'field: maxLength 520 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['field: maxL...er the limit'] == []
+E   AssertionError: assert ['expression:...er the limit'] == []
+      
+      Left contains one more item: 'expression: maxLength 500 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['expression:...er the limit'] == []
+E   AssertionError: assert ['body: maxLe...er the limit'] == []
+      
+      Left contains 2 more items, first extra item: 'body: maxLength 64 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['body: maxLe...er the limit'] == []
+E   AssertionError: assert ['body: maxLe...e limit', ...] == []
+      
+      Left contains 7 more items, first extra item: 'body: maxLength 64 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['body: maxLe...e limit', ...] == []
+E   AssertionError: assert ['model: maxL...e limit', ...] == []
+      
+      Left contains 10 more items, first extra item: 'model: maxLength 100 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['model: maxL...e limit', ...] == []
+E   AssertionError: assert ['description...er the limit'] == []
+      
+      Left contains 3 more items, first extra item: 'description: maxLength 500 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['description...er the limit'] == []
+E   AssertionError: assert ['description...er the limit'] == []
+      
+      Left contains 4 more items, first extra item: 'description: maxLength 500 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['description...er the limit'] == []
+E   AssertionError: assert ['description...er the limit'] == []
+      
+      Left contains one more item: 'description: maxLength 500 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['description...er the limit'] == []
+E   AssertionError: assert ['description...er the limit'] == []
+      
+      Left contains one more item: 'description: maxLength 500 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['description...er the limit'] == []
+E   AssertionError: assert ['description...er the limit'] == []
+      
+      Left contains one more item: 'description: maxLength 500 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['description...er the limit'] == []
+E   AssertionError: assert ['code: maxLe...er the limit'] == []
+      
+      Left contains 3 more items, first extra item: 'code: maxLength 32000 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['code: maxLe...er the limit'] == []
+E   AssertionError: assert ['top_k: maxi...e limit', ...] == []
+      
+      Left contains 7 more items, first extra item: 'top_k: maximum 20 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['top_k: maxi...e limit', ...] == []
+E   AssertionError: assert ['top_k: maxi...e limit', ...] == []
+      
+      Left contains 13 more items, first extra item: 'top_k: maximum 20 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['top_k: maxi...e limit', ...] == []
+E   AssertionError: assert ['entries: ma...er the limit'] == []
+      
+      Left contains 3 more items, first extra item: 'entries: maxItems 100 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['entries: ma...er the limit'] == []
+E   AssertionError: assert ['purpose: ma...e limit', ...] == []
+      
+      Left contains 12 more items, first extra item: 'purpose: maxLength 2000 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['purpose: ma...e limit', ...] == []
+E   AssertionError: assert ['required_fi...e limit', ...] == []
+      
+      Left contains 13 more items, first extra item: 'required_fields: maxItems 64 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['required_fi...e limit', ...] == []
+E   AssertionError: assert ['cases: maxI...e limit', ...] == []
+      
+      Left contains 7 more items, first extra item: 'cases: maxItems 15 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['cases: maxI...e limit', ...] == []
+E   AssertionError: assert ['purpose: ma...e limit', ...] == []
+      
+      Left contains 26 more items, first extra item: 'purpose: maxLength 2000 saves over the limit'
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:190: AssertionError: assert ['purpose: ma...e limit', ...] == []
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:267: assert (None)
+E   AssertionError: [None, None]
+    assert [False, False] == [False, True]
+      
+      At index 1 diff: False != True
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:273: AssertionError: [None, None]
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:284: AssertionError: None
+E   AssertionError: assert None == ['block: cases.1.when.options.0 is over its limit of 1,000 characters.']
+     +  where None = refusal(<starlette.testclient.TestClient object at 0x111498af0>, 'switch', {'cases': [{}, {'when': {'operator': 'eq', 'options': ['oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo']}}]})
+red/backend/tests/test_workflow_save_limits.py:288: AssertionError: assert None == ['block: cases.1.when.options.0 is over its limit of 1,000 characters.']
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: {"detail":"Internal server error","request_id":"47903b114fa742ecab57615616dd4ac4"}
+    assert 500 in (201, 422)
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+red/backend/tests/test_workflow_save_limits.py:48: AssertionError: {"detail":"Internal server error","request_id":"47903b114fa742ecab57615616dd4ac4"}
+E   AssertionError: {"detail":"Internal server error","request_id":"4d7f77343e484bbf97c760bc5574761f"}
+    assert 500 in (201, 422)
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+red/backend/tests/test_workflow_save_limits.py:48: AssertionError: {"detail":"Internal server error","request_id":"4d7f77343e484bbf97c760bc5574761f"}
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   AssertionError: None
+    assert (None)
+red/backend/tests/test_workflow_save_limits.py:319: AssertionError: None
+E   assert 201 == 422
+     +  where 201 = <Response [201 Created]>.status_code
+red/backend/tests/test_workflow_save_limits.py:333: assert 201 == 422
+E   assert (None)
+red/backend/tests/test_workflow_save_limits.py:347: assert (None)
+E   AssertionError: assert (200, {'id': ...75681+00:00'}) == (422, {'detai...haracters.']})
+      
+      At index 0 diff: 200 != 422
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:365: AssertionError: assert (200, {'id': ...75681+00:00'}) == (422, {'detai...haracters.']})
+E   AssertionError: assert (200, {'id': ...54497+00:00'}) == (422, {'detai...haracters.']})
+      
+      At index 0 diff: 200 != 422
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:379: AssertionError: assert (200, {'id': ...54497+00:00'}) == (422, {'detai...haracters.']})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:413: AssertionError: assert (422, {'detai...n_invalid'}]}) == (413, {'detai...6 MB limit.'})
+E   assert [422, 422] == [422, 413]
+      
+      At index 1 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:420: assert [422, 422] == [422, 413]
+E   assert [422, 422] == [422, 413]
+      
+      At index 1 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:420: assert [422, 422] == [422, 413]
+E   assert (422, 100) == (413, 0)
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:449: assert (422, 100) == (413, 0)
+E   assert (422, 100) == (413, 0)
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:449: assert (422, 100) == (413, 0)
+E   assert (422, 100) == (413, 27)
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:449: assert (422, 100) == (413, 27)
+E   assert (422, 100) == (413, 27)
+      
+      At index 0 diff: 422 != 413
+      Use -v to get more diff
+red/backend/tests/test_workflow_save_limits.py:449: assert (422, 100) == (413, 27)
+=============================== warnings summary ===============================
+../../../../../../...venv/lib/python3.14/site-packages/starlette/testclient.py:53
+  .venv/lib/python3.14/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_workflow_save_limits.py::test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]
+FAILED backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]
+FAILED backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[output schema]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[infinity]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[integer too large for a float]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[fraction]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]
+FAILED backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]
+FAILED backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value
+FAILED backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit
+FAILED backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow
+FAILED backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]
+FAILED backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[declared]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[more digits than int() takes]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]
+FAILED backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]
+86 failed, 45 passed, 1 warning in 12.92s

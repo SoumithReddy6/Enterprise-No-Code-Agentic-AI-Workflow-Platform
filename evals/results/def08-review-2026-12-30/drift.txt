@@ -1,0 +1,12 @@
+M00 exit 0 131 passed, 1 warning in 11.17s failed []
+bytes 19999 model rule accepts True save rule accepts True combined refused True
+bytes 20000 model rule accepts True save rule accepts True combined refused True
+bytes 20001 model rule accepts False save rule accepts False combined refused True
+rule-down exit 0 131 passed, 1 warning in 11.14s failed []
+bytes 19999 model rule accepts True save rule accepts True combined refused True
+bytes 20000 model rule accepts False save rule accepts True combined refused True
+bytes 20001 model rule accepts False save rule accepts False combined refused True
+rule-up exit 0 131 passed, 1 warning in 11.14s failed []
+bytes 19999 model rule accepts True save rule accepts True combined refused True
+bytes 20000 model rule accepts True save rule accepts True combined refused True
+bytes 20001 model rule accepts True save rule accepts False combined refused True

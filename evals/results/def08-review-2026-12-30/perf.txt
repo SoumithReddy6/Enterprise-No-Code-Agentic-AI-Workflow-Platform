@@ -1,0 +1,12 @@
+base jql bytes 24000098 status 201 elapsed_s 0.119 peak_RSS_MiB_before_after 215.1 309.1
+head jql bytes 24000098 status 201 elapsed_s 0.114 peak_RSS_MiB_before_after 215.3 309.2
+head jql walk only errors 0 elapsed_s 0.0 peak_RSS_MiB_before_after 156.1 156.1 traced_extra_bytes_separate_pass 2248
+base keys bytes 23888988 status 201 elapsed_s 1.313 peak_RSS_MiB_before_after 284.2 722.8
+head keys bytes 23888988 status 201 elapsed_s 1.976 peak_RSS_MiB_before_after 284.3 722.9
+head keys walk only errors 0 elapsed_s 0.693 peak_RSS_MiB_before_after 235.8 235.8 traced_extra_bytes_separate_pass 3256
+base unfinished bytes 24000105 status 201 elapsed_s 0.121 peak_RSS_MiB_before_after 215.0 309.0
+head unfinished bytes 24000105 status 422 elapsed_s 0.101 peak_RSS_MiB_before_after 215.2 342.4
+head unfinished walk only errors 1 elapsed_s 0.086 peak_RSS_MiB_before_after 178.9 283.1 traced_extra_bytes_separate_pass 112426741
+base rules bytes 19203760 status 201 elapsed_s 0.093 peak_RSS_MiB_before_after 184.0 297.0
+head rules bytes 19203760 status 422 elapsed_s 0.03 peak_RSS_MiB_before_after 184.0 219.6
+head rules walk only errors 20 elapsed_s 0.015 peak_RSS_MiB_before_after 133.1 133.3 traced_extra_bytes_separate_pass 683396

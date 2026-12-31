@@ -1,0 +1,17 @@
+33360044146da98db8fb669dd29534f65196f81a
+96938e540dcf11af89160c8461addb37d335c6d3
+df28be5a40640b30011e5eefb6d50698d9d3bf87
+M	docs/defects.md
+M	docs/gap-audit.md
+M	evals/results/def08-2026-12-29/review-fix/README.md
+A	evals/results/def08-2026-12-29/review-fix/mutants/console-m22-corrected.txt
+M	evals/results/def08-2026-12-29/review-fix/mutants/mutants.py
+A	evals/results/def08-2026-12-29/review-fix/mutants/summary-m22-corrected.json
+range whitespace check exit 0
+outside docs and results since 42e922f exit 0
+console.txt hashes in 96938e5 and HEAD
+bb591dd5868f48f7aa62e00caecc97678cf9f8d7
+bb591dd5868f48f7aa62e00caecc97678cf9f8d7
+summary.json hashes in 96938e5 and HEAD
+46092d3eb3cdb8a3850b609dead9011487b57599
+46092d3eb3cdb8a3850b609dead9011487b57599

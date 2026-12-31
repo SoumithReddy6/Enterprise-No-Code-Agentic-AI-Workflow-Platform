@@ -1,0 +1,29 @@
+{
+ "collected": 152,
+ "invalid": [],
+ "rows": {
+  "M00": {
+   "cases": 152,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M22-the-value-in-the-message": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow"
+   ],
+   "verdict": "killed",
+   "problems": []
+  }
+ }
+}

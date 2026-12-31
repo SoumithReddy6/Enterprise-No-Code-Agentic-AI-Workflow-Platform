@@ -1,0 +1,32 @@
+tool_http          connection_id                      text: no maximum length
+tool_email         connection_id                      text: no maximum length
+tool_jira          connection_id                      text: no maximum length
+tool_jira          project                            text: no maximum length
+tool_jira          issue_key                          text: no maximum length
+tool_jira          jql                                text: no maximum length
+tool_confluence    connection_id                      text: no maximum length
+tool_confluence    space                              text: no maximum length
+tool_confluence    page_id                            text: no maximum length
+tool_confluence    title                              text: no maximum length
+tool_confluence    query                              text: no maximum length
+tool_github        connection_id                      text: no maximum length
+tool_github        repository                         text: no maximum length
+tool_github        issue_number                       number: no maximum
+tool_github        title                              text: no maximum length
+retrieve           score_threshold                    number: no maximum
+retrieve           filter                             object: no maximum number of keys, and no maximum length of a key
+query              score_threshold                    number: no maximum
+query              filter                             object: no maximum number of keys, and no maximum length of a key
+verify_extraction  field_rules[].allowed_values[]     text: no maximum length
+verify_extraction  field_rules[].allowed_values[]     number: no maximum
+request_reader     field_rules[].allowed_values[]     text: no maximum length
+request_reader     field_rules[].allowed_values[]     number: no maximum
+(the workflow)     nodes[].type                       text: no maximum length
+(the workflow)     nodes[].position.x                 number: no maximum
+(the workflow)     nodes[].position.y                 number: no maximum
+(the workflow)     nodes[].inputs                     object: no maximum number of keys, and no maximum length of a key
+(the workflow)     nodes[].inputs{}                   text: no maximum length
+(the workflow)     edges[].source                     text: no maximum length
+(the workflow)     edges[].target                     text: no maximum length
+(the workflow)     edges[].sourceHandle               text: no maximum length
+(the workflow)     edges[].targetHandle               text: no maximum length

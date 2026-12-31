@@ -1,0 +1,30 @@
+llm 1 model True post 201 put 200 read-back 1
+llm 1.01 model False post 422 put 422 read-back 1
+llm '1.5' model False post 422 put 422 read-back 1
+llm 2 model False post 422 put 422 read-back 1
+llm 2.01 model False post 422 put 422 read-back 1
+agent 1 model True post 201 put 200 read-back 1
+agent 1.01 model False post 422 put 422 read-back 1
+agent '1.5' model False post 422 put 422 read-back 1
+agent 2 model False post 422 put 422 read-back 1
+agent 2.01 model False post 422 put 422 read-back 1
+query 1 model True post 201 put 200 read-back 1
+query 1.01 model False post 422 put 422 read-back 1
+query '1.5' model False post 422 put 422 read-back 1
+query 2 model False post 422 put 422 read-back 1
+query 2.01 model False post 422 put 422 read-back 1
+id 422 reflected True ['SYNTHETIC_MARKER: system is over its limit of 20,000 characters.']
+id also in setting 422 reflected True ['SYNTHETIC_MARKER: system is over its limit of 20,000 characters.']
+value 422 reflected False ['n: system is over its limit of 20,000 characters.']
+unknown 422 reflected False Unknown node configuration. Credentials must be stored separately and referenced by ID.
+free key 422 reflected False ['n: filter is over its limit of 240 characters.']
+case id 422 reflected False ['n: cases.0.id is over its limit of 64 characters.']
+extra node field 422 reflected True
+boundary model True run submit 201 save 201
+at schema cap model True run submit 201 save 201
+float cap model True run submit 201 save 201
+strictly over as decimal model False run submit 422 save 422
+high exponent model False run submit 422 save 422
+unfinished model False run submit 422 save 201
+padded matching Content-Length run submit 201 normal save 201 padded save 201
+1e400 schema 422

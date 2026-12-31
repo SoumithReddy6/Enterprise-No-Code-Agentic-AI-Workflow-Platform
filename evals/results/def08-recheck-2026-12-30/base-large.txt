@@ -1,0 +1,6 @@
+post bytes 27261952 post 201 compact GET document plus timestamp bytes 27262175 put 200 unchanged True reply None
+original fields plus timestamp bytes 27262000 put 200
+post bytes 27262848 post 201 compact GET document plus timestamp bytes 27263071 put 413 unchanged True reply The request is over the 26 MB limit.
+original fields plus timestamp bytes 27262896 put 200
+post bytes 27262976 post 201 compact GET document plus timestamp bytes 27263199 put 413 unchanged True reply The request is over the 26 MB limit.
+original fields plus timestamp bytes 27263024 put 413

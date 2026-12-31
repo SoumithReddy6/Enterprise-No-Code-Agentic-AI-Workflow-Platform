@@ -124,16 +124,17 @@ All ran alone, one after the other, on a clean committed copy of the final sourc
 
 The 2 xfails are DEF-08 and DEF-10.
 
-**The failure at seed 3.** `test_sandbox.py::test_a_healthy_sandbox_is_ok` got `probe_timeout`. The probe has a limit of
-3 seconds for three short shell scripts. The test took 3.006 s in this run, and 0.28 to 0.40 s at the other four seeds.
-This fix does not change `sandbox.py` or its test. After the failure:
+**The failure at seed 3 (corrected 2026-12-29, re-check R6).** `test_sandbox.py::test_a_healthy_sandbox_is_ok` got
+`probe_timeout`. The probe has a limit of 3 seconds for three short shell scripts. The first text gave times for this
+test: 3.006 s in this run, and 0.28 to 0.40 s at the other four seeds. The saved files do not contain these times, so
+they cannot be checked. This fix does not change `sandbox.py` or its test. After the failure:
 
 - The two "healthy sandbox" tests passed 20 of 20 times at seed 3, with the fix and on `6675090`. The slowest took 0.38 s
   (`suite/sandbox-20-at-seed-3.txt`).
 - The full suite passed at seed 3 in a second run, alone.
 
-So the failure does not depend on the seed or on this fix. The cause of the slow start is not known: the system log shows
-nothing for that moment. The test can fail again on a slow computer.
+The failure did not recur. Its cause is not known. These runs do not show that the seed or this fix has no part in it.
+The test can fail again.
 
 ## Not claimed
 

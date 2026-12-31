@@ -1,0 +1,12 @@
+M00 exit 0 152 passed, 1 warning in 13.25s failed []
+bytes 19999 model rule accepts True save rule accepts True combined refused True
+bytes 20000 model rule accepts True save rule accepts True combined refused True
+bytes 20001 model rule accepts False save rule accepts False combined refused True
+rule-down exit 1 1 failed, 151 passed, 1 warning in 13.16s failed ['backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model']
+bytes 19999 model rule accepts True save rule accepts True combined refused True
+bytes 20000 model rule accepts False save rule accepts True combined refused True
+bytes 20001 model rule accepts False save rule accepts False combined refused True
+rule-up exit 1 1 failed, 151 passed, 1 warning in 13.15s failed ['backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model']
+bytes 19999 model rule accepts True save rule accepts True combined refused True
+bytes 20000 model rule accepts True save rule accepts True combined refused True
+bytes 20001 model rule accepts True save rule accepts False combined refused True

@@ -1,0 +1,7 @@
+seed-0: 2913 cases: 2912 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-1: 2913 cases: 2912 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-2: 2913 cases: 2912 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-3: 2913 cases: 2912 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-4: 2913 cases: 2912 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-0-no-postgres: 2913 cases: 2639 passed, 1 xfailed, 273 skipped, 0 failed; other outcome than seed 0: 273; all of them skipped: True
+xfailed: backend.tests.defects.test_def10_static_label_cycle::test_validation_of_a_doubled_chain_with_a_binding_cycle_finishes_in_ten_seconds

@@ -1,0 +1,5 @@
+{'model accepted': 343, 'model refused': 672, 'declared paths': 125} model accepted but save guard refused 0
+numeric text 12 decimal over False float over False save refusal False
+numeric text 12.0000000000000001 decimal over True float over False save refusal False
+numeric text 1.20000000000000001e1 decimal over True float over False save refusal False
+numeric text 12.00000000001 decimal over True float over True save refusal True

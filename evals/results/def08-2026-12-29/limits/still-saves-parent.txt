@@ -1,0 +1,28 @@
+No declared limit
+  24 MB text in jql                              201  0.15 s
+  24 MB of filter keys                           201  1.54 s
+  number 10**300 in issue_number                 201  0.00 s
+
+A value of a wrong type, so the declared limit does not apply to it
+  2 MB text in provider (a choice)               201  0.01 s
+  2 MB text in enable_writes (on or off)         201  0.01 s
+  2 MB text in max_steps (a number)              201  0.01 s
+  2 MB text in options (a list)                  201  0.01 s
+
+An unknown setting inside a nested setting
+  unknown setting in a Switch case               201  0.01 s
+  unknown setting in a stop rule                 201  0.00 s
+
+Limits of an expression or a number text that are not a length, a count or a maximum of the setting
+  expression of 201 parts, 401 characters        201  0.00 s
+  compare_to with a number of 101 digits         201  0.00 s
+  field path with 9 keys                         201  0.00 s
+
+Older faults, not changed
+  schema with 250 levels                         201  0.00 s
+  schema with 300 levels                         500  0.00 s
+  half of a character pair (\ud800) in system    500  0.00 s
+
+Time
+  24 MB schema                                   201  1.82 s
+  64 rules of 300 kB                             201  0.18 s

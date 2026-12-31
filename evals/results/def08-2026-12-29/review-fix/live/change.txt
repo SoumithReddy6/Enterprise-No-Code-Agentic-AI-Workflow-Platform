@@ -1,0 +1,14 @@
+h11       | save, length with 19 digits                  | HTTP/1.1 201 Created | closed by the server | 0.0 MB | server log: empty
+h11       | save, 27 MB with a length of 40 digits       | HTTP/1.1 400 Bad Request | closed by the server | 0.0 MB | server log: empty
+h11       | events, 27 MB in chunks after the heartbeat  | HTTP/1.1 200 OK | BrokenPipeError while it sent, ConnectionResetError | 26.4 MB | server log: ASGI callable returned without completing response.
+h11       | events, 27 MB in chunks at once              | HTTP/1.1 200 OK | BrokenPipeError while it sent, ConnectionResetError | 26.3 MB | server log: ASGI callable returned without completing response.
+h11       | events, 27 MB with its true length           | HTTP/1.1 413 Content Too Large | closed by the server | 0.0 MB | server log: empty
+h11       | cancel, 27 MB in chunks                      | HTTP/1.1 200 OK | BrokenPipeError while it sent, ConnectionResetError | 0.8 MB | run cancelled, server log: empty
+h11       | cancel, 27 MB with its true length           | HTTP/1.1 413 Content Too Large | closed by the server | 0.0 MB | run queued, server log: empty
+httptools | save, length with 19 digits                  | HTTP/1.1 201 Created | closed by the server | 0.0 MB | server log: empty
+httptools | save, 27 MB with a length of 40 digits       | HTTP/1.1 413 Content Too Large | closed by the server | 0.0 MB | server log: empty
+httptools | events, 27 MB in chunks after the heartbeat  | HTTP/1.1 200 OK | BrokenPipeError while it sent, ConnectionResetError | 26.4 MB | server log: ASGI callable returned without completing response.
+httptools | events, 27 MB in chunks at once              | HTTP/1.1 200 OK | BrokenPipeError while it sent, ConnectionResetError | 26.5 MB | server log: ASGI callable returned without completing response.
+httptools | events, 27 MB with its true length           | HTTP/1.1 413 Content Too Large | closed by the server | 0.0 MB | server log: empty
+httptools | cancel, 27 MB in chunks                      | HTTP/1.1 200 OK | BrokenPipeError while it sent, ConnectionResetError | 0.8 MB | run cancelled, server log: empty
+httptools | cancel, 27 MB with its true length           | HTTP/1.1 413 Content Too Large | closed by the server | 0.0 MB | run queued, server log: empty

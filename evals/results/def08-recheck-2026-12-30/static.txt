@@ -1,0 +1,4 @@
+README claims match: backend tests, scenarios, CI jobs, stack
+62 files already formatted
+All checks passed!
+Success: no issues found in 5 source files
