@@ -1,7 +1,9 @@
 """Mutants of the DEF-08 change and of its review fix. Usage: python mutants.py SRC WORK PYTHON [ids...]
 
-M01 to M59 are the 48 mutants of the first commit (../../mutants/mutants.py). The fix changed the code at ten of their
-mutation points; those ten have a new text for the same fault and are marked "text changed". N01 to N51 are new.
+M01 to M59 are the 48 mutants of the first commit (../../mutants/mutants.py). The fix changed the code at or beside eleven
+of their mutation points; those eleven have a new text for the same fault and are marked "text changed". N01 to N51 are new.
+M22 got its new text after the first full run (re-check R9): the old text used a variable that the fix removed, so that
+mutant crashed. The result of the corrected M22 is in console-m22-corrected.txt and summary-m22-corrected.json.
 
 SRC is a clean copy of the change. Each mutant is a fresh copy with its own throwaway repository, in which each text
 is replaced once. A row is valid only when the cases that ran are the collected cases, with no skip and no error. The
@@ -96,7 +98,8 @@ MUTANTS = {
     'M19-item-limit-on-unfinished-text': ([(LIMITS, 'isinstance(value, (list, dict)) and len(value)', 'isinstance(value, (list, dict, str)) and len(value)')], t(UNFINISHED, 'list is still text, longer than its item limit')),
     'M20-optional-setting-counted-two-times': ([(LIMITS, 'if choice is not type(None):', 'if True:')], t(EACH, 'verify_extraction', 'request_reader')),
     'M21-the-key-of-a-filter-in-the-message': ([(LIMITS, 'for item in value.values():\n            yield from _over(inner[1], [], item, path)', 'for key, item in value.items():\n            yield from _over(inner[1], [], item, f"{path}.{key}")')], MESSAGE),
-    'M22-the-value-in-the-message': ([(LIMITS, 'limit of {longest:,} characters"\n    elif', 'limit of {longest:,} characters: {text[:30]}"\n    elif')], MESSAGE),
+    # text changed (re-check R9)
+    'M22-the-value-in-the-message': ([(LIMITS, 'limit of {longest:,} characters"\n    elif', 'limit of {longest:,} characters: {(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False))[:30]}"\n    elif')], MESSAGE),
     'M23-no-block-in-the-message': ([(LIMITS, 'yield f"{node.id}: {message}."', 'yield f"{message}."')], MESSAGE + PUT),
     # text changed
     'M24-number-in-text-not-read': ([(LIMITS, '        number = float(value)\n', '        number = math.nan\n')], t(HIDDEN, 'number as text', 'very long number as text', 'exponent as text', 'number as text in a strict setting')),

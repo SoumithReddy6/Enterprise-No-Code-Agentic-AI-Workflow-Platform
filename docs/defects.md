@@ -626,8 +626,9 @@ A document upload of 25 MB still works.
 **Review fix (2026-12-30, `docs/reviews/def08-review-2026-12-30.md`, R1 to R6).** With the provider `claude`, the maximum
 temperature is 1 in `llm`, `agent` and `query`; for the other providers it is 2 (R1). The text of a whole-number setting
 is compared as an exact decimal; a decimal setting is compared as a float, as a run reads it (R2). Each size is measured
-as the setting arrives and as storage keeps it (`null` for `NaN`), and the larger size counts, so a workflow that saves
-can be saved again with no change (R3). After the answer started, the size limit raises nothing (R4). Zeros before the
+as the setting arrives and as storage keeps it (`null` for `NaN`), and the larger size counts (R3). So a saved workflow can
+be saved again with no change, but only if the complete update request, with its default settings and timestamp, is not over
+the body limit (corrected after the re-check, R10). After the answer started, the size limit raises nothing (R4). Zeros before the
 declared length do not count (R5). A test compares the limit of one field rule directly with its model (R6).
 
 A workflow that an older version saved over a limit still opens. A new save of it, also with only another name, is

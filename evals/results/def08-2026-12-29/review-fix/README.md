@@ -4,6 +4,9 @@ Review: `docs/reviews/def08-review-2026-12-30.md` (Codex, verdict: block; R1 to 
 Parent of the red run: `8558b43`. The fix is in the commit after `ff23502`, which has only the review record. The runs used
 clean committed scratch copies on one laptop (Apple M5), with PostgreSQL 17 in a throwaway container on port 55433.
 
+**Re-check.** `docs/reviews/def08-recheck-2026-12-30.md` (Codex): R1 to R8 are closed; R9 to R12 are new. The code
+of `42e922f` does not change. The statements marked "corrected after the re-check" have a new text, and M22 ran again.
+
 ## What changed
 
 | Finding | Change |
@@ -49,7 +52,7 @@ and the answer then started in another task. The middleware now gives an answer 
 | `test_after_the_answer_started_the_limit_is_a_client_that_went_away` (R4) | 1 | Red: the middleware raises the 413 |
 | `test_zeros_before_the_declared_length_do_not_count` (R5) | 1 | Red: 413 for a small request |
 | `test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length` (R4) | 1 | **Green.** It records the contract, which was already the behavior. N35, N36 and M52 make it fail |
-| `test_one_field_rule_is_measured_like_its_model` (R6, changed, not new) | 1 | **Green.** It is red only on the two model changes N50 and N51 |
+| `test_one_field_rule_is_measured_like_its_model` (R6, changed, not new) | 1 | **Green.** It is the only test that fails on N50 and on N51, the two model changes. It also fails on nine other mutants: M01, M02, M03, M04, M16, M17, M23, M35 and M39 (corrected after the re-check, R11) |
 
 The controls are inside the red tests: temperature 1 saves with `claude`, the other providers keep 2, an unfinished draft
 saves, `"2.0000000000000001"` saves as a temperature, extreme exponents give no error, and `1e400` stays refused.
@@ -59,11 +62,21 @@ saves, `"2.0000000000000001"` saves as a temperature, extreme exponents give no 
 `mutants/mutants.py` ran 76 rows, one after the other (17:30 to 17:50, `suite/order.txt`). Results: `mutants/console.txt` and
 `mutants/summary.json`.
 
-- **74 of 74 mutants killed:** the 48 old mutants and 26 new ones. No row is invalid, and no row was repeated.
+- **74 of 74 mutants killed:** the 48 old mutants and 26 new ones. No row is invalid. **One of these 74 rows, the first M22,
+  did not show its planned fault** (corrected after the re-check, R9). M22 puts the value of a setting in the message. Its
+  text used a variable that the fix removed, so the mutant crashed with `NameError`. The message test failed because of
+  HTTP 500, and it did not compare the message. I corrected M22 and ran it again with the control `M00`. Five tests fail
+  now. The planned test fails because the message has the value in it.
+  - Corrected run: `mutants/console-m22-corrected.txt` (with the reason of each failure) and
+    `mutants/summary-m22-corrected.json`. The first result stays in `console.txt` and `summary.json`.
+  - One of the four other failures is an HTTP 500, with a different cause: the value has half of a character pair, and an
+    answer that contains it cannot be encoded.
+  - A static check (ruff F821) finds no undefined name in the 74 mutants of the corrected script.
 - Both controls (`M00` at the start, `M00-end` at the end) pass all 152 cases.
 - In each row, all 152 collected cases ran, no case was skipped, and each planned test failed.
-- Ten old mutants have a new text, because the fix changed the code at their mutation point. The fault and the planned
-  tests are the same. They are marked `text changed` in the script.
+- Eleven old mutants have a new text, because the fix changed the code at or beside their mutation point: ten before the
+  full run, and M22 after the re-check. The fault and the planned tests are the same. They are marked `text changed` in the
+  script.
 
 | New mutants | Finding | Fault |
 |---|---|---|
@@ -127,8 +140,15 @@ In all saved outputs of this folder, local paths were shortened and spaces at th
 - **The API does not refuse each request over 26 MB.** See the contract above.
 - **A value can be refused although a run accepts it.** An output schema with `NaN` that has exactly 20,000 characters is
   valid for a run. Save refuses it, because storage keeps 20,001 characters. This follows from the decision for R3.
-- "Can be saved again with no change" is for the document as the API returns it. A client that writes numbers in another
-  form can change the length of a setting. The browser editor was not tested for this.
+- **"Can be saved again with no change" has a condition** (corrected after the re-check, R10). The complete update request
+  must not be over the body limit. This request also has the default settings, which the API adds, and the timestamp. So a
+  workflow that is a few bytes under 26 MB can save with `POST` (201), and the unchanged `PUT` gives 413. The saved
+  workflow does not change. This is the same on `8558b43`.
+- "Can be saved again" is also only for the document as the API returns it. A client that writes numbers in another form can
+  change the length of a setting. The browser editor was not tested for this.
+- **"The event stream has no exception" is for the middleware order of Relay** (added after the re-check, R12).
+  `BodyLimitMiddleware` is the innermost middleware. A middleware inside it that delays the start of an answer can bring the
+  error back: the limit waits one turn only. Codex showed this with a test fixture. Keep `BodyLimitMiddleware` innermost.
 - The message for the temperature says `over its limit of 1` and does not name the provider.
 - These older faults are not changed. They give HTTP 500: `NaN` as the position of a block, about 300 nested levels, half
   of a character pair (`\ud800`), and an interrupted upload.
