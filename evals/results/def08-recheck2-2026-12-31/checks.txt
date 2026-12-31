@@ -1,0 +1,23 @@
+Replay summary byte-identical to summary-m22-corrected.json
+M00 exit 0 passed 152 failed 0
+M22-the-value-in-the-message exit 1 passed 147 failed 5
+Planned case reached the detail assertion. First 30 characters of synthetic setting present.
+Only HTTP 500 failure: ['test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]']
+Same 152 unique IDs. No skip or error. Test file unchanged in both copies.
+Original M22 still records 39 failures with the same planned case.
+Field-rule failures: M01, M02, M03, M04, M16, M17, M23, M35, M39, N50, N51 Sole failure on N50 and N51.
+Edited old mutation points: M10, M12, M22, M24, M25, M34, M43, M51, M53, M54, M57
+def08-2026-12-29 saved mutants 48 old 48 new 0
+parent-red 86 failed, 45 passed, 1 warning in 12.92s
+change-green 131 passed, 1 warning in 11.78s
+Saved seed totals ['2912 passed, 1 xfailed', '2912 passed, 1 xfailed', '2912 passed, 1 xfailed', '2912 passed, 1 xfailed', '2912 passed, 1 xfailed']
+gate saved passes 40
+review-fix saved mutants 74 old 48 new 26
+parent-red 20 failed, 132 passed, 1 warning in 13.54s
+change-green 152 passed, 1 warning in 13.67s
+Saved seed totals ['2933 passed, 1 xfailed', '2933 passed, 1 xfailed', '2933 passed, 1 xfailed', '2933 passed, 1 xfailed', '2933 passed, 1 xfailed']
+gate saved passes 40
+Source hashes matching HEAD 73
+request-enforcement saved passes 9
+Source hashes matching HEAD 74
+Previous round-trip records identical across both builds.
