@@ -4,6 +4,10 @@ Card: `docs/tasks/10-DEF-08-workflow-save-validation.md`. Parent: `3336004`. The
 (`git archive` of the parent, and the same with the changed files), on one laptop (Apple M5), with PostgreSQL 17 in
 a throwaway container on port 55433.
 
+**Review.** Codex blocked the push of this commit (`8558b43`; R1 to R8, `docs/reviews/def08-review-2026-12-30.md`). The fix
+and its evidence are in [`review-fix/`](review-fix/README.md). The numbers below are for `8558b43`. The statements marked
+"corrected 2026-12-30" have a new text.
+
 ## The decision
 
 The card said "validate each node config with its model". The user replaced this on 2026-12-29:
@@ -18,8 +22,8 @@ refuses a new block with no setting for 7 node types (`limits/full-validation-of
 
 | File | Change |
 |---|---|
-| `backend/app/setting_limits.py` (new, not in the card's file list) | `limit_errors(node)`: a message for each setting that is over its limit, also inside nested settings |
-| `backend/app/main.py` | `safe_draft` (`POST` and `PUT /api/workflows`) answers 422 with at most 20 of these messages, after the check for unknown settings. `BodyLimitMiddleware` answers 413 for a body over 26 MB |
+| `backend/app/setting_limits.py` (new; the card did not list it before, and this commit added it to the card. Corrected 2026-12-30, R8) | `limit_errors(node)`: a message for each setting that is over its limit, also inside nested settings |
+| `backend/app/main.py` | `safe_draft` (`POST` and `PUT /api/workflows`) answers 422 with at most 20 of these messages, after the check for unknown settings. `BodyLimitMiddleware` applies the 26 MB limit; its contract is below |
 | `backend/tests/test_workflow_save_limits.py` (new) | 131 cases. `test_def08_…` moved here from `backend/tests/defects/`, with no `xfail` |
 
 No config model, database schema, route or frontend file changed.
@@ -36,8 +40,15 @@ repeats them. `test_a_limit_inside_a_validator_is_the_same_for_save_and_run` and
 changes alone, these tests fail.
 
 **The message.** It names the block, the setting and the limit, for example
-`block: cases.1.when.options.0 is over its limit of 1,000 characters.` It never has the value. The keys of a free object
-(a metadata filter, a schema) are values too, so they are not in the message. An unknown setting keeps the general message.
+`block: cases.1.when.options.0 is over its limit of 1,000 characters.` It never has the value of a setting. The keys of a
+free object (a metadata filter, a schema) are values too, so they are not in the message. An unknown setting keeps the
+general message. **The block ID is not hidden** (corrected 2026-12-30, R7): the message starts with it, the editor uses it
+to find the block, its pattern is fixed, and the message goes only to the sender.
+
+**The request size limit** (corrected 2026-12-30, R4). A declared length over 26 MB gives 413 on each route. Without a true
+declared length, the limit applies when a route reads the body. A route that reads no body still does its action: for
+example, a cancel with 27 MB in chunks cancels the run and gives 200. In `8558b43`, a body that went over the limit after
+an answer started gave an exception in the server; the review fix closes this.
 
 ## Tests first
 
@@ -72,7 +83,13 @@ Three errors were in the plan and not in the code. I corrected them and ran thes
 | The outcome of each case, seeds 1 to 4 against seed 0 | the same 2,913 cases, the same outcome in each | `suite/compare.txt` |
 | Backend suite without PostgreSQL, seed 0 | 2,639 passed, 273 skipped, 1 xfailed | `suite/seed-0-no-postgres.txt` |
 | Deployed scenario gate, `--all` | 40 of 40 pass, no source file changed during the run | `gate/console.txt`, `gate/report.json` |
-| ruff format, ruff check, mypy, README claims, `git diff --check` | pass | `suite/static.txt` |
+| ruff format, ruff check, mypy, README claims | pass | `suite/static.txt` |
+| `git diff --check` | pass for the changed files, before the commit; see below | `suite/static.txt` |
+
+**The whitespace check** (corrected 2026-12-30, R8). `suite/static.txt` has a `git diff --check` of the working tree. It did not
+read the new files. For the commit, `git diff --check 3336004..8558b43` gives exit 2, with 49 lines, all in
+`tests-first/parent-red.txt`. That file is raw pytest output and it does not change. Without this file, the same range
+gives exit 0.
 
 The xfail is DEF-10. No test failed in a seed run, and no run was repeated. The runs were on a clean committed copy of the
 final source and tests, one after the other (`suite/order.txt`). Only short checks and document edits ran beside them.
@@ -152,6 +169,7 @@ In the same commit, for `docs/reviews/def06-recheck-2026-12-28.md` (the review f
 
 ## Not claimed
 
+- **The 26 MB limit does not refuse each large request** (added 2026-12-30, R4). See the contract above.
 - **The 26 MB limit is for one request.** There is no limit for many requests at the same time, and no time limit for a
   slow request. Nothing here measures the memory of the API process.
 - The check adds time to a save. For the largest drafts, one run each: 24 MB of filter keys took 1.5 s on the parent and

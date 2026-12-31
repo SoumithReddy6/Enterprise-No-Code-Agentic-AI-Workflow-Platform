@@ -31,7 +31,7 @@ Run them:
 | DEF-06 | Medium | **Fixed (2026-12-28).** Agent memory is written with no fence and outside the checkpoint commit; a resume writes it twice | `backend/tests/test_agent_memory_commit.py` |
 | DEF-09 | Medium | **Fixed (2026-12-21, W06).** An error in the heartbeat query leaves the graph task running with no supervisor | `backend/tests/test_worker_supervision.py` |
 | DEF-07 | Low | **Fixed (2026-12-26, W07).** One job row with no run row blocks the whole queue | `backend/tests/test_claim_rules.py::test_an_orphan_job_…` |
-| DEF-08 | Low | **Fixed (2026-12-29).** A saved workflow can hold a setting far over its declared limit | `backend/tests/test_workflow_save_limits.py` |
+| DEF-08 | Low | **Fixed (2026-12-29; review fix 2026-12-30).** A saved workflow can hold a setting far over its declared limit | `backend/tests/test_workflow_save_limits.py` |
 | DEF-10 | Medium | Found while fixing DEF-03. `static_label` is still exponential when the bindings form a cycle; one request holds a validation thread | `test_def10_static_label_cycle.py` |
 | DEF-11 | Medium | Found 2026-12-23 while updating pypdf. Document extraction for a knowledge base runs with no memory limit and no CPU limit; the limits in `pdf_extract.py` are never set | No test yet |
 | DEF-12 | Low | Found 2026-12-26 in the W07 review. Every documented `python -m alembic …` command fails with `KeyError: 'url'` | No test yet |
@@ -607,10 +607,28 @@ reads the limits from the config model and measures the raw value itself, becaus
 measures: a missing setting skips the size rules of the whole model, and `1e400`, `12.5` or a broken character skip
 the limit of their own setting. Limits that are only in a validator or a pattern are repeated in that module, and a
 test compares each one with its model. The answer is 422 with at most 20 messages. A message names the block and the
-setting, and never the value. An unknown setting keeps the general message.
+setting, and never the value of a setting. **The ID of the block is not hidden:** the message starts with it, because the
+editor uses it to find the block. The ID has a fixed pattern, and the message goes only to the sender. An unknown
+setting keeps the general message.
 
-`BodyLimitMiddleware` (`main.py`) refuses a request body over 26 MB with 413 before it is parsed. It counts the bytes
-that arrive, so it also works with no `Content-Length` and with a false one. A document upload of 25 MB still works.
+**The request size limit** (`BodyLimitMiddleware` in `main.py`, 26 MB; text corrected 2026-12-30, review R4):
+
+- A declared length (`Content-Length`) over the limit gives 413 on each route, before the route starts.
+- Without a true declared length, the limit applies when a route reads the body. A route that parses a body gives 413
+  before it parses.
+- **A route that reads no body still does its action.** Example: a cancel with 27 MB in chunks cancels the run and gives
+  200. No route reads a body only to measure it.
+- When the answer has started, a 413 is no longer possible. The route then sees a client that went away. Example: the
+  event stream of a run ends, with no exception.
+
+A document upload of 25 MB still works.
+
+**Review fix (2026-12-30, `docs/reviews/def08-review-2026-12-30.md`, R1 to R6).** With the provider `claude`, the maximum
+temperature is 1 in `llm`, `agent` and `query`; for the other providers it is 2 (R1). The text of a whole-number setting
+is compared as an exact decimal; a decimal setting is compared as a float, as a run reads it (R2). Each size is measured
+as the setting arrives and as storage keeps it (`null` for `NaN`), and the larger size counts, so a workflow that saves
+can be saved again with no change (R3). After the answer started, the size limit raises nothing (R4). Zeros before the
+declared length do not count (R5). A test compares the limit of one field rule directly with its model (R6).
 
 A workflow that an older version saved over a limit still opens. A new save of it, also with only another name, is
 refused until the setting is shorter, and the saved copy does not change.
@@ -619,7 +637,8 @@ Not covered: some settings have no declared limit, and this fix adds none. A val
 setting inside a nested setting still save. The lists are in `evals/results/def08-2026-12-29/README.md`.
 
 **Test.** `backend/tests/test_workflow_save_limits.py`: `test_def08_…` (moved from `backend/tests/defects/`; no xfail)
-and the draft, limit, message, older-workflow, body-size and upload cases. Evidence: `evals/results/def08-2026-12-29/`.
+and the draft, limit, message, older-workflow, body-size and upload cases. Evidence: `evals/results/def08-2026-12-29/`
+and its folder `review-fix/`.
 
 ---
 

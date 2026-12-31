@@ -3,9 +3,11 @@
 User decision (2026-12-29): save refuses a setting only when its value is over a declared limit (text too long, too
 many items, a number too large). A missing, empty or unfinished setting still saves. A run keeps its full validation.
 """
+import asyncio
 import json
 import re
 from pathlib import Path
+from typing import get_args
 
 import pytest
 from cryptography.fernet import Fernet
@@ -13,6 +15,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from backend.app.registry import REGISTRY
+from backend.app.request_contracts import FieldRule
 
 ROOT = Path(__file__).resolve().parents[2]
 MB = 1024 * 1024
@@ -269,8 +272,55 @@ def test_a_limit_inside_a_validator_is_the_same_for_save_and_run(client, name):
 
 
 def test_one_field_rule_is_measured_like_its_model(client):
-    messages = [refusal(client, 'verify_extraction', {'field_rules': [enum_rule(n)]}) for n in (20_000, 20_001)]
-    assert [any('field_rules.0' in m for m in found or []) for found in messages] == [False, True], messages
+    # The model of the rule alone: at 20,000 bytes, the model of all checks refuses the rule for its own limit.
+    found = {}
+    for size in (20_000, 20_001):
+        rule = enum_rule(size)
+        try:
+            accepted = bool(FieldRule.model_validate(rule))
+        except ValidationError:
+            accepted = False
+        messages = refusal(client, 'verify_extraction', {'field_rules': [rule]}) or []
+        found[size] = {'model': accepted, 'save': not any(m.startswith('block: field_rules.0.') for m in messages)}
+    assert found == {20_000: {'model': True, 'save': True}, 20_001: {'model': False, 'save': False}}
+
+
+# ------------------------------------------------------------ the lower temperature limit of one provider
+
+
+TEMPERATURE_TYPES = [t for t, d in REGISTRY.items() if {'provider', 'temperature'} <= set(d.config_model.model_fields)]
+
+
+@pytest.mark.parametrize('type', TEMPERATURE_TYPES)
+def test_the_temperature_limit_depends_on_the_provider_like_in_the_model(client, type):
+    wrong = []
+    for provider in get_args(REGISTRY[type].config_model.model_fields['provider'].annotation):
+        limit = 1 if provider == 'claude' else 2
+        # The float of the last text is 1 or 2, so a run accepts it.
+        for value in (1, '1', 1.01, '1.5', 2, 2.01, '2.5', f'{limit}.0000000000000001'):
+            config = {'provider': provider, 'temperature': value}
+            expected = [f'block: temperature is over its limit of {limit}.'] if model_refuses(type, config) else None
+            if (messages := refusal(client, type, config)) != expected:
+                wrong.append((provider, value, messages))
+    # Drafts: no provider yet, no temperature yet, and two settings that Claude does not take together.
+    for config in ({'provider': '', 'temperature': 2}, {'provider': 'claude', 'model': '', 'temperature': ''},
+                   {'provider': 'claude', 'temperature': None}, {'provider': 'claude', 'temperature': 1, 'top_p': 0.5}):
+        if (messages := refusal(client, type, config)) is not None:
+            wrong.append((config, messages))
+    assert TEMPERATURE_TYPES == ['llm', 'agent', 'query'] and wrong == []
+
+
+@pytest.mark.parametrize('type', TEMPERATURE_TYPES)
+def test_put_refuses_a_temperature_over_the_limit_of_claude(client, type):
+    kept = {'provider': 'claude', 'temperature': 1}
+    id = save(client, draft(type, kept)).json()['id']
+    for value in (1.01, '1.5', 2):
+        refused = save(client, draft(type, {**kept, 'temperature': value}), id)
+        assert (refused.status_code, refused.json()) == (422, {'detail': ['block: temperature is over its limit of 1.']})
+        assert client.get(f'/api/workflows/{id}').json()['workflow']['nodes'][0]['config'] == kept
+    # The same value is over the limit only when the provider becomes Claude.
+    assert save(client, draft(type, {'provider': 'openai', 'temperature': 2}), id).status_code == 200
+    assert save(client, draft(type, {'provider': 'claude', 'temperature': 2}), id).status_code == 422
 
 
 @pytest.mark.parametrize('name', [n for n, case in VALIDATOR_LIMITS.items() if case[4]])
@@ -317,6 +367,90 @@ def test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong(client, n
     type, config, setting = HIDDEN[name]
     messages = refusal(client, type, config)
     assert messages and len(messages) == 1 and messages[0].startswith(f'block: {setting}'), messages
+
+
+HUGE = '1000000000000000000'  # An exponent that Decimal refuses. A float gives infinity or 0 for it.
+
+
+@pytest.mark.parametrize('type,setting,limit', [('agent', 'max_steps', 12), ('request_router', 'max_tokens', 16384)])
+def test_number_text_of_a_whole_number_setting_is_compared_exactly(client, type, setting, limit):
+    over = [f'{limit}.0000000000000001', f'{limit}.{"0" * 5000}1', f' {limit}.0000000000000001 ', f'{limit}0000000000000000.1e-15',
+            f'1e{HUGE}', 'Infinity']
+    under = [f'{limit}', f'{limit}.0', f'{limit}0e-1', f'-1e{HUGE}', f'1e-{HUGE}', f'0e{HUGE}', 'NaN', 'sNaN', '', 'ten', '9__9999']
+    found = {text: refusal(client, type, {setting: text}) for text in over + under}
+    message = [f'block: {setting} is over its limit of {limit:,}.']
+    assert found == {**dict.fromkeys(over, message), **dict.fromkeys(under)}
+    # A decimal setting is compared as a run reads it: this text is the float 2.
+    config = {'temperature': '2.0000000000000001'}
+    assert not model_refuses('agent', config) and refusal(client, 'agent', config) is None
+
+
+# Storage writes null for NaN (one character more) and for infinity (four characters less).
+def with_default(size, value, cost):
+    """The checked schema of `checked`, with a default of `cost` bytes, so that all of it still has `size` bytes."""
+    config = checked('verify_extraction', {'field_rules': [RULE]})(size - cost)
+    return {**config, 'expected_schema': {**config['expected_schema'], 'default': value}}
+
+
+def reader_with_default(size, value, cost):
+    config = replies(size - cost)
+    return {**config, 'expected_schema': {**SCHEMA, 'default': value}}
+
+
+def schema_with_default(size, value, cost):  # The text of an output schema has a space after each comma and colon.
+    schema = output_schema(size - cost - 2)['output_schema']
+    return {'output_schema': {**schema, 'default': value}}
+
+
+def rule_with_value(size, value, cost):
+    rule = enum_rule(size - (cost - len('"default":')))
+    return {'field_rules': [{**rule, 'allowed_values': [*rule['allowed_values'], value]}]}
+
+
+def text_with_value(size, value, cost):  # A list in a text setting: ["xxx", NaN]
+    number = cost - len(',"default":')
+    return {'system': ['x' * (size - number - len('["", ]')), value]}
+
+
+STORED = {
+    'output schema': ('agent', schema_with_default, 20_000, 'output_schema is over'),
+    'list in a text setting': ('agent', text_with_value, 20_000, 'system is over'),
+    'one field rule': ('verify_extraction', rule_with_value, 20_000, 'field_rules.0.allowed_values, together'),
+    'extraction checks': ('verify_extraction', with_default, 20_000, 'expected_schema, together'),
+    'whole reader': ('request_reader', reader_with_default, 100_000, 'prepared_replies, together'),
+}
+
+
+@pytest.mark.parametrize('name', list(STORED))
+def test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored(client, name):
+    type, config, limit, part = STORED[name]
+
+    def refused(size, value):
+        """Is this limit in the messages, for a setting that arrives with `size` characters?"""
+        cost = len(',"default":') + len(json.dumps(value))
+        return any(part in m and f'{limit:,}' in m for m in refusal(client, type, config(size, value, cost)) or [])
+    nan, infinity = float('nan'), float('inf')
+    assert {'NaN': [refused(n, nan) for n in (limit - 1, limit)], '1e400': [refused(n, infinity) for n in (limit, limit + 1)]} == {
+        'NaN': [False, True],  # At the limit, storage would keep one character more than the limit.
+        '1e400': [False, True]}
+
+
+def test_a_workflow_that_saves_can_be_saved_again_with_no_change(client):
+    nan = float('nan')
+    cost = len(',"default":NaN')
+    wrong = {}
+    for size in (19_999, 20_000):
+        for name in ('output schema', 'list in a text setting', 'extraction checks'):
+            type, config, _, _ = STORED[name]
+            saved = save(client, draft(type, config(size, nan, cost)))
+            if saved.status_code == 201:
+                opened = client.get(f'/api/workflows/{saved.json()["id"]}').json()
+                again = client.put(f'/api/workflows/{opened["id"]}', json={**opened['workflow'], 'updated_at': opened['updated_at']})
+                if (again.status_code, again.json().get('workflow')) != (200, opened['workflow']):
+                    wrong[name, size] = again.json()
+            elif size == 19_999:
+                wrong[name, size] = saved.json()
+    assert wrong == {}
 
 
 # ---------------------------------------------------------------------------------------- the message
@@ -420,20 +554,28 @@ def test_the_request_size_limit_is_exact(client, body):
     assert sizes == [422, 413]
 
 
-async def exchange(client, headers, parts):
-    """Call the app directly. Returns the status and the number of parts that it read."""
-    read, sent = 0, []
+async def exchange(client, headers, parts, method='POST', path='/api/workflows', after_the_first_part=False):
+    """Call the app directly with some 1 MB parts, or with the given ones. Returns the status and the number of parts
+    that it read. `after_the_first_part` keeps the body back until the app sent a part of its answer."""
+    parts = [JUNK] * parts if isinstance(parts, int) else parts
+    read, sent, answered = 0, [], asyncio.Event()
 
     async def receive():
         nonlocal read
+        if after_the_first_part:
+            await answered.wait()
         read += 1
-        return {'type': 'http.request', 'body': JUNK, 'more_body': read < parts}
+        return {'type': 'http.request', 'body': parts[read - 1], 'more_body': read < len(parts)}
 
     async def send(message):
         sent.append(message)
-    await client.app({'type': 'http', 'asgi': {'version': '3.0'}, 'http_version': '1.1', 'method': 'POST', 'scheme': 'http',
-                      'path': '/api/workflows', 'raw_path': b'/api/workflows', 'root_path': '', 'query_string': b'', 'server': ('testserver', 80),
-                      'client': ('127.0.0.1', 1), 'headers': [(b'host', b'testserver'), (b'content-type', b'application/json'), *headers]}, receive, send)
+        if message['type'] == 'http.response.body':
+            answered.set()
+    await asyncio.wait_for(client.app({
+        'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'method': method, 'scheme': 'http',
+        'path': path, 'raw_path': path.encode(), 'root_path': '', 'query_string': b'', 'server': ('testserver', 80),
+        'client': ('127.0.0.1', 1), 'headers': [(b'host', b'testserver'), (b'content-type', b'application/json'), *headers]}, receive, send), 20)
+    assert [m['type'] for m in sent].count('http.response.start') == 1
     return sent[0]['status'], read
 
 
@@ -447,6 +589,63 @@ async def exchange(client, headers, parts):
 async def test_an_oversized_body_is_not_read_to_its_end(client, declared, read):
     headers = [(b'content-length', declared)] if declared else []
     assert await exchange(client, headers, parts=100) == (413, read)
+
+
+@pytest.mark.asyncio
+async def test_zeros_before_the_declared_length_do_not_count(client):
+    body = json.dumps(draft('agent', {})).encode()
+    found = {}
+    for digits in (19, 5000):
+        for name, length, parts in (('small', len(body), [body]), ('large', 27 * MB, 27)):
+            found[name, digits] = await exchange(client, [(b'content-length', str(length).zfill(digits).encode())], parts)
+        found['zero', digits] = (await exchange(client, [(b'content-length', b'0' * digits)], [b'']))[0]
+    assert found == {(name, digits): answer for digits in (19, 5000) for name, answer in (('small', (201, 1)), ('large', (413, 0)), ('zero', 422))}
+
+
+def queued_run(client):
+    return client.app.state.store.create_run(json.loads((ROOT / 'examples/hello-workflow.json').read_text()), 'test')['id']
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('body', ['after the first part of the answer', 'ready at once'])
+@pytest.mark.parametrize('declared', [None, b'1'], ids=['no declared length', 'false declared length'])
+async def test_a_large_body_ends_the_event_stream_without_an_error(client, declared, body):
+    # The stream reads the request only to see a client that goes away. Another task sends its answer.
+    headers = [(b'content-length', declared)] if declared else []
+    path = f'/api/runs/{queued_run(client)}/events'
+    assert await exchange(client, headers, 100, 'GET', path, after_the_first_part=body != 'ready at once') == (200, 27)
+
+
+@pytest.mark.asyncio
+async def test_after_the_answer_started_the_limit_is_a_client_that_went_away():
+    from backend.app.main import BodyLimitMiddleware
+    read, seen = 0, []
+
+    async def app(scope, receive, send):
+        seen.append((await receive())['type'])
+        await send({'type': 'http.response.start', 'status': 200, 'headers': []})
+        for _ in range(29):
+            seen.append((await receive())['type'])
+
+    async def receive():
+        nonlocal read
+        read += 1
+        return {'type': 'http.request', 'body': JUNK, 'more_body': True}
+
+    async def send(message): pass
+    await BodyLimitMiddleware(app)({'type': 'http', 'headers': []}, receive, send)
+    assert (seen, read) == (['http.request'] * 26 + ['http.disconnect'] * 4, 27)
+
+
+@pytest.mark.asyncio
+async def test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length(client):
+    # The contract of the limit (review of DEF-08, R4). No route reads a body only to measure it.
+    found = {}
+    for declared in (str(27 * MB).encode(), None, b'1'):
+        id = queued_run(client)
+        headers = [(b'content-length', declared)] if declared else []
+        found[declared] = (*await exchange(client, headers, 27, path=f'/api/runs/{id}/cancel'), client.app.state.store.run_status(id))
+    assert found == {str(27 * MB).encode(): (413, 0, 'queued'), None: (200, 0, 'cancelled'), b'1': (200, 0, 'cancelled')}
 
 
 @pytest.mark.parametrize('declared', [True, False])

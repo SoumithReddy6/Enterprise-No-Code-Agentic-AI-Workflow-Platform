@@ -1,0 +1,1637 @@
+{
+ "collected": 152,
+ "invalid": [],
+ "rows": {
+  "M00": {
+   "cases": 152,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  },
+  "M01-no-limit-check": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[fraction]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[infinity]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[integer too large for a float]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M02-full-validation-on-save": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[required text is empty]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[case has no rule]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[list is still text, longer than its item limit]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[number is under its minimum]",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_existing_saved_workflows_still_load"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_a_new_block_with_no_setting_saves[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[checked schema is still text, and its finished JSON is under the limit]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[model name is empty]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[no case]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[number is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[number is still text]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[object is still text]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[operator has no operand]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[reader rule is not a rule]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[required text of a reader is empty]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[schema is still text, and its finished JSON is under the limit]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[value of another type]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M03-the-model-is-asked-for-its-limit-errors": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[infinity]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[fraction]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[integer too large for a float]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[number is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M04-post-not-checked": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_an_unknown_setting_keeps_the_general_message"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[fraction]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[infinity]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[integer too large for a float]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M05-put-not-checked": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M06-only-the-first-block": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M07-limits-before-unknown-settings": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_unknown_setting_keeps_the_general_message"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M08-no-limit-on-the-messages": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M10-text-limit-off-by-one": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M11-item-limit-off-by-one": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M12-number-limit-off-by-one": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_a_draft_with_an_incomplete_but_valid_config_still_saves"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M13-no-text-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M14-no-item-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M15-no-number-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[infinity]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[fraction]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[integer too large for a float]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M16-lists-not-walked": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M17-nested-models-not-walked": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M18-only-the-first-item": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M19-item-limit-on-unfinished-text": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[list is still text, longer than its item limit]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M20-optional-setting-counted-two-times": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M21-the-key-of-a-filter-in-the-message": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M22-the-value-in-the-message": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_def08_a_saved_workflow_cannot_hold_a_setting_over_its_declared_limit",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M23-no-block-in-the-message": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_setting_over_its_limit_and_keeps_the_saved_workflow"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[float in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[fraction]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[infinity]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[integer too large for a float]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_is_already_over_a_limit_opens_and_can_be_corrected",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[calculate]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[condition]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[for_each]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[greeting_cache]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[prompt]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[repeat]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_reader]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[request_router]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[retrieve]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_confluence]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_email]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_github]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_http]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_jira]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[tool_python]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[verify_extraction]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M24-number-in-text-not-read": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[very long number as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[exponent as text]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[number as text in a strict setting]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M25-a-list-in-a-text-setting-not-measured": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[list in a text setting]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M30-no-option-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[option of a Switch case]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[condition option]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[option of a stop rule]",
+    "backend/tests/test_workflow_save_limits.py::test_the_number_of_messages_has_a_limit"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M31-no-filter-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M32-no-case-id-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[Switch case id]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[switch]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M33-inherited-setting-not-found": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[metadata filter of a Query]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter of a Query]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[metadata filter]",
+    "backend/tests/test_workflow_save_limits.py::test_a_nested_limit_is_checked_while_the_rest_of_the_block_is_missing",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M34-no-output-schema-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[output schema]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M35-no-limit-for-one-rule": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M36-no-limit-for-the-checks": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]",
+    "backend/tests/test_workflow_save_limits.py::test_the_message_names_the_block_and_the_setting_and_never_the_value"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M37-no-limit-for-the-checks-of-a-reader": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M38-no-limit-for-the-whole-reader": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M39-defaults-not-counted": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M40-defaults-of-nested-settings-not-counted": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[checks of a reader]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_inside_a_validator_is_the_same_for_save_and_run[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[checks of a reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_limit_is_checked_while_another_setting_is_missing_or_wrong[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M41-white-space-of-unfinished-text-counted": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[schema is still text, and its finished JSON is under the limit]",
+    "backend/tests/test_workflow_save_limits.py::test_an_unfinished_setting_still_saves_and_cannot_run[checked schema is still text, and its finished JSON is under the limit]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M42-unfinished-text-not-measured": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in an object setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[long text in a measured setting]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M43-a-broken-character-stops-the-count": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_value_over_its_limit_is_refused_when_its_form_is_also_wrong[broken character in a measured schema]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M50-no-body-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[declared length]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[more digits than int() takes]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_zeros_before_the_declared_length_do_not_count"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M51-only-the-declared-length": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M52-the-declared-length-not-used": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[more digits than int() takes]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length",
+    "backend/tests/test_workflow_save_limits.py::test_zeros_before_the_declared_length_do_not_count"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M53-a-false-length-is-trusted": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M54-a-very-long-length-is-converted": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[more digits than int() takes]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M55-limit-of-25-mb": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_a_25_mb_document_upload_still_works[True]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_25_mb_document_upload_still_works[False]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M56-limit-of-24-mb": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_25_mb_document_upload_still_works[True]",
+    "backend/tests/test_workflow_save_limits.py::test_a_25_mb_document_upload_still_works[False]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M57-body-limit-off-by-one": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M58-another-error-for-a-large-body": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M59-body-limit-outside-the-journal": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N01-no-lower-limit-for-claude": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N02-lower-limit-for-the-llm-block-only": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N03-lower-limit-for-each-provider": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_each_limit_that_a_node_type_declares_is_checked_on_save[query]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N04-another-limit-in-save": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_put_refuses_a_temperature_over_the_limit_of_claude[query]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N05-another-limit-in-the-model": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N10-whole-number-compared-as-a-float": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N11-each-number-compared-exactly": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[llm]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[agent]",
+    "backend/tests/test_workflow_save_limits.py::test_the_temperature_limit_depends_on_the_provider_like_in_the_model[query]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N12-extreme-exponent-is-an-error": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N13-nan-is-compared": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N14-text-that-is-no-number-is-compared": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[agent-max_steps-12]",
+    "backend/tests/test_workflow_save_limits.py::test_number_text_of_a_whole_number_setting_is_compared_exactly[request_router-max_tokens-16384]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N20-only-the-size-as-it-arrives": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N21-only-the-size-in-storage": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N22-output-schema-only-as-it-arrives": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[output schema]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N23-text-setting-only-as-it-arrives": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[list in a text setting]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N24-settings-together-only-as-they-arrive": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[one field rule]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[extraction checks]",
+    "backend/tests/test_workflow_save_limits.py::test_a_setting_is_measured_as_it_arrives_and_as_it_is_stored[whole reader]",
+    "backend/tests/test_workflow_save_limits.py::test_a_workflow_that_saves_can_be_saved_again_with_no_change"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N30-an-error-after-the-answer-started": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N31-reads-on-after-the-limit": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N32-no-turn-for-an-answer-that-is-ready": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N33-only-the-last-message-is-noted": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N34-never-a-413-while-it-reads": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-no declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-false declared length]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[not declared]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_body_is_not_read_to_its_end[false]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/auth/login-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/runs-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/validate-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[POST-/api/workflows-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_an_oversized_request_body_is_refused_before_parsing[PUT-/api/workflows/any-declared length is not a number]",
+    "backend/tests/test_workflow_save_limits.py::test_the_request_size_limit_is_exact[no declared length]"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N35-each-body-is-read-first": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-after the first part of the answer]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-after the first part of the answer]"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[false declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_a_large_body_ends_the_event_stream_without_an_error[no declared length-ready at once]",
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N36-each-route-does-its-action-first": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_a_route_that_reads_no_body_is_refused_only_for_its_declared_length"
+   ],
+   "also_failed": [
+    "backend/tests/test_workflow_save_limits.py::test_after_the_answer_started_the_limit_is_a_client_that_went_away"
+   ],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N40-zeros-count": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_zeros_before_the_declared_length_do_not_count"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N41-only-zeros-is-an-error": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_zeros_before_the_declared_length_do_not_count"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N50-rule-limit-of-the-model-19999": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "N51-rule-limit-of-the-model-20001": {
+   "cases": 152,
+   "exit": 1,
+   "planned": [
+    "backend/tests/test_workflow_save_limits.py::test_one_field_rule_is_measured_like_its_model"
+   ],
+   "also_failed": [],
+   "verdict": "killed",
+   "problems": []
+  },
+  "M00-end": {
+   "cases": 152,
+   "exit": 0,
+   "planned": [],
+   "also_failed": [],
+   "verdict": "control passes",
+   "problems": []
+  }
+ }
+}

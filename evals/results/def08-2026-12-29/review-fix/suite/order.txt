@@ -1,0 +1,17 @@
+17:30:37 start mutants
+17:50:21 end   mutants exit 0
+17:50:24 start seed-0
+17:56:07 end   seed-0 exit 0
+17:56:07 start seed-1
+18:01:51 end   seed-1 exit 0
+18:01:51 start seed-2
+18:07:31 end   seed-2 exit 0
+18:07:31 start seed-3
+18:13:14 end   seed-3 exit 0
+18:13:14 start seed-4
+18:18:56 end   seed-4 exit 0
+18:18:56 start request-enforcement
+18:19:25 end   request-enforcement exit 0
+18:19:34 start gate
+18:25:46 end   gate exit 0
+18:25:46 all steps done

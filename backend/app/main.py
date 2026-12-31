@@ -40,8 +40,10 @@ MAX_BODY_MB = 26
 class BodyLimitMiddleware:
     """Refuse a request body over the limit with 413, before a parser reads it.
 
-    A declared length over the limit is refused without a read. The bytes that arrive are counted in each case,
-    because the length can be absent (a chunked request) or false."""
+    A declared length over the limit is refused on each route, without a read. The length can also be absent (a chunked
+    request) or false, so the bytes are counted while a route reads them. A route that reads no body does its action:
+    nothing reads a body only to measure it. When the answer has started, a 413 is no longer possible; the route then
+    sees a client that went away."""
 
     def __init__(self, app):
         self.app = app
@@ -49,22 +51,33 @@ class BodyLimitMiddleware:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
-        limit, size = MAX_BODY_MB * 1024 * 1024, 0
+        limit, size, started = MAX_BODY_MB * 1024 * 1024, 0, False
         refusal = HTTPException(413, f"The request is over the {MAX_BODY_MB} MB limit.")
 
         async def counted():
             nonlocal size
-            message = await receive()
-            size += len(message.get("body", b""))
-            if size > limit:
-                raise refusal  # FastAPI lets an HTTPException from a middleware through as the response.
-            return message
+            if size <= limit:
+                message = await receive()
+                size += len(message.get("body", b""))
+                if size <= limit:
+                    return message
+            await asyncio.sleep(0)  # A stream answers in another task. An answer that is ready to start goes first.
+            if started:
+                return {"type": "http.disconnect"}
+            raise refusal  # FastAPI lets an HTTPException from a middleware through as the response.
+
+        async def noted(message):
+            nonlocal started
+            started = started or message["type"] == "http.response.start"
+            await send(message)
 
         declared = dict(scope["headers"]).get(b"content-length", b"")
-        # int() refuses a text of thousands of digits, so a length of 19 digits or more is not converted.
-        if declared.isdigit() and (len(declared) > 18 or int(declared) > limit):
+        # Zeros before the number do not count. int() refuses a text of thousands of digits, so a length of 19 digits or
+        # more is not converted.
+        digits = declared.lstrip(b"0")
+        if declared.isdigit() and (len(digits) > 18 or int(digits or b"0") > limit):
             return await JSONResponse({"detail": refusal.detail}, status_code=413)(scope, receive, send)
-        await self.app(scope, counted, send)
+        await self.app(scope, counted, noted)
 
 
 class RunPage(JSONResponse):

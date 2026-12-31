@@ -1,0 +1,6 @@
+seed-0: 2934 cases: 2933 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-1: 2934 cases: 2933 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-2: 2934 cases: 2933 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-3: 2934 cases: 2933 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+seed-4: 2934 cases: 2933 passed, 1 xfailed, 0 skipped, 0 failed; other outcome than seed 0: 0
+xfailed: backend.tests.defects.test_def10_static_label_cycle::test_validation_of_a_doubled_chain_with_a_binding_cycle_finishes_in_ten_seconds

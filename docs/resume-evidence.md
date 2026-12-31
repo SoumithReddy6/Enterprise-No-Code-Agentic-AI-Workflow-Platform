@@ -285,3 +285,4 @@ Draft bullet:
 - 2026-12-28: DEF-06 fixed: agent memory commits with the checkpoint, under the fence. No new metric and no new bullet. Evidence: `evals/results/def06-2026-12-28/`.
 - 2026-12-28: DEF-06 review fix and DEF-18 fixed: a second delegation to the same specialist does its own task after a pause or a resume. No new metric and no new bullet. Evidence: `evals/results/def06-2026-12-28/review-fix/`.
 - 2026-12-29: DEF-08 fixed: save refuses a setting over its declared limit, and the API refuses a request body over 26 MB. No new metric and no new bullet. Evidence: `evals/results/def08-2026-12-29/`.
+- 2026-12-30: DEF-08 review fix (R1–R8). Do not claim that the API refuses each request over 26 MB: a route that reads no body does its action when the length is not declared. No new metric and no new bullet. Evidence: `evals/results/def08-2026-12-29/review-fix/`.

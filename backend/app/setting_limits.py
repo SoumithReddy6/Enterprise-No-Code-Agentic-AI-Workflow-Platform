@@ -8,12 +8,15 @@ The model cannot give this answer for a draft, because it often stops before it 
 size rules of the whole model. `1e400`, `12.5`, `"999"` in a strict setting or a broken character skip the limit of
 their own setting. So this module reads the limits from the model and measures the raw value itself.
 
-A message never holds a value. It names settings and list positions only, because the keys of a free object (a metadata
-filter, a schema) are values too.
+A message never holds the value of a setting. It names the block, settings and list positions only, because the keys of a
+free object (a metadata filter, a schema) are values too. The ID of the block is not hidden: the editor uses it to find
+the block.
 """
 
 import json
-from collections.abc import Iterator
+import math
+from collections.abc import Callable, Iterator
+from decimal import Decimal, InvalidOperation
 from types import UnionType
 from typing import Annotated, Any, Union, get_args, get_origin
 
@@ -24,7 +27,7 @@ from pydantic.fields import FieldInfo
 from .conditions import ConditionConfig
 from .kb.options import RetrievalOptions
 from .models import Node
-from .registry import REGISTRY, AgentConfig
+from .registry import REGISTRY, AgentConfig, LLMConfig
 from .request_contracts import ExtractionCheckConfig, FieldRule
 from .request_reader import RequestReaderConfig
 from .switch import SwitchCase
@@ -37,6 +40,7 @@ TEXTS = {
     (SwitchCase, "id"): Annotated[str, MaxLen(64)],
 }
 OUTPUT_SCHEMA_CHARACTERS = 20_000
+CLAUDE_TEMPERATURE = 1  # The model declares 2, which is for the other providers.
 # Limits on the JSON text of several settings together, in bytes. The inner model names the settings that count.
 TOGETHER = {
     FieldRule: ((FieldRule, 20_000),),
@@ -55,11 +59,11 @@ def _over_model(model: type[BaseModel], config: dict, path: str) -> Iterator[str
     for name, field in model.model_fields.items():
         if name in config:
             annotation = next((TEXTS[c, name] for c in model.__mro__ if (c, name) in TEXTS), field.annotation)
-            yield from _over(annotation, field.metadata, config[name], path + name)
-    if (
-        model is AgentConfig
-        and len(json.dumps(_finished(dict, config.get("output_schema")))) > OUTPUT_SCHEMA_CHARACTERS
-    ):
+            limits = field.metadata
+            if issubclass(model, LLMConfig) and name == "temperature" and config.get("provider") == "claude":
+                limits = [Le(CLAUDE_TEMPERATURE)]
+            yield from _over(annotation, limits, config[name], path + name)
+    if model is AgentConfig and _size(_finished(dict, config.get("output_schema")), len) > OUTPUT_SCHEMA_CHARACTERS:
         yield f"{path}output_schema is over its limit of {OUTPUT_SCHEMA_CHARACTERS:,} characters"
     for part, limit in TOGETHER.get(model, ()):
         settings = _with_defaults(part, config)
@@ -87,10 +91,10 @@ def _over(annotation: Any, limits: list, value: Any, path: str) -> Iterator[str]
     longest = next((limit.max_length for limit in limits if isinstance(limit, MaxLen)), None)
     largest = next((limit.le for limit in limits if isinstance(limit, Le)), None)
     if kind is str and longest is not None:
-        text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
-        if len(text) > longest:
+        size = len(value) if isinstance(value, str) else _size(value, len, ensure_ascii=False)
+        if size > longest:
             yield f"{path} is over its limit of {longest:,} characters"
-    elif kind in (int, float) and largest is not None and _number(value) > largest:
+    elif kind in (int, float) and largest is not None and _number(kind, value) > largest:
         yield f"{path} is over its limit of {largest:,}"
     elif longest is not None and isinstance(value, (list, dict)) and len(value) > longest:
         yield f"{path} is over its limit of {longest:,} items"
@@ -104,19 +108,42 @@ def _over(annotation: Any, limits: list, value: Any, path: str) -> Iterator[str]
         yield from _over_model(kind, value, path + ".")
 
 
-def _number(value: Any) -> float:
-    """The number that is in the value, also when it is text. NaN, which is over no limit, when there is none."""
-    if isinstance(value, str):
+def _number(kind: type, value: Any) -> float | Decimal:
+    """The number that is in the value, also when it is text. NaN, which is over no limit, when there is none.
+
+    A run reads the text of a decimal setting as a float, so "2.0000000000000001" is 2. The text of a whole number is
+    compared exactly, because a float loses a small excess."""
+    if not isinstance(value, str):
+        return value if isinstance(value, (int, float)) else math.nan
+    try:
+        number = float(value)
+    except ValueError:
+        return math.nan
+    if kind is int and not math.isnan(number):
         try:
-            return float(value)
-        except ValueError:
-            return float("nan")
-    return value if isinstance(value, (int, float)) else float("nan")
+            return Decimal(value)
+        except InvalidOperation:  # An exponent of 19 digits or more. The float is infinity or 0, which is sufficient.
+            pass
+    return number
+
+
+def _size(value: Any, measure: Callable[[str], int], **form: Any) -> int:
+    """The size of the JSON text of a value: as it arrives or as it is stored, whichever is larger.
+
+    Storage writes null for NaN and for infinity. NaN becomes longer, so a setting at its limit could not be saved again.
+    Infinity becomes shorter, but it arrives over the limit."""
+    text = json.dumps(value, **form)
+    if "NaN" not in text:
+        return measure(text)
+    stored = json.dumps(json.loads(text, parse_constant=lambda _: None), **form)
+    return max(measure(text), measure(stored))
 
 
 def _bytes(value: Any) -> int:
     """The size of a value as request_contracts.bounded_json counts it. A broken character has a size too."""
-    return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8", "surrogatepass"))
+    return _size(
+        value, lambda text: len(text.encode("utf-8", "surrogatepass")), ensure_ascii=False, separators=(",", ":")
+    )
 
 
 def _with_defaults(model: type[BaseModel], config: dict) -> dict:
